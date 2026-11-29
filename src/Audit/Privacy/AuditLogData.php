@@ -61,7 +61,7 @@ final readonly class AuditLogData implements PersonalDataProvider, ExpiringPerso
     public function export(UserRef $user): iterable
     {
         $rows = $this->connection->createQueryBuilder()
-            ->select('occurred_at', 'actor_id', 'event_action', 'entity_type', 'entity_id', 'summary')
+            ->select('occurred_at', 'actor_id', 'event_action', 'entity_type', 'entity_id', 'summary', 'details')
             ->from(AuditLog::TABLE)
             ->where('actor_id = :id')
             ->orWhere("entity_type = 'user' AND entity_id = :entity")
@@ -71,12 +71,18 @@ final readonly class AuditLogData implements PersonalDataProvider, ExpiringPerso
             ->setParameter('entity', (string) $user->userId)
             ->fetchAllAssociative();
 
-        return array_map(static fn (array $row): array => [
-            'occurred_at' => Row::date($row['occurred_at']),
-            'by_you' => Row::int($row['actor_id']) === $user->userId,
-            'action' => $row['event_action'],
-            'summary' => $row['summary'],
-        ], $rows);
+        // What the person did to someone else's account stays, without the words: they name the other person.
+        return array_map(static function (array $row) use ($user): array {
+            $aboutSomeoneElse = $row['entity_type'] === 'user' && Row::text($row['entity_id']) !== (string) $user->userId;
+
+            return [
+                'occurred_at' => Row::date($row['occurred_at']),
+                'by_you' => Row::int($row['actor_id']) === $user->userId,
+                'action' => $row['event_action'],
+                'summary' => $aboutSomeoneElse ? null : $row['summary'],
+                'details' => $aboutSomeoneElse ? null : json_decode(Row::text($row['details']) ?? 'null', true),
+            ];
+        }, $rows);
     }
 
     public function erase(UserRef $user): ErasureResult

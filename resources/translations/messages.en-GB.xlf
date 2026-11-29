@@ -11365,5 +11365,251 @@
         <target>{count, plural, one {# month} other {# months}} (suggested)</target>
       </segment>
     </unit>
+    <unit id="f08059cf2ebeb5e7">
+      <segment>
+        <source>A ZIP file with everything above that is about you: a page you can open in any browser, and the same data as a JSON file for other services.</source>
+        <target>A ZIP file with everything above that is about you: a page you can open in any browser, and the same data as a JSON file for other services.</target>
+      </segment>
+    </unit>
+    <unit id="0f6a7d843637226d">
+      <segment>
+        <source>A download is deleted 7 days after it is ready.</source>
+        <target>A download is deleted 7 days after it is ready.</target>
+      </segment>
+    </unit>
+    <unit id="9e2b4caed8c6a1cc">
+      <segment>
+        <source>Ask for a download of your data</source>
+        <target>Ask for a download of your data</target>
+      </segment>
+    </unit>
+    <unit id="11b2bf44df264af7">
+      <segment>
+        <source>Back to {name}</source>
+        <target>Back to {name}</target>
+      </segment>
+    </unit>
+    <unit id="80a425d5b939b5aa">
+      <segment>
+        <source>Data of {name}</source>
+        <target>Data of {name}</target>
+      </segment>
+    </unit>
+    <unit id="6847ddbfbd3df8f9">
+      <segment>
+        <source>Data the site keeps about {name}</source>
+        <target>Data the site keeps about {name}</target>
+      </segment>
+    </unit>
+    <unit id="51ace86be82e64f0">
+      <segment>
+        <source>Download the data of {name}</source>
+        <target>Download the data of {name}</target>
+      </segment>
+    </unit>
+    <unit id="9dc32fa22a5d6114">
+      <segment>
+        <source>Download the data of {name} (ZIP file)</source>
+        <target>Download the data of {name} (ZIP file)</target>
+      </segment>
+    </unit>
+    <unit id="fdbb4b35c4c483a4">
+      <segment>
+        <source>Download your data</source>
+        <target>Download your data</target>
+      </segment>
+    </unit>
+    <unit id="cb359539c895ddf8">
+      <segment>
+        <source>Download your data (ZIP file)</source>
+        <target>Download your data (ZIP file)</target>
+      </segment>
+    </unit>
+    <unit id="865a2bf0fb7279fd">
+      <segment>
+        <source>Everything {site} keeps about you, on {date}. The file data.json next to this page has the same data, for taking it to another service.</source>
+        <target>Everything {site} keeps about you, on {date}. The file data.json next to this page has the same data, for taking it to another service.</target>
+      </segment>
+    </unit>
+    <unit id="58f01a5e66be97a7">
+      <segment>
+        <source>It can be downloaded until {date}, only by you. Then it is deleted.</source>
+        <target>It can be downloaded until {date}, only by you. Then it is deleted.</target>
+      </segment>
+    </unit>
+    <unit id="9bbe43b2e1aa215e">
+      <segment>
+        <source>It can be downloaded until {date}. Then it is deleted.</source>
+        <target>It can be downloaded until {date}. Then it is deleted.</target>
+      </segment>
+    </unit>
+    <unit id="eda248cc028a322f">
+      <segment>
+        <source>Kept while your account exists.</source>
+        <target>Kept while your account exists.</target>
+      </segment>
+    </unit>
+    <unit id="09eb45f3e8edcf4f">
+      <segment>
+        <source>Nothing is kept about you here.</source>
+        <target>Nothing is kept about you here.</target>
+      </segment>
+    </unit>
+    <unit id="255ac5210ccb35f1">
+      <segment>
+        <source>Prepare a download of the data of {name}</source>
+        <target>Prepare a download of the data of {name}</target>
+      </segment>
+    </unit>
+    <unit id="33437d7419bcfb79">
+      <segment>
+        <source>Record {number} of {count}</source>
+        <target>Record {number} of {count}</target>
+      </segment>
+    </unit>
+    <unit id="624d1aad18bfe099">
+      <segment>
+        <source>See and download your data</source>
+        <target>See and download your data</target>
+      </segment>
+    </unit>
+    <unit id="d9704f7a4948828b">
+      <segment>
+        <source>See what the site keeps about you, and download a copy of it.</source>
+        <target>See what the site keeps about you, and download a copy of it.</target>
+      </segment>
+    </unit>
+    <unit id="68468bad0f137212">
+      <segment>
+        <source>The download of an account’s data that you asked for on {site} is ready.</source>
+        <target>The download of an account’s data that you asked for on {site} is ready.</target>
+      </segment>
+    </unit>
+    <unit id="973463cd92d32b68">
+      <segment>
+        <source>The download of your data from {site} is ready.</source>
+        <target>The download of your data from {site} is ready.</target>
+      </segment>
+    </unit>
+    <unit id="b3b66b32080604c1">
+      <segment>
+        <source>The last download couldn’t be prepared. Please ask again.</source>
+        <target>The last download couldn’t be prepared. Please ask again.</target>
+      </segment>
+    </unit>
+    <unit id="ee0cbb760d769bf3">
+      <segment>
+        <source>This email has no link on purpose: type the site’s address yourself.</source>
+        <target>This email has no link on purpose: type the site’s address yourself.</target>
+      </segment>
+    </unit>
+    <unit id="e3d63462756d2355">
+      <segment>
+        <source>To get it, sign in to {site} and go to My account, then Your data. It is kept for 7 days.</source>
+        <target>To get it, sign in to {site} and go to My account, then Your data. It is kept for 7 days.</target>
+      </segment>
+    </unit>
+    <unit id="5bb95c73ae195d53">
+      <segment>
+        <source>To get it, sign in to {site} and open the account in People, then Data. It is kept for 7 days.</source>
+        <target>To get it, sign in to {site} and open the account in People, then Data. It is kept for 7 days.</target>
+      </segment>
+    </unit>
+    <unit id="dbe1740064ea4707">
+      <segment>
+        <source>To prepare the downloads of your data you ask for, and to delete your account when you ask.</source>
+        <target>To prepare the downloads of your data you ask for, and to delete your account when you ask.</target>
+      </segment>
+    </unit>
+    <unit id="4d5fed04fbbfd891">
+      <segment>
+        <source>We are preparing it. We’ll email you when it is ready, usually within a few minutes.</source>
+        <target>We are preparing it. We’ll email you when it is ready, usually within a few minutes.</target>
+      </segment>
+    </unit>
+    <unit id="cc4a42bf358fd85d">
+      <segment>
+        <source>We are preparing the download of the data of {name}. We’ll email you when it is ready, usually within a few minutes.</source>
+        <target>We are preparing the download of the data of {name}. We’ll email you when it is ready, usually within a few minutes.</target>
+      </segment>
+    </unit>
+    <unit id="ffa0e79fce9ac6eb">
+      <segment>
+        <source>We are preparing your download. We’ll email you when it is ready, usually within a few minutes.</source>
+        <target>We are preparing your download. We’ll email you when it is ready, usually within a few minutes.</target>
+      </segment>
+    </unit>
+    <unit id="2f4421dd9b6809e8">
+      <segment>
+        <source>What the site keeps about people</source>
+        <target>What the site keeps about people</target>
+      </segment>
+    </unit>
+    <unit id="640ae2951ba4a4f0">
+      <segment>
+        <source>What this site keeps about you, why, and for how long. Whoever runs the site decides some of the times.</source>
+        <target>What this site keeps about you, why, and for how long. Whoever runs the site decides some of the times.</target>
+      </segment>
+    </unit>
+    <unit id="27f159a3ea45d225">
+      <segment>
+        <source>What we don’t keep</source>
+        <target>What we don’t keep</target>
+      </segment>
+    </unit>
+    <unit id="e12796a571a160e9">
+      <segment>
+        <source>What we keep</source>
+        <target>What we keep</target>
+      </segment>
+    </unit>
+    <unit id="59d1a66d4f7f8c20">
+      <segment>
+        <source>When someone asks for the data the site keeps about them, download it here and send it to them in a safe way, or ask them to download it themselves from My account → Your data.</source>
+        <target>When someone asks for the data the site keeps about them, download it here and send it to them in a safe way, or ask them to download it themselves from My account → Your data.</target>
+      </segment>
+    </unit>
+    <unit id="ee5ef73aae180f3e">
+      <segment>
+        <source>Your data</source>
+        <target>Your data</target>
+      </segment>
+    </unit>
+    <unit id="0adbbcbffb2968ee">
+      <segment>
+        <source>Your data from {site}</source>
+        <target>Your data from {site}</target>
+      </segment>
+    </unit>
+    <unit id="f8e56f20a99d5aaa">
+      <segment>
+        <source>Your download from {site} is ready</source>
+        <target>Your download from {site} is ready</target>
+      </segment>
+    </unit>
+    <unit id="ae443c439ae8ceca">
+      <segment>
+        <source>Your last download was deleted after 7 days. You can ask for a new one.</source>
+        <target>Your last download was deleted after 7 days. You can ask for a new one.</target>
+      </segment>
+    </unit>
+    <unit id="bdfc87d2a48bf901">
+      <segment>
+        <source>Your requests about your data</source>
+        <target>Your requests about your data</target>
+      </segment>
+    </unit>
+    <unit id="a0352a89dde877b5">
+      <segment>
+        <source>{count, plural, one {Kept for # day.} other {Kept for # days.}}</source>
+        <target>{count, plural, one {Kept for # day.} other {Kept for # days.}}</target>
+      </segment>
+    </unit>
+    <unit id="71826a939f93592a">
+      <segment>
+        <source>{count, plural, one {Kept for # month.} other {Kept for # months.}}</source>
+        <target>{count, plural, one {Kept for # month.} other {Kept for # months.}}</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

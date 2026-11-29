@@ -9,7 +9,7 @@ use SightPress\Module\Privacy\CookieDeclaration;
 use SightPress\Module\Privacy\PersonalDataProvider;
 use SightPress\Module\Privacy\PersonalDataSet;
 use SightPress\Module\Privacy\ProcessorDeclaration;
-use SightPress\Module\Text\Message;
+use SightPress\Core\Template\Message;
 
 /**
  * Everything the site keeps about people, from the modules that are on (GD-1, ADR-0075, ADR-0077): data sets,

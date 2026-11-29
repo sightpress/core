@@ -5,7 +5,17 @@ declare(strict_types=1);
 namespace SightPress\Core\Privacy;
 
 use SightPress\Core\Rbac\Contract\AdminAccessMiddleware;
+use SightPress\Core\Privacy\Command\ExportUserCommand;
 use SightPress\Core\Privacy\Command\PurgeCommand;
+use SightPress\Core\Privacy\Contract\PersonRefs;
+use SightPress\Core\Privacy\Contract\PrivacyText;
+use SightPress\Core\Privacy\Export\DataExports;
+use SightPress\Core\Privacy\Export\ExportBuilder;
+use SightPress\Core\Privacy\Export\ExportJob;
+use SightPress\Core\Privacy\Export\ExportReadyMail;
+use SightPress\Core\Privacy\Http\DownloadHandler;
+use SightPress\Core\Privacy\Http\UserDataHandler;
+use SightPress\Core\Privacy\Http\YourDataHandler;
 use SightPress\Core\Privacy\Contract\PersonalDataInventory;
 use SightPress\Core\Privacy\Contract\RetentionPolicy;
 use SightPress\Core\Privacy\Http\PrivacySettingsHandler;
@@ -33,7 +43,7 @@ final class PrivacyModule implements ModuleInterface
         return new ModuleManifest(
             self::ID,
             '0.1.0',
-            [new ModuleRequirement('site', '^0.1'), new ModuleRequirement('rbac', '^0.1'), new ModuleRequirement('admin', '^0.1')],
+            [new ModuleRequirement('site', '^0.1'), new ModuleRequirement('rbac', '^0.1'), new ModuleRequirement('admin', '^0.1'), new ModuleRequirement('user', '^0.1')],
             required: true,
         );
     }
@@ -48,6 +58,17 @@ final class PrivacyModule implements ModuleInterface
         }
         $registrar->subscribers()->listen(ScheduleDue::class, PrivacyPurgeJob::class);
         $registrar->commands()->add(PurgeCommand::class);
+        $registrar->migrations()->add(new PrivacyMigrations());
+        foreach ([PrivacyRequests::class, PersonRefs::class, RetentionText::class, PrivacyText::class, DataSetSummaries::class, ExportBuilder::class, DataExports::class, ExportReadyMail::class, ExportJob::class, RequestData::class, YourDataHandler::class, DownloadHandler::class, UserDataHandler::class] as $class) {
+            $services->autowire($class);
+        }
+        $registrar->privacy()->addProvider(RequestData::class);
+        $registrar->subscribers()->listen(ScheduleDue::class, ExportJob::class);
+        $registrar->commands()->add(ExportUserCommand::class);
+        $routes = $registrar->routes();
+        $routes->add(new Route('privacy.your_data', YourDataHandler::PATH, YourDataHandler::class, ['GET', 'POST']));
+        $routes->add(new Route('privacy.download', DownloadHandler::PATH . '/{' . DownloadHandler::ID_ATTRIBUTE . '}', DownloadHandler::class, ['GET']));
+        $routes->add(new Route('privacy.user_data', UserDataHandler::PATH, UserDataHandler::class, ['GET', 'POST'], [AdminAccessMiddleware::class]));
         $registrar->views()->add(self::ID, dirname(__DIR__, 2) . '/resources/views/privacy');
         $registrar->routes()->add(new Route('privacy.settings', PrivacySettingsHandler::PATH, PrivacySettingsHandler::class, ['GET', 'POST'], [AdminAccessMiddleware::class]));
         $registrar->adminMenu()->add(new AdminMenuItem('privacy.settings', 'Privacy', 'privacy.settings', self::MANAGE, 'admin.settings', 45));

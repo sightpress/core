@@ -1,0 +1,50 @@
+{#
+    My account → Your data (/account/data, GD-3): what the site keeps about the signed-in person, why and for how
+    long (from the privacy inventory), what it keeps none of, and Download your data. Never indexed.
+    Context: `title`, `messages`, `sets` (label, purpose, retention, notes), `not_stored`, `export` (the newest download asked for, or
+    null), `now`, `action`, `download_path`.
+#}
+{% extends 'layouts/default.html.twig' %}
+{% import 'form/macros.html.twig' as f %}
+{% block head %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block title %}{{ t('Your data') }}{% endblock %}
+{% block content %}
+<p><a href="/account">{{ t('Back to My account') }}</a></p>
+<p>{{ t('What this site keeps about you, why, and for how long. Whoever runs the site decides some of the times.') }}</p>
+<section class="account-section" aria-labelledby="data-kept-title">
+    <h2 id="data-kept-title">{{ t('What we keep') }}</h2>
+    {%- for set in sets %}
+    <h3>{{ set.label }}</h3>
+    <p>{{ set.purpose }} {{ t(set.retention) }}</p>
+    {%- if set.notes %}<p>{{ set.notes }}</p>{% endif %}
+    {%- endfor %}
+</section>
+<section class="account-section" aria-labelledby="data-not-kept-title">
+    <h2 id="data-not-kept-title">{{ t('What we don’t keep') }}</h2>
+    <ul>
+        {%- for text in not_stored %}
+        <li>{{ t(text) }}</li>
+        {%- endfor %}
+    </ul>
+</section>
+<section class="account-section" aria-labelledby="data-download-title">
+    <h2 id="data-download-title">{{ t('Download your data') }}</h2>
+    <p>{{ t('A ZIP file with everything above that is about you: a page you can open in any browser, and the same data as a JSON file for other services.') }}</p>
+    {%- if export and export.isReady(now) %}
+    <p><a href="{{ download_path }}/{{ export.id }}" download>{{ t('Download your data (ZIP file)') }}</a></p>
+    <p>{{ t('It can be downloaded until {date}. Then it is deleted.', {'date': export.expiresAt|user_datetime}) }}</p>
+    {%- elseif export and export.isOpen(now) %}
+    <p>{{ t('We are preparing it. We’ll email you when it is ready, usually within a few minutes.') }}</p>
+    {%- else %}
+    {%- if export and export.status == 'failed' %}
+    <p>{{ t('The last download couldn’t be prepared. Please ask again.') }}</p>
+    {%- elseif export %}
+    <p>{{ t('Your last download was deleted after 7 days. You can ask for a new one.') }}</p>
+    {%- endif %}
+    <form action="{{ action }}" method="post">
+        {{ csrf_fields() }}
+        <button type="submit" class="button">{{ t('Ask for a download of your data') }}</button>
+    </form>
+    {%- endif %}
+</section>
+{% endblock %}

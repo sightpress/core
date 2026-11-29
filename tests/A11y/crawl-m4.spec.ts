@@ -187,15 +187,16 @@ test('the phone field, the text message choices and “Confirm it’s you” are
 
 // Every kind of admin screen an admin reaches by following links; a screen that drops out of the crawl fails here.
 const ADMIN_SCREENS = [
-  '/account', '/admin', '/admin/analytics', '/admin/analytics/delete', '/admin/appearance', '/admin/appearance/colours', '/admin/audit', '/admin/events', '/admin/features',
+  '/account', '/account/data', '/admin', '/admin/analytics', '/admin/analytics/delete', '/admin/appearance', '/admin/appearance/colours', '/admin/audit', '/admin/events', '/admin/features',
   '/admin/media', '/admin/menus', '/admin/menus/{id}', '/admin/media/{id}', '/admin/media/{id}/delete',
   '/admin/pages', '/admin/pages/new', '/admin/pages/{id}', '/admin/pages/{id}/revisions', '/admin/pages/{id}/revisions/{id}', '/admin/redirects', '/admin/roles', '/admin/roles/new', '/admin/roles/{name}',
-  '/admin/settings', '/admin/settings/branding', '/admin/settings/languages', '/admin/settings/privacy', '/admin/settings/security', '/admin/settings/sign-up', '/admin/settings/storage', '/admin/sms', '/admin/users', '/admin/users/invite', '/admin/users/{id}',
+  '/admin/settings', '/admin/settings/branding', '/admin/settings/languages', '/admin/settings/privacy', '/admin/settings/security', '/admin/settings/sign-up', '/admin/settings/storage', '/admin/sms', '/admin/users', '/admin/users/invite', '/admin/users/{id}', '/admin/users/{id}/data',
 ];
 
 async function crawl(page: Page, limit: number): Promise<Set<string>> {
   const seen = new Set<string>();
-  const queue = ['/admin', '/account'];
+  // Account pages aren't linked from the admin, so they are named; your-data.spec.ts reaches them by their links.
+  const queue = ['/admin', '/account', '/account/data'];
   let visited = 0;
   while (queue.length > 0 && visited < limit) {
     const path = queue.shift() as string;
@@ -213,6 +214,10 @@ async function crawl(page: Page, limit: number): Promise<Set<string>> {
       (links) => links.map((link) => link.getAttribute('href') ?? ''),
     )) {
       const target = href.split('#')[0];
+      // The first person opened may be the admin, whose own page has no Data link.
+      if (/^\/admin\/users\/\d+$/.test(target)) {
+        queue.push(`${target}/data`);
+      }
       if (target !== '' && !target.endsWith('.csv') && !target.includes('?')) {
         queue.push(target);
       }

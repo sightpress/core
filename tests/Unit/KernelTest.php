@@ -33,6 +33,8 @@ use Psr\EventDispatcher\EventDispatcherInterface;
 #[\PHPUnit\Framework\Attributes\UsesClass(\SightPress\Core\Privacy\PrivacyModule::class)]
 #[\PHPUnit\Framework\Attributes\UsesClass(\SightPress\Core\Privacy\Command\PurgeCommand::class)]
 #[\PHPUnit\Framework\Attributes\UsesClass(\SightPress\Core\Privacy\Command\SitePrivacyCommand::class)]
+#[\PHPUnit\Framework\Attributes\UsesClass(\SightPress\Core\Privacy\Command\ExportUserCommand::class)]
+#[\PHPUnit\Framework\Attributes\UsesClass(\SightPress\Core\Privacy\PrivacyMigrations::class)]
 #[CoversClass(Kernel::class)]
 #[CoversClass(CoreServices::class)]
 #[UsesClass(Services::class)]

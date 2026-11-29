@@ -62,7 +62,7 @@ IndexNow has none: it gets no personal data.
 | Anthropic | EU standard contractual clauses (SCCs), UK and Swiss addenda | anthropic.com/legal/data-processing-addendum | part of the commercial terms |
 | OpenAI | SCCs or adequacy; SCCs with the UK addendum for the UK | openai.com/policies/data-processing-addendum | no separate Swiss addendum |
 | Mistral AI | SCCs or adequacy | legal.mistral.ai/terms/data-processing-addendum, section 8 | names neither the UK nor Switzerland |
-| Twilio | Data Privacy Framework (UK extension, Swiss-US), binding corporate rules, SCCs, UK IDTA | twilio.com/en-us/legal/data-protection-addendum, schedule 3 | schedule 3 could be read only as a summary: read it once by hand |
+| Twilio | Data Privacy Framework (UK extension, Swiss-US), binding corporate rules, SCCs, UK IDTA | twilio.com/en-us/legal/data-protection-addendum, schedule 3 | facts accepted by Pedro on 2026-11-29; schedule 3 could be read only as a summary |
 | Amazon S3 | SCCs, UK and Swiss addenda; also certified to the Data Privacy Framework | aws.amazon.com/service-terms 1.14.4, /compliance/eu-us-data-privacy-framework | search extracts of AWS pages; the agreement's PDF wasn't readable |
 | Cloudflare R2 | Data Privacy Framework (UK extension, Swiss-US), or SCCs with the UK addendum and Swiss changes | cloudflare.com/cloudflare-customer-dpa, section 6 | the self-serve terms include it only for the personal data their section 6.1 names |
 

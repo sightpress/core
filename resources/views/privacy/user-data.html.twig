@@ -1,0 +1,36 @@
+{#
+    People → (person) → Data (/admin/users/{id}/data, GD-3): what the site keeps about the person, and a download of it
+    for whoever manages people or privacy, to answer the person's request. Context: `name`, `user_path`, `sets`,
+    `export` (the newest download the viewer asked for about this person, or null), `now`, `action`, `download_path`.
+#}
+{% extends '@admin/layout.html.twig' %}
+{% block title %}{{ t('Data of {name}', {'name': name}) }}{% endblock %}
+{% block content %}
+<p><a href="{{ user_path }}">{{ t('Back to {name}', {'name': name}) }}</a></p>
+<h1>{{ t('Data of {name}', {'name': name}) }}</h1>
+<p>{{ t('When someone asks for the data the site keeps about them, download it here and send it to them in a safe way, or ask them to download it themselves from My account → Your data.') }}</p>
+<section class="admin-panel" aria-labelledby="user-data-download-title">
+    <h2 id="user-data-download-title">{{ t('Download the data of {name}', {'name': name}) }}</h2>
+    {%- if export and export.isReady(now) %}
+    <p><a href="{{ download_path }}/{{ export.id }}" download>{{ t('Download the data of {name} (ZIP file)', {'name': name}) }}</a></p>
+    <p>{{ t('It can be downloaded until {date}, only by you. Then it is deleted.', {'date': export.expiresAt|user_datetime}) }}</p>
+    {%- elseif export and export.isOpen(now) %}
+    <p>{{ t('We are preparing it. We’ll email you when it is ready, usually within a few minutes.') }}</p>
+    {%- else %}
+    {%- if export and export.status == 'failed' %}
+    <p>{{ t('The last download couldn’t be prepared. Please ask again.') }}</p>
+    {%- endif %}
+    <form action="{{ action }}" method="post">
+        {{ csrf_fields() }}
+        <button type="submit" class="button">{{ t('Prepare a download of the data of {name}', {'name': name}) }}</button>
+    </form>
+    {%- endif %}
+</section>
+<section class="admin-panel" aria-labelledby="user-data-kept-title">
+    <h2 id="user-data-kept-title">{{ t('What the site keeps about people') }}</h2>
+    {%- for set in sets %}
+    <h3>{{ set.label }}</h3>
+    <p>{{ set.purpose }} {{ t(set.retention) }}</p>
+    {%- endfor %}
+</section>
+{% endblock %}

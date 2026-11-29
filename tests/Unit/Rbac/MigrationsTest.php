@@ -40,6 +40,7 @@ use SightPress\Core\User\Migrations\Version20261114120000 as UsersTable;
 #[CoversClass(SiteSettingsTable::class)]
 #[CoversClass(SessionTable::class)]
 #[CoversClass(SessionAccount::class)]
+#[CoversClass(\SightPress\Core\Privacy\Migrations\Version20261128100000::class)]
 #[CoversClass(UsersTable::class)]
 #[CoversClass(MediaTable::class)]
 #[CoversClass(PageTables::class)]
@@ -73,7 +74,7 @@ final class MigrationsTest extends TestCase
         $database = new CoreSiteDatabase();
 
         self::assertSame(
-            ['analytics_daily', 'analytics_hit', 'analytics_salt', 'audit_log', 'auth_remember_tokens', 'invitations', 'media', 'media_upload', 'menu_items', 'migration_versions', 'page_redirects', 'page_revisions', 'page_translations', 'pages', 'permissions', 'role_permission', 'roles', 'search_document', 'search_posting', 'search_word', 'session', 'site_module', 'site_settings', 'upload_refusal', 'user_role', 'users', 'verification_code'],
+            ['analytics_daily', 'analytics_hit', 'analytics_salt', 'audit_log', 'auth_remember_tokens', 'invitations', 'media', 'media_upload', 'menu_items', 'migration_versions', 'page_redirects', 'page_revisions', 'page_translations', 'pages', 'permissions', 'privacy_request', 'role_permission', 'roles', 'search_document', 'search_posting', 'search_word', 'session', 'site_module', 'site_settings', 'upload_refusal', 'user_role', 'users', 'verification_code'],
             $database->tables(),
         );
         $descriptions = array_map(

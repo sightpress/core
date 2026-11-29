@@ -224,15 +224,15 @@ test('nothing private can be indexed', async ({ request }) => {
 // Every kind of admin screen each role reaches by following links; a screen that drops out of the crawl fails here.
 const SCREENS: Record<'admin' | 'editor' | 'contributor', string[]> = {
   admin: [
-    '/account', '/admin', '/admin/analytics', '/admin/analytics/delete', '/admin/appearance', '/admin/appearance/colours', '/admin/audit', '/admin/features', '/admin/media', '/admin/media/{id}', '/admin/media/{id}/delete', '/admin/menus', '/admin/menus/{id}',
+    '/account', '/account/data', '/admin', '/admin/analytics', '/admin/analytics/delete', '/admin/appearance', '/admin/appearance/colours', '/admin/audit', '/admin/features', '/admin/media', '/admin/media/{id}', '/admin/media/{id}/delete', '/admin/menus', '/admin/menus/{id}',
     '/admin/pages', '/admin/pages/new', '/admin/pages/{id}', '/admin/pages/{id}/revisions', '/admin/pages/{id}/revisions/{id}', '/admin/redirects', '/admin/settings', '/admin/settings/branding', '/admin/settings/languages', '/admin/settings/privacy', '/admin/settings/security', '/admin/settings/sign-up', '/admin/settings/storage',
-    '/admin/roles', '/admin/roles/new', '/admin/roles/{name}', '/admin/users', '/admin/users/invite', '/admin/users/{id}',
+    '/admin/roles', '/admin/roles/new', '/admin/roles/{name}', '/admin/users', '/admin/users/invite', '/admin/users/{id}', '/admin/users/{id}/data',
   ],
   editor: [
-    '/account', '/admin', '/admin/analytics', '/admin/media', '/admin/media/{id}', '/admin/media/{id}/delete', '/admin/menus', '/admin/menus/{id}', '/admin/pages',
+    '/account', '/account/data', '/admin', '/admin/analytics', '/admin/media', '/admin/media/{id}', '/admin/media/{id}/delete', '/admin/menus', '/admin/menus/{id}', '/admin/pages',
     '/admin/pages/new', '/admin/pages/{id}', '/admin/pages/{id}/revisions', '/admin/pages/{id}/revisions/{id}', '/admin/redirects', '/admin/users/invite',
   ],
-  contributor: ['/account', '/admin', '/admin/media', '/admin/media/{id}', '/admin/pages', '/admin/pages/new', '/admin/pages/{id}', '/admin/pages/{id}/revisions', '/admin/pages/{id}/revisions/{id}'],
+  contributor: ['/account', '/account/data', '/admin', '/admin/media', '/admin/media/{id}', '/admin/pages', '/admin/pages/new', '/admin/pages/{id}', '/admin/pages/{id}/revisions', '/admin/pages/{id}/revisions/{id}'],
 };
 
 for (const [role, email] of [['admin', 'ada@example.org'], ['editor', 'bea@example.org'], ['contributor', 'cleo@example.org']] as const) {
@@ -240,7 +240,8 @@ for (const [role, email] of [['admin', 'ada@example.org'], ['editor', 'bea@examp
     test.setTimeout(300_000);
     await signIn(page, email);
     const seen = new Set<string>();
-    const queue = ['/admin', '/account'];
+    // Account pages aren't linked from the admin, so they are named; your-data.spec.ts reaches them by their links.
+    const queue = ['/admin', '/account', '/account/data'];
     const visited: string[] = [];
     while (queue.length > 0 && visited.length < 40) {
       const path = queue.shift() as string;
@@ -259,6 +260,10 @@ for (const [role, email] of [['admin', 'ada@example.org'], ['editor', 'bea@examp
         (links) => links.map((link) => link.getAttribute('href') ?? ''),
       )) {
         const target = href.split('#')[0];
+        // The first person opened may be the admin, whose own page has no Data link.
+        if (/^\/admin\/users\/\d+$/.test(target)) {
+          queue.push(`${target}/data`);
+        }
         if (target !== '' && !target.endsWith('.csv') && !target.includes('?')) {
           queue.push(target);
         }

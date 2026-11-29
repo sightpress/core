@@ -1,6 +1,6 @@
 {#
     One person in the admin (/admin/users/{id}): their details, their role and whether they can sign in. On your
-    own account both are read-only. Context: `account`, `role`, `status`, `form`, `self`, `path`, `phone` (masked, or
+    own account both are read-only. Context: `account`, `role`, `status`, `form`, `self`, `path`, `data_path` (GD-3, for whoever may see it, or null), `phone` (masked, or
     null; with "Remove mobile number", N-6).
 #}
 {% extends '@admin/layout.html.twig' %}
@@ -18,6 +18,9 @@
     <dt>{{ t('Mobile number') }}</dt><dd>{{ phone }}</dd>
     {%- endif %}
 </dl>
+{%- if data_path %}
+<p><a href="{{ data_path }}">{{ t('Data the site keeps about {name}', {name: account.effectiveName}) }}</a></p>
+{%- endif %}
 {%- if self %}
 <p>{{ t('This is your own account. You can’t change your own role or deactivate yourself; ask another admin.') }} <a href="/account">{{ t('Change your details in My account') }}</a></p>
 {%- else %}

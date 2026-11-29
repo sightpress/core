@@ -54,7 +54,9 @@ final readonly class SmsLogData implements PersonalDataProvider, ExpiringPersona
 
     public function export(UserRef $user): iterable
     {
+        // A text sent to the number while another account had it is that account's.
         $rows = $this->query($user)
+            ->andWhere('user_id IS NULL OR user_id = :id')
             ->select('created_at', 'purpose', 'kind', 'to_masked', 'status', 'parts', 'body', 'sent_at')
             ->orderBy('created_at')
             ->addOrderBy('id')

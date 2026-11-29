@@ -36,8 +36,8 @@ final class AuditLogDataTest extends TestCase
 
         self::assertSame(ErasureRule::Pseudonymise, $data->describe()->erasure);
         self::assertSame([
-            ['occurred_at' => '2026-11-01T10:00:00Z', 'by_you' => true, 'action' => 'page.saved', 'summary' => 'Ana Lovelace saved the page “Home”.'],
-            ['occurred_at' => '2026-11-02T10:00:00Z', 'by_you' => false, 'action' => 'user.role_changed', 'summary' => 'Changed the role of Countess from editor to admin.'],
+            ['occurred_at' => '2026-11-01T10:00:00Z', 'by_you' => true, 'action' => 'page.saved', 'summary' => 'Ana Lovelace saved the page “Home”.', 'details' => ['by' => 'ada@example.org']],
+            ['occurred_at' => '2026-11-02T10:00:00Z', 'by_you' => false, 'action' => 'user.role_changed', 'summary' => 'Changed the role of Countess from editor to admin.', 'details' => null],
         ], iterator_to_array($data->export($ada), false));
 
         self::assertSame(3, $data->erase($ada)->pseudonymised);

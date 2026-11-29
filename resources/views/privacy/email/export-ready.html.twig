@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="{{ current_locale() }}" dir="{{ text_direction(current_locale()) }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ t(subject) }}</title>
+</head>
+<body style="margin: 0; padding: 1.5rem; font-family: system-ui, sans-serif; font-size: 18px; line-height: 1.5; color: #1a1a1a; background: #ffffff;">
+<p>{{ t('Hello {name},', {'name': name}) }}</p>
+<p>{{ own ? t('The download of your data from {site} is ready.', {'site': site_name}) : t('The download of an account’s data that you asked for on {site} is ready.', {'site': site_name}) }}</p>
+<p>{{ own ? t('To get it, sign in to {site} and go to My account, then Your data. It is kept for 7 days.', {'site': site_name}) : t('To get it, sign in to {site} and open the account in People, then Data. It is kept for 7 days.', {'site': site_name}) }}</p>
+<p>{{ t('This email has no link on purpose: type the site’s address yourself.') }}</p>
+</body>
+</html>

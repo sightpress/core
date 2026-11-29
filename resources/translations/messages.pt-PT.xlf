@@ -11365,5 +11365,251 @@
         <target>{count, plural, one {# mês} other {# meses}} (sugerido)</target>
       </segment>
     </unit>
+    <unit id="f08059cf2ebeb5e7">
+      <segment state="translated">
+        <source>A ZIP file with everything above that is about you: a page you can open in any browser, and the same data as a JSON file for other services.</source>
+        <target>Um ficheiro ZIP com tudo o que está acima e diz respeito a si: uma página que pode abrir em qualquer navegador, e os mesmos dados num ficheiro JSON para outros serviços.</target>
+      </segment>
+    </unit>
+    <unit id="0f6a7d843637226d">
+      <segment state="translated">
+        <source>A download is deleted 7 days after it is ready.</source>
+        <target>Uma transferência é apagada 7 dias depois de ficar pronta.</target>
+      </segment>
+    </unit>
+    <unit id="9e2b4caed8c6a1cc">
+      <segment state="translated">
+        <source>Ask for a download of your data</source>
+        <target>Pedir uma transferência dos seus dados</target>
+      </segment>
+    </unit>
+    <unit id="11b2bf44df264af7">
+      <segment state="translated">
+        <source>Back to {name}</source>
+        <target>Voltar a {name}</target>
+      </segment>
+    </unit>
+    <unit id="80a425d5b939b5aa">
+      <segment state="translated">
+        <source>Data of {name}</source>
+        <target>Dados de {name}</target>
+      </segment>
+    </unit>
+    <unit id="6847ddbfbd3df8f9">
+      <segment state="translated">
+        <source>Data the site keeps about {name}</source>
+        <target>Dados que o site guarda sobre {name}</target>
+      </segment>
+    </unit>
+    <unit id="51ace86be82e64f0">
+      <segment state="translated">
+        <source>Download the data of {name}</source>
+        <target>Transferir os dados de {name}</target>
+      </segment>
+    </unit>
+    <unit id="9dc32fa22a5d6114">
+      <segment state="translated">
+        <source>Download the data of {name} (ZIP file)</source>
+        <target>Transferir os dados de {name} (ficheiro ZIP)</target>
+      </segment>
+    </unit>
+    <unit id="fdbb4b35c4c483a4">
+      <segment state="translated">
+        <source>Download your data</source>
+        <target>Transferir os seus dados</target>
+      </segment>
+    </unit>
+    <unit id="cb359539c895ddf8">
+      <segment state="translated">
+        <source>Download your data (ZIP file)</source>
+        <target>Transferir os seus dados (ficheiro ZIP)</target>
+      </segment>
+    </unit>
+    <unit id="865a2bf0fb7279fd">
+      <segment state="translated">
+        <source>Everything {site} keeps about you, on {date}. The file data.json next to this page has the same data, for taking it to another service.</source>
+        <target>Tudo o que {site} guarda sobre si, a {date}. O ficheiro data.json ao lado desta página tem os mesmos dados, para os levar para outro serviço.</target>
+      </segment>
+    </unit>
+    <unit id="58f01a5e66be97a7">
+      <segment state="translated">
+        <source>It can be downloaded until {date}, only by you. Then it is deleted.</source>
+        <target>Pode ser transferido até {date}, só por si. Depois é apagado.</target>
+      </segment>
+    </unit>
+    <unit id="9bbe43b2e1aa215e">
+      <segment state="translated">
+        <source>It can be downloaded until {date}. Then it is deleted.</source>
+        <target>Pode ser transferido até {date}. Depois é apagado.</target>
+      </segment>
+    </unit>
+    <unit id="eda248cc028a322f">
+      <segment state="translated">
+        <source>Kept while your account exists.</source>
+        <target>Guardado enquanto a sua conta existir.</target>
+      </segment>
+    </unit>
+    <unit id="09eb45f3e8edcf4f">
+      <segment state="translated">
+        <source>Nothing is kept about you here.</source>
+        <target>Aqui não se guarda nada sobre si.</target>
+      </segment>
+    </unit>
+    <unit id="255ac5210ccb35f1">
+      <segment state="translated">
+        <source>Prepare a download of the data of {name}</source>
+        <target>Preparar uma transferência dos dados de {name}</target>
+      </segment>
+    </unit>
+    <unit id="33437d7419bcfb79">
+      <segment state="translated">
+        <source>Record {number} of {count}</source>
+        <target>Registo {number} de {count}</target>
+      </segment>
+    </unit>
+    <unit id="624d1aad18bfe099">
+      <segment state="translated">
+        <source>See and download your data</source>
+        <target>Ver e transferir os seus dados</target>
+      </segment>
+    </unit>
+    <unit id="d9704f7a4948828b">
+      <segment state="translated">
+        <source>See what the site keeps about you, and download a copy of it.</source>
+        <target>Veja o que o site guarda sobre si e transfira uma cópia.</target>
+      </segment>
+    </unit>
+    <unit id="68468bad0f137212">
+      <segment state="translated">
+        <source>The download of an account’s data that you asked for on {site} is ready.</source>
+        <target>A transferência dos dados de uma conta que pediu em {site} está pronta.</target>
+      </segment>
+    </unit>
+    <unit id="973463cd92d32b68">
+      <segment state="translated">
+        <source>The download of your data from {site} is ready.</source>
+        <target>A transferência dos seus dados de {site} está pronta.</target>
+      </segment>
+    </unit>
+    <unit id="b3b66b32080604c1">
+      <segment state="translated">
+        <source>The last download couldn’t be prepared. Please ask again.</source>
+        <target>Não foi possível preparar a última transferência. Peça de novo, por favor.</target>
+      </segment>
+    </unit>
+    <unit id="ee0cbb760d769bf3">
+      <segment state="translated">
+        <source>This email has no link on purpose: type the site’s address yourself.</source>
+        <target>Este email não tem nenhuma ligação de propósito: escreva o endereço do site.</target>
+      </segment>
+    </unit>
+    <unit id="e3d63462756d2355">
+      <segment state="translated">
+        <source>To get it, sign in to {site} and go to My account, then Your data. It is kept for 7 days.</source>
+        <target>Para a obter, inicie sessão em {site} e vá a A minha conta e depois a Os seus dados. Fica guardada durante 7 dias.</target>
+      </segment>
+    </unit>
+    <unit id="5bb95c73ae195d53">
+      <segment state="translated">
+        <source>To get it, sign in to {site} and open the account in People, then Data. It is kept for 7 days.</source>
+        <target>Para a obter, inicie sessão em {site} e abra a conta em Pessoas e depois em Dados. Fica guardada durante 7 dias.</target>
+      </segment>
+    </unit>
+    <unit id="dbe1740064ea4707">
+      <segment state="translated">
+        <source>To prepare the downloads of your data you ask for, and to delete your account when you ask.</source>
+        <target>Para preparar as transferências dos seus dados que pede, e para eliminar a sua conta quando o pedir.</target>
+      </segment>
+    </unit>
+    <unit id="4d5fed04fbbfd891">
+      <segment state="translated">
+        <source>We are preparing it. We’ll email you when it is ready, usually within a few minutes.</source>
+        <target>Estamos a prepará-la. Enviamos-lhe um email quando estiver pronta, normalmente dentro de poucos minutos.</target>
+      </segment>
+    </unit>
+    <unit id="cc4a42bf358fd85d">
+      <segment state="translated">
+        <source>We are preparing the download of the data of {name}. We’ll email you when it is ready, usually within a few minutes.</source>
+        <target>Estamos a preparar a transferência dos dados de {name}. Enviamos-lhe um email quando estiver pronta, normalmente dentro de poucos minutos.</target>
+      </segment>
+    </unit>
+    <unit id="ffa0e79fce9ac6eb">
+      <segment state="translated">
+        <source>We are preparing your download. We’ll email you when it is ready, usually within a few minutes.</source>
+        <target>Estamos a preparar a sua transferência. Enviamos-lhe um email quando estiver pronta, normalmente dentro de poucos minutos.</target>
+      </segment>
+    </unit>
+    <unit id="2f4421dd9b6809e8">
+      <segment state="translated">
+        <source>What the site keeps about people</source>
+        <target>O que o site guarda sobre as pessoas</target>
+      </segment>
+    </unit>
+    <unit id="640ae2951ba4a4f0">
+      <segment state="translated">
+        <source>What this site keeps about you, why, and for how long. Whoever runs the site decides some of the times.</source>
+        <target>O que este site guarda sobre si, porquê e durante quanto tempo. Quem gere o site decide alguns destes tempos.</target>
+      </segment>
+    </unit>
+    <unit id="27f159a3ea45d225">
+      <segment state="translated">
+        <source>What we don’t keep</source>
+        <target>O que não guardamos</target>
+      </segment>
+    </unit>
+    <unit id="e12796a571a160e9">
+      <segment state="translated">
+        <source>What we keep</source>
+        <target>O que guardamos</target>
+      </segment>
+    </unit>
+    <unit id="59d1a66d4f7f8c20">
+      <segment state="translated">
+        <source>When someone asks for the data the site keeps about them, download it here and send it to them in a safe way, or ask them to download it themselves from My account → Your data.</source>
+        <target>Quando alguém pede os dados que o site guarda sobre si, transfira-os aqui e envie-os de forma segura, ou peça-lhe que os transfira em A minha conta → Os seus dados.</target>
+      </segment>
+    </unit>
+    <unit id="ee5ef73aae180f3e">
+      <segment state="translated">
+        <source>Your data</source>
+        <target>Os seus dados</target>
+      </segment>
+    </unit>
+    <unit id="0adbbcbffb2968ee">
+      <segment state="translated">
+        <source>Your data from {site}</source>
+        <target>Os seus dados de {site}</target>
+      </segment>
+    </unit>
+    <unit id="f8e56f20a99d5aaa">
+      <segment state="translated">
+        <source>Your download from {site} is ready</source>
+        <target>A sua transferência de {site} está pronta</target>
+      </segment>
+    </unit>
+    <unit id="ae443c439ae8ceca">
+      <segment state="translated">
+        <source>Your last download was deleted after 7 days. You can ask for a new one.</source>
+        <target>A sua última transferência foi apagada ao fim de 7 dias. Pode pedir uma nova.</target>
+      </segment>
+    </unit>
+    <unit id="bdfc87d2a48bf901">
+      <segment state="translated">
+        <source>Your requests about your data</source>
+        <target>Os seus pedidos sobre os seus dados</target>
+      </segment>
+    </unit>
+    <unit id="a0352a89dde877b5">
+      <segment state="translated">
+        <source>{count, plural, one {Kept for # day.} other {Kept for # days.}}</source>
+        <target>{count, plural, one {Guardado durante # dia.} other {Guardado durante # dias.}}</target>
+      </segment>
+    </unit>
+    <unit id="71826a939f93592a">
+      <segment state="translated">
+        <source>{count, plural, one {Kept for # month.} other {Kept for # months.}}</source>
+        <target>{count, plural, one {Guardado durante # mês.} other {Guardado durante # meses.}}</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

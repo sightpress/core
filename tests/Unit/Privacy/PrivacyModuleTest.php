@@ -23,6 +23,7 @@ use SightPress\Core\Tests\Support\RecordingLogger;
 
 #[CoversClass(PrivacyModule::class)]
 #[CoversClass(MailerProcessors::class)]
+#[CoversClass(\SightPress\Core\Privacy\PrivacyMigrations::class)]
 #[CoversClass(PersonalDataInventory::class)]
 #[UsesNamespace('SightPress\Core')]
 final class PrivacyModuleTest extends TestCase
@@ -38,7 +39,7 @@ final class PrivacyModuleTest extends TestCase
         self::assertSame(['admin'], $permissions[0]->item->defaultRoles);
         self::assertContains(MailerProcessors::class, array_map(static fn ($s) => $s->item, $registry->processorSources()));
         self::assertSame(
-            ['site.sessions', 'user.account', 'user.avatar', 'user.phone', 'rbac.roles', 'auth.remember', 'auth.codes', 'auth.throttle', 'media.uploads', 'page.authors', 'people.invitations', 'feature.changes', 'audit.log'],
+            ['site.sessions', 'user.account', 'user.avatar', 'user.phone', 'rbac.roles', 'auth.remember', 'auth.codes', 'auth.throttle', 'media.uploads', 'page.authors', 'people.invitations', 'feature.changes', 'privacy.requests', 'audit.log'],
             array_map(static fn ($p) => new \ReflectionClass($p->item)->newInstanceWithoutConstructor()->describe()->key, $registry->personalDataProviders()),
         );
         self::assertSame(['__Host-sightpress_session', 'sightpress_session', '__Host-sightpress_remember', 'sightpress_remember'], array_map(static fn ($c) => $c->item->name, $registry->cookies()));

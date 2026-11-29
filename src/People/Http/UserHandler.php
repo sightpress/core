@@ -109,6 +109,7 @@ final readonly class UserHandler implements RequestHandlerInterface
             'form' => $form,
             'self' => $self,
             'path' => self::path($account->id),
+            'data_path' => !$self && (Actor::fromRequest($request)->has('user.manage') || Actor::fromRequest($request)->has('privacy.manage')) ? self::path($account->id) . '/data' : null,
             'phone' => ($e164 = $this->phones->phoneOf($account->id)?->e164) === null ? null : new PhoneNumber($e164)->masked(),
         ], $status);
     }

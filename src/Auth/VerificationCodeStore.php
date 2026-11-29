@@ -204,7 +204,9 @@ final readonly class VerificationCodeStore implements VerificationCodes
      */
     public function forPerson(int $accountId, array $targets): array
     {
+        // A code sent to the address or number for another account is that account's.
         $rows = $this->personQuery($accountId, $targets)
+            ->andWhere('account_id IS NULL OR account_id = :account')
             ->select('purpose', 'channel', 'attempts', 'created_at', 'expires_at', 'consumed_at')
             ->orderBy('created_at')
             ->fetchAllAssociative();

@@ -1,0 +1,48 @@
+{#
+    data.html in *Download your data* (GD-3): every data set with the person's records, as a plain page that opens
+    offline (no scripts, no outside styles or pictures), in the person's language. Context: `site_name`,
+    `generated_at`, `sets` (key => label, purpose, records as field => text).
+#}
+<!DOCTYPE html>
+<html lang="{{ current_locale() }}" dir="{{ text_direction(current_locale()) }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ t('Your data from {site}', {'site': site_name}) }}</title>
+<style>
+body { margin: 0 auto; padding: 1.5rem; max-width: 60rem; font-family: system-ui, sans-serif; font-size: 1.125rem; line-height: 1.5; color: #1a1a1a; background: #ffffff; }
+h1, h2, h3 { line-height: 1.25; }
+section { border-top: 1px solid #6b6b6b; margin-top: 2rem; }
+dl { display: grid; grid-template-columns: minmax(8rem, max-content) 1fr; gap: 0.25rem 1rem; margin: 0 0 1rem; overflow-wrap: anywhere; }
+dt { font-weight: 700; }
+dd { margin: 0; }
+@media (prefers-color-scheme: dark) { body { color: #f2f2f2; background: #121212; } section { border-color: #a0a0a0; } }
+@media (max-width: 30rem) { dl { grid-template-columns: 1fr; } dd { margin-bottom: 0.5rem; } }
+</style>
+</head>
+<body>
+<main>
+<h1>{{ t('Your data from {site}', {'site': site_name}) }}</h1>
+<p>{{ t('Everything {site} keeps about you, on {date}. The file data.json next to this page has the same data, for taking it to another service.', {'site': site_name, 'date': generated_at|user_date}) }}</p>
+{%- for key, set in sets %}
+<section aria-labelledby="set-{{ loop.index }}">
+    <h2 id="set-{{ loop.index }}">{{ set.label }}</h2>
+    <p>{{ set.purpose }}</p>
+    {%- if set.records is empty %}
+    <p>{{ t('Nothing is kept about you here.') }}</p>
+    {%- else %}
+    {%- for record in set.records %}
+    <h3>{{ t('Record {number} of {count}', {'number': loop.index, 'count': set.records|length}) }}</h3>
+    <dl>
+        {%- for name, value in record %}
+        <dt>{{ name|replace({'_': ' '}) }}</dt>
+        <dd>{{ value }}</dd>
+        {%- endfor %}
+    </dl>
+    {%- endfor %}
+    {%- endif %}
+</section>
+{%- endfor %}
+</main>
+</body>
+</html>

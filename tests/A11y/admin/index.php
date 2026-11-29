@@ -28,6 +28,7 @@
  *
  * The `phone`, `phonesignin` and `twostep` copies (N-3 to N-6) have text messages on, with the pretend "Test SMS" service of a test package (nothing
  * leaves the server); `/_test/texts?to=+447…` answers with the latest text to that number as JSON (to, text), or 404,
+ * `/_test/privacy` does the privacy work of the next `schedule:run` now (downloads of data, erasures; GD-3/GD-4);
  * `/_test/phone?email=…&phone=+447…` gives an account a confirmed number and `/_test/two-step` turns two-step
  * confirmation on.
  *
@@ -240,6 +241,18 @@ if ($path === '/_test/two-step') {
     return;
 }
 
+if ($path === '/_test/privacy') {
+    // Runs the privacy work of the next `schedule:run` at once (GD-3, GD-4): downloads of data, then erasures.
+    $kernel = boot($project, $environment);
+    keepMail($kernel, $mailbox);
+    $site = site($kernel);
+    $now = Services::get($site, Psr\Clock\ClockInterface::class)->now();
+    Services::get($site, SightPress\Core\Privacy\Export\DataExports::class)->runDue($now);
+    http_response_code(204);
+
+    return;
+}
+
 if ($path === '/_test/texts') {
     // The latest text message to a number (`?to=+447…`), as JSON, or 404.
     $to = $_GET['to'] ?? null;
@@ -440,26 +453,7 @@ if ($path === '/_test/mail') {
 }
 
 $kernel = boot($project, $environment);
-$container = $kernel->container();
-if (!$container instanceof DI\Container) {
-    throw new LogicException('The kernel container can\'t be changed.');
-}
-$container->set(MailSender::class, new readonly class ($mailbox) implements MailSender {
-    public function __construct(private string $folder)
-    {
-    }
-
-    public function send(Email $email): void
-    {
-        @mkdir($this->folder, 0o777, true);
-        file_put_contents($this->folder . '/' . sprintf('%.6f', microtime(true)) . '-' . bin2hex(random_bytes(4)) . '.json', json_encode([
-            'to' => array_map(static fn ($address): string => strtolower($address->getAddress()), $email->getTo()),
-            'subject' => $email->getSubject(),
-            'text' => $email->getTextBody(),
-            'html' => $email->getHtmlBody(),
-        ]));
-    }
-});
+keepMail($kernel, $mailbox);
 $kernel->run();
 
 /**
@@ -498,4 +492,31 @@ function site(Kernel $kernel): Psr\Container\ContainerInterface
     $site = Services::get($kernel->container(), SiteRepository::class)->find('demo') ?? throw new LogicException('No site.');
 
     return Services::get($kernel->container(), SiteContainerFactory::class)->forSite($site);
+}
+
+/**
+ * Keeps the emails the site would send in a folder, for `/_test/mail`.
+ */
+function keepMail(Kernel $kernel, string $mailbox): void
+{
+    $container = $kernel->container();
+    if (!$container instanceof DI\Container) {
+        throw new LogicException('The kernel container can\'t be changed.');
+    }
+    $container->set(MailSender::class, new readonly class ($mailbox) implements MailSender {
+        public function __construct(private string $folder)
+        {
+        }
+
+        public function send(Email $email): void
+        {
+            @mkdir($this->folder, 0o777, true);
+            file_put_contents($this->folder . '/' . sprintf('%.6f', microtime(true)) . '-' . bin2hex(random_bytes(4)) . '.json', json_encode([
+                'to' => array_map(static fn ($address): string => strtolower($address->getAddress()), $email->getTo()),
+                'subject' => $email->getSubject(),
+                'text' => $email->getTextBody(),
+                'html' => $email->getHtmlBody(),
+            ]));
+        }
+    });
 }
