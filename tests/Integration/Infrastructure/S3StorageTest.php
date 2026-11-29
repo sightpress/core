@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Tests\Integration\Infrastructure;
 
+use Aws\S3\S3Client;
 use League\Flysystem\Filesystem;
 use League\Flysystem\Local\LocalFilesystemAdapter;
 use PHPUnit\Framework\Attributes\CoversNothing;
@@ -14,25 +15,31 @@ use SightPress\Core\Infrastructure\Storage\StorageMigrator;
 use SightPress\Core\Tenant\SiteS3Storage;
 use SightPress\Core\Tests\Support\SiteFixture;
 use SightPress\Core\Tests\Support\TestProject;
+use SightPress\Core\Tests\Support\TestService;
 
 /**
- * Against a real MinIO, when `SIGHTPRESS_TEST_S3_ENDPOINT` (and `_KEY`, `_SECRET`, `_BUCKET`) are set.
+ * Against a real MinIO, when `SIGHTPRESS_TEST_S3_ENDPOINT` (and `_KEY`, `_SECRET`) are set; each test
+ * makes its own bucket.
  */
 #[CoversNothing]
 final class S3StorageTest extends TestCase
 {
+    private S3Client $client;
+
     private SiteS3Storage $s3;
 
     private SiteFilesystems $filesystems;
 
     protected function setUp(): void
     {
-        $endpoint = getenv('SIGHTPRESS_TEST_S3_ENDPOINT');
-        if (!is_string($endpoint) || $endpoint === '') {
-            self::markTestSkipped('Set SIGHTPRESS_TEST_S3_ENDPOINT to run against MinIO.');
-        }
+        $endpoint = TestService::address('SIGHTPRESS_TEST_S3_ENDPOINT');
+        $key = (string) getenv('SIGHTPRESS_TEST_S3_KEY');
+        $secret = (string) getenv('SIGHTPRESS_TEST_S3_SECRET');
+        $bucket = 'sp-storage-' . bin2hex(random_bytes(6));
+        $this->client = new S3Client(['version' => '2006-03-01', 'region' => 'us-east-1', 'endpoint' => $endpoint, 'use_path_style_endpoint' => true, 'credentials' => ['key' => $key, 'secret' => $secret]]);
+        $this->client->createBucket(['Bucket' => $bucket]);
         $box = SiteFixture::secretBox();
-        $this->s3 = new SiteS3Storage((string) getenv('SIGHTPRESS_TEST_S3_BUCKET'), 'us-east-1', $endpoint, 'test/' . bin2hex(random_bytes(6)), true, $box->encrypt((string) getenv('SIGHTPRESS_TEST_S3_KEY')), $box->encrypt((string) getenv('SIGHTPRESS_TEST_S3_SECRET')));
+        $this->s3 = new SiteS3Storage($bucket, 'us-east-1', $endpoint, 'test/' . bin2hex(random_bytes(6)), true, $box->encrypt($key), $box->encrypt($secret));
         $this->filesystems = new SiteFilesystems($box, '/tmp');
     }
 
@@ -40,6 +47,7 @@ final class S3StorageTest extends TestCase
     {
         if (isset($this->filesystems, $this->s3)) {
             $this->filesystems->bucket($this->s3)->deleteDirectory('');
+            $this->client->deleteBucket(['Bucket' => $this->s3->bucket]);
         }
     }
 

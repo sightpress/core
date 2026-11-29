@@ -29,11 +29,12 @@ use SightPress\Core\Tenant\TenantConfig;
 use SightPress\Core\Tests\Support\MediaFixture;
 use SightPress\Core\Tests\Support\ServerLimitsFixture;
 use SightPress\Core\Tests\Support\SiteFixture;
+use SightPress\Core\Tests\Support\TestService;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\HttpClient\HttpClient;
 
 /**
- * Direct uploads against a real S3 API (MinIO in the `Storage live` workflow): parts sent to signed addresses, joined,
+ * Direct uploads against a real S3 API (MinIO in CI): parts sent to signed addresses, joined,
  * checked and moved; a refused file and a cancelled upload leave nothing in the bucket.
  */
 #[CoversNothing]
@@ -53,10 +54,7 @@ final class DirectUploadLiveTest extends TestCase
 
     protected function setUp(): void
     {
-        $endpoint = (string) getenv('SIGHTPRESS_TEST_S3_ENDPOINT');
-        if ($endpoint === '') {
-            self::markTestSkipped('Set SIGHTPRESS_TEST_S3_ENDPOINT to run against MinIO.');
-        }
+        $endpoint = TestService::address('SIGHTPRESS_TEST_S3_ENDPOINT');
         $key = (string) getenv('SIGHTPRESS_TEST_S3_KEY');
         $secret = (string) getenv('SIGHTPRESS_TEST_S3_SECRET');
         $this->bucket = 'sp-direct-' . bin2hex(random_bytes(6));

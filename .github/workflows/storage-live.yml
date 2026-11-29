@@ -1,5 +1,5 @@
-# Provisioning against real services. MinIO runs on demand and on pull requests labelled `storage-live`. AWS and
-# Cloudflare only run when started by hand: they create real resources in the test account, under the bucket given.
+# Provisioning against AWS or Cloudflare. Started by hand only: it creates real resources in the test account, under
+# the bucket given. The MinIO tests run in CI and the DB matrix.
 name: Storage live
 
 on:
@@ -8,13 +8,11 @@ on:
       target:
         description: Where to run
         type: choice
-        options: [minio, aws, cloudflare]
-        default: minio
+        options: [aws, cloudflare]
+        default: aws
       bucket:
-        description: Test bucket (AWS and Cloudflare only)
-        required: false
-  pull_request:
-    types: [opened, synchronize, reopened, labeled]
+        description: Test bucket
+        required: true
 
 permissions:
   contents: read
@@ -25,8 +23,7 @@ concurrency:
 
 jobs:
   live:
-    name: provisioning on ${{ inputs.target || 'minio' }}
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'storage-live')
+    name: provisioning on ${{ inputs.target }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -60,36 +57,20 @@ jobs:
       - name: Install dependencies
         run: composer install --no-interaction --no-progress --prefer-dist
 
-      - name: Start MinIO
-        if: ${{ (inputs.target || 'minio') == 'minio' }}
-        run: |
-          docker run -d --name minio -p 127.0.0.1:9000:9000 \
-            -e MINIO_ROOT_USER=ci-storage-key -e MINIO_ROOT_PASSWORD=ci-storage-secret \
-            pgsty/minio:RELEASE.2026-08-04T00-00-00Z server /data
-          timeout 60 sh -c 'until curl -fs http://127.0.0.1:9000/minio/health/live; do sleep 1; done'
-
-      - name: Test on MinIO
-        if: ${{ (inputs.target || 'minio') == 'minio' }}
-        env:
-          SIGHTPRESS_TEST_S3_ENDPOINT: http://127.0.0.1:9000
-          SIGHTPRESS_TEST_S3_KEY: ci-storage-key
-          SIGHTPRESS_TEST_S3_SECRET: ci-storage-secret
-        run: vendor/bin/phpunit --testsuite integration --no-coverage --filter 'StorageProvisioningLiveTest::testBucketAndExpiryRuleOnMinio|DirectUploadLiveTest'
-
       - name: Test on AWS
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.target == 'aws' }}
+        if: ${{ inputs.target == 'aws' }}
         env:
           SIGHTPRESS_LIVE_PROVIDER: aws
           SIGHTPRESS_LIVE_BUCKET: ${{ inputs.bucket }}
           SIGHTPRESS_AWS_ACCESS_KEY_ID: ${{ secrets.SIGHTPRESS_LIVE_AWS_ACCESS_KEY_ID }}
           SIGHTPRESS_AWS_SECRET_ACCESS_KEY: ${{ secrets.SIGHTPRESS_LIVE_AWS_SECRET_ACCESS_KEY }}
-        run: vendor/bin/phpunit --testsuite integration --no-coverage --filter StorageProvisioningLiveTest::testRealProviderTwice
+        run: vendor/bin/phpunit --testsuite integration --no-coverage --group live-provider
 
       - name: Test on Cloudflare
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.target == 'cloudflare' }}
+        if: ${{ inputs.target == 'cloudflare' }}
         env:
           SIGHTPRESS_LIVE_PROVIDER: cloudflare
           SIGHTPRESS_LIVE_BUCKET: ${{ inputs.bucket }}
           SIGHTPRESS_CLOUDFLARE_ACCOUNT_ID: ${{ secrets.SIGHTPRESS_LIVE_CLOUDFLARE_ACCOUNT_ID }}
           SIGHTPRESS_CLOUDFLARE_API_TOKEN: ${{ secrets.SIGHTPRESS_LIVE_CLOUDFLARE_API_TOKEN }}
-        run: vendor/bin/phpunit --testsuite integration --no-coverage --filter StorageProvisioningLiveTest::testRealProviderTwice
+        run: vendor/bin/phpunit --testsuite integration --no-coverage --group live-provider

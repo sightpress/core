@@ -12,6 +12,7 @@ use Aws\S3\S3Client;
 use GuzzleHttp\Promise\Create;
 use GuzzleHttp\Promise\PromiseInterface;
 use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
 use SightPress\Core\Infrastructure\Storage\Provisioning\AwsProvisioner;
@@ -21,6 +22,7 @@ use SightPress\Core\Assistant\Http\SystemHostResolver;
 use SightPress\Core\Infrastructure\Storage\Provisioning\ProvisioningRequest;
 use SightPress\Core\Tenant\TenantConfig;
 use SightPress\Core\Tests\Support\FakeAws;
+use SightPress\Core\Tests\Support\TestService;
 use Symfony\Component\HttpClient\HttpClient;
 
 /**
@@ -48,10 +50,7 @@ final class StorageProvisioningLiveTest extends TestCase
 
     public function testBucketAndExpiryRuleOnMinio(): void
     {
-        $endpoint = self::env('SIGHTPRESS_TEST_S3_ENDPOINT');
-        if ($endpoint === '') {
-            self::markTestSkipped('Set SIGHTPRESS_TEST_S3_ENDPOINT to run against MinIO.');
-        }
+        $endpoint = TestService::address('SIGHTPRESS_TEST_S3_ENDPOINT');
         $s3 = new S3Client([
             'version' => '2006-03-01',
             'region' => 'us-east-1',
@@ -109,6 +108,8 @@ final class StorageProvisioningLiveTest extends TestCase
         }
     }
 
+    /** Left out of every other run by phpunit.xml.dist: it creates real, paid resources. */
+    #[Group('live-provider')]
     public function testRealProviderTwice(): void
     {
         $provider = self::env('SIGHTPRESS_LIVE_PROVIDER');

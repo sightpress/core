@@ -30,6 +30,13 @@
         </testsuite>
     </testsuites>
 
+    <groups>
+        <!-- Creates real, paid resources: only the manual `Storage live` workflow runs it. -->
+        <exclude>
+            <group>live-provider</group>
+        </exclude>
+    </groups>
+
     <extensions>
         <!-- Drops leftover test databases of the DB matrix job (SIGHTPRESS_TEST_DATABASE_URL) when the run ends. -->
         <bootstrap class="SightPress\Core\Tests\Support\TestDatabaseCleanup"/>

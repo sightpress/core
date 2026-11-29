@@ -71,9 +71,7 @@ final class SecurityPipelineTest extends TestCase
     public function testARequestLargerThanPhpReadsGetsTheTooLargePageNotTheExpiredFormPage(): void
     {
         $limit = \SightPress\Core\Http\Upload\IniSize::bytes(ini_get('post_max_size'));
-        if ($limit === null) {
-            self::markTestSkipped('post_max_size has no limit here.');
-        }
+        self::assertNotNull($limit, 'run the tests with a post_max_size, as PHP has by default');
         $response = $this->kernel->handle(
             new ServerRequest('POST', 'https://example.org/form', [
                 'Content-Length' => (string) ($limit + 1),

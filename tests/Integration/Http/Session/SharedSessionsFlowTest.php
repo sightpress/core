@@ -34,6 +34,7 @@ use SightPress\Core\Tests\Support\Modules\HelloHandler;
 use SightPress\Core\Tests\Support\SiteFixture;
 use SightPress\Core\Tests\Support\TestDatabases;
 use SightPress\Core\Tests\Support\TestProject;
+use SightPress\Core\Tests\Support\TestService;
 use SightPress\Core\User\Entity\User;
 use SightPress\Core\User\UserRepository;
 use SightPress\Module\ModuleRegistrar;
@@ -140,8 +141,8 @@ final class SharedSessionsFlowTest extends TestCase
 
     private function servers(string $store): void
     {
-        if ($store === 'redis' && (!is_string(getenv('SIGHTPRESS_TEST_REDIS_DSN')) || getenv('SIGHTPRESS_TEST_REDIS_DSN') === '' || !RedisServer::available())) {
-            self::markTestSkipped('Set SIGHTPRESS_TEST_REDIS_DSN to a Redis server to run the Redis sessions flow.');
+        if ($store === 'redis') {
+            TestService::address('SIGHTPRESS_TEST_REDIS_DSN', RedisServer::available());
         }
         $this->project = new TestProject();
         $dsn = TestDatabases::dsn('sessions', $this->project->path());

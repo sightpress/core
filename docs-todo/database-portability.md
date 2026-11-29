@@ -5,7 +5,7 @@
 A site's database can be SQLite, MySQL, MariaDB or PostgreSQL. Core never writes SQL by hand, but some problems
 only show on a real server, so a CI job (`DB matrix`) runs the integration suite, including every module's
 migrations, against MySQL 8.4, MariaDB 11.8 and PostgreSQL 18 from the skeleton's compose profiles. It runs nightly,
-on demand and on pull requests labelled `db-matrix`, and must be green before a release.
+on demand and on every pull request, and must be green before a release.
 
 ## Who uses it
 

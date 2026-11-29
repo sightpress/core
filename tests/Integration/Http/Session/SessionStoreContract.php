@@ -99,9 +99,7 @@ abstract class SessionStoreContract extends TestCase
     public function testFindsAndEndsEverySessionOfOnePerson(): void
     {
         $store = $this->store();
-        if (!$store instanceof PersonSessions) {
-            self::markTestSkipped('The store can\'t find a person\'s sessions.');
-        }
+        self::assertInstanceOf(PersonSessions::class, $store);
         $store->write('laptop', [Session::USER_ID => 7]);
         $store->write('phone', [Session::USER_ID => 7, 'flash' => []]);
         $store->write('other', [Session::USER_ID => 8]);

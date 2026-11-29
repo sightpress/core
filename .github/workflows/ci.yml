@@ -1,6 +1,6 @@
 # Code style, static analysis, both test suites with the 100% unit coverage gate, and a dependency audit.
-# The integration suite runs on SQLite in memory, so no database service is needed. A Redis server runs beside it
-# for the Redis session store's tests (SIGHTPRESS_TEST_REDIS_DSN).
+# The integration suite runs on SQLite in memory, so no database service is needed. Redis and MinIO run beside
+# it for the tests of the Redis session store and of S3 storage.
 name: CI
 
 on:
@@ -31,6 +31,11 @@ jobs:
           --health-retries 10
     env:
       SIGHTPRESS_TEST_REDIS_DSN: redis://127.0.0.1:6379
+      SIGHTPRESS_TEST_S3_ENDPOINT: http://127.0.0.1:9000
+      SIGHTPRESS_TEST_S3_KEY: ci-storage-key
+      SIGHTPRESS_TEST_S3_SECRET: ci-storage-secret
+      # A test whose server is missing fails here instead of being skipped (tests/Support/TestService.php).
+      SIGHTPRESS_TEST_REQUIRE_SERVICES: '1'
     defaults:
       run:
         working-directory: core
@@ -77,6 +82,13 @@ jobs:
 
       - name: Install dependencies
         run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Start MinIO
+        run: |
+          docker run -d --name minio -p 127.0.0.1:9000:9000 \
+            -e MINIO_ROOT_USER=ci-storage-key -e MINIO_ROOT_PASSWORD=ci-storage-secret \
+            pgsty/minio:RELEASE.2026-08-04T00-00-00Z server /data
+          timeout 60 sh -c 'until curl -fs http://127.0.0.1:9000/minio/health/live; do sleep 1; done'
 
       - name: Check (code style, PHPStan, unit tests with the coverage gate, integration tests on SQLite)
         run: composer check

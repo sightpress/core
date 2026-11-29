@@ -8,6 +8,7 @@ use Redis;
 use SightPress\Core\Http\Session\RedisSessionStore;
 use SightPress\Core\Http\Session\SessionStore;
 use SightPress\Core\Tenant\RedisServer;
+use SightPress\Core\Tests\Support\TestService;
 
 /**
  * Against a real Redis server, named by SIGHTPRESS_TEST_REDIS_DSN (CI starts one); skipped without it. Time passes
@@ -27,10 +28,7 @@ final class RedisSessionStoreContractTest extends SessionStoreContract
 
     protected function setUp(): void
     {
-        $dsn = getenv(self::ENVIRONMENT);
-        if (!is_string($dsn) || $dsn === '' || !RedisServer::available()) {
-            self::markTestSkipped('Set ' . self::ENVIRONMENT . ' to a Redis server (and install the redis extension) to run the Redis session tests.');
-        }
+        $dsn = TestService::address(self::ENVIRONMENT, RedisServer::available());
         $this->server = RedisServer::fromDsn($dsn);
         $this->redis = $this->server->connect();
         $this->prefix = RedisSessionStore::prefixFor('test-' . bin2hex(random_bytes(6)));

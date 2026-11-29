@@ -60,17 +60,22 @@ port 8098, kept in the system's temporary folder).
 
 ### Continuous integration
 
-Every pull request and every push to `main` runs two GitHub Actions workflows:
+Every pull request runs three GitHub Actions workflows; the first two also run on every push to `main`:
 
 - `CI` (`composer check`): `composer validate`, code style, PHPStan, the unit suite with the 100% coverage gate,
   the integration suite on SQLite in memory, and `composer audit`. The coverage report is uploaded as an artifact.
 - `Accessibility` (`Playwright and axe`): boots the skeleton with docker compose, using this branch of core, and
   runs `composer a11y`.
 
-A third workflow, `DB matrix`, runs the integration suite against MySQL, MariaDB and PostgreSQL (the skeleton's
-compose profiles). It runs nightly, from the Actions tab, and on pull requests with the `db-matrix` label; it is not
-a required check, but it must be green before a release. To run it locally, start a profile in `../skeleton` and
-point `SIGHTPRESS_TEST_DATABASE_URL` at it from a container on the same network (the skeleton's PHP image has the
+- `DB matrix`: the integration suite against MySQL, MariaDB and PostgreSQL (the skeleton's compose profiles). It also
+  runs nightly and from the Actions tab; it is not a required check, but it must be green before a release.
+
+`CI` and `DB matrix` start Redis and MinIO for the tests that need them, and no integration test is skipped there:
+`SIGHTPRESS_TEST_REQUIRE_SERVICES=1` makes a missing server a failure. On your machine those tests are skipped until you
+set `SIGHTPRESS_TEST_REDIS_DSN`, and `SIGHTPRESS_TEST_S3_ENDPOINT`, `_KEY` and `_SECRET`. Provisioning on AWS and
+Cloudflare creates real resources, so only the manual `Storage live` workflow runs it (`--group live-provider`).
+
+To run the DB matrix locally, start a profile in `../skeleton` and point `SIGHTPRESS_TEST_DATABASE_URL` at it from a container on the same network (the skeleton's PHP image has the
 MySQL and PostgreSQL drivers):
 
 ```sh

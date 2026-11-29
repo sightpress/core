@@ -56,4 +56,6 @@ export async function signIn(page: Page, site: string, email: string, path = '/a
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page).toHaveURL(`${site}${path}`);
+  // The address changes before the stylesheets arrive: without this, a test can measure an unstyled page.
+  await page.waitForLoadState('load');
 }
