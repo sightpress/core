@@ -18,12 +18,15 @@ use SightPress\Module\Text\Message;
  */
 final readonly class StorageProcessors implements ProcessorSource, OutboundHostSource
 {
-    /** AWS regions and the country their data centres are in; others show as "not known". */
+    /** AWS regions and the country their data centres are in (checked 2026-11-29); others show as "not known". */
     private const array AWS_COUNTRIES = [
-        'eu-west-1' => 'IE', 'eu-west-2' => 'GB', 'eu-west-3' => 'FR', 'eu-central-1' => 'DE', 'eu-central-2' => 'CH',
-        'eu-north-1' => 'SE', 'eu-south-1' => 'IT', 'eu-south-2' => 'ES', 'us-east-1' => 'US', 'us-east-2' => 'US',
-        'us-west-1' => 'US', 'us-west-2' => 'US', 'ca-central-1' => 'CA', 'sa-east-1' => 'BR', 'il-central-1' => 'IL',
-        'ap-southeast-2' => 'AU', 'ap-northeast-1' => 'JP',
+        'us-east-1' => 'US', 'us-east-2' => 'US', 'us-west-1' => 'US', 'us-west-2' => 'US', 'ca-central-1' => 'CA',
+        'ca-west-1' => 'CA', 'mx-central-1' => 'MX', 'sa-east-1' => 'BR', 'eu-west-1' => 'IE', 'eu-west-2' => 'GB',
+        'eu-west-3' => 'FR', 'eu-central-1' => 'DE', 'eu-central-2' => 'CH', 'eu-north-1' => 'SE', 'eu-south-1' => 'IT',
+        'eu-south-2' => 'ES', 'il-central-1' => 'IL', 'me-south-1' => 'BH', 'me-central-1' => 'AE', 'af-south-1' => 'ZA',
+        'ap-east-1' => 'HK', 'ap-east-2' => 'TW', 'ap-south-1' => 'IN', 'ap-south-2' => 'IN', 'ap-southeast-1' => 'SG',
+        'ap-southeast-2' => 'AU', 'ap-southeast-3' => 'ID', 'ap-southeast-4' => 'AU', 'ap-southeast-5' => 'MY', 'ap-southeast-6' => 'NZ',
+        'ap-southeast-7' => 'TH', 'ap-northeast-1' => 'JP', 'ap-northeast-2' => 'KR', 'ap-northeast-3' => 'JP',
     ];
 
     private const string UNKNOWN_COUNTRY = 'ZZ';
@@ -76,16 +79,22 @@ final readonly class StorageProcessors implements ProcessorSource, OutboundHostS
                 $stored,
                 [self::AWS_COUNTRIES[$s3->region] ?? self::UNKNOWN_COUNTRY],
                 privacyPolicyUrl: 'https://aws.amazon.com/privacy/',
+                safeguards: new Message('EU standard contractual clauses, with the UK and Swiss addenda.'),
             );
         }
         $host = strtolower((string) parse_url($s3->endpoint, PHP_URL_HOST));
         if (str_ends_with($host, '.r2.cloudflarestorage.com')) {
             return new ProcessorDeclaration(
                 'media.storage.cloudflare',
-                'Cloudflare R2',
+                'Cloudflare, Inc. (Cloudflare R2)',
                 $stored,
-                [str_contains($host, '.eu.r2.') ? 'EU' : self::UNKNOWN_COUNTRY],
+                [match (true) {
+                    str_ends_with($host, '.eu.r2.cloudflarestorage.com') => 'EU',
+                    str_ends_with($host, '.us.r2.cloudflarestorage.com') => 'US',
+                    default => self::UNKNOWN_COUNTRY, // location hints are no guarantee
+                }],
                 privacyPolicyUrl: 'https://www.cloudflare.com/privacypolicy/',
+                safeguards: new Message('The EU-US Data Privacy Framework with its UK extension and the Swiss-US framework, or EU standard contractual clauses with the UK addendum and the changes Swiss law needs.'),
             );
         }
         // Another S3 service with a public name; a server on the operator's network isn't a third party.

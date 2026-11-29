@@ -100,13 +100,13 @@ final class SmsCommandsTest extends TestCase
         self::assertStringContainsString('Text message provider key', implode("\n", array_map(static fn ($entry): string => $entry->summary, $audit)));
 
         self::assertSame('Nothing changed for "demo".', $this->execute($this->set(), ['provider' => 'twilio', 'account' => self::ACCOUNT, 'sender' => 'SightPress', 'budget' => '200'])[1]->lines[0]);
-        [, $output] = $this->execute($this->set(), ['provider' => 'vonage', 'account' => 'abcd1234']);
-        self::assertSame(['The site "demo" now sends text messages with Vonage.', 'Key: ••••7e4a', 'Turn text messages on with: site:sms:enable demo'], $output->lines);
+        [, $output] = $this->execute($this->set(), ['provider' => 'twilio', 'account' => 'AC' . str_repeat('f', 32)]);
+        self::assertSame(['The site "demo" now sends text messages with Twilio.', 'Key: ••••7e4a', 'Turn text messages on with: site:sms:enable demo'], $output->lines);
     }
 
     public function testRefusesWhatItCannotSet(): void
     {
-        self::assertSame([2, ['There is no text message provider "acme". Choose one of: twilio, vonage.']], self::errors($this->execute($this->set(), ['provider' => 'acme'])));
+        self::assertSame([2, ['There is no text message provider "acme". Choose one of: twilio.']], self::errors($this->execute($this->set(), ['provider' => 'acme'])));
         self::assertSame([2, ['Give --budget as a whole number of message parts, such as 500 (0 = no limit).']], self::errors($this->execute($this->set(), ['provider' => 'twilio', 'budget' => 'lots'])));
         self::assertSame(2, $this->execute($this->set(), ['provider' => 'twilio', 'sender' => 'Not a valid sender'])[0]);
         self::assertSame([2, ['No key was read from standard input. Pipe it in, for example: printf %s "$KEY" | bin/sightpress site:sms:set …']], self::errors($this->execute($this->set(), ['provider' => 'twilio'], flags: ['key-stdin'])));
@@ -155,13 +155,13 @@ final class SmsCommandsTest extends TestCase
 
         $this->site->remove();
         $this->boot(['sms' => ['provider' => 'twilio', 'account' => self::ACCOUNT, 'sender' => 'SightPress']]);
-        $this->execute($this->set(), ['provider' => 'vonage']);
+        $this->execute($this->set(), ['provider' => 'twilio']);
         $remove = $this->command(RemoveSmsCommand::class);
         self::assertSame([0, ['The text message provider of "demo" is removed.']], self::lines($this->execute($remove, [])));
 
         $this->site->remove();
         $this->site = new KernelSite('sms_commands', tenant: ['sms' => ['provider' => 'twilio', 'account' => self::ACCOUNT, 'sender' => 'SightPress']], variables: ['SMS_API_KEY' => self::KEY]);
-        $this->execute($this->set(), ['provider' => 'vonage']);
+        $this->execute($this->set(), ['provider' => 'twilio']);
         $remove = $this->command(RemoveSmsCommand::class);
         self::assertSame([0, ['The text message provider of "demo" is removed.', 'It uses your organisation\'s provider now.']], self::lines($this->execute($remove, [])));
     }

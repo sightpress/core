@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace SightPress\Core\Sms\Privacy;
 
 use SightPress\Core\Sms\Provider\TwilioProvider;
-use SightPress\Core\Sms\Provider\VonageProvider;
 use SightPress\Core\Sms\SmsSetup;
 use SightPress\Module\Privacy\ProcessorDeclaration;
 use SightPress\Module\Privacy\ProcessorSource;
@@ -32,19 +31,12 @@ final readonly class SmsProcessors implements ProcessorSource
         return match ($configuration->provider->id()) {
             TwilioProvider::ID => [new ProcessorDeclaration(
                 'sms.twilio',
-                'Twilio Inc.',
+                'Twilio (Twilio Ireland Limited or Twilio Inc.)',
                 $sent,
                 ['US'],
                 [self::host(TwilioProvider::API), self::host(TwilioProvider::LOOKUP)],
                 'https://www.twilio.com/en-us/legal/privacy',
-            )],
-            VonageProvider::ID => [new ProcessorDeclaration(
-                'sms.vonage',
-                'Vonage',
-                $sent,
-                ['GB', 'US'],
-                [self::host(VonageProvider::SMS_API), self::host(VonageProvider::INSIGHT)],
-                'https://www.vonage.com/legal/privacy-policy/',
+                new Message('The EU-US Data Privacy Framework with its UK extension and the Swiss-US framework, Twilio’s binding corporate rules, EU standard contractual clauses and the UK transfer agreement.'),
             )],
             default => [],
         };

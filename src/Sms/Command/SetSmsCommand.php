@@ -49,8 +49,8 @@ final readonly class SetSmsCommand extends SiteSmsCommand
     {
         return [
             ...parent::parameters(),
-            new CommandParameter('provider', 'Text message provider: twilio or vonage (or a module\'s)', CommandParameterType::Option, required: true, label: 'Provider'),
-            new CommandParameter('account', 'Account or key id: the Twilio account SID, or the Vonage API key', CommandParameterType::Option),
+            new CommandParameter('provider', 'Text message provider: twilio (or a module\'s)', CommandParameterType::Option, required: true, label: 'Provider'),
+            new CommandParameter('account', 'Account or key id: for Twilio, the account SID', CommandParameterType::Option),
             new CommandParameter('sender', 'Who messages come from: a number such as +447700900123, or a name of 3 to 11 letters and digits', CommandParameterType::Option),
             new CommandParameter('region', 'The provider\'s region, for providers that have regions', CommandParameterType::Option),
             new CommandParameter('budget', 'Message parts the site may send each month (0 = no limit); empty for your organisation\'s', CommandParameterType::Option),

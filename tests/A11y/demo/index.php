@@ -120,6 +120,11 @@ $path = (string) parse_url(is_string($uri) ? $uri : '/', PHP_URL_PATH);
 $environment = ['APP_ENV' => 'production', 'APP_SECRET' => SECRET];
 // The M4 copies send text messages with the pretend "Test SMS" service.
 $extended = in_array($copy, ['extended', 'extjourney'], true);
+// The journeys on `extjourney` each come from their own client address, so together they stay under the write limit.
+$client = $_SERVER['HTTP_X_TEST_CLIENT'] ?? null;
+if ($copy === 'extjourney' && is_string($client) && filter_var($client, FILTER_VALIDATE_IP) !== false) {
+    $_SERVER['REMOTE_ADDR'] = $client;
+}
 if ($extended) {
     $environment['SMS_API_KEY'] = 'test-sms-key-0123';
 }

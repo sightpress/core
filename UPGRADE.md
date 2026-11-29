@@ -19,3 +19,11 @@ answers.
   `'session' => ['store' => 'redis']`. `bin/sightpress system:check` says whether the server answers.
 - Changing `session.store` later signs everyone out once in the same way.
 - `bin/sightpress schedule:run` (once a minute) now also removes ended sessions from the database or the folder.
+
+### Vonage is no longer a text message provider
+
+Core ships Twilio only; a module can add another provider. A site, or the tenant's `sms.provider`, still set to `vonage`
+sends no texts, so phone sign-in codes and two-step confirmation codes sent by text don't arrive.
+
+- Before you upgrade, set up another provider: `bin/sightpress site:sms:set <site> --provider=twilio …` for each site,
+  or `sms.provider` in `config/tenant.php` and its key in `SMS_API_KEY`.

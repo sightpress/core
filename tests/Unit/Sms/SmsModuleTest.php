@@ -18,7 +18,6 @@ use SightPress\Core\Sms\Command\SetSmsCommand;
 use SightPress\Core\Sms\Command\TestSmsCommand;
 use SightPress\Core\Sms\Migrations\Version20261125100000;
 use SightPress\Core\Sms\Provider\TwilioProvider;
-use SightPress\Core\Sms\Provider\VonageProvider;
 use SightPress\Core\Sms\SmsMigrations;
 use SightPress\Core\Sms\SmsModule;
 use SightPress\Core\Sms\SmsSender;
@@ -47,7 +46,7 @@ final class SmsModuleTest extends TestCase
         $registry = ModuleRegistry::register($everything->resolve(new ModuleSelection(['sms' => true])));
         self::assertTrue($registry->services()[SmsSender::class]->item->public);
         self::assertSame(SmsSetup::class, $registry->services()[ModuleTurnOnCheck::PREFIX . 'sms']->item->class);
-        self::assertSame([TwilioProvider::class, VonageProvider::class], array_map(static fn ($provider) => $provider->item, $registry->smsProviders()));
+        self::assertSame([TwilioProvider::class], array_map(static fn ($provider) => $provider->item, $registry->smsProviders()));
         $routes = array_values(array_filter($registry->routes(), static fn ($route) => $route->module === 'sms'));
         self::assertSame([['sms.webhook', '/_sms/webhook', ['POST'], []], ['sms.admin', '/admin/sms', ['GET', 'POST'], [\SightPress\Core\Rbac\Contract\AdminAccessMiddleware::class]]], array_map(static fn ($route) => [$route->item->name, $route->item->path, $route->item->methods, $route->item->middleware], $routes));
         $permissions = array_values(array_filter($registry->permissions(), static fn ($permission) => $permission->module === 'sms'));

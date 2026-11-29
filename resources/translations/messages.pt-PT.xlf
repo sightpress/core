@@ -9805,12 +9805,6 @@
         <target>Twilio</target>
       </segment>
     </unit>
-    <unit id="ce17e3b0390190a3">
-      <segment>
-        <source>Vonage</source>
-        <target>Vonage</target>
-      </segment>
-    </unit>
     <unit id="84f43fde984101fa">
       <segment>
         <source>A phone number must be in E.164 form, for example +447700900123.</source>
@@ -10991,6 +10985,36 @@
       <segment state="translated">
         <source>Messages sent with a contact form are sent by email and never stored on the site.</source>
         <target>As mensagens enviadas por um formulário de contacto seguem por email e nunca são guardadas no site.</target>
+      </segment>
+    </unit>
+    <unit id="a9c4b44854eae14a">
+      <segment>
+        <source>EU standard contractual clauses, with the UK and Swiss addenda.</source>
+        <target>Cláusulas contratuais-tipo da UE, com as adendas do Reino Unido e da Suíça.</target>
+      </segment>
+    </unit>
+    <unit id="27f4de0672d3437c">
+      <segment>
+        <source>EU standard contractual clauses or an adequacy decision, with the UK addendum for the UK.</source>
+        <target>Cláusulas contratuais-tipo da UE ou uma decisão de adequação, com a adenda do Reino Unido para o Reino Unido.</target>
+      </segment>
+    </unit>
+    <unit id="b28dce8d51de766f">
+      <segment>
+        <source>EU standard contractual clauses or an adequacy decision.</source>
+        <target>Cláusulas contratuais-tipo da UE ou uma decisão de adequação.</target>
+      </segment>
+    </unit>
+    <unit id="834e192e991b3766">
+      <segment>
+        <source>The EU-US Data Privacy Framework with its UK extension and the Swiss-US framework, Twilio’s binding corporate rules, EU standard contractual clauses and the UK transfer agreement.</source>
+        <target>O Quadro de Privacidade de Dados UE-EUA com a sua extensão para o Reino Unido e o quadro Suíça-EUA, as regras vinculativas aplicáveis às empresas da Twilio, as cláusulas contratuais-tipo da UE e o acordo de transferência do Reino Unido.</target>
+      </segment>
+    </unit>
+    <unit id="e7960c7b212f834f">
+      <segment>
+        <source>The EU-US Data Privacy Framework with its UK extension and the Swiss-US framework, or EU standard contractual clauses with the UK addendum and the changes Swiss law needs.</source>
+        <target>O Quadro de Privacidade de Dados UE-EUA com a sua extensão para o Reino Unido e o quadro Suíça-EUA, ou as cláusulas contratuais-tipo da UE com a adenda do Reino Unido e as alterações exigidas pela lei suíça.</target>
       </segment>
     </unit>
     <unit id="a795ab7a94a128de">

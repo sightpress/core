@@ -2,6 +2,9 @@
 
 - Status: Accepted
 - Date: 2026-11-25
+- Amended: 2026-11-29, Vonage removed. Vonage ends Number Insight, which checked numbers, on 2027-02-04, and where it
+  processes data couldn't be verified. Core ships Twilio only; other providers come as modules. A site still set to
+  Vonage sends nothing and is told that the provider isn't available any more.
 
 ## Context
 

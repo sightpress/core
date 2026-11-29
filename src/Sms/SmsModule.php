@@ -17,7 +17,6 @@ use SightPress\Core\Sms\Contract\TextMessageOptChanged;
 use SightPress\Core\Sms\Http\SmsHttp;
 use SightPress\Core\Sms\Http\SmsWebhookHandler;
 use SightPress\Core\Sms\Provider\TwilioProvider;
-use SightPress\Core\Sms\Provider\VonageProvider;
 use SightPress\Core\Site\Contract\ScheduleDue;
 use SightPress\Core\Tenant\ModuleTurnOnCheck;
 use SightPress\Module\Access\Permission;
@@ -31,7 +30,7 @@ use SightPress\Module\Routing\Route;
 /**
  * Text messages (N-2, ADR-0069, D28–D32): optional and off by default, because it sends phone numbers to a third
  * party. The operator sets up a provider for a site (`site:sms:set`, or the tenant's default in `sms`), then turns
- * text messages on (`site:sms:enable`, which refuses without a provider). Core's providers are Twilio and Vonage;
+ * text messages on (`site:sms:enable`, which refuses without a provider). Core's provider is Twilio;
  * modules can add others through `sms()`. {@see SmsSender} sends and checks numbers within the limits and the budget;
  * the provider's signed webhook (`/_sms/webhook`) reports deliveries and STOP replies.
  */
@@ -76,10 +75,8 @@ final class SmsModule implements ModuleInterface
         $registrar->permissions()->add(new Permission(self::MANAGE, 'Manage text messages', 'See the text messages the site sent and its monthly budget, and send a test message.', ['admin']));
 
         $sms = $registrar->sms();
-        foreach ([TwilioProvider::class, VonageProvider::class] as $provider) {
-            $services->autowire($provider);
-            $sms->addProvider($provider);
-        }
+        $services->autowire(TwilioProvider::class);
+        $sms->addProvider(TwilioProvider::class);
 
         $services->autowire(TextRepliesToAccounts::class);
         $registrar->subscribers()->listen(TextMessageOptChanged::class, TextRepliesToAccounts::class);

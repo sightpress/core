@@ -77,7 +77,13 @@ final class MediaPrivacyTest extends TestCase
 
         $r2 = [...new StorageProcessors(SiteFixture::site()->withStorage($s3('auto', 'https://abc.eu.r2.cloudflarestorage.com')))->processors()];
         self::assertSame(['media.storage.cloudflare', ['EU']], [$r2[0]->id, $r2[0]->countries]);
+        self::assertStringContainsString('Data Privacy Framework', (string) $r2[0]->safeguards?->text);
         self::assertSame(['ZZ'], [...new StorageProcessors(SiteFixture::site()->withStorage($s3('auto', 'https://abc.r2.cloudflarestorage.com')))->processors()][0]->countries);
+
+        self::assertSame(['US'], [...new StorageProcessors(SiteFixture::site()->withStorage($s3('auto', 'https://abc.us.r2.cloudflarestorage.com')))->processors()][0]->countries);
+        self::assertSame(['ZZ'], [...new StorageProcessors(SiteFixture::site()->withStorage($s3('auto', 'https://abc.fedramp.r2.cloudflarestorage.com')))->processors()][0]->countries);
+        self::assertSame('EU standard contractual clauses, with the UK and Swiss addenda.', [...new StorageProcessors(SiteFixture::site()->withStorage($s3('us-east-1', null)))->processors()][0]->safeguards?->text);
+        self::assertSame(['MX'], [...new StorageProcessors(SiteFixture::site()->withStorage($s3('mx-central-1', null)))->processors()][0]->countries);
 
         self::assertSame('s3.example.org', [...new StorageProcessors(SiteFixture::site()->withStorage($s3('eu-west-1', 'https://s3.example.org', true)))->processors()][0]->name);
         $minio = new StorageProcessors(SiteFixture::site()->withStorage($s3('eu-west-1', 'http://minio:9000', true)));

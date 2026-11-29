@@ -32,6 +32,6 @@ final class IndexNowProcessorsTest extends TestCase
         self::assertSame([], $processors(false, 'production'));
         self::assertSame([], $processors(true, 'dev'));
         $declared = $processors(true, 'production');
-        self::assertSame(['seo.indexnow', ['api.indexnow.org']], [$declared[0]->id, $declared[0]->hosts]);
+        self::assertSame(['seo.indexnow', ['api.indexnow.org'], ['ZZ']], [$declared[0]->id, $declared[0]->hosts, $declared[0]->countries]);
     }
 }

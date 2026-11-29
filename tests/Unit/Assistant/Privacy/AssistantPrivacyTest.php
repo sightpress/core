@@ -51,10 +51,12 @@ final class AssistantPrivacyTest extends TestCase
         self::assertSame([], [...self::processors([])->processors()]);
         self::assertSame([], [...self::processors([])->outboundHosts()]);
 
-        foreach (['anthropic' => ['assistant.anthropic', 'api.anthropic.com'], 'openai' => ['assistant.openai', 'api.openai.com'], 'mistral' => ['assistant.mistral', 'api.mistral.ai']] as $provider => [$id, $host]) {
+        foreach (['anthropic' => ['assistant.anthropic', 'api.anthropic.com', ['US', 'ZZ']], 'openai' => ['assistant.openai', 'api.openai.com', ['US', 'ZZ']], 'mistral' => ['assistant.mistral', 'api.mistral.ai', ['FR', 'SE', 'NO', 'ZZ']]] as $provider => [$id, $host, $countries]) {
             $processors = [...self::processors(['provider' => $provider, 'model' => 'm'])->processors()];
             self::assertSame($id, $processors[0]->id);
             self::assertSame([$host], $processors[0]->hosts);
+            self::assertSame($countries, $processors[0]->countries);
+            self::assertStringContainsString('EU standard contractual clauses', (string) $processors[0]->safeguards?->text);
             self::assertSame([], [...self::processors(['provider' => $provider, 'model' => 'm'])->outboundHosts()]);
         }
 

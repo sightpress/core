@@ -23,7 +23,10 @@ use SightPress\Module\Text\Message;
  */
 final readonly class AssistantProcessors implements ProcessorSource, OutboundHostSource
 {
-    /** "Not known": the operator chose the service, so where it runs is for them to say. */
+    /**
+     * "Not known": the operator chose the service, so where it runs is for them to say. Next to named countries it
+     * means "and other countries": the service says it also processes data elsewhere.
+     */
     public const string UNKNOWN_COUNTRY = 'ZZ';
 
     public function __construct(private AssistantSetup $setup)
@@ -39,9 +42,9 @@ final readonly class AssistantProcessors implements ProcessorSource, OutboundHos
         $sent = new Message('The text, page content and pictures someone asks the assistant about, only when they ask for a suggestion. Not who asked.');
 
         return match ($configuration->provider->id()) {
-            AnthropicProvider::ID => [new ProcessorDeclaration('assistant.anthropic', 'Anthropic PBC', $sent, ['US'], [self::host(AnthropicProvider::ENDPOINT)], 'https://www.anthropic.com/legal/privacy')],
-            OpenAiProvider::ID => [new ProcessorDeclaration('assistant.openai', 'OpenAI', $sent, ['US'], [self::host(OpenAiProvider::BASE_URL)], 'https://openai.com/policies/privacy-policy/')],
-            MistralProvider::ID => [new ProcessorDeclaration('assistant.mistral', 'Mistral AI', $sent, ['FR'], [self::host(MistralProvider::BASE_URL)], 'https://mistral.ai/terms/')],
+            AnthropicProvider::ID => [new ProcessorDeclaration('assistant.anthropic', 'Anthropic (Anthropic Ireland, Limited or Anthropic, PBC)', $sent, ['US', self::UNKNOWN_COUNTRY], [self::host(AnthropicProvider::ENDPOINT)], 'https://www.anthropic.com/legal/privacy', new Message('EU standard contractual clauses, with the UK and Swiss addenda.'))],
+            OpenAiProvider::ID => [new ProcessorDeclaration('assistant.openai', 'OpenAI (OpenAI OpCo, LLC or OpenAI Ireland Ltd.)', $sent, ['US', self::UNKNOWN_COUNTRY], [self::host(OpenAiProvider::BASE_URL)], 'https://openai.com/policies/privacy-policy/', new Message('EU standard contractual clauses or an adequacy decision, with the UK addendum for the UK.'))],
+            MistralProvider::ID => [new ProcessorDeclaration('assistant.mistral', 'Mistral AI', $sent, ['FR', 'SE', 'NO', self::UNKNOWN_COUNTRY], [self::host(MistralProvider::BASE_URL)], 'https://legal.mistral.ai/terms/privacy-policy', new Message('EU standard contractual clauses or an adequacy decision.'))],
             OpenAiCompatibleProvider::ID => $this->compatible($sent),
             default => [],
         };

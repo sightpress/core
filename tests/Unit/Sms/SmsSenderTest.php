@@ -216,7 +216,7 @@ final class SmsSenderTest extends TestCase
         self::assertTrue($log->receipt('twilio', 'SM1', SmsDeliveryStatus::Failed, null, new \DateTimeImmutable()));
         $failed = $log->recent(1)[0];
         self::assertSame(['failed', 'undelivered'], [$failed['status'], $failed['failure']]);
-        self::assertFalse($log->receipt('vonage', 'SM1', SmsDeliveryStatus::Delivered, null, new \DateTimeImmutable()));
+        self::assertFalse($log->receipt('example', 'SM1', SmsDeliveryStatus::Delivered, null, new \DateTimeImmutable()));
 
         $reports = Services::get($this->site->container(), SmsReports::class);
         self::assertTrue($reports->first('abc', new \DateTimeImmutable('2026-10-01')));
@@ -257,11 +257,11 @@ final class SmsSenderTest extends TestCase
         self::assertNull($this->refusal(fn (): mixed => $this->sender()->send(new SmsMessage(new PhoneNumber(self::MOBILE), 'Hello')))->failure);
 
         $settings = Services::get($this->site->container(), SmsSettings::class);
-        self::assertSame(['sms.provider', 'sms.account', 'sms.sender', 'sms.key'], $settings->connect('vonage', 'abcd1234', 'Shop', null, 'secret|signature', 4));
-        self::assertSame([], $settings->connect('vonage', 'abcd1234', 'Shop', null, 'secret|signature', 4));
-        self::assertSame(['vonage', 'abcd1234', 'Shop', null, '••••ture'], [$settings->provider(), $settings->account(), $settings->sender(), $settings->region(), $settings->maskedKey()]);
+        self::assertSame(['sms.provider', 'sms.account', 'sms.sender', 'sms.key'], $settings->connect('twilio', 'abcd1234', 'Shop', null, 'secret|signature', 4));
+        self::assertSame([], $settings->connect('twilio', 'abcd1234', 'Shop', null, 'secret|signature', 4));
+        self::assertSame(['twilio', 'abcd1234', 'Shop', null, '••••ture'], [$settings->provider(), $settings->account(), $settings->sender(), $settings->region(), $settings->maskedKey()]);
         $configuration = $setup->configuration();
-        self::assertSame([SmsConfiguration::SITE, 'vonage', 'Shop'], [$configuration->source, $configuration->provider?->id(), $configuration->connection?->sender]);
+        self::assertSame([SmsConfiguration::SITE, 'twilio', 'Shop'], [$configuration->source, $configuration->provider?->id(), $configuration->connection?->sender]);
         self::assertSame(['sms.monthly_budget'], $settings->limit(25, 4));
         self::assertSame(25, $setup->configuration()->budget);
         self::assertSame(['sms.provider', 'sms.account', 'sms.key', 'sms.sender'], $settings->remove(4));
@@ -300,7 +300,7 @@ final class SmsSenderTest extends TestCase
         $setup = Services::get($this->site->container(), SmsSetup::class);
         self::assertSame('No text message provider is set up for this site yet.', (string) $setup->configuration()->problem);
         self::assertSame('Text messages can’t be turned on yet: No text message provider is set up for this site yet. Ask whoever runs your sites to set up a provider.', (string) $setup->problem());
-        self::assertSame(['twilio', 'vonage'], array_keys(Services::get($this->site->container(), SmsProviders::class)->all()));
+        self::assertSame(['twilio'], array_keys(Services::get($this->site->container(), SmsProviders::class)->all()));
         try {
             Services::get($this->site->kernel->container(), SiteModules::class)->turnOn($this->site->site(), 'sms', null);
             self::fail('Turned on without a provider.');

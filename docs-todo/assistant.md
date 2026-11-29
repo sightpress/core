@@ -12,7 +12,7 @@ for a suggestion; every suggestion is checked by a person before it is used. ADR
 | --- | --- | --- | --- |
 | `anthropic` | Anthropic (Claude) | Claude Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 | all can describe pictures |
 | `openai` | OpenAI (GPT) | GPT-5, GPT-5 mini | |
-| `mistral` | Mistral AI | Large, Medium, Small | processed in the EU; Large can't describe pictures |
+| `mistral` | Mistral AI | Large, Medium, Small | hosted in the EEA by default, can be temporarily transferred elsewhere; Large can't describe pictures |
 | `openai_compatible` | any service or own server with OpenAI's API | any (typed) | needs `--base-url`; no pictures |
 
 The list is in `resources/assistant/providers.php`. Modules can add services and tasks

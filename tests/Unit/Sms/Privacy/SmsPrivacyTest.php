@@ -17,7 +17,6 @@ use SightPress\Core\Sms\Http\SmsHttp;
 use SightPress\Core\Sms\Privacy\SmsLogData;
 use SightPress\Core\Sms\Privacy\SmsProcessors;
 use SightPress\Core\Sms\Provider\TwilioProvider;
-use SightPress\Core\Sms\Provider\VonageProvider;
 use SightPress\Core\Sms\SmsNumberHash;
 use SightPress\Core\Sms\SmsSettings;
 use SightPress\Core\Sms\SmsSetup;
@@ -72,8 +71,11 @@ final class SmsPrivacyTest extends TestCase
         self::assertSame(['api.twilio.com', 'lookups.twilio.com'], $twilio[0]->hosts);
         self::assertSame(['US'], $twilio[0]->countries);
 
-        $vonage = [...new SmsProcessors(self::smsSetup(['provider' => 'vonage', 'account' => 'abcd1234', 'sender' => 'SightPress'], ['SMS_API_KEY' => 'key']))->processors()];
-        self::assertSame(['rest.nexmo.com', 'api.nexmo.com'], $vonage[0]->hosts);
+        self::assertStringContainsString('Data Privacy Framework', (string) $twilio[0]->safeguards?->text);
+
+        $old = self::smsSetup(['provider' => 'vonage', 'account' => 'abcd1234', 'sender' => 'SightPress'], ['SMS_API_KEY' => 'key']);
+        self::assertSame('The text message provider (vonage) isn’t available any more.', (string) $old->configuration()->problem);
+        self::assertSame([], [...new SmsProcessors($old)->processors()], 'a provider that was removed');
 
         self::assertSame([], [...new SmsProcessors(self::smsSetup(['provider' => 'example', 'account' => 'AC' . str_repeat('0', 32), 'sender' => 'SightPress'], ['SMS_API_KEY' => 'key']))->processors()], 'a module\'s provider is declared by its module');
     }
@@ -87,13 +89,12 @@ final class SmsPrivacyTest extends TestCase
         $http = new SmsHttp(new MockHttpClient());
         $clock = new FixedClock();
         $registry = ModuleRegistry::register(new ModuleLoader('0.6.0')->catalogue([new ModuleCandidate(new FakeModule('acme.texts', register: static function (ModuleRegistrar $registrar): void {
-            foreach ([TwilioProvider::class, VonageProvider::class, ExampleSmsProvider::class] as $provider) {
+            foreach ([TwilioProvider::class, ExampleSmsProvider::class] as $provider) {
                 $registrar->sms()->addProvider($provider);
             }
         }), 'acme/texts')])->resolve(new ModuleSelection()));
         $providers = new SmsProviders(new ArrayContainer([
             TwilioProvider::class => new TwilioProvider($http, $clock),
-            VonageProvider::class => new VonageProvider($http, $clock),
             ExampleSmsProvider::class => new ExampleSmsProvider(),
         ]), $registry, $registry);
 

@@ -29,7 +29,7 @@ final class SmsProvidersTest extends TestCase
         $provider = new OtherTwilioProvider();
         self::assertSame([], new SmsProviders(new ArrayContainer([OtherTwilioProvider::class => $provider]), $tenant, $tenant->only([]))->all(), 'the module is off for the site');
         self::assertSame(['twilio' => $provider], new SmsProviders(new ArrayContainer([OtherTwilioProvider::class => $provider]), $tenant, $tenant)->all());
-        self::assertNull(new SmsProviders(new ArrayContainer([OtherTwilioProvider::class => $provider]), $tenant, $tenant)->get('vonage'));
+        self::assertNull(new SmsProviders(new ArrayContainer([OtherTwilioProvider::class => $provider]), $tenant, $tenant)->get('acme'));
     }
 
     public function testRefusesSomethingThatIsNotAProvider(): void

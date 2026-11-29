@@ -36,7 +36,7 @@ final class ChatCompletionsProvidersTest extends ProviderTestCase
         self::assertSame(['mistral', 'Mistral AI', 'mistral-large-latest', false], [$mistral->id(), $mistral->label(), $mistral->models()[0], $mistral->needsBaseUrl()]);
         self::assertSame(['openai_compatible', [], true], [$compatible->id(), $compatible->models(), $compatible->needsBaseUrl()]);
         self::assertStringContainsString('United States', $openAi->description());
-        self::assertStringContainsString('European Union', $mistral->description());
+        self::assertStringContainsString('European Economic Area', $mistral->description());
         self::assertStringContainsString('address you give', $compatible->description());
         self::assertFalse($mistral->capabilities('mistral-large-latest')->vision);
         self::assertTrue($mistral->capabilities('mistral-small-latest')->vision);

@@ -57,7 +57,7 @@ final readonly class TwilioProvider implements SmsProvider, SmsWebhooks
 
     public function description(): string
     {
-        return 'Twilio, Inc. (United States) sends the messages and checks numbers. It processes numbers and texts in the United States and keeps message records for up to 400 days unless you delete them sooner.';
+        return 'Twilio, Inc. (United States) sends the messages and checks numbers. It processes numbers and texts in the United States by default. It shows message records for 400 days, and keeps them in its archive after that unless you delete them.';
     }
 
     public function capabilities(): SmsCapabilities

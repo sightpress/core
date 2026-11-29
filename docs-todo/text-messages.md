@@ -11,7 +11,6 @@ SightPress comes with two providers. Modules can add more.
 | Provider | Account (`--account`) | Key (`--key-stdin`) | Sender (`--sender`) |
 |---|---|---|---|
 | Twilio (`twilio`) | Account SID (`AC…`) | Auth token | A number (`+44…`) or a name of 3–11 letters and digits |
-| Vonage (`vonage`) | API key | `API secret|signature secret` | A number or a name |
 
 Both check numbers before anything is sent (line type lookup), report deliveries, and handle STOP and START replies.
 

@@ -27,7 +27,7 @@ final readonly class MistralProvider extends ChatCompletionsProvider
 
     public function description(): string
     {
-        return 'Mistral AI is a company in France. What you send is processed in the European Union. Mistral keeps it for a limited time to look for misuse. Read Mistral AI\'s privacy policy before you choose it, including whether it may use what you send to improve its models.';
+        return 'Mistral AI is a company in France. What you send is hosted in the European Economic Area by default, but Mistral says it can be temporarily transferred to other countries. Mistral keeps it for a limited time to look for misuse. Read Mistral AI\'s privacy policy before you choose it, including whether it may use what you send to improve its models.';
     }
 
     protected function baseUrl(AssistantConnection $connection): string

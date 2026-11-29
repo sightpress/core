@@ -31,6 +31,12 @@ test.beforeAll(async ({ request }) => {
   expect((await request.get(`${SITE}/`, { timeout: 230_000 })).status()).toBe(200);
 });
 
+// Each journey comes from its own client address: together they make more than the 60 changes a minute one may make.
+test.beforeEach(async ({ page }, info) => {
+  const line = info.line % 65_536;
+  await page.setExtraHTTPHeaders({ 'X-Test-Client': `10.0.${line >> 8}.${line & 255}` });
+});
+
 type Mail = { to: string[]; subject: string; text: string; html: string | null };
 type Text = { to: string; text: string; count: number };
 
