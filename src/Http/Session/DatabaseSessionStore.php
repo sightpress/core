@@ -142,7 +142,33 @@ final readonly class DatabaseSessionStore implements ExpiringSessionStore, Perso
 
     public function forgetPerson(int $userId): int
     {
-        return (int) $this->connection->delete(self::TABLE, ['user_id' => $userId]);
+        return (int) $this->connection->delete(self::TABLE, ['user_id' => $userId])
+            + $this->forgetAnonymous(sprintf('"%s":%d,', Session::USER_ID, $userId))
+            + $this->forgetAnonymous(sprintf('"%s":%d}', Session::USER_ID, $userId));
+    }
+
+    /**
+     * Ends the sessions nobody is signed in with that hold an email address (a code being waited for, say).
+     *
+     * @return int how many were ended
+     */
+    public function forgetAddress(string $email): int
+    {
+        return $this->forgetAnonymous(trim((string) json_encode($email), '"'));
+    }
+
+    /**
+     * Sessions without an account: those of visitors, and those from before the account was kept with them.
+     */
+    private function forgetAnonymous(string $text): int
+    {
+        // "!" as the escape character: a backslash is read differently by each database.
+        return (int) $this->connection->createQueryBuilder()
+            ->delete(self::TABLE)
+            ->where('user_id IS NULL')
+            ->andWhere("data LIKE :text ESCAPE '!'")
+            ->setParameter('text', '%' . strtr($text, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%')
+            ->executeStatement();
     }
 
     /**

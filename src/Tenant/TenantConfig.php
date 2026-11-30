@@ -18,6 +18,11 @@ use SightPress\Core\Http\Upload\IniSize;
  */
 final readonly class TenantConfig
 {
+    /** Days before a deleted account is erased (D44). */
+    public const int DEFAULT_ERASURE_GRACE_DAYS = 7;
+
+    public const int MAX_ERASURE_GRACE_DAYS = 30;
+
     public const int DEFAULT_MAX_CHUNKED_BYTES = 5 * 1024 * 1024 * 1024;
 
     public const string SESSION_DATABASE = 'database';
@@ -59,6 +64,8 @@ final readonly class TenantConfig
      * @param TenantPolicies   $policies          `domain_policy` and `email_policy`: the domains sites may use and the
      *                                            email addresses that may join (X-5)
      * @param TenantSms        $sms               `sms`: text messages' tenant default provider, budget and limits (N-2)
+     * @param int              $erasureGraceDays  `privacy.erasure_grace_days`: days before a deleted account is erased (D44)
+     * @param string|null      $erasureKey        `PRIVACY_ERASURE_KEY`: the key of the hashes in the erasure log (GD-4)
      * @param TwoStepPolicy    $twoStep           `two_step`: whether sites may, must or must not ask for a code before
      *                                            important changes (N-6)
      */
@@ -93,6 +100,8 @@ final readonly class TenantConfig
         public TenantSms $sms = new TenantSms(),
         public TwoStepPolicy $twoStep = TwoStepPolicy::Optional,
         public TenantRetention $retention = new TenantRetention(),
+        public int $erasureGraceDays = self::DEFAULT_ERASURE_GRACE_DAYS,
+        #[SensitiveParameter] public ?string $erasureKey = null,
     ) {
     }
 
@@ -148,6 +157,8 @@ final readonly class TenantConfig
             policies: TenantPolicies::fromArray($config),
             sms: TenantSms::fromArray(self::section($config, 'sms'), $environment),
             twoStep: TwoStepPolicy::fromValue($config['two_step'] ?? null),
+            erasureGraceDays: self::erasureGraceDays(self::section($config, 'privacy')),
+            erasureKey: self::secret($environment['PRIVACY_ERASURE_KEY'] ?? null, 'PRIVACY_ERASURE_KEY'),
             retention: TenantRetention::fromArray(self::section(self::section($config, 'privacy'), 'retention')),
         );
     }
@@ -287,9 +298,24 @@ final readonly class TenantConfig
     }
 
     /**
+     * `privacy.erasure_grace_days`: how long someone can still keep an account they asked to delete (D44).
+     *
+     * @param array<mixed> $privacy
+     */
+    private static function erasureGraceDays(array $privacy): int
+    {
+        $days = $privacy['erasure_grace_days'] ?? self::DEFAULT_ERASURE_GRACE_DAYS;
+        if (!is_int($days) || $days < 0 || $days > self::MAX_ERASURE_GRACE_DAYS) {
+            throw new TenantConfigException(sprintf('Tenant setting "privacy.erasure_grace_days" must be a whole number of days from 0 to %d.', self::MAX_ERASURE_GRACE_DAYS));
+        }
+
+        return $days;
+    }
+
+    /**
      * @return non-empty-string|null
      */
-    private static function secret(#[SensitiveParameter] ?string $value): ?string
+    private static function secret(#[SensitiveParameter] ?string $value, string $name = 'APP_SECRET'): ?string
     {
         if ($value === null || trim($value) === '') {
             return null;
@@ -297,7 +323,7 @@ final readonly class TenantConfig
 
         if (strlen($value) < 32) {
             throw new TenantConfigException(
-                'APP_SECRET is too short: use at least 32 random characters, for example the output of '
+                $name . ' is too short: use at least 32 random characters, for example the output of '
                 . '`php -r "echo bin2hex(random_bytes(32));"`.',
             );
         }

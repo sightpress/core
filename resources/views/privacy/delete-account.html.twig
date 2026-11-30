@@ -1,0 +1,22 @@
+{#
+    My account → Delete your account (/account/delete, GD-4): what is deleted and what stays, how long it can be undone,
+    and the password. Never indexed. Context: `title`, `messages`, `sets`, `days`, `email`, `form`, `action`.
+#}
+{% extends 'layouts/default.html.twig' %}
+{% import 'form/macros.html.twig' as f %}
+{% block head %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block title %}{{ t('Delete your account') }}{% endblock %}
+{% block content %}
+{{ f.error_summary(form) }}
+<p><a href="/account/data">{{ t('Download your data first, if you want to keep a copy') }}</a></p>
+<p>{{ t('You are about to delete your account {email} on {site}.', {'email': email, 'site': site_name}) }}
+{%- if days > 0 %} {{ t('You are signed out everywhere at once. The account is deleted after {days, plural, one {# day} other {# days}}; to keep it, sign in before then. After that it can’t be undone.', {'days': days}) }}
+{%- else %} {{ t('You are signed out everywhere at once, and the account is deleted within a few minutes. This can’t be undone.') }}
+{%- endif %}</p>
+{% include '@privacy/erasure-list.html.twig' %}
+{{ f.start(form, action) }}
+    {{ f.field(form, 'current_password') }}
+    {{ f.submit(t('Delete my account')) }}
+{{ f.end() }}
+<p><a href="/account">{{ t('Back to My account') }}</a></p>
+{% endblock %}

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SightPress\Core\Tests\Unit\User\Privacy;
 
 use League\Flysystem\Filesystem;
+use League\Flysystem\FilesystemException;
 use League\Flysystem\Local\LocalFilesystemAdapter;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\UsesNamespace;
@@ -102,9 +103,13 @@ final class UserDataTest extends TestCase
         $storage->write('avatars/locked.svg', '<svg/>');
         $connection->update('users', ['avatar_path' => 'avatars/locked.svg', 'avatar_kind' => 'generated'], ['id' => 9]);
         chmod($directory->path . '/avatars', 0o555);
-        $locked = $data->erase(new UserRef(9, 'kay@example.org'));
+        try {
+            $data->erase(new UserRef(9, 'kay@example.org'));
+            self::fail('A file that can’t be deleted stops the erasure, which is tried again.');
+        } catch (FilesystemException) {
+            self::assertSame('avatars/locked.svg', $connection->fetchOne('SELECT avatar_path FROM users WHERE id = 9'));
+        }
         chmod($directory->path . '/avatars', 0o755);
-        self::assertSame([1, 0], [$locked->deleted, $locked->files], 'a file that can\'t be deleted doesn\'t stop the erasure');
         self::assertSame([], AvatarService::filesOf(null, AvatarKind::Uploaded));
         $directory->remove();
     }

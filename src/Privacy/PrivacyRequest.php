@@ -44,6 +44,7 @@ final readonly class PrivacyRequest
         public ?DateTimeImmutable $finishedAt = null,
         public ?string $filePath = null,
         public ?DateTimeImmutable $expiresAt = null,
+        public bool $wasActive = false,
     ) {
     }
 

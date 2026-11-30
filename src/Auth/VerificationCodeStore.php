@@ -230,7 +230,7 @@ final readonly class VerificationCodeStore implements VerificationCodes
      */
     public function forgetPerson(int $accountId, array $targets): int
     {
-        $ids = array_map(self::int(...), $this->personQuery($accountId, $targets)->select('id')->fetchFirstColumn());
+        $ids = array_map(self::int(...), $this->personQuery($accountId, $targets)->andWhere('account_id IS NULL OR account_id = :account')->select('id')->fetchFirstColumn());
         if ($ids === []) {
             return 0;
         }

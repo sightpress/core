@@ -49,7 +49,7 @@
         {%- for item in activity %}
         <li>
             {%- if item.by %}
-            {{ t('{name} saved “{title}”', {name: item.by, title: item.change.page.title}) }}
+            {{ t('{name} saved “{title}”', {name: item.by|person_name, title: item.change.page.title}) }}
             {%- else %}
             {{ t('“{title}” was saved', {title: item.change.page.title}) }}
             {%- endif %}

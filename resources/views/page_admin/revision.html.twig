@@ -13,7 +13,7 @@
 <h1>{{ t('Version {number} of “{title}”', {number: number, title: title}) }}</h1>
 <p>
     {{ t('Saved') }} <time datetime="{{ saved|date('Y-m-d\\TH:i:s\\Z', 'UTC') }}">{{ saved|user_datetime }}</time>
-    · {{ t('By') }} {{ by ?? t(by_note) }}
+    · {{ t('By') }} {{ by ? by|person_name : t(by_note) }}
     {%- if state %} · {{ t('State of the page then: {state}', {state: t(state)}) }}{% endif %}
     {%- if language %} · {{ t('Language: {language}', {language: language}) }}{% endif %}
 </p>

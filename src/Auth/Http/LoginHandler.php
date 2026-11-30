@@ -110,6 +110,9 @@ final readonly class LoginHandler implements RequestHandlerInterface
         }
 
         $this->signIn->start($request, $result->account);
+        if ($result->notice !== null) {
+            Flash::add(Session::fromRequest($request), $result->notice);
+        }
         $id = (int) $result->account->id();
         $response = $this->pages->redirect($this->phonePrompt->after(
             Session::fromRequest($request),

@@ -173,7 +173,7 @@ final class AuthFixture implements MailSender
 
     public function signIn(): SignIn
     {
-        return new SignIn($this->identifiers(), $this->users, $this->hasher, $this->limiters, $this->clock, $this->site);
+        return new SignIn($this->identifiers(), $this->users, $this->hasher, $this->limiters, $this->clock, $this->site, new RecordingEvents());
     }
 
     public function identifiers(): \SightPress\Core\Auth\SignInIdentifier

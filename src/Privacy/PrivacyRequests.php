@@ -24,7 +24,7 @@ final readonly class PrivacyRequests
     {
     }
 
-    public function add(string $kind, int $userId, ?int $requestedBy, DateTimeImmutable $now, ?DateTimeImmutable $due = null): PrivacyRequest
+    public function add(string $kind, int $userId, ?int $requestedBy, DateTimeImmutable $now, ?DateTimeImmutable $due = null, bool $wasActive = false): PrivacyRequest
     {
         $this->connection->insert(self::TABLE, [
             'kind' => $kind,
@@ -33,7 +33,8 @@ final readonly class PrivacyRequests
             'status' => PrivacyRequest::PENDING,
             'requested_at' => $now,
             'due_at' => $due ?? $now,
-        ], ['requested_at' => Types::DATETIME_IMMUTABLE, 'due_at' => Types::DATETIME_IMMUTABLE]);
+            'was_active' => $wasActive,
+        ], ['was_active' => Types::BOOLEAN, 'requested_at' => Types::DATETIME_IMMUTABLE, 'due_at' => Types::DATETIME_IMMUTABLE]);
 
         return $this->find(Row::int($this->connection->lastInsertId())) ?? throw new \LogicException('The privacy request was not stored.');
     }
@@ -74,14 +75,15 @@ final readonly class PrivacyRequests
     }
 
     /**
-     * Takes the next due request of a kind, so no other run takes it too.
+     * Takes the next due request of a kind, so no other run takes it too. What a run left unfinished is given up first
+     * (an export can be asked for again) or, for an erasure, done again.
      */
     public function claim(string $kind, DateTimeImmutable $now): ?PrivacyRequest
     {
         $this->connection->createQueryBuilder()->update(self::TABLE)
             ->set('status', ':failed')->set('finished_at', ':now')
-            ->where('status = :working')->andWhere('started_at < :stale')
-            ->setParameter('failed', PrivacyRequest::FAILED)->setParameter('working', PrivacyRequest::WORKING)
+            ->where('status = :working')->andWhere('started_at < :stale')->andWhere('kind = :kind')
+            ->setParameter('kind', $kind)->setParameter('failed', $kind === PrivacyRequest::ERASURE ? PrivacyRequest::PENDING : PrivacyRequest::FAILED)->setParameter('working', PrivacyRequest::WORKING)
             ->setParameter('now', $now, Types::DATETIME_IMMUTABLE)->setParameter('stale', $now->modify(self::STALE), Types::DATETIME_IMMUTABLE)
             ->executeStatement();
         $ids = $this->connection->createQueryBuilder()->select('id')->from(self::TABLE)
@@ -90,18 +92,33 @@ final readonly class PrivacyRequests
             ->setParameter('kind', $kind)->setParameter('pending', PrivacyRequest::PENDING)->setParameter('now', $now, Types::DATETIME_IMMUTABLE)
             ->fetchFirstColumn();
         foreach ($ids as $id) {
-            $claimed = $this->connection->createQueryBuilder()->update(self::TABLE)
-                ->set('status', ':working')->set('started_at', ':now')
-                ->where('id = :id')->andWhere('status = :pending')
-                ->setParameter('working', PrivacyRequest::WORKING)->setParameter('now', $now, Types::DATETIME_IMMUTABLE)
-                ->setParameter('id', $id)->setParameter('pending', PrivacyRequest::PENDING)
-                ->executeStatement();
-            if ($claimed === 1) {
+            if ($this->start(Row::int($id), $now)) {
                 return $this->find(Row::int($id));
             }
         }
 
         return null;
+    }
+
+    /**
+     * Takes one waiting request; false when another run has it.
+     */
+    public function start(int $id, DateTimeImmutable $now): bool
+    {
+        return (int) $this->connection->createQueryBuilder()->update(self::TABLE)
+            ->set('status', ':working')->set('started_at', ':now')
+            ->where('id = :id')->andWhere('status = :pending')
+            ->setParameter('working', PrivacyRequest::WORKING)->setParameter('now', $now, Types::DATETIME_IMMUTABLE)
+            ->setParameter('id', $id)->setParameter('pending', PrivacyRequest::PENDING)
+            ->executeStatement() === 1;
+    }
+
+    /**
+     * Puts a request that couldn't be done back, for a later run.
+     */
+    public function postpone(int $id, DateTimeImmutable $due): void
+    {
+        $this->connection->update(self::TABLE, ['status' => PrivacyRequest::PENDING, 'due_at' => $due], ['id' => $id], ['due_at' => Types::DATETIME_IMMUTABLE]);
     }
 
     public function finish(int $id, string $status, DateTimeImmutable $now, ?string $file = null, ?DateTimeImmutable $expires = null): void
@@ -170,6 +187,7 @@ final readonly class PrivacyRequests
             $date($row['finished_at']),
             Row::text($row['file_path']),
             $date($row['expires_at']),
+            (bool) $row['was_active'],
         );
     }
 }

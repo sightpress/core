@@ -14,6 +14,7 @@ use SightPress\Core\Auth\Command\CreateAdminCommand;
 use SightPress\Core\Auth\Contract\DomainRegistration;
 use SightPress\Core\Auth\Contract\EmailPolicy;
 use SightPress\Core\Auth\Registration\TenantDomainRegistration;
+use SightPress\Core\Auth\Contract\PasswordCheck;
 use SightPress\Core\Auth\Contract\Passwords;
 use SightPress\Core\Auth\Contract\SignUp;
 use SightPress\Core\Auth\Contract\VerificationCodes;
@@ -121,6 +122,7 @@ final class AuthModule implements ModuleInterface
         }
         $services->autowire(EvenTiming::class, public: true);
         $services->autowire(SessionAuthenticator::class, Authenticator::class);
+        $services->autowire(CurrentPassword::class, PasswordCheck::class, public: true);
         $services->autowire(PasswordRules::class, Passwords::class, public: true);
         $services->factory(EmailPolicy::class, static function (ContainerInterface $c): EmailPolicy {
             $policies = Services::get($c, TenantConfig::class)->policies;

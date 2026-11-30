@@ -248,6 +248,9 @@ if ($path === '/_test/privacy') {
     $site = site($kernel);
     $now = Services::get($site, Psr\Clock\ClockInterface::class)->now();
     Services::get($site, SightPress\Core\Privacy\Export\DataExports::class)->runDue($now);
+    // `?days=` as if that many days had passed, for an account whose waiting time is over.
+    $days = is_numeric($_GET['days'] ?? null) ? (int) $_GET['days'] : 0;
+    Services::get($site, SightPress\Core\Privacy\Erasure\Erasures::class)->runDue($now->modify(sprintf('+%d days', $days)));
     http_response_code(204);
 
     return;

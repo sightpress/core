@@ -12,6 +12,7 @@ use SightPress\Core\Auth\SignIn;
 use SightPress\Core\Auth\SignInResult;
 use SightPress\Core\Http\Session\Session;
 use SightPress\Core\Tests\Support\AuthFixture;
+use SightPress\Core\Tests\Support\RecordingEvents;
 use SightPress\Core\Tests\Support\SiteFixture;
 
 #[CoversClass(SignIn::class)]
@@ -114,7 +115,7 @@ final class SignInTest extends TestCase
         $user = $this->auth->user();
         $old = $user->passwordHash();
         $stronger = new PasswordHasher(['memory_cost' => 16, 'time_cost' => 1, 'threads' => 1]);
-        $signIn = new SignIn($this->auth->identifiers(), $this->auth->users, $stronger, $this->auth->limiters, $this->auth->clock, $this->auth->site);
+        $signIn = new SignIn($this->auth->identifiers(), $this->auth->users, $stronger, $this->auth->limiters, $this->auth->clock, $this->auth->site, new RecordingEvents());
 
         self::assertTrue($signIn->attempt($this->auth->request('POST'), 'ada@example.org', AuthFixture::PASSWORD)->succeeded());
         self::assertNotSame($old, $user->passwordHash());
@@ -136,7 +137,7 @@ final class SignInTest extends TestCase
         self::assertSame('old-id', $session->previousId(), 'the session gets a new id');
         self::assertTrue($session->get('kept'));
 
-        $other = new SignIn($this->auth->identifiers(), $this->auth->users, $this->auth->hasher, $this->auth->limiters, $this->auth->clock, SiteFixture::site('other'));
+        $other = new SignIn($this->auth->identifiers(), $this->auth->users, $this->auth->hasher, $this->auth->limiters, $this->auth->clock, SiteFixture::site('other'), new RecordingEvents());
         self::assertNull($other->userId($request), 'a session of one site does not sign in to another');
 
         $user->setPasswordHash($this->auth->hasher->hash('another long password'), $this->auth->clock->now());

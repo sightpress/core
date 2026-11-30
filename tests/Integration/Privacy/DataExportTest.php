@@ -16,7 +16,11 @@ use SightPress\Core\Auth\Contract\VerificationChannel;
 use SightPress\Core\Auth\Contract\VerificationPurpose;
 use SightPress\Core\Auth\VerificationCodeStore;
 use SightPress\Core\Privacy\Contract\PersonalDataInventory;
+use SightPress\Core\Privacy\Erasure\Erasures;
 use SightPress\Core\Privacy\Export\DataExports;
+use League\Flysystem\FilesystemOperator;
+use SightPress\Core\Audit\AuditRecorder;
+use SightPress\Module\Event\AccountChanged;
 use SightPress\Core\Rbac\RoleRepository;
 use SightPress\Core\Sms\SmsNumberHash;
 use SightPress\Core\Tenant\SiteContainerFactory;
@@ -37,7 +41,7 @@ final class DataExportTest extends TestCase
     private const string EMAIL = 'ada@example.org';
 
     /** Data sets that hold nothing that can be found for one person (ADR-0075). */
-    private const array NOTHING_TO_EXPORT = ['auth.throttle'];
+    private const array NOTHING_TO_EXPORT = ['auth.throttle', 'privacy.erasures'];
 
     private KernelSite $site;
 
@@ -85,6 +89,53 @@ final class DataExportTest extends TestCase
         foreach (['bea', 'twin', 'zed'] as $other) {
             self::assertStringNotContainsStringIgnoringCase($other, $json, 'nobody else’s data');
         }
+    }
+
+    /**
+     * GD-4: after erasing, nothing of the person is in any table or file, also of features that are off.
+     */
+    public function testNothingOfThePersonIsLeftAfterErasing(): void
+    {
+        $ada = $this->person('demo', self::EMAIL, 'ada', '+447700900123');
+        $bea = $this->person('demo', 'bea@example.org', 'bea', '+447700900202');
+        $twin = $this->person('other', self::EMAIL, 'twin', '+447700900123');
+        $this->betweenThem($ada, $bea);
+        $services = $this->site->container();
+        $connection = Services::get($services, Connection::class);
+        Services::get($services, FilesystemOperator::class)->write('ada-avatar.svg', '<svg><title>ada-first</title></svg>');
+        Services::get($services, DataExports::class)->request($ada, $ada, new DateTimeImmutable());
+        Services::get($services, DataExports::class)->runDue(new DateTimeImmutable());
+        $connection->update('users', ['status' => 'active'], ['id' => $bea]);
+        Services::get($services, AuditRecorder::class)(new AccountChanged($ada, $bea, ['email']));
+        $connection->insert('audit_log', ['occurred_at' => '2026-11-02 10:00:00', 'actor_id' => $bea, 'event_action' => 'acme.sent', 'entity_type' => 'event', 'summary' => 'Sent the ticket to ada@example.org.', 'details' => '{"to":"ada-first ada-last"}']);
+        foreach (['sms', 'assistant'] as $module) {
+            Services::get($this->site->kernel->container(), SiteModules::class)->turnOff($this->site->site(), $module, null);
+        }
+        Services::get($this->site->kernel->container(), SiteContainerFactory::class)->evict('demo');
+        $services = $this->site->container();
+        $connection = Services::get($services, Connection::class);
+        self::assertTrue(Services::get($services, Erasures::class)->eraseNow($ada, null, new DateTimeImmutable()));
+
+        $left = '';
+        foreach ($connection->createSchemaManager()->introspectTableNames() as $table) {
+            $left .= serialize($connection->createQueryBuilder()->select('*')->from($table->getUnqualifiedName()->getValue())->fetchAllAssociative());
+        }
+        foreach (Services::get($services, FilesystemOperator::class)->listContents('', true) as $file) {
+            $left .= $file->path() . ($file->isFile() ? Services::get($services, FilesystemOperator::class)->read($file->path()) : '');
+        }
+        // Page titles and files belong to the site, and what stays of the rest says nothing about who it was.
+        foreach (['first', 'last', 'display', 'avatar.svg', 'lookup', 'invite', 'text', 'unowned-text', 'version'] as $field) {
+            self::assertStringNotContainsString('ada-' . $field, $left, $field);
+        }
+        foreach ([self::EMAIL, '+447700900123', '7700900123'] as $value) {
+            self::assertStringNotContainsString($value, $left);
+        }
+        self::assertStringContainsString('bea-first', $left, 'nobody else is touched');
+        self::assertStringContainsString('bea-old-text', $left, 'a text of Bea’s to the number Ada has now');
+        self::assertStringContainsString('ada-title', $left, 'what they wrote stays');
+        self::assertSame($ada, Row::int($connection->fetchOne("SELECT author_id FROM pages p JOIN page_translations t ON t.page_id = p.id WHERE t.slug = 'ada'")));
+        self::assertGreaterThan(0, Row::int($connection->fetchOne('SELECT COUNT(*) FROM audit_log WHERE actor_id = ?', [$ada])), 'the history stays');
+        self::assertSame(self::EMAIL, Services::get($this->site->container('other'), Connection::class)->fetchOne('SELECT email FROM users WHERE id = ?', [$twin]), 'another site');
     }
 
     /**

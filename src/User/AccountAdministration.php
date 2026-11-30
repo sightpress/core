@@ -25,14 +25,14 @@ final readonly class AccountAdministration implements AccountRoster
 
     public function summaries(): array
     {
-        return array_map(self::summarize(...), $this->users->all());
+        return array_values(array_map(self::summarize(...), array_filter($this->users->all(), static fn (User $user): bool => !$user->isFormerUser())));
     }
 
     public function summary(int $id): ?AccountSummary
     {
         $user = $this->users->find($id);
 
-        return $user === null ? null : self::summarize($user);
+        return $user === null || $user->isFormerUser() ? null : self::summarize($user);
     }
 
     public function deactivate(int $id, ?int $changedBy): void
@@ -49,9 +49,16 @@ final readonly class AccountAdministration implements AccountRoster
         $this->saved($user, $changedBy);
     }
 
+    public function reload(int $id): void
+    {
+        $this->users->reload($id);
+    }
+
     private function user(int $id): User
     {
-        return $this->users->find($id) ?? throw new AccountException(new Message('There is no account {id}.', ['id' => (string) $id]));
+        $user = $this->users->find($id);
+
+        return $user !== null && !$user->isFormerUser() ? $user : throw new AccountException(new Message('There is no account {id}.', ['id' => (string) $id]));
     }
 
     private function saved(User $user, ?int $changedBy): void

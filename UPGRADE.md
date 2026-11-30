@@ -47,6 +47,16 @@ before, with the text version "before 0.6.0".
 - A theme with a form of its own in place of core's should add `{{ f.notice(form, …) }}` and
   `{{ f.submit(…, f.notice_id(form)) }}`.
 
+### People can delete their account
+
+- `bin/sightpress site:migrate` adds the `erasure_log` table. `bin/sightpress schedule:run` (once a minute) erases accounts
+  whose waiting time has ended.
+- The waiting time is 7 days. Set `'privacy' => ['erasure_grace_days' => 14]` in `config/tenant.php` for another (0 to 30).
+- Recommended: set `PRIVACY_ERASURE_KEY` (at least 32 random characters) in the environment and keep it with the backups'
+  keys. Without it the key comes from `APP_SECRET`, and a new `APP_SECRET` makes the list of deleted accounts unreadable
+  (`system:check` says so).
+- After restoring a backup, run `bin/sightpress site:privacy:reapply-erasures <site>` for every site.
+
 ### Vonage is no longer a text message provider
 
 Core ships Twilio only; a module can add another provider. A site, or the tenant's `sms.provider`, still set to `vonage`

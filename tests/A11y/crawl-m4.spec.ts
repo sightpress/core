@@ -190,7 +190,7 @@ const ADMIN_SCREENS = [
   '/account', '/account/data', '/admin', '/admin/analytics', '/admin/analytics/delete', '/admin/appearance', '/admin/appearance/colours', '/admin/audit', '/admin/events', '/admin/features',
   '/admin/media', '/admin/menus', '/admin/menus/{id}', '/admin/media/{id}', '/admin/media/{id}/delete',
   '/admin/pages', '/admin/pages/new', '/admin/pages/{id}', '/admin/pages/{id}/revisions', '/admin/pages/{id}/revisions/{id}', '/admin/redirects', '/admin/roles', '/admin/roles/new', '/admin/roles/{name}',
-  '/admin/settings', '/admin/settings/branding', '/admin/settings/languages', '/admin/settings/privacy', '/admin/settings/security', '/admin/settings/sign-up', '/admin/settings/storage', '/admin/sms', '/admin/users', '/admin/users/invite', '/admin/users/{id}', '/admin/users/{id}/data',
+  '/admin/settings', '/admin/settings/branding', '/admin/settings/languages', '/admin/settings/privacy', '/admin/settings/security', '/admin/settings/sign-up', '/admin/settings/storage', '/admin/sms', '/admin/users', '/admin/users/invite', '/admin/users/{id}', '/admin/users/{id}/data', '/admin/users/{id}/delete',
 ];
 
 async function crawl(page: Page, limit: number): Promise<Set<string>> {
@@ -217,6 +217,10 @@ async function crawl(page: Page, limit: number): Promise<Set<string>> {
       // The first person opened may be the admin, whose own page has no Data link.
       if (/^\/admin\/users\/\d+$/.test(target)) {
         queue.push(`${target}/data`);
+        // Nobody deletes their own account there: the first account is Ada, who crawls.
+        if (target !== '/admin/users/1') {
+          queue.push(`${target}/delete`);
+        }
       }
       if (target !== '' && !target.endsWith('.csv') && !target.includes('?')) {
         queue.push(target);

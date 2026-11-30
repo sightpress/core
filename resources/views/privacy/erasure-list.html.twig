@@ -1,0 +1,23 @@
+{#
+    What deleting an account deletes and what stays, from the inventory (GD-4). Context: `sets`.
+#}
+<h2>{{ t('What is deleted') }}</h2>
+<ul>
+    {%- for set in sets|filter(set => set.erasure == 'delete') %}
+    <li>{{ set.label }}</li>
+    {%- endfor %}
+</ul>
+<h2>{{ t('What stays, without names or contact details') }}</h2>
+<ul>
+    {%- for set in sets|filter(set => set.erasure == 'pseudonymise') %}
+    <li>{{ set.label }}{% if set.notes %}: {{ set.notes }}{% endif %}</li>
+    {%- endfor %}
+</ul>
+<h2>{{ t('What stays as it is') }}</h2>
+<ul>
+    {%- for set in sets|filter(set => set.erasure == 'keep') %}
+    <li>{{ set.label }}{% if set.notes %}: {{ set.notes }}{% endif %}</li>
+    {%- endfor %}
+    <li>{{ t('The text of pages and the files in the media library, because they belong to the site. A name or email address written in them stays until someone edits them.') }}</li>
+    <li>{{ t('Contact forms that send their messages to this email address. Change the address on those pages first.') }}</li>
+</ul>

@@ -14,6 +14,7 @@ use SightPress\Core\Module\ModuleRegistry;
 use SightPress\Core\Privacy\Contract\PolicyPage;
 use SightPress\Core\Rbac\Contract\Actor;
 use SightPress\Core\Tenant\SiteContext;
+use SightPress\Core\User\Entity\User;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
@@ -31,6 +32,7 @@ use Twig\TwigFunction;
  * - `text_direction(locale)`: `rtl` for right-to-left scripts, otherwise `ltr`;
  * - `privacy_policy_url()`: the address of the site's Privacy Policy, or null when the viewer can't open it (GD-7);
  * - `module_enabled(id)`: whether a module is on for the site being shown (ADR-0034);
+ * - `name|person_name`: a person's name; *Former user* for someone whose account was deleted, in the viewer's language;
  * - `value|user_datetime(style)` and `value|user_date(style)`: a UTC date in the viewer's time zone and language.
  */
 final class TemplateExtension extends AbstractExtension
@@ -65,6 +67,7 @@ final class TemplateExtension extends AbstractExtension
     {
         return [
             new TwigFilter('user_datetime', $this->userDateTime(...)),
+            new TwigFilter('person_name', $this->personName(...)),
             new TwigFilter('user_date', $this->userDate(...)),
         ];
     }
@@ -79,6 +82,11 @@ final class TemplateExtension extends AbstractExtension
         }
 
         return $this->translations->translate($message, $parameters, $this->viewer()->locale, $domain);
+    }
+
+    public function personName(?string $name): ?string
+    {
+        return $name === User::FORMER_USER ? $this->translate(new Message('Former user')) : $name;
     }
 
     public function can(string $permission): bool

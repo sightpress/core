@@ -34,6 +34,9 @@ final class User implements Account
     public const int NAME_MAX_LENGTH = 100;
     public const int EMAIL_MAX_LENGTH = 254;
 
+    /** The name of an erased account (GD-4); templates translate it with `person_name`. */
+    public const string FORMER_USER = 'Former user';
+
     #[ORM\Id]
     #[ORM\Column(type: Types::INTEGER)]
     #[ORM\GeneratedValue(strategy: 'IDENTITY')]
@@ -198,7 +201,7 @@ final class User implements Account
      */
     public function effectiveName(): string
     {
-        return $this->displayName ?? $this->firstName;
+        return $this->isFormerUser() ? self::FORMER_USER : $this->displayName ?? $this->firstName;
     }
 
     /**
@@ -206,7 +209,15 @@ final class User implements Account
      */
     public function fullName(): string
     {
-        return $this->firstName . ' ' . $this->lastName;
+        return $this->isFormerUser() ? self::FORMER_USER : $this->firstName . ' ' . $this->lastName;
+    }
+
+    /**
+     * Whether the account was erased and only stands for who wrote what (GD-4).
+     */
+    public function isFormerUser(): bool
+    {
+        return AccountData::isTombstoneEmail($this->email);
     }
 
     public function passwordHash(): ?string

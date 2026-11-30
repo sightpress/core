@@ -1,6 +1,7 @@
 {#
     People → (person) → Data (/admin/users/{id}/data, GD-3): what the site keeps about the person, and a download of it
     for whoever manages people or privacy, to answer the person's request. Context: `name`, `user_path`, `sets`,
+    `own`, `waiting` (the deletion that waits, or null) and `delete_path` (GD-4),
     `export` (the newest download the viewer asked for about this person, or null), `now`, `action`, `download_path`.
 #}
 {% extends '@admin/layout.html.twig' %}
@@ -26,6 +27,20 @@
     </form>
     {%- endif %}
 </section>
+{%- if not own %}
+<section class="admin-panel" aria-labelledby="user-data-delete-title">
+    <h2 id="user-data-delete-title">{{ t('Delete the account of {name}', {'name': name}) }}</h2>
+    {%- if waiting %}
+    <p>{{ t('The account will be deleted on {date}.', {'date': waiting.dueAt|user_datetime}) }}{% if waiting.wasActive %} {{ t('Until then {name} can keep it by signing in.', {'name': name}) }}{% endif %}</p>
+    <form action="{{ delete_path }}" method="post">
+        {{ csrf_fields() }}
+        <input type="hidden" name="op" value="cancel">
+        <button type="submit" class="button button--secondary">{{ t('Don’t delete the account of {name}', {'name': name}) }}</button>
+    </form>
+    {%- endif %}
+    <p><a href="{{ delete_path }}">{{ waiting ? t('Delete the account of {name} now', {'name': name}) : t('See what is deleted and delete the account of {name}', {'name': name}) }}</a></p>
+</section>
+{%- endif %}
 <section class="admin-panel" aria-labelledby="user-data-kept-title">
     <h2 id="user-data-kept-title">{{ t('What the site keeps about people') }}</h2>
     {%- for set in sets %}

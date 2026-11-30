@@ -14,7 +14,7 @@ use SightPress\Core\User\Contract\AccountPhones;
  * Core's critical actions (N-6, plan §1.2 *Two-step confirmation*): changing your own password, email address or
  * mobile number; inviting an admin or editor; changing a role, a person's role or status, or removing their number;
  * who can read the site and who may register; security settings; turning features on or off and deleting their data;
- * API keys (AI assistant, cloud storage); deleting analytics data. A module's route is critical when it says so
+ * API keys (AI assistant, cloud storage); deleting analytics data; deleting an account (GD-4). A module's route is critical when it says so
  * (`Route::$critical`).
  */
 final readonly class CriticalActions
@@ -26,6 +26,7 @@ final readonly class CriticalActions
         'people.role.new', 'people.role', 'people.role.delete',
         'features.list', 'features.turn_off', 'features.delete_data',
         'admin.storage', 'analytics.delete', 'security.settings',
+        'privacy.delete_account', 'privacy.delete_user',
     ];
 
     public function __construct(

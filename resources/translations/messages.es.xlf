@@ -11773,5 +11773,245 @@
         <target>{title} ({url})</target>
       </segment>
     </unit>
+    <unit id="94bf3626857e6b09">
+      <segment state="translated">
+        <source>Accounts that were deleted</source>
+        <target>Cuentas que se eliminaron</target>
+      </segment>
+    </unit>
+    <unit id="ac6fc2cb65354e28">
+      <segment state="translated">
+        <source>Back to the data of {name}</source>
+        <target>Volver a los datos de {name}</target>
+      </segment>
+    </unit>
+    <unit id="b8da0d41ec07bdb1">
+      <segment state="translated">
+        <source>Contact forms that send their messages to this email address. Change the address on those pages first.</source>
+        <target>Los formularios de contacto que envían sus mensajes a esta dirección de correo. Cambia antes la dirección en esas páginas.</target>
+      </segment>
+    </unit>
+    <unit id="21d5294717e25f75">
+      <segment state="translated">
+        <source>Delete my account</source>
+        <target>Eliminar mi cuenta</target>
+      </segment>
+    </unit>
+    <unit id="5be9c6b6c01a1a13">
+      <segment state="translated">
+        <source>Delete the account of {name}</source>
+        <target>Eliminar la cuenta de {name}</target>
+      </segment>
+    </unit>
+    <unit id="940d3d5474e2f9c9">
+      <segment state="translated">
+        <source>Delete the account of {name} now</source>
+        <target>Eliminar ahora la cuenta de {name}</target>
+      </segment>
+    </unit>
+    <unit id="5e78b96603b3df92">
+      <segment state="translated">
+        <source>Delete this account</source>
+        <target>Eliminar esta cuenta</target>
+      </segment>
+    </unit>
+    <unit id="7ab60595358e5d64">
+      <segment state="translated">
+        <source>Delete your account</source>
+        <target>Eliminar tu cuenta</target>
+      </segment>
+    </unit>
+    <unit id="afb54b58bb66ec1c">
+      <segment state="translated">
+        <source>Don’t delete the account of {name}</source>
+        <target>No eliminar la cuenta de {name}</target>
+      </segment>
+    </unit>
+    <unit id="3c9226487bc53f30">
+      <segment state="translated">
+        <source>Download your data first, if you want to keep a copy</source>
+        <target>Descarga antes tus datos, si quieres guardar una copia</target>
+      </segment>
+    </unit>
+    <unit id="6f48f04fa43f926c">
+      <segment state="translated">
+        <source>Former user</source>
+        <target>Usuario anterior</target>
+      </segment>
+    </unit>
+    <unit id="e17ff27348b91c95">
+      <segment state="translated">
+        <source>Within a few minutes</source>
+        <target>En unos minutos</target>
+      </segment>
+    </unit>
+    <unit id="59939c794623e73e">
+      <segment state="translated">
+        <source>Now. This can’t be undone</source>
+        <target>Ahora. Esto no se puede deshacer</target>
+      </segment>
+    </unit>
+    <unit id="af584dfbc4c39945">
+      <segment state="translated">
+        <source>Only the account’s number and a scrambled form of its email address, which nobody can read back, and only once the account is deleted. It is kept after that.</source>
+        <target>Solo el número de la cuenta y una forma codificada de su dirección de correo, que nadie puede leer, y solo una vez eliminada la cuenta. Se guarda después.</target>
+      </segment>
+    </unit>
+    <unit id="e30630b39ff1c6ab">
+      <segment state="translated">
+        <source>See what is deleted and delete the account of {name}</source>
+        <target>Ver qué se elimina y eliminar la cuenta de {name}</target>
+      </segment>
+    </unit>
+    <unit id="8c77658eb43173d2">
+      <segment state="translated">
+        <source>The account couldn’t be deleted now. It will be tried again within an hour.</source>
+        <target>No se ha podido eliminar la cuenta ahora. Se volverá a intentar en el plazo de una hora.</target>
+      </segment>
+    </unit>
+    <unit id="edc9b99d74f660c2">
+      <segment state="translated">
+        <source>The account is deleted. What the person wrote stays, under “Former user”.</source>
+        <target>La cuenta se ha eliminado. Lo que escribió la persona se queda, a nombre de “Usuario anterior”.</target>
+      </segment>
+    </unit>
+    <unit id="92835a267f33ada1">
+      <segment state="translated">
+        <source>The account of {name} won’t be deleted.</source>
+        <target>La cuenta de {name} no se eliminará.</target>
+      </segment>
+    </unit>
+    <unit id="1412a924c6ee6558">
+      <segment state="translated">
+        <source>The account will be deleted on {date}.</source>
+        <target>La cuenta se eliminará el {date}.</target>
+      </segment>
+    </unit>
+    <unit id="dc4b4b4a25db7b30">
+      <segment state="translated">
+        <source>The text of pages and the files in the media library, because they belong to the site. A name or email address written in them stays until someone edits them.</source>
+        <target>El texto de las páginas y los archivos de la biblioteca multimedia, porque pertenecen al sitio. Un nombre o una dirección de correo escritos en ellos se quedan hasta que alguien los edite.</target>
+      </segment>
+    </unit>
+    <unit id="c7a8aebdedbffe82">
+      <segment state="translated">
+        <source>This is the only admin account that can sign in, so it can’t be deleted. Make someone else an admin first.</source>
+        <target>Esta es la única cuenta de administrador que puede iniciar sesión, así que no se puede eliminar. Haz antes administrador a otra persona.</target>
+      </segment>
+    </unit>
+    <unit id="63a0f37c768dba37">
+      <segment state="translated">
+        <source>Tick the box to say that you want to delete this account</source>
+        <target>Marca la casilla para decir que quieres eliminar esta cuenta</target>
+      </segment>
+    </unit>
+    <unit id="fac794a0979c5193">
+      <segment state="translated">
+        <source>To delete an account again if an older backup of the site is restored.</source>
+        <target>Para volver a eliminar una cuenta si se restaura una copia de seguridad más antigua del sitio.</target>
+      </segment>
+    </unit>
+    <unit id="dbac7f5f7460ff7d">
+      <segment state="translated">
+        <source>To keep it, sign in before then. If you didn’t ask for this, sign in and change your password.</source>
+        <target>Para conservarla, inicia sesión antes. Si no lo pediste, inicia sesión y cambia tu contraseña.</target>
+      </segment>
+    </unit>
+    <unit id="416d268b55baadec">
+      <segment state="translated">
+        <source>Until then {name} can keep it by signing in.</source>
+        <target>Hasta entonces, {name} puede conservarla iniciando sesión.</target>
+      </segment>
+    </unit>
+    <unit id="f68dfa0714084a3a">
+      <segment state="translated">
+        <source>Welcome back. Your account won’t be deleted.</source>
+        <target>Te damos la bienvenida de nuevo. Tu cuenta no se eliminará.</target>
+      </segment>
+    </unit>
+    <unit id="3bc09c8ca63c8388">
+      <segment state="translated">
+        <source>What is deleted</source>
+        <target>Qué se elimina</target>
+      </segment>
+    </unit>
+    <unit id="32b487a6e041a098">
+      <segment state="translated">
+        <source>What stays as it is</source>
+        <target>Qué se queda como está</target>
+      </segment>
+    </unit>
+    <unit id="2d0ad755a7166bad">
+      <segment state="translated">
+        <source>What stays, without names or contact details</source>
+        <target>Qué se queda, sin nombres ni datos de contacto</target>
+      </segment>
+    </unit>
+    <unit id="e69c8f06a46f42d2">
+      <segment state="translated">
+        <source>You are about to delete your account {email} on {site}.</source>
+        <target>Estás a punto de eliminar tu cuenta {email} en {site}.</target>
+      </segment>
+    </unit>
+    <unit id="ed80ac6ce1d26d0a">
+      <segment state="translated">
+        <source>You are signed out everywhere at once, and the account is deleted within a few minutes. This can’t be undone.</source>
+        <target>Tu sesión se cierra de inmediato en todas partes y la cuenta se elimina en unos minutos. Esto no se puede deshacer.</target>
+      </segment>
+    </unit>
+    <unit id="f8df73b9ed0e7bc8">
+      <segment state="translated">
+        <source>Your account is deactivated and you are signed out. It will be deleted within a few minutes.</source>
+        <target>Tu cuenta está desactivada y tu sesión se ha cerrado. Se eliminará en unos minutos.</target>
+      </segment>
+    </unit>
+    <unit id="0aea690568e17c1c">
+      <segment state="translated">
+        <source>Your account on {site} can’t be used any more and will be deleted on {date}.</source>
+        <target>Tu cuenta en {site} ya no se puede usar y se eliminará el {date}.</target>
+      </segment>
+    </unit>
+    <unit id="418b5b91b83aa042">
+      <segment state="translated">
+        <source>Your account on {site} has been deleted</source>
+        <target>Tu cuenta en {site} se ha eliminado</target>
+      </segment>
+    </unit>
+    <unit id="0c2acb3aff7be8c3">
+      <segment state="translated">
+        <source>Your account on {site} has been deleted, with your name, email address and other details. What you wrote stays on the site, without your name.</source>
+        <target>Tu cuenta en {site} se ha eliminado, con tu nombre, dirección de correo y otros datos. Lo que escribiste se queda en el sitio, sin tu nombre.</target>
+      </segment>
+    </unit>
+    <unit id="287983f67b738f7e">
+      <segment state="translated">
+        <source>Your account on {site} will be deleted</source>
+        <target>Tu cuenta en {site} se va a eliminar</target>
+      </segment>
+    </unit>
+    <unit id="33cd14bcec26c9cb">
+      <segment state="translated">
+        <source>{name} can’t sign in any more. The account will be deleted at the end of the waiting time.</source>
+        <target>{name} ya no puede iniciar sesión. La cuenta se eliminará al terminar el plazo de espera.</target>
+      </segment>
+    </unit>
+    <unit id="39097b6ec8e9ccf0">
+      <segment state="translated">
+        <source>In {days, plural, one {# day} other {# days}}. Until then the person can keep their account by signing in</source>
+        <target>En {days, plural, one {# día} other {# días}}. Hasta entonces, la persona puede conservar su cuenta iniciando sesión</target>
+      </segment>
+    </unit>
+    <unit id="b9c301391b9a496c">
+      <segment state="translated">
+        <source>You are signed out everywhere at once. The account is deleted after {days, plural, one {# day} other {# days}}; to keep it, sign in before then. After that it can’t be undone.</source>
+        <target>Tu sesión se cierra de inmediato en todas partes. La cuenta se elimina al cabo de {days, plural, one {# día} other {# días}}; para conservarla, inicia sesión antes. Después no se puede deshacer.</target>
+      </segment>
+    </unit>
+    <unit id="e6e2037a11de48b9">
+      <segment state="translated">
+        <source>Your account is deactivated and you are signed out. It will be deleted in {days, plural, one {# day} other {# days}}. To keep it, sign in before then.</source>
+        <target>Tu cuenta está desactivada y tu sesión se ha cerrado. Se eliminará en {days, plural, one {# día} other {# días}}. Para conservarla, inicia sesión antes.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

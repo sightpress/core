@@ -6,6 +6,7 @@ namespace SightPress\Core\Page\Privacy;
 
 use Doctrine\DBAL\Connection;
 use SightPress\Core\Infrastructure\Privacy\Row;
+use SightPress\Core\Page\Contract\StarterContent;
 use SightPress\Module\Privacy\ErasureResult;
 use SightPress\Module\Privacy\ErasureRule;
 use SightPress\Module\Privacy\LawfulBasis;
@@ -84,8 +85,38 @@ final readonly class PageAuthorData implements PersonalDataProvider
     {
         // The ids stay: they point at the account, which is the tombstone once it is erased.
         $pages = Row::int($this->connection->fetchOne('SELECT COUNT(*) FROM pages WHERE author_id = ? OR scheduled_by = ?', [$user->userId, $user->userId]));
+        $starter = $this->forgetInStarterPages($user);
         $revisions = Row::int($this->connection->fetchOne('SELECT COUNT(*) FROM page_revisions WHERE saved_by = ?', [$user->userId]));
 
-        return new ErasureResult(pseudonymised: $pages + $revisions);
+        return new ErasureResult(pseudonymised: $pages + $revisions + $starter);
+    }
+
+    /**
+     * The first admin's name and address, which the site was made with and starter pages of a new language would use
+     * ({@see StarterContent}). The text of pages isn't changed: it belongs to the site (D46).
+     */
+    private function forgetInStarterPages(UserRef $user): int
+    {
+        $setting = $this->connection->fetchOne('SELECT value FROM site_settings WHERE setting_key = ?', [StarterContent::SETTING]);
+        $stored = is_string($setting) ? json_decode($setting, true) : null;
+        if (!is_array($stored)) {
+            return 0;
+        }
+        $name = $this->connection->createQueryBuilder()->select('first_name', 'last_name', 'display_name')->from('users')
+            ->where('id = :id')->setParameter('id', $user->userId)->fetchAssociative();
+        $names = $name === false ? [] : array_filter([Row::text($name['first_name']) . ' ' . Row::text($name['last_name']), Row::text($name['display_name']), Row::text($name['first_name'])], static fn (?string $one): bool => $one !== null && $one !== '');
+        $before = $stored;
+        if (is_string($stored['contact'] ?? null) && mb_strtolower($stored['contact']) === mb_strtolower($user->email)) {
+            $stored['contact'] = '';
+        }
+        if (in_array($stored['owner'] ?? null, $names, true)) {
+            $stored['owner'] = '';
+        }
+        if ($stored === $before) {
+            return 0;
+        }
+        $this->connection->update('site_settings', ['value' => (string) json_encode($stored)], ['setting_key' => StarterContent::SETTING]);
+
+        return 1;
     }
 }

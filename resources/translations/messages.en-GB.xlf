@@ -11773,5 +11773,245 @@
         <target>{title} ({url})</target>
       </segment>
     </unit>
+    <unit id="94bf3626857e6b09">
+      <segment>
+        <source>Accounts that were deleted</source>
+        <target>Accounts that were deleted</target>
+      </segment>
+    </unit>
+    <unit id="ac6fc2cb65354e28">
+      <segment>
+        <source>Back to the data of {name}</source>
+        <target>Back to the data of {name}</target>
+      </segment>
+    </unit>
+    <unit id="b8da0d41ec07bdb1">
+      <segment>
+        <source>Contact forms that send their messages to this email address. Change the address on those pages first.</source>
+        <target>Contact forms that send their messages to this email address. Change the address on those pages first.</target>
+      </segment>
+    </unit>
+    <unit id="21d5294717e25f75">
+      <segment>
+        <source>Delete my account</source>
+        <target>Delete my account</target>
+      </segment>
+    </unit>
+    <unit id="5be9c6b6c01a1a13">
+      <segment>
+        <source>Delete the account of {name}</source>
+        <target>Delete the account of {name}</target>
+      </segment>
+    </unit>
+    <unit id="940d3d5474e2f9c9">
+      <segment>
+        <source>Delete the account of {name} now</source>
+        <target>Delete the account of {name} now</target>
+      </segment>
+    </unit>
+    <unit id="5e78b96603b3df92">
+      <segment>
+        <source>Delete this account</source>
+        <target>Delete this account</target>
+      </segment>
+    </unit>
+    <unit id="7ab60595358e5d64">
+      <segment>
+        <source>Delete your account</source>
+        <target>Delete your account</target>
+      </segment>
+    </unit>
+    <unit id="afb54b58bb66ec1c">
+      <segment>
+        <source>Don’t delete the account of {name}</source>
+        <target>Don’t delete the account of {name}</target>
+      </segment>
+    </unit>
+    <unit id="3c9226487bc53f30">
+      <segment>
+        <source>Download your data first, if you want to keep a copy</source>
+        <target>Download your data first, if you want to keep a copy</target>
+      </segment>
+    </unit>
+    <unit id="6f48f04fa43f926c">
+      <segment>
+        <source>Former user</source>
+        <target>Former user</target>
+      </segment>
+    </unit>
+    <unit id="e17ff27348b91c95">
+      <segment>
+        <source>Within a few minutes</source>
+        <target>Within a few minutes</target>
+      </segment>
+    </unit>
+    <unit id="59939c794623e73e">
+      <segment>
+        <source>Now. This can’t be undone</source>
+        <target>Now. This can’t be undone</target>
+      </segment>
+    </unit>
+    <unit id="af584dfbc4c39945">
+      <segment>
+        <source>Only the account’s number and a scrambled form of its email address, which nobody can read back, and only once the account is deleted. It is kept after that.</source>
+        <target>Only the account’s number and a scrambled form of its email address, which nobody can read back, and only once the account is deleted. It is kept after that.</target>
+      </segment>
+    </unit>
+    <unit id="e30630b39ff1c6ab">
+      <segment>
+        <source>See what is deleted and delete the account of {name}</source>
+        <target>See what is deleted and delete the account of {name}</target>
+      </segment>
+    </unit>
+    <unit id="8c77658eb43173d2">
+      <segment>
+        <source>The account couldn’t be deleted now. It will be tried again within an hour.</source>
+        <target>The account couldn’t be deleted now. It will be tried again within an hour.</target>
+      </segment>
+    </unit>
+    <unit id="edc9b99d74f660c2">
+      <segment>
+        <source>The account is deleted. What the person wrote stays, under “Former user”.</source>
+        <target>The account is deleted. What the person wrote stays, under “Former user”.</target>
+      </segment>
+    </unit>
+    <unit id="92835a267f33ada1">
+      <segment>
+        <source>The account of {name} won’t be deleted.</source>
+        <target>The account of {name} won’t be deleted.</target>
+      </segment>
+    </unit>
+    <unit id="1412a924c6ee6558">
+      <segment>
+        <source>The account will be deleted on {date}.</source>
+        <target>The account will be deleted on {date}.</target>
+      </segment>
+    </unit>
+    <unit id="dc4b4b4a25db7b30">
+      <segment>
+        <source>The text of pages and the files in the media library, because they belong to the site. A name or email address written in them stays until someone edits them.</source>
+        <target>The text of pages and the files in the media library, because they belong to the site. A name or email address written in them stays until someone edits them.</target>
+      </segment>
+    </unit>
+    <unit id="c7a8aebdedbffe82">
+      <segment>
+        <source>This is the only admin account that can sign in, so it can’t be deleted. Make someone else an admin first.</source>
+        <target>This is the only admin account that can sign in, so it can’t be deleted. Make someone else an admin first.</target>
+      </segment>
+    </unit>
+    <unit id="63a0f37c768dba37">
+      <segment>
+        <source>Tick the box to say that you want to delete this account</source>
+        <target>Tick the box to say that you want to delete this account</target>
+      </segment>
+    </unit>
+    <unit id="fac794a0979c5193">
+      <segment>
+        <source>To delete an account again if an older backup of the site is restored.</source>
+        <target>To delete an account again if an older backup of the site is restored.</target>
+      </segment>
+    </unit>
+    <unit id="dbac7f5f7460ff7d">
+      <segment>
+        <source>To keep it, sign in before then. If you didn’t ask for this, sign in and change your password.</source>
+        <target>To keep it, sign in before then. If you didn’t ask for this, sign in and change your password.</target>
+      </segment>
+    </unit>
+    <unit id="416d268b55baadec">
+      <segment>
+        <source>Until then {name} can keep it by signing in.</source>
+        <target>Until then {name} can keep it by signing in.</target>
+      </segment>
+    </unit>
+    <unit id="f68dfa0714084a3a">
+      <segment>
+        <source>Welcome back. Your account won’t be deleted.</source>
+        <target>Welcome back. Your account won’t be deleted.</target>
+      </segment>
+    </unit>
+    <unit id="3bc09c8ca63c8388">
+      <segment>
+        <source>What is deleted</source>
+        <target>What is deleted</target>
+      </segment>
+    </unit>
+    <unit id="32b487a6e041a098">
+      <segment>
+        <source>What stays as it is</source>
+        <target>What stays as it is</target>
+      </segment>
+    </unit>
+    <unit id="2d0ad755a7166bad">
+      <segment>
+        <source>What stays, without names or contact details</source>
+        <target>What stays, without names or contact details</target>
+      </segment>
+    </unit>
+    <unit id="e69c8f06a46f42d2">
+      <segment>
+        <source>You are about to delete your account {email} on {site}.</source>
+        <target>You are about to delete your account {email} on {site}.</target>
+      </segment>
+    </unit>
+    <unit id="ed80ac6ce1d26d0a">
+      <segment>
+        <source>You are signed out everywhere at once, and the account is deleted within a few minutes. This can’t be undone.</source>
+        <target>You are signed out everywhere at once, and the account is deleted within a few minutes. This can’t be undone.</target>
+      </segment>
+    </unit>
+    <unit id="f8df73b9ed0e7bc8">
+      <segment>
+        <source>Your account is deactivated and you are signed out. It will be deleted within a few minutes.</source>
+        <target>Your account is deactivated and you are signed out. It will be deleted within a few minutes.</target>
+      </segment>
+    </unit>
+    <unit id="0aea690568e17c1c">
+      <segment>
+        <source>Your account on {site} can’t be used any more and will be deleted on {date}.</source>
+        <target>Your account on {site} can’t be used any more and will be deleted on {date}.</target>
+      </segment>
+    </unit>
+    <unit id="418b5b91b83aa042">
+      <segment>
+        <source>Your account on {site} has been deleted</source>
+        <target>Your account on {site} has been deleted</target>
+      </segment>
+    </unit>
+    <unit id="0c2acb3aff7be8c3">
+      <segment>
+        <source>Your account on {site} has been deleted, with your name, email address and other details. What you wrote stays on the site, without your name.</source>
+        <target>Your account on {site} has been deleted, with your name, email address and other details. What you wrote stays on the site, without your name.</target>
+      </segment>
+    </unit>
+    <unit id="287983f67b738f7e">
+      <segment>
+        <source>Your account on {site} will be deleted</source>
+        <target>Your account on {site} will be deleted</target>
+      </segment>
+    </unit>
+    <unit id="33cd14bcec26c9cb">
+      <segment>
+        <source>{name} can’t sign in any more. The account will be deleted at the end of the waiting time.</source>
+        <target>{name} can’t sign in any more. The account will be deleted at the end of the waiting time.</target>
+      </segment>
+    </unit>
+    <unit id="39097b6ec8e9ccf0">
+      <segment>
+        <source>In {days, plural, one {# day} other {# days}}. Until then the person can keep their account by signing in</source>
+        <target>In {days, plural, one {# day} other {# days}}. Until then the person can keep their account by signing in</target>
+      </segment>
+    </unit>
+    <unit id="b9c301391b9a496c">
+      <segment>
+        <source>You are signed out everywhere at once. The account is deleted after {days, plural, one {# day} other {# days}}; to keep it, sign in before then. After that it can’t be undone.</source>
+        <target>You are signed out everywhere at once. The account is deleted after {days, plural, one {# day} other {# days}}; to keep it, sign in before then. After that it can’t be undone.</target>
+      </segment>
+    </unit>
+    <unit id="e6e2037a11de48b9">
+      <segment>
+        <source>Your account is deactivated and you are signed out. It will be deleted in {days, plural, one {# day} other {# days}}. To keep it, sign in before then.</source>
+        <target>Your account is deactivated and you are signed out. It will be deleted in {days, plural, one {# day} other {# days}}. To keep it, sign in before then.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

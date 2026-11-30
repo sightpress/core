@@ -38,6 +38,16 @@ final readonly class PersonalDataInventory
         return $this->extensions->providers();
     }
 
+    /**
+     * Also those of modules that are off on the site: turning a feature off keeps its data.
+     *
+     * @return array<non-empty-string, PersonalDataProvider> by data set key
+     */
+    public function everyProvider(): array
+    {
+        return $this->extensions->everyProvider();
+    }
+
     public function provider(string $key): ?PersonalDataProvider
     {
         return $this->extensions->provider($key);

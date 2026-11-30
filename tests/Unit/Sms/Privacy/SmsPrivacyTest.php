@@ -46,7 +46,7 @@ final class SmsPrivacyTest extends TestCase
         $connection = SiteTables::connection();
         $hashes = new SmsNumberHash(TenantConfig::fromArray([], '/tmp/project', ['APP_SECRET' => self::SECRET]), SiteFixture::site());
         $mine = $hashes->of(new PhoneNumber('+447700900123'));
-        foreach ([[1, 7, 'other-hash'], [2, null, $mine], [3, 8, 'grace-hash']] as [$id, $user, $hash]) {
+        foreach ([[1, 7, 'other-hash'], [2, null, $mine], [3, 8, 'grace-hash'], [4, 8, $mine]] as [$id, $user, $hash]) {
             $connection->insert('sms_message', ['id' => $id, 'created_at' => '2026-11-0' . $id . ' 10:00:00', 'month' => '2026-11', 'purpose' => 'security_code', 'kind' => null, 'to_masked' => '•••• 0123', 'to_hash' => $hash, 'user_id' => $user, 'provider' => 'twilio', 'parts' => 1, 'status' => 'sent', 'body' => 'Your code is 123456', 'sent_at' => '2026-11-0' . $id . ' 10:00:01', 'updated_at' => '2026-11-0' . $id . ' 10:00:01']);
         }
         $data = new SmsLogData($connection, $hashes);
@@ -58,7 +58,7 @@ final class SmsPrivacyTest extends TestCase
         self::assertSame(['2026-11-01T10:00:00Z', 'security_code', null, '•••• 0123', 'sent', 1, 'Your code is 123456', '2026-11-01T10:00:01Z'], array_values($texts[0]));
         self::assertCount(1, iterator_to_array($data->export(new UserRef(7, 'ada@example.org')), false), 'without a number, by account only');
         self::assertSame(2, $data->erase($ada)->deleted);
-        self::assertSame([3], array_map(Row::int(...), $connection->fetchFirstColumn('SELECT id FROM sms_message')));
+        self::assertSame([3, 4], array_map(Row::int(...), $connection->fetchFirstColumn('SELECT id FROM sms_message ORDER BY id')), 'a text sent to the number while someone else had it is theirs');
     }
 
     public function testDeclaresTheProviderOnlyWhileOneIsSetUp(): void

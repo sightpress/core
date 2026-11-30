@@ -39,6 +39,7 @@ export const ADMIN_SITES = {
   twostep: 'http://127.0.0.1:8057',
   privacy: 'http://127.0.0.1:8053',
   yourdata: 'http://127.0.0.1:8052',
+  deletion: 'http://127.0.0.1:8051',
 } as const;
 
 export async function expectNoViolations(page: Page): Promise<void> {

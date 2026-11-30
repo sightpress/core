@@ -69,7 +69,7 @@
                 <tr>
                     <th scope="row">{{ item.invitation.email }}</th>
                     <td>{{ t(item.role) }}</td>
-                    <td>{{ item.by ?? t('Someone') }}</td>
+                    <td>{{ item.by ? item.by|person_name : t('Someone') }}</td>
                     <td><time datetime="{{ item.invitation.expiresAt|date('Y-m-d\\TH:i:s\\Z', 'UTC') }}">{{ item.invitation.expiresAt|user_datetime }}</time></td>
                 </tr>
                 {%- endfor %}

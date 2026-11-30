@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace SightPress\Core\User\Privacy;
 
 use Doctrine\DBAL\Connection;
-use League\Flysystem\FilesystemException;
 use League\Flysystem\FilesystemOperator;
 use SightPress\Core\User\Avatar\AvatarService;
 use SightPress\Core\User\AvatarKind;
@@ -67,13 +66,11 @@ final readonly class AvatarData implements PersonalDataProvider
         }
         $files = 0;
         foreach (AvatarService::filesOf($row['path'], $row['kind']) as $path) {
-            try {
-                if ($this->storage->fileExists($path)) {
-                    $this->storage->delete($path);
-                    ++$files;
-                }
-            } catch (FilesystemException) {
-                // Left for the storage owner: the account no longer points at it, and erasure can be re-applied.
+            // A storage that doesn't answer stops the erasure, which is tried again: without its row, nothing would
+            // find the file any more.
+            if ($this->storage->fileExists($path)) {
+                $this->storage->delete($path);
+                ++$files;
             }
         }
         $this->connection->createQueryBuilder()

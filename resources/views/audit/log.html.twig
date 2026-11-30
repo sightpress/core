@@ -15,7 +15,7 @@
         <select id="audit-who" name="who">
             <option value="">{{ t('Anyone') }}</option>
             {%- for id, name in people %}
-            <option value="{{ id }}"{% if filters.who == id ~ '' %} selected{% endif %}>{{ name }}</option>
+            <option value="{{ id }}"{% if filters.who == id ~ '' %} selected{% endif %}>{{ name|person_name }}</option>
             {%- endfor %}
         </select>
     </div>
@@ -57,7 +57,7 @@
         {%- for row in entries %}
         <tr>
             <td><time datetime="{{ row.entry.occurredAt|date('Y-m-d\\TH:i:s\\Z', 'UTC') }}">{{ row.entry.occurredAt|user_datetime }}</time></td>
-            <td>{{ row.who ?? t('System') }}</td>
+            <td>{{ row.who ? row.who|person_name : t('System') }}</td>
             <td>{{ row.entry.summary }}</td>
             <td>{{ t(types[row.entry.entityType] ?? row.entry.entityType) }}</td>
         </tr>

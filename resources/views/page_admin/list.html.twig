@@ -84,7 +84,7 @@
         {%- if page.home %} · {{ t('Home page') }}{% endif %}
         {%- if (page.machine ?? []) is not empty %} · {{ t('Translation drafted by the AI assistant, not checked yet:') }} {% for name in page.machine %}{{ t(name) }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}
         {%- if page.url %} · <span class="page-list__url">{{ page.url }}</span>{% endif %}
-        {%- if page.author %} · {{ page.mine ? t('Written by you') : t('Written by {name}', {name: page.author}) }}{% endif %}
+        {%- if page.author %} · {{ page.mine ? t('Written by you') : t('Written by {name}', {name: page.author|person_name}) }}{% endif %}
         · {{ t('Changed') }} <time datetime="{{ page.updated|date('Y-m-d\\TH:i:s\\Z', 'UTC') }}">{{ page.updated|user_datetime }}</time>
     </span>
 {% endmacro %}

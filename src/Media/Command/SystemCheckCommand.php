@@ -15,6 +15,7 @@ use SightPress\Core\Media\Contract\MediaKind;
 use SightPress\Core\Media\MediaLimits;
 use SightPress\Core\Media\UploadAllowance;
 use SightPress\Core\Media\UploadRefusals;
+use SightPress\Core\Privacy\Contract\ErasureKeyReport;
 use SightPress\Core\Tenant\PolicyReport;
 use SightPress\Core\Tenant\Site;
 use SightPress\Core\Tenant\SiteContainerFactory;
@@ -33,7 +34,7 @@ use SightPress\Module\Console\CommandParameterType;
  * the settings to change ({@see ServerLimitsCheck}), and modules that are unavailable or named in `config/tenant.php`
  * without being installed ({@see SiteModules::problems()}), and sites and accounts outside the tenant's policies
  * ({@see PolicyReport}, as notes), and where sign-ins are kept and whether that store answers
- * ({@see SessionStoreCheck}). Exits with 1 when something must be fixed, for CI and
+ * ({@see SessionStoreCheck}), and a key of the erasure log that isn't known any more (a note). Exits with 1 when something must be fixed, for CI and
  * monitoring.
  *
  * Run it the way the web server runs PHP (in the skeleton: `docker compose exec php bin/sightpress system:check`):
@@ -52,6 +53,7 @@ final readonly class SystemCheckCommand implements Command
         private SiteModules $modules,
         private PolicyReport $policies,
         private SessionStoreCheck $sessions,
+        private ErasureKeyReport $erasures,
     ) {
     }
 
@@ -149,6 +151,9 @@ final readonly class SystemCheckCommand implements Command
         }
         // Sites and accounts outside a policy that was tightened keep working (X-5): notes, not problems.
         foreach ($this->policies->notes() as $note) {
+            $output->line('Note: ' . $note);
+        }
+        foreach ($this->erasures->notes() as $note) {
             $output->line('Note: ' . $note);
         }
         // Modules that can't be used, and tenant settings naming a module that isn't installed (ADR-0065).

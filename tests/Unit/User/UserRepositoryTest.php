@@ -117,6 +117,11 @@ final class UserRepositoryTest extends TestCase
                 return false;
             }
 
+            public function isFormerUser(): bool
+            {
+                return false;
+            }
+
             public function passwordHash(): ?string
             {
                 return null;

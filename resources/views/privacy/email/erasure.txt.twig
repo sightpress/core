@@ -1,0 +1,12 @@
+{% autoescape false %}
+{%- if due %}
+{{ t('Your account on {site} can’t be used any more and will be deleted on {date}.', {'site': site_name, 'date': due|user_datetime}) }}
+
+{{ t('To keep it, sign in before then. If you didn’t ask for this, sign in and change your password.') }}
+{%- else %}
+{{ t('Your account on {site} has been deleted, with your name, email address and other details. What you wrote stays on the site, without your name.', {'site': site_name}) }}
+{%- endif %}
+
+
+{{ t('This email has no link on purpose: type the site’s address yourself.') }}
+{% endautoescape %}

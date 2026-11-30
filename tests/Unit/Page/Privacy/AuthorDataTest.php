@@ -41,6 +41,21 @@ final class AuthorDataTest extends TestCase
         self::assertSame(7, Row::int($connection->fetchOne('SELECT author_id FROM pages WHERE id = 1')));
     }
 
+    public function testForgetsTheNameAndAddressTheSiteWasMadeWith(): void
+    {
+        $connection = SiteTables::connection();
+        SiteTables::user($connection, 7, 'ada@example.org');
+        $data = new PageAuthorData($connection);
+        $ada = new UserRef(7, 'ada@example.org');
+        self::assertTrue($data->erase($ada)->isEmpty());
+
+        $connection->insert('site_settings', ['setting_key' => 'page.starter', 'value' => '{"owner":"Grace","contact":"grace@example.org","pages":{"privacy":4}}']);
+        self::assertTrue($data->erase($ada)->isEmpty(), 'someone else’s');
+        $connection->update('site_settings', ['value' => '{"owner":"Ada","contact":"Ada@example.org","pages":{"privacy":4}}'], ['setting_key' => 'page.starter']);
+        self::assertSame(1, $data->erase($ada)->pseudonymised);
+        self::assertSame('{"owner":"","contact":"","pages":{"privacy":4}}', $connection->fetchOne('SELECT value FROM site_settings'));
+    }
+
     public function testExportsTheFeaturesThePersonTurnedOnOrOff(): void
     {
         $connection = SiteTables::connection();

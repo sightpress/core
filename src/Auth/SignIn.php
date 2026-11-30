@@ -7,6 +7,9 @@ namespace SightPress\Core\Auth;
 use Psr\Clock\ClockInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use SensitiveParameter;
+use Psr\EventDispatcher\EventDispatcherInterface;
+use SightPress\Core\Auth\Contract\DeactivatedSignIn;
+use SightPress\Core\Template\Message;
 use SightPress\Core\Http\RateLimit\RateLimiters;
 use SightPress\Core\Http\Session\Session;
 use SightPress\Core\Tenant\Site;
@@ -35,6 +38,7 @@ final readonly class SignIn
         private RateLimiters $limiters,
         private ClockInterface $clock,
         private Site $site,
+        private EventDispatcherInterface $events,
     ) {
     }
 
@@ -63,8 +67,12 @@ final readonly class SignIn
 
             return SignInResult::unconfirmed($account);
         }
+        $notice = null;
         if (!$account->isActive()) {
-            return SignInResult::wrongCredentials();
+            $notice = $this->reactivated($account);
+            if ($notice === null) {
+                return SignInResult::wrongCredentials();
+            }
         }
 
         $limiter->reset();
@@ -73,7 +81,18 @@ final readonly class SignIn
             $this->accounts->saveAccount($account);
         }
 
-        return SignInResult::signedIn($account);
+        return SignInResult::signedIn($account, $notice);
+    }
+
+    /**
+     * Lets a listener make the account able to sign in again (someone whose account was going to be deleted, GD-4).
+     */
+    private function reactivated(Account $account): ?Message
+    {
+        $event = new DeactivatedSignIn((int) $account->id());
+        $this->events->dispatch($event);
+
+        return $account->isActive() ? $event->notice() : null;
     }
 
     /**

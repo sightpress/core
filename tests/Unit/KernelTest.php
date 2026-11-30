@@ -67,6 +67,7 @@ use Psr\EventDispatcher\EventDispatcherInterface;
 #[UsesNamespace('SightPress\Core\Analytics')]
 #[UsesNamespace('SightPress\Core\Assistant')]
 #[UsesNamespace('SightPress\Core\Sms')]
+#[UsesNamespace('SightPress\Core\Privacy')]
 final class KernelTest extends TestCase
 {
     private ?TestProject $project = null;

@@ -23,7 +23,7 @@ final readonly class DataSetSummaries
     }
 
     /**
-     * @return list<array{label: string, purpose: string, retention: Message, notes: string|null}>
+     * @return list<array{label: string, purpose: string, retention: Message, notes: string|null, erasure: string}>
      */
     public function of(ServerRequestInterface $request): array
     {
@@ -35,6 +35,7 @@ final readonly class DataSetSummaries
                 'purpose' => $this->text->translate($set->purpose, $locale),
                 'retention' => $this->retention->of($set->retention),
                 'notes' => $set->notes === null ? null : $this->text->translate($set->notes, $locale),
+                'erasure' => $set->erasure->value,
             ];
         }
 

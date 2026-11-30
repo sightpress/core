@@ -257,6 +257,7 @@ final class SiteContainerFactory
                 $container,
                 Services::get($container, ModuleRegistry::class),
                 Services::get($container, LoggerInterface::class),
+                allModules: $tenantModules,
             )),
             ConsentManager::class => autowire(SiteConsent::class),
             ConsentRecords::class => factory(static fn (ContainerInterface $container): ConsentRecords => new ConsentRecords(

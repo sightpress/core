@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Site;
 
+use SightPress\Core\Http\Session\DatabaseSessionStore;
 use SightPress\Core\Http\Session\PersonSessions;
 use SightPress\Core\Http\Session\SessionMiddleware;
 use SightPress\Core\Http\Session\SessionStore;
@@ -66,8 +67,10 @@ final readonly class SessionPersonalData implements PersonalDataProvider
 
     public function erase(UserRef $user): ErasureResult
     {
+        $addresses = $this->store instanceof DatabaseSessionStore ? $this->store->forgetAddress($user->email) : 0;
+
         return $this->store instanceof PersonSessions
-            ? new ErasureResult(deleted: $this->store->forgetPerson($user->userId))
+            ? new ErasureResult(deleted: $addresses + $this->store->forgetPerson($user->userId))
             : ErasureResult::nothing();
     }
 }

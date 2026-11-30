@@ -1,0 +1,22 @@
+{#
+    People → (person) → Data → Delete (/admin/users/{id}/delete, GD-4): what is deleted and what stays, when, and a box to
+    say they are sure. Context: `name`, `back`, `sets`, `waiting` (the deletion that waits, or null), `form`, `action`.
+#}
+{% extends '@admin/layout.html.twig' %}
+{% import 'form/macros.html.twig' as f %}
+{% block title %}{{ t('Delete the account of {name}', {'name': name}) }}{% endblock %}
+{% block content %}
+<p><a href="{{ back }}">{{ t('Back to the data of {name}', {'name': name}) }}</a></p>
+<h1>{{ t('Delete the account of {name}', {'name': name}) }}</h1>
+{{ f.error_summary(form) }}
+{%- if waiting %}
+<p>{{ t('The account will be deleted on {date}.', {'date': waiting.dueAt|user_datetime}) }}</p>
+{%- endif %}
+{% include '@privacy/erasure-list.html.twig' %}
+{{ f.start(form, action) }}
+    <input type="hidden" name="op" value="delete">
+    {{ f.field(form, 'when') }}
+    {{ f.field(form, 'sure') }}
+    {{ f.submit(t('Delete this account')) }}
+{{ f.end() }}
+{% endblock %}

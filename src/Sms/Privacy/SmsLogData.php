@@ -76,7 +76,8 @@ final readonly class SmsLogData implements PersonalDataProvider, ExpiringPersona
 
     public function erase(UserRef $user): ErasureResult
     {
-        $ids = $this->query($user)->select('id')->fetchFirstColumn();
+        // A text sent to the number while another account had it is that account's, as in export().
+        $ids = $this->query($user)->andWhere('user_id IS NULL OR user_id = :id')->select('id')->fetchFirstColumn();
         $deleted = 0;
         foreach ($ids as $id) {
             $deleted += (int) $this->connection->delete(SmsLog::TABLE, ['id' => $id]);

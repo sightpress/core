@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Auth;
 
+use SightPress\Core\Template\Message;
 use SightPress\Core\User\Contract\Account;
 
 /**
@@ -21,13 +22,17 @@ final readonly class SignInResult
         public ?Account $account,
         ?int $retryAfter = null,
         public ?string $unconfirmedEmail = null,
+        public ?Message $notice = null,
     ) {
         $this->retryAfter = $retryAfter;
     }
 
-    public static function signedIn(Account $account): self
+    /**
+     * @param Message|null $notice something to tell the person on the next page
+     */
+    public static function signedIn(Account $account, ?Message $notice = null): self
     {
-        return new self($account);
+        return new self($account, notice: $notice);
     }
 
     public static function wrongCredentials(): self

@@ -20,6 +20,7 @@ use SightPress\Core\User\UserStatus;
 #[UsesClass(LocaleCode::class)]
 #[UsesNamespace('SightPress\Core\Template')]
 #[UsesNamespace('SightPress\Core\Tenant')]
+#[UsesNamespace('SightPress\Core')]
 final class UserTest extends TestCase
 {
     private DateTimeImmutable $now;

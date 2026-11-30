@@ -177,6 +177,14 @@ final readonly class UserRepository implements Accounts, AccountDirectory, Accou
         return $this->entityManager->find(User::class, $id);
     }
 
+    public function reload(int $id): void
+    {
+        $user = $this->find($id);
+        if ($user !== null) {
+            $this->entityManager->refresh($user);
+        }
+    }
+
     /**
      * Finds a user by email address, whatever its case or surrounding spaces.
      */

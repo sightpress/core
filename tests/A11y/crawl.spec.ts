@@ -226,7 +226,7 @@ const SCREENS: Record<'admin' | 'editor' | 'contributor', string[]> = {
   admin: [
     '/account', '/account/data', '/admin', '/admin/analytics', '/admin/analytics/delete', '/admin/appearance', '/admin/appearance/colours', '/admin/audit', '/admin/features', '/admin/media', '/admin/media/{id}', '/admin/media/{id}/delete', '/admin/menus', '/admin/menus/{id}',
     '/admin/pages', '/admin/pages/new', '/admin/pages/{id}', '/admin/pages/{id}/revisions', '/admin/pages/{id}/revisions/{id}', '/admin/redirects', '/admin/settings', '/admin/settings/branding', '/admin/settings/languages', '/admin/settings/privacy', '/admin/settings/security', '/admin/settings/sign-up', '/admin/settings/storage',
-    '/admin/roles', '/admin/roles/new', '/admin/roles/{name}', '/admin/users', '/admin/users/invite', '/admin/users/{id}', '/admin/users/{id}/data',
+    '/admin/roles', '/admin/roles/new', '/admin/roles/{name}', '/admin/users', '/admin/users/invite', '/admin/users/{id}', '/admin/users/{id}/data', '/admin/users/{id}/delete',
   ],
   editor: [
     '/account', '/account/data', '/admin', '/admin/analytics', '/admin/media', '/admin/media/{id}', '/admin/media/{id}/delete', '/admin/menus', '/admin/menus/{id}', '/admin/pages',
@@ -263,6 +263,10 @@ for (const [role, email] of [['admin', 'ada@example.org'], ['editor', 'bea@examp
         // The first person opened may be the admin, whose own page has no Data link.
         if (/^\/admin\/users\/\d+$/.test(target)) {
           queue.push(`${target}/data`);
+          // Nobody deletes their own account there: the first account is Ada, who crawls.
+          if (target !== '/admin/users/1') {
+            queue.push(`${target}/delete`);
+          }
         }
         if (target !== '' && !target.endsWith('.csv') && !target.includes('?')) {
           queue.push(target);

@@ -101,5 +101,6 @@ An ADR records one decision: the context, the decision and its consequences. It 
 | [0081](0081-shared-sessions.md) | Shared sessions: the database by default, Redis supported | Proposed |
 | [0082](0082-no-third-parties-no-cookies.md) | No third parties and no cookies for visitors who only read | Proposed |
 | [0083](0083-consent-records-and-notices.md) | Consent records, privacy notices on forms and the age confirmation | Proposed |
+| [0084](0084-erasing-accounts.md) | Erasing accounts: the waiting time, the tombstone and the erasure log | Proposed |
 
 When an ADR's status changes, update it here too.

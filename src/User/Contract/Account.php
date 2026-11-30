@@ -39,6 +39,11 @@ interface Account
      */
     public function awaitsEmailVerification(): bool;
 
+    /**
+     * Whether the account was erased: what it wrote stays, under *Former user* (GD-4).
+     */
+    public function isFormerUser(): bool;
+
     public function passwordHash(): ?string;
 
     /**

@@ -9,6 +9,9 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\Attributes\UsesNamespace;
 use PHPUnit\Framework\TestCase;
+use Doctrine\DBAL\Connection;
+use SightPress\Core\Tests\Support\KernelSite;
+use SightPress\Core\Infrastructure\Container\Services;
 use SightPress\Core\Http\Upload\ServerLimits;
 use SightPress\Core\Http\Upload\ServerLimitsCheck;
 use SightPress\Core\Http\Upload\UploadProbe;
@@ -63,8 +66,11 @@ use Symfony\Component\HttpClient\Response\MockResponse;
 #[UsesClass(ModulePolicy::class)]
 #[UsesClass(ModuleCatalogue::class)]
 #[UsesClass(ModuleRegistry::class)]
+#[UsesNamespace('SightPress\Core')]
 final class SystemCheckCommandTest extends TestCase
 {
+    private ?\SightPress\Core\Privacy\Contract\ErasureKeyReport $erasures = null;
+
     public function testDescribesItself(): void
     {
         $command = $this->command(ServerLimitsFixture::standard());
@@ -176,6 +182,19 @@ final class SystemCheckCommandTest extends TestCase
         self::assertSame('No problems found.', $output->lines[array_key_last($output->lines)]);
     }
 
+    public function testNotesDeletedAccountsWhoseKeyIsUnknown(): void
+    {
+        $site = new KernelSite('system_check_erasures');
+        $tenant = $site->kernel->container();
+        Services::get($site->container(), Connection::class)->insert('erasure_log', ['user_id' => 7, 'email_hash' => str_repeat('a', 64), 'key_id' => '0123456789abcdef', 'erased_at' => '2026-11-01 10:00:00']);
+        $this->erasures = new \SightPress\Core\Privacy\Contract\ErasureKeyReport(Services::get($tenant, SiteRepository::class), Services::get($tenant, SiteContainerFactory::class));
+        $output = new RecordingOutput();
+
+        self::assertSame(Command::SUCCESS, $this->command(ServerLimitsFixture::standard())->run(new ArrayCommandInput(), $output));
+        self::assertStringContainsString('Note: Site "demo" has 1 deleted account(s) recorded with another key.', implode("\n", $output->lines));
+        $site->remove();
+    }
+
     /**
      * @param array<mixed>          $tenant
      * @param array<string, string> $environment
@@ -195,6 +214,6 @@ final class SystemCheckCommandTest extends TestCase
             return (int) $query['bytes'] <= $webServerMegabytes * ServerLimitsFixture::MB
                 ? new MockResponse('', ['http_code' => 204, 'response_headers' => [UploadProbe::ANSWER_HEADER . ': accepted']])
                 : new MockResponse('', ['http_code' => 413]);
-        }), new UploadProbe(str_repeat('s', 32), new FrozenClock(new DateTimeImmutable('2026-11-23T12:00:00Z')))), $modules, new \SightPress\Core\Tenant\PolicyReport($sites, $containers, $config), new \SightPress\Core\Http\Session\SessionStoreCheck($config));
+        }), new UploadProbe(str_repeat('s', 32), new FrozenClock(new DateTimeImmutable('2026-11-23T12:00:00Z')))), $modules, new \SightPress\Core\Tenant\PolicyReport($sites, $containers, $config), new \SightPress\Core\Http\Session\SessionStoreCheck($config), $this->erasures ?? new \SightPress\Core\Privacy\Contract\ErasureKeyReport($sites, $containers));
     }
 }

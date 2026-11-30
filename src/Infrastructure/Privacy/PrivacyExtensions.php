@@ -35,12 +35,14 @@ final class PrivacyExtensions
 
     /**
      * @param list<OutboundHostSource> $hostSources core's services that call the operator's own hosts
+     * @param ModuleRegistry|null      $allModules  every module of the tenant, also those off on the site
      */
     public function __construct(
         private readonly ContainerInterface $container,
         private readonly ModuleRegistry $registry,
         private readonly LoggerInterface $logger,
         private readonly array $hostSources = [],
+        private readonly ?ModuleRegistry $allModules = null,
     ) {
     }
 
@@ -52,6 +54,14 @@ final class PrivacyExtensions
     public function providers(): array
     {
         return array_map(static fn (array $entry): PersonalDataProvider => $entry[1], $this->entries());
+    }
+
+    /**
+     * @return array<non-empty-string, PersonalDataProvider> also those of modules that are off on the site
+     */
+    public function everyProvider(): array
+    {
+        return array_map(static fn (array $entry): PersonalDataProvider => $entry[1], $this->build($this->allModules ?? $this->registry));
     }
 
     public function provider(string $key): ?PersonalDataProvider
@@ -142,23 +152,28 @@ final class PrivacyExtensions
      */
     private function entries(): array
     {
-        if ($this->providers === null) {
-            $providers = [];
-            foreach ($this->registry->personalDataProviders() as $registered) {
-                $provider = $this->container->get($registered->item);
-                if (!$provider instanceof PersonalDataProvider) {
-                    throw new LogicException(sprintf('Personal data provider %s of module "%s" is not a %s.', $registered->item, $registered->module, PersonalDataProvider::class));
-                }
-                $key = $provider->describe()->key;
-                if (isset($providers[$key])) {
-                    throw new LogicException(sprintf('Personal data provider %s of module "%s" uses the data set key "%s", which %s already uses.', $registered->item, $registered->module, $key, $providers[$key][1]::class));
-                }
-                $providers[$key] = [$registered->module, $provider];
+        return $this->providers ??= $this->build($this->registry);
+    }
+
+    /**
+     * @return array<non-empty-string, array{string, PersonalDataProvider}>
+     */
+    private function build(ModuleRegistry $registry): array
+    {
+        $providers = [];
+        foreach ($registry->personalDataProviders() as $registered) {
+            $provider = $this->container->get($registered->item);
+            if (!$provider instanceof PersonalDataProvider) {
+                throw new LogicException(sprintf('Personal data provider %s of module "%s" is not a %s.', $registered->item, $registered->module, PersonalDataProvider::class));
             }
-            $this->providers = $providers;
+            $key = $provider->describe()->key;
+            if (isset($providers[$key])) {
+                throw new LogicException(sprintf('Personal data provider %s of module "%s" uses the data set key "%s", which %s already uses.', $registered->item, $registered->module, $key, $providers[$key][1]::class));
+            }
+            $providers[$key] = [$registered->module, $provider];
         }
 
-        return $this->providers;
+        return $providers;
     }
 
     /**

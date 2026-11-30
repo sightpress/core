@@ -59,7 +59,9 @@ final class PrivacyExtensionsTest extends TestCase
             }),
             $logger,
             [$hosts],
+            self::registry(static fn (ModuleRegistrar $registrar) => null),
         );
+        self::assertSame([], $extensions->everyProvider(), 'those of every module of the tenant, not of the site');
 
         self::assertSame(['acme_events.bookings' => $provider], $extensions->providers());
         self::assertSame($provider, $extensions->provider('acme_events.bookings'));

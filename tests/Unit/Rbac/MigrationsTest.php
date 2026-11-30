@@ -42,6 +42,7 @@ use SightPress\Core\User\Migrations\Version20261114120000 as UsersTable;
 #[CoversClass(SessionAccount::class)]
 #[CoversClass(\SightPress\Core\Privacy\Migrations\Version20261128100000::class)]
 #[CoversClass(\SightPress\Core\Privacy\Migrations\Version20261130100000::class)]
+#[CoversClass(\SightPress\Core\Privacy\Migrations\Version20261130200000::class)]
 #[CoversClass(\SightPress\Core\User\Migrations\Version20261130110000::class)]
 #[CoversClass(UsersTable::class)]
 #[CoversClass(MediaTable::class)]
@@ -76,7 +77,7 @@ final class MigrationsTest extends TestCase
         $database = new CoreSiteDatabase();
 
         self::assertSame(
-            ['analytics_daily', 'analytics_hit', 'analytics_salt', 'audit_log', 'auth_remember_tokens', 'consent_record', 'invitations', 'media', 'media_upload', 'menu_items', 'migration_versions', 'page_redirects', 'page_revisions', 'page_translations', 'pages', 'permissions', 'privacy_request', 'role_permission', 'roles', 'search_document', 'search_posting', 'search_word', 'session', 'site_module', 'site_settings', 'upload_refusal', 'user_role', 'users', 'verification_code'],
+            ['analytics_daily', 'analytics_hit', 'analytics_salt', 'audit_log', 'auth_remember_tokens', 'consent_record', 'erasure_log', 'invitations', 'media', 'media_upload', 'menu_items', 'migration_versions', 'page_redirects', 'page_revisions', 'page_translations', 'pages', 'permissions', 'privacy_request', 'role_permission', 'roles', 'search_document', 'search_posting', 'search_word', 'session', 'site_module', 'site_settings', 'upload_refusal', 'user_role', 'users', 'verification_code'],
             $database->tables(),
         );
         $descriptions = array_map(
@@ -90,6 +91,7 @@ final class MigrationsTest extends TestCase
         self::assertContains('Create the session table.', $descriptions);
         self::assertContains('Add the account to the session table.', $descriptions);
         self::assertContains('Create the consent_record table.', $descriptions);
+        self::assertContains('Create the erasure_log table and add was_active to privacy_request.', $descriptions);
         self::assertContains('Copy the consents to text messages to consent_record.', $descriptions);
         self::assertContains('Create the invitations table.', $descriptions);
         self::assertContains('Create the menu_items table.', $descriptions);
