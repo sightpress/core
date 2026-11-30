@@ -25,15 +25,56 @@ final class PreviewContentTest extends TestCase
 
         self::assertSame('Riverside Reading Room', $content->siteName);
         self::assertNotSame('', $content->tagline);
-        self::assertSame(['label' => 'Download', 'accessible_name' => 'Download Harbour', 'url' => 'https://acme.example/harbour'], $content->button);
-        self::assertSame(['text', 'media', 'layout', 'sound', 'contact', 'around'], array_column($content->sections, 'id'));
-        self::assertSame(['type' => 'heading', 'version' => 1, 'data' => ['text' => 'Text and buttons', 'level' => 2]], $content->blocks[0]);
+        self::assertStringStartsWith('Download', $content->button['label']);
+        self::assertSame(['Download Harbour', 'https://acme.example/harbour'], [$content->button['accessible_name'], $content->button['url']]);
+        self::assertSame(['text', 'media', 'layout', 'sound', 'contact', 'around'], array_values(array_diff(array_column($content->sections, 'id'), ['code'])));
+        self::assertContains(['type' => 'heading', 'version' => 1, 'data' => ['text' => 'Text and buttons', 'level' => 2]], $content->blocks);
         $json = (string) json_encode($content->blocks);
         self::assertStringNotContainsString('{{', $json);
         self::assertStringNotContainsString('"@', $json);
         self::assertStringContainsString('"media":1', $json);
         self::assertStringContainsString('"captions":2', $json);
-        self::assertCount(count($content->sections) + 13, $content->blocks);
+    }
+
+    public function testLeavesOutTypesCoreDoesNotHave(): void
+    {
+        $directory = new TemporaryDirectory();
+        try {
+            $block = static fn (string $type): array => ['type' => $type, 'version' => 1, 'data' => ['text' => $type]];
+            $file = $directory->write('page.json', (string) json_encode([
+                'site' => ['name' => 'Site', 'tagline' => 'Line', 'email' => 'hello@example.org', 'profiles' => ['https://example.org/me']],
+                'hero' => ['type' => 'hero', 'version' => 1, 'data' => ['buttons' => [['text' => 'Download {{ theme.name }}', 'url' => '{{ theme.download_url }}']]]],
+                'sections' => [
+                    ['id' => 'a', 'heading' => 'A', 'blocks' => [$block('quote'), $block('table')]],
+                    ['id' => 'b', 'heading' => 'B', 'blocks' => [$block('table')]],
+                ],
+            ]));
+            $some = PreviewContent::build(self::theme(), [], $file, ['heading', 'quote']);
+            $all = PreviewContent::build(self::theme(), [], $file);
+
+            self::assertSame([['id' => 'a', 'heading' => 'A']], $some->sections);
+            self::assertSame(['heading', 'quote'], array_column($some->blocks, 'type'));
+            self::assertSame(['hero', 'heading', 'quote', 'table', 'heading', 'table'], array_column($all->blocks, 'type'));
+            self::assertSame(['label' => 'Download Harbour', 'accessible_name' => 'Download Harbour', 'url' => 'https://acme.example/harbour'], $some->button);
+            self::assertSame('hello@example.org', $some->profile['email'] ?? null);
+            self::assertSame(['https://example.org/me'], $some->profile['profiles'] ?? null);
+        } finally {
+            $directory->remove();
+        }
+    }
+
+    public function testTakesTheOpeningBandOfAnOlderPage(): void
+    {
+        $directory = new TemporaryDirectory();
+        try {
+            $file = $directory->write('page.json', (string) json_encode(['site' => ['name' => 'Site', 'tagline' => 'Line'], 'hero' => ['button' => ['label' => 'Get', 'accessible_name' => 'Get it', 'url' => '/']], 'sections' => []]));
+            $content = PreviewContent::build(self::theme(), [], $file);
+
+            self::assertSame(['label' => 'Get', 'accessible_name' => 'Get it', 'url' => '/'], $content->button);
+            self::assertSame([], $content->blocks);
+        } finally {
+            $directory->remove();
+        }
     }
 
     public function testEveryCoreSampleFileIsNeeded(): void

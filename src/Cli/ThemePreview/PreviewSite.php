@@ -8,6 +8,7 @@ use DateTimeImmutable;
 use DI\Container;
 use Nyholm\Psr7\ServerRequest;
 use Psr\Clock\ClockInterface;
+use SightPress\Core\Content\BlockTypeCatalogue;
 use SightPress\Core\Infrastructure\Clock\FrozenClock;
 use SightPress\Core\Infrastructure\Container\Services;
 use SightPress\Core\Kernel;
@@ -20,6 +21,7 @@ use SightPress\Core\Page\PageAddresses;
 use SightPress\Core\Page\PageContent;
 use SightPress\Core\Page\PageEditor;
 use SightPress\Core\Page\PageRepository;
+use SightPress\Core\Site\Contract\SiteProfile;
 use SightPress\Core\Site\Contract\SiteSettings;
 use SightPress\Core\Tenant\SiteRegistryFormat;
 use SightPress\Core\Theme\SiteTheme;
@@ -78,7 +80,13 @@ final readonly class PreviewSite
         $services = Services::get($kernel->container(), SiteContainerFactory::class)->forSite($site);
         Services::get($services, SiteSettings::class)->set(SiteTheme::SETTING, $theme->id);
         $admin = Services::get($services, UserRepository::class)->findByEmail(self::ADMIN)?->id();
-        $content = PreviewContent::build($theme, new DemoMedia()->add($services, $locale, $admin), null);
+        $types = array_keys(Services::get($services, BlockTypeCatalogue::class)->all());
+        $content = PreviewContent::build($theme, new DemoMedia()->add($services, $locale, $admin), null, $types);
+        $settings = Services::get($services, SiteSettings::class);
+        $settings->set(SiteProfile::EMAIL, $content->profile['email'] ?? '');
+        $settings->set(SiteProfile::PHONE, $content->profile['phone'] ?? '');
+        $settings->set(SiteProfile::ADDRESS, $content->profile['address'] ?? '');
+        $settings->set(SiteProfile::SAME_AS, implode("\n", $content->profile['profiles'] ?? []));
 
         $home = Services::get($services, PageAddresses::class)->home() ?? throw new ThemeException('The preview site has no home page.');
         Services::get($services, PageEditor::class)->save($home, $locale, new PageContent(

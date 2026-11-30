@@ -44,7 +44,8 @@ final class PreviewPageBlocksTest extends TestCase
         sort($types);
         $sorted = array_values(array_unique($shown));
         sort($sorted);
-        self::assertSame($types, $sorted, 'Every core block type, and nothing else, is on the preview page.');
+        self::assertSame([], array_values(array_diff($types, $sorted)), 'Every core block type is on the preview page.');
+        self::assertSame([], array_diff($sorted, PreviewPage::BLOCK_ORDER), 'A sample core has no type for yet has its place too.');
         self::assertSame([], array_diff($types, PreviewPage::BLOCK_ORDER), 'Every core block type has its place in BLOCK_ORDER.');
     }
 }

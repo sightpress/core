@@ -11,7 +11,9 @@ use SightPress\Theme\Preview\PreviewPage;
 /**
  * The preview page of `theme-interface` (`page.json`) filled in for one theme: the preview variables replaced by the
  * theme's values, the media roles (`@picture` …) by the ids of core's sample files, and each section turned into a
- * level-2 heading followed by its blocks, ready to be saved as a page.
+ * level-2 heading followed by its blocks, ready to be saved as a page. Samples of block types core doesn't have (yet)
+ * are left out, and so is a section with nothing else. The page opens with a `hero` block since theme-interface 0.4;
+ * before that, and while core has no such type, the opening band comes from {@see PreviewHero}.
  */
 final readonly class PreviewContent
 {
@@ -21,6 +23,7 @@ final readonly class PreviewContent
      * @param array{label: string, accessible_name: string, url: string}          $button   the hero's Download button
      * @param list<array{id: non-empty-string, heading: non-empty-string}>         $sections in order
      * @param list<array<string, mixed>>                                           $blocks   the page's blocks
+     * @param array{email?: string, phone?: string, address?: string, profiles?: list<string>, ...} $profile the site's profile
      */
     public function __construct(
         public string $siteName,
@@ -28,15 +31,17 @@ final readonly class PreviewContent
         public array $button,
         public array $sections,
         public array $blocks,
+        public array $profile = [],
     ) {
     }
 
     /**
      * @param array<string, int> $media media id by role ({@see PreviewPage::MEDIA})
+     * @param list<string>|null  $types the block types core has; null for every type of the page
      *
      * @throws ThemeException when the page can't be read or names a variable or a role core doesn't know
      */
-    public static function build(PreviewTheme $theme, array $media, ?string $file = null): self
+    public static function build(PreviewTheme $theme, array $media, ?string $file = null, ?array $types = null): self
     {
         $file ??= PreviewPage::file();
         $json = is_file($file) ? (string) file_get_contents($file) : '';
@@ -45,18 +50,29 @@ final readonly class PreviewContent
         } catch (JsonException $exception) {
             throw new ThemeException(sprintf('The preview page %s can\'t be read: %s.', $file, $exception->getMessage()), 0, $exception);
         }
-        /** @var array{site: array{name: non-empty-string, tagline: non-empty-string}, hero: array{button: array{label: string, accessible_name: string, url: string}}, sections: list<array{id: non-empty-string, heading: non-empty-string, blocks: list<array<string, mixed>>}>} $page */
+        /** @var array{site: array{name: non-empty-string, tagline: non-empty-string, email?: string, phone?: string, address?: string, profiles?: list<string>}, hero: array{button: array{label: string, accessible_name: string, url: string}}|array{type: string, version: int, data: array{buttons: list<array{text: string, url: string}>}}, sections: list<array{id: non-empty-string, heading: non-empty-string, blocks: list<array<string, mixed>>}>} $page */
         $page = self::fill(is_array($data) ? $data : [], $theme, $media);
 
+        $known = static fn (array $block): bool => $types === null || in_array($block['type'] ?? null, $types, true);
+        $hero = $page['hero'];
         $sections = [];
-        $blocks = [];
+        $blocks = isset($hero['type']) && $known($hero) ? [$hero] : [];
         foreach ($page['sections'] as $section) {
+            $shown = array_values(array_filter($section['blocks'], $known));
+            if ($shown === []) {
+                continue;
+            }
             $sections[] = ['id' => $section['id'], 'heading' => $section['heading']];
             $blocks[] = ['type' => 'heading', 'version' => 1, 'data' => ['text' => $section['heading'], 'level' => 2]];
-            array_push($blocks, ...$section['blocks']);
+            array_push($blocks, ...$shown);
         }
 
-        return new self($page['site']['name'], $page['site']['tagline'], $page['hero']['button'], $sections, $blocks);
+        $button = isset($hero['data'])
+            ? ['label' => $hero['data']['buttons'][0]['text'] ?? '', 'accessible_name' => $hero['data']['buttons'][0]['text'] ?? '', 'url' => $hero['data']['buttons'][0]['url'] ?? '']
+            : $hero['button'];
+        $site = $page['site'];
+
+        return new self($site['name'], $site['tagline'], $button, $sections, $blocks, $site);
     }
 
     /**

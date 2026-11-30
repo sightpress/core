@@ -72,10 +72,10 @@ final class ValidateThemeCommandTest extends TestCase
 
     public function testAThemeForAnotherContractFails(): void
     {
-        $command = new ValidateThemeCommand(new ThemeRegistry([new HarbourTheme()], [], '0.4.0.0'));
+        $command = new ValidateThemeCommand(new ThemeRegistry([new HarbourTheme()], [], '0.5.0.0'));
 
         self::assertSame(Command::FAILURE, $command->run(new ArrayCommandInput(['theme' => 'acme-harbour']), $this->output));
-        self::assertSame(['The theme "Harbour" fails with 1 problem:', '1. It needs sightpress/theme-interface ^0.3, and this SightPress has 0.4.0.0.'], $this->output->errors);
+        self::assertSame(['The theme "Harbour" fails with 1 problem:', '1. It needs sightpress/theme-interface ^0.3 || ^0.4, and this SightPress has 0.5.0.0.'], $this->output->errors);
     }
 
     public function testScansThePreviewPageWithAxe(): void

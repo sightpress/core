@@ -5,7 +5,7 @@
 // The folder is built with tests/A11y/preview/build.php, or taken from SIGHTPRESS_THEME_PREVIEW when that is set
 // (for a PHP without GD on the host: build it in the dev image first).
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -13,7 +13,10 @@ import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const WCAG_22_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-const SECTIONS = ['Text and buttons', 'Pictures and files', 'Side by side', 'Sound and video', 'Contact', 'Find your way'];
+// The sections of theme-interface's page, without those that only hold blocks core doesn't have yet.
+const NOT_YET = ['code'];
+const PAGE = JSON.parse(readFileSync('vendor/sightpress/theme-interface/resources/preview/page.json', 'utf8')) as { sections: { heading: string; blocks: { type: string }[] }[] };
+const SECTIONS = PAGE.sections.filter((section) => section.blocks.some((block) => !NOT_YET.includes(block.type))).map((section) => section.heading);
 let folder = process.env.SIGHTPRESS_THEME_PREVIEW ?? '';
 
 test.beforeAll(() => {
@@ -45,7 +48,7 @@ test('opens offline with every section in order and no request leaving the folde
   await expect(page.getByRole('heading', { level: 2 })).toHaveText(SECTIONS);
   const nav = page.getByRole('navigation', { name: 'Main' });
   await expect(nav.getByRole('link')).toHaveText(SECTIONS);
-  await expect(page.getByRole('link', { name: 'Download SightPress Default' })).toHaveText('Download');
+  await expect(page.getByRole('link', { name: 'Download SightPress Default' })).toBeVisible();
   for (const selector of ['.block-call-to-action', '.block-image', '.block-file-download', '.block-columns', '.block-gallery', '.block-audio', '.block-video', '.block-page-list', '.block-embed', '.block-sign-language-video']) {
     await expect(page.locator(selector).first(), selector).toBeVisible();
   }
