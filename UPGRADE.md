@@ -37,6 +37,16 @@ draws or sends the contact form: it must send the hidden field `form_token` (not
 form that was open in a browser during the upgrade answers "This form has expired"; reloading the page fixes it. Pages
 with a contact form are sent with `Cache-Control: private, no-cache`.
 
+### Consent is kept, and forms say what they are for
+
+`bin/sightpress site:migrate` adds the `consent_record` table and copies the consents to text messages people gave
+before, with the text version "before 0.6.0".
+
+- Forms that ask for personal data now have a short notice linked to the Privacy Policy. It is the Privacy page the site
+  was made with; choose another on *Settings → Privacy*.
+- A theme with a form of its own in place of core's should add `{{ f.notice(form, …) }}` and
+  `{{ f.submit(…, f.notice_id(form)) }}`.
+
 ### Vonage is no longer a text message provider
 
 Core ships Twilio only; a module can add another provider. A site, or the tenant's `sms.provider`, still set to `vonage`

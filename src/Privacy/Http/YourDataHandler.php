@@ -11,6 +11,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use SightPress\Core\Http\Session\Flash;
 use SightPress\Core\Http\Session\Session;
+use SightPress\Core\Privacy\Consent\YourConsents;
 use SightPress\Core\Privacy\Export\DataExports;
 use SightPress\Core\Privacy\Contract\PrivacyText;
 use SightPress\Core\Privacy\DataSetSummaries;
@@ -35,6 +36,7 @@ final readonly class YourDataHandler implements RequestHandlerInterface
         private Site $site,
         private DataExports $exports,
         private ClockInterface $clock,
+        private YourConsents $consents,
     ) {
     }
 
@@ -46,6 +48,11 @@ final readonly class YourDataHandler implements RequestHandlerInterface
         }
         $now = $this->clock->now();
         if ($request->getMethod() === 'POST') {
+            $body = $request->getParsedBody();
+            $body = is_array($body) ? $body : [];
+            if (($body['op'] ?? null) === 'withdraw') {
+                return $this->withdraw($request, $userId, is_string($body['purpose'] ?? null) ? $body['purpose'] : '');
+            }
             $this->exports->request($userId, $userId, $now);
             Flash::add(Session::fromRequest($request), new Message('We are preparing your download. We’ll email you when it is ready, usually within a few minutes.'));
 
@@ -57,11 +64,21 @@ final readonly class YourDataHandler implements RequestHandlerInterface
             'site_name' => $this->site->name,
             'messages' => Flash::take(Session::fromRequest($request)),
             'sets' => $this->summaries->of($request),
+            'consents' => $this->consents->of($userId, $this->text->locale($request)),
             'not_stored' => \SightPress\Core\Privacy\Contract\PersonalDataInventory::notStored(),
             'export' => $this->exports->latest($userId, $userId),
             'now' => $now,
             'action' => self::PATH,
             'download_path' => DownloadHandler::PATH,
         ])->withHeader('Cache-Control', 'private, no-store')->withHeader('X-Robots-Tag', 'noindex, nofollow');
+    }
+
+    private function withdraw(ServerRequestInterface $request, int $userId, string $purpose): ResponseInterface
+    {
+        if ($this->consents->withdraw($userId, $purpose)) {
+            Flash::add(Session::fromRequest($request), new Message('You have withdrawn your consent. It stopped at once.'));
+        }
+
+        return $this->responses->createResponse(303)->withHeader('Location', self::PATH . '#data-consents-title');
     }
 }

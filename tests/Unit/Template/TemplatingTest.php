@@ -137,6 +137,7 @@ final class TemplatingTest extends TestCase
 
         $extension = new TemplateExtension(new CurrentRequest(), new AssetUrls('/assets/', '1'), Translations::fromDirectories([]), new DateFormatter(), new Viewer('en-GB', 'UTC'));
         self::assertFalse($extension->moduleEnabled('acme'), 'outside a request and without the modules, nothing is on');
+        self::assertNull($extension->privacyPolicyUrl(), 'nor is there a Privacy Policy');
     }
 
     public function testAnonymousVisitorsGetTheDefaults(): void

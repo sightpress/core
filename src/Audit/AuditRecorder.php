@@ -207,6 +207,8 @@ final readonly class AuditRecorder
             'people.registration' => 'Let anyone create an account',
             'rbac.registration_role' => 'Role of people who sign up',
             'people.domain_registration' => 'Registration with an organisation email address',
+            'people.minimum_age' => 'Age people confirm when they sign up',
+            'privacy.policy_page' => 'Privacy Policy page',
             'branding.logo' => 'Logo',
             'branding.icon' => 'Icon',
             'branding.share_image' => 'Share picture',

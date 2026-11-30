@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Privacy\Http;
 
+use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
@@ -12,7 +13,12 @@ use SightPress\Core\Http\Form\Field;
 use SightPress\Core\Http\Form\FieldType;
 use SightPress\Core\Http\Form\Form;
 use SightPress\Core\Http\Form\FormValidator;
+use SightPress\Core\Page\Contract\PageLinks;
+use SightPress\Core\Privacy\Contract\PolicyPage;
 use SightPress\Core\Privacy\Contract\RetentionPolicy;
+use SightPress\Core\Site\Contract\SiteSettings;
+use SightPress\Core\Tenant\Site;
+use SightPress\Module\Event\SettingsChanged;
 use SightPress\Core\Privacy\PrivacyModule;
 use SightPress\Core\Rbac\Contract\Actor;
 use SightPress\Core\Template\Message;
@@ -37,6 +43,11 @@ final readonly class PrivacySettingsHandler implements RequestHandlerInterface
         private AdminScreens $screens,
         private FormValidator $validator,
         private RetentionPolicy $retention,
+        private PolicyPage $policy,
+        private PageLinks $pages,
+        private SiteSettings $settings,
+        private EventDispatcherInterface $events,
+        private Site $site,
     ) {
     }
 
@@ -52,8 +63,12 @@ final readonly class PrivacySettingsHandler implements RequestHandlerInterface
             $values[$key] = (string) $this->retention->value($key);
         }
         $form = $form->withValues($values);
+        $policy = $this->policyForm();
         if ($request->getMethod() === 'POST') {
             $body = $request->getParsedBody();
+            if ($policy !== null && is_array($body) && ($body['op'] ?? null) === 'policy') {
+                return $this->savePolicy($request, $policy, $body, $form, $actor->userId);
+            }
             $form = $this->validator->submit($this->form(), is_array($body) ? $body : []);
             if ($form->isValid()) {
                 $chosen = [];
@@ -66,10 +81,56 @@ final readonly class PrivacySettingsHandler implements RequestHandlerInterface
             }
         }
 
+        return $this->show($request, $form, $policy);
+    }
+
+    /**
+     * @param array<mixed> $body
+     */
+    private function savePolicy(ServerRequestInterface $request, Form $policy, array $body, Form $retention, ?int $actorId): ResponseInterface
+    {
+        $form = $this->validator->submit($policy, $body);
+        if (!$form->isValid()) {
+            return $this->show($request, $retention, $form);
+        }
+        $changed = $form->text('policy_page') !== (string) $this->policy->id();
+        if ($changed) {
+            $this->settings->set(PolicyPage::SETTING, $form->text('policy_page'));
+            $this->events->dispatch(new SettingsChanged([PolicyPage::SETTING], $actorId));
+        }
+
+        return $this->screens->redirect($request, self::PATH, $changed ? new Message('The Privacy Policy page has been saved. Forms that ask for personal data link to it.') : new Message('Nothing was changed.'));
+    }
+
+    private function show(ServerRequestInterface $request, Form $form, ?Form $policy): ResponseInterface
+    {
+        $failed = ($form->submitted && !$form->isValid()) ? $form : ($policy !== null && $policy->submitted && !$policy->isValid() ? $policy : null);
+
         return $this->screens->render($request, '@privacy/settings.html.twig', [
             'form' => $form,
+            'policy' => $policy,
+            'failed' => $failed,
             'action' => self::PATH,
-        ], $form->submitted && !$form->isValid() ? 422 : 200);
+        ], $failed === null ? 200 : 422);
+    }
+
+    /**
+     * Which page is the Privacy Policy; null on a site without pages.
+     */
+    private function policyForm(): ?Form
+    {
+        $choices = [];
+        foreach ($this->pages->all($this->site->defaultLocale) as $page) {
+            $choices[$page->id] = new Message('{title} ({url})', ['title' => $page->title, 'url' => $page->url]);
+        }
+        if ($choices === []) {
+            return null;
+        }
+
+        return Form::create(
+            'privacy-policy',
+            new Field('policy_page', 'Privacy Policy page', FieldType::Select, hint: 'Forms that ask for personal data link to this page, once it is published.', choices: $choices),
+        )->withValues(['policy_page' => (string) $this->policy->id()]);
     }
 
     public function form(): Form

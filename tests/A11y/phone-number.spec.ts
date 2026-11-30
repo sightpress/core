@@ -74,6 +74,27 @@ test('the step can be skipped', async ({ page }) => {
   await expect(page).toHaveURL(`${SITE}/admin`);
 });
 
+test('someone withdraws their consent to text messages on Your data', async ({ page, request }) => {
+  await request.get(`${SITE}/_test/phone?email=bea@example.org&phone=%2B447400123457`);
+  await signInAs(page, 'bea@example.org', '/account/phone');
+  const texts = page.getByLabel('Send me text messages (optional)');
+  await expect(texts).not.toBeChecked();
+  await texts.check();
+  await page.getByRole('button', { name: 'Save my choices' }).click();
+  await expect(page.getByRole('status')).toHaveText('You will get the text messages you chose.');
+
+  await page.goto(`${SITE}/account/data`);
+  await expect(page.getByRole('heading', { level: 3, name: 'Text notifications' })).toBeVisible();
+  await expectNoViolations(page);
+  await page.getByRole('button', { name: 'Withdraw your consent' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('status')).toHaveText('You have withdrawn your consent. It stopped at once.');
+  await expect(page.getByText('You withdrew it on')).toBeVisible();
+  await expectNoViolations(page);
+  await page.goto(`${SITE}/account/phone`);
+  await expect(texts).not.toBeChecked();
+});
+
 test('an admin checks the text messages screen and sends a test by keyboard', async ({ page, request }) => {
   await signInAs(page, 'ada@example.org', '/admin/sms');
   await page.getByRole('button', { name: 'Skip for now' }).click();

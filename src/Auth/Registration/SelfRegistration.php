@@ -6,6 +6,7 @@ namespace SightPress\Core\Auth\Registration;
 
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use SightPress\Core\Auth\Contract\AgeConfirmation;
 use SightPress\Core\Auth\Contract\CodeStatus;
 use SightPress\Core\Auth\Contract\DomainRegistration;
 use SightPress\Core\Auth\Contract\Passwords;
@@ -72,6 +73,14 @@ final readonly class SelfRegistration
     public function onlyDomains(): ?array
     {
         return $this->isOpenToAnyone() ? null : $this->domainRegistration->domains();
+    }
+
+    /**
+     * The age people must say they have reached (GD-7, D48), or null when nobody is asked.
+     */
+    public function minimumAge(): ?int
+    {
+        return AgeConfirmation::required($this->settings->get(AgeConfirmation::SETTING));
     }
 
     /**

@@ -15,7 +15,8 @@
     {{ f.field(form, 'display_name') }}
     {{ f.field(form, 'timezone') }}
     {{ f.field(form, 'password') }}
-    {{ f.submit(t('Create my account')) }}
+    {{ f.notice(form, t('We use what you type here for your account on this site and to show who did what.')) }}
+    {{ f.submit(t('Create my account'), f.notice_id(form)) }}
 {{ f.end() }}
 {% endblock %}
 {% block scripts %}

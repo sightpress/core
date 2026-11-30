@@ -11611,5 +11611,167 @@
         <target>{count, plural, one {Kept for # month.} other {Kept for # months.}}</target>
       </segment>
     </unit>
+    <unit id="a7b8eb73f468afaf">
+      <segment>
+        <source>Ask people to confirm their age</source>
+        <target>Ask people to confirm their age</target>
+      </segment>
+    </unit>
+    <unit id="6d12a78fdbfd84d5">
+      <segment>
+        <source>Confirm that you are {age} or older. People who are younger can’t create an account here.</source>
+        <target>Confirm that you are {age} or older. People who are younger can’t create an account here.</target>
+      </segment>
+    </unit>
+    <unit id="b1a03162593b8ae8">
+      <segment>
+        <source>Forms that ask for personal data link to this page, once it is published.</source>
+        <target>Forms that ask for personal data link to this page, once it is published.</target>
+      </segment>
+    </unit>
+    <unit id="81e56ecab48c23c7">
+      <segment>
+        <source>I am {age} or older</source>
+        <target>I am {age} or older</target>
+      </segment>
+    </unit>
+    <unit id="2212422d6989fd59">
+      <segment>
+        <source>People who create an account must tick a box to say that they are old enough. The box is never ticked for them, and their answer isn’t kept.</source>
+        <target>People who create an account must tick a box to say that they are old enough. The box is never ticked for them, and their answer isn’t kept.</target>
+      </segment>
+    </unit>
+    <unit id="506ff394621596dd">
+      <segment>
+        <source>Privacy Policy</source>
+        <target>Privacy Policy</target>
+      </segment>
+    </unit>
+    <unit id="8d9e3262e52a3e4d">
+      <segment>
+        <source>Privacy Policy page</source>
+        <target>Privacy Policy page</target>
+      </segment>
+    </unit>
+    <unit id="eb4432296e55ad31">
+      <segment>
+        <source>Read our Privacy Policy</source>
+        <target>Read our Privacy Policy</target>
+      </segment>
+    </unit>
+    <unit id="4a460b8205cb06d5">
+      <segment>
+        <source>Save the Privacy Policy page</source>
+        <target>Save the Privacy Policy page</target>
+      </segment>
+    </unit>
+    <unit id="5db9883d734ec5c2">
+      <segment>
+        <source>Text notifications</source>
+        <target>Text notifications</target>
+      </segment>
+    </unit>
+    <unit id="6592944c181b0698">
+      <segment>
+        <source>The Privacy Policy page has been saved. Forms that ask for personal data link to it.</source>
+        <target>The Privacy Policy page has been saved. Forms that ask for personal data link to it.</target>
+      </segment>
+    </unit>
+    <unit id="1ffdcfaa8eff181e">
+      <segment>
+        <source>The age at which someone can agree to this themselves is 13 in the UK and from 13 to 16 in the countries of the EU. This isn’t legal advice.</source>
+        <target>The age at which someone can agree to this themselves is 13 in the UK and from 13 to 16 in the countries of the EU. This isn’t legal advice.</target>
+      </segment>
+    </unit>
+    <unit id="ef839e3b4b081bce">
+      <segment>
+        <source>The site sends the notifications you chose to your mobile number by text message. Codes you ask for don’t need this.</source>
+        <target>The site sends the notifications you chose to your mobile number by text message. Codes you ask for don’t need this.</target>
+      </segment>
+    </unit>
+    <unit id="9bcf20089dbcce0b">
+      <segment>
+        <source>To prove what you agreed to and when, and to stop when you change your mind.</source>
+        <target>To prove what you agreed to and when, and to stop when you change your mind.</target>
+      </segment>
+    </unit>
+    <unit id="bf5508a4d724ec89">
+      <segment>
+        <source>We don’t keep your answer.</source>
+        <target>We don’t keep your answer.</target>
+      </segment>
+    </unit>
+    <unit id="125b8dbe518ed0c2">
+      <segment>
+        <source>We use what you type here for your account on this site and to show who did what.</source>
+        <target>We use what you type here for your account on this site and to show who did what.</target>
+      </segment>
+    </unit>
+    <unit id="10c01414745ee249">
+      <segment>
+        <source>We use your name, email address and message only to answer you. They are sent by email and aren’t kept on this site.</source>
+        <target>We use your name, email address and message only to answer you. They are sent by email and aren’t kept on this site.</target>
+      </segment>
+    </unit>
+    <unit id="12ed8bbdc38691eb">
+      <segment>
+        <source>We use your number to check that it is yours, to sign you in, to confirm important changes and to send you the text messages you choose. The company that sends our text messages gets it too.</source>
+        <target>We use your number to check that it is yours, to sign you in, to confirm important changes and to send you the text messages you choose. The company that sends our text messages gets it too.</target>
+      </segment>
+    </unit>
+    <unit id="476652eba87c0cf8">
+      <segment>
+        <source>What you agreed to</source>
+        <target>What you agreed to</target>
+      </segment>
+    </unit>
+    <unit id="77a569e1dc160d71">
+      <segment>
+        <source>Withdraw your consent</source>
+        <target>Withdraw your consent</target>
+      </segment>
+    </unit>
+    <unit id="258bc2e162982839">
+      <segment>
+        <source>You agreed on {date} (text version: {version}).</source>
+        <target>You agreed on {date} (text version: {version}).</target>
+      </segment>
+    </unit>
+    <unit id="98010edb69945902">
+      <segment>
+        <source>You have withdrawn your consent. It stopped at once.</source>
+        <target>You have withdrawn your consent. It stopped at once.</target>
+      </segment>
+    </unit>
+    <unit id="1880c02d03b76b27">
+      <segment>
+        <source>You haven’t agreed to anything that needs your consent.</source>
+        <target>You haven’t agreed to anything that needs your consent.</target>
+      </segment>
+    </unit>
+    <unit id="2fad4c01d35475a6">
+      <segment>
+        <source>You withdrew it on {date}.</source>
+        <target>You withdrew it on {date}.</target>
+      </segment>
+    </unit>
+    <unit id="edcf70f8f074590e">
+      <segment>
+        <source>Youngest age</source>
+        <target>Youngest age</target>
+      </segment>
+    </unit>
+    <unit id="3f252b35be5b32b4">
+      <segment>
+        <source>Your picture is shown next to your name on this site.</source>
+        <target>Your picture is shown next to your name on this site.</target>
+      </segment>
+    </unit>
+    <unit id="2e2c6f0acb168410">
+      <segment>
+        <source>{title} ({url})</source>
+        <target>{title} ({url})</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

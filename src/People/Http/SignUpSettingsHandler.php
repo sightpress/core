@@ -9,6 +9,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use SightPress\Core\Admin\Contract\AdminScreens;
+use SightPress\Core\Auth\Contract\AgeConfirmation;
 use SightPress\Core\Auth\Contract\DomainRegistration;
 use SightPress\Core\Auth\Contract\SignUp;
 use SightPress\Core\Template\Message;
@@ -58,6 +59,8 @@ final readonly class SignUpSettingsHandler implements RequestHandlerInterface
         $fields = [
             new Field('open', 'Let anyone create an account', FieldType::Checkbox, hint: 'When this is off, only people you invite can join. When it is on, the sign-in page has a “Create an account” link, and people confirm their email address with a code before they can sign in.', required: false),
             new Field('role', 'Role of people who sign up', FieldType::Select, hint: 'Only roles that are safe to give to people you don’t know are listed. “Member” can read members-only pages and nothing more.', choices: $roles),
+            new Field('age_check', 'Ask people to confirm their age', FieldType::Checkbox, hint: 'People who create an account must tick a box to say that they are old enough. The box is never ticked for them, and their answer isn’t kept.', required: false),
+            new Field('age', 'Youngest age', FieldType::Select, hint: 'The age at which someone can agree to this themselves is 13 in the UK and from 13 to 16 in the countries of the EU. This isn’t legal advice.', choices: array_combine(range(AgeConfirmation::MIN, AgeConfirmation::MAX), array_map(strval(...), range(AgeConfirmation::MIN, AgeConfirmation::MAX)))),
         ];
         if ($domains !== null) {
             $fields[] = new Field(
@@ -85,9 +88,12 @@ final readonly class SignUpSettingsHandler implements RequestHandlerInterface
         $open = SignUp::isOpen($this->settings->get(SignUp::SETTING));
         $current = $this->registrationRole->forNewAccount();
         $domains = $this->domainRegistration->offered();
+        $age = AgeConfirmation::required($this->settings->get(AgeConfirmation::SETTING));
         $form = self::form($roles, $domains)->withValues([
             'open' => $open ? '1' : '',
             'role' => $current,
+            'age_check' => $age === null ? '' : '1',
+            'age' => (string) ($age ?? AgeConfirmation::DEFAULT),
             'domain_registration' => $this->domainRegistration->isTurnedOff() ? DomainRegistration::OFF : DomainRegistration::TENANT,
         ]);
         if ($request->getMethod() === 'POST') {
@@ -136,6 +142,11 @@ final readonly class SignUpSettingsHandler implements RequestHandlerInterface
         if ($wanted !== $open) {
             $this->settings->set(SignUp::SETTING, $wanted ? '1' : '0');
             $changed[] = SignUp::SETTING;
+        }
+        $age = $form->value('age_check') === '1' ? $form->text('age') : '';
+        if ($age !== (string) AgeConfirmation::required($this->settings->get(AgeConfirmation::SETTING))) {
+            $this->settings->set(AgeConfirmation::SETTING, $age);
+            $changed[] = AgeConfirmation::SETTING;
         }
         if ($form->has('domain_registration') && ($form->text('domain_registration') === DomainRegistration::OFF) !== $this->domainRegistration->isTurnedOff()) {
             $this->settings->set(DomainRegistration::SETTING, $form->text('domain_registration'));

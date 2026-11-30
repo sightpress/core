@@ -32,6 +32,30 @@ test('there is no sign-up until an admin opens it on the Sign-up screen by keybo
   await expectNoViolations(page);
 });
 
+test('a site asks people to confirm their age, unticked', async ({ page, browser }) => {
+  await signIn(page, SITE, 'ada@example.org', '/admin/settings/sign-up');
+  await page.getByLabel('Let anyone create an account (optional)').check();
+  await page.getByLabel('Ask people to confirm their age (optional)').focus();
+  await page.keyboard.press('Space');
+  await page.getByLabel('Youngest age').selectOption('16');
+  await page.getByRole('button', { name: 'Save sign-up settings' }).click();
+  await expect(page.getByRole('status')).toHaveText('The sign-up settings have been saved.');
+  await expectNoViolations(page);
+
+  const context = await browser.newContext();
+  const visitor = await context.newPage();
+  await visitor.goto(`${SITE}/register`);
+  const age = visitor.getByLabel('I am 16 or older');
+  await expect(age).not.toBeChecked();
+  await expect(visitor.getByRole('button', { name: 'Create my account' })).toHaveAccessibleDescription(/^We use what you type here for your account/);
+  await visitor.getByRole('button', { name: 'Create my account' }).click();
+  await visitor.waitForLoadState('load');
+  await expect(visitor.locator('#register-errors')).toContainText('Confirm that you are 16 or older.');
+  await expect(age).toHaveAttribute('aria-invalid', 'true');
+  await expectNoViolations(visitor);
+  await context.close();
+});
+
 test.describe('a visitor', () => {
   test.use({ timezoneId: 'Asia/Tokyo' });
 

@@ -20,9 +20,8 @@ change. See `theme-validation.md`.
 ## For developers
 
 - ADR-0082 has the click-to-load pattern to follow for anything from another service; the `embed` block is the reference.
-- `SightPress\Module\Privacy\ConsentManager` is in the site's container. Until a later version, `allows()` and
-  `hasConsented()` always answer false: check `allows()` before setting a cookie that isn't strictly necessary.
-  `record()` throws.
+- `SightPress\Module\Privacy\ConsentManager` is in the site's container. `allows()` always answers false:
+  check it before setting a cookie that isn't strictly necessary. Opt-ins of people with an account are in `consent.md`.
 - A form of your module gets its token from `csrf_fields()`, which starts a session and so sets a cookie. Only core's
   contact form has the signed token.
 - Contact form templates of your own use `{{ f.start(form, action, form_token: form_token) }}`.

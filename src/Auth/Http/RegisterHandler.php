@@ -67,8 +67,9 @@ final readonly class RegisterHandler implements RequestHandlerInterface
 
     /**
      * @param list<string> $locales the site's languages; the field is only there when there are several
+     * @param int|null     $age     the age people must say they have reached, when the site asks (GD-7, D48)
      */
-    public static function form(array $locales, string $locale, string $timezone, string|Message $passwordHint): Form
+    public static function form(array $locales, string $locale, string $timezone, string|Message $passwordHint, ?int $age = null): Form
     {
         $length = static fn (): Length => new Length(max: 100, maxMessage: '{field} must be {{ limit }} characters or fewer');
         $fields = [
@@ -86,6 +87,9 @@ final readonly class RegisterHandler implements RequestHandlerInterface
             $fields[] = new Field('locale', 'Language', FieldType::Select, hint: 'Emails from the site are written in this language.', choices: $choices, localeChoices: true);
         }
         $fields[] = new Field('password', 'Password', FieldType::Password, hint: $passwordHint, autocomplete: 'new-password');
+        if ($age !== null) {
+            $fields[] = new Field('age', new Message('I am {age} or older', ['age' => (string) $age]), FieldType::Checkbox, hint: 'We don’t keep your answer.', requiredMessage: new Message('Confirm that you are {age} or older. People who are younger can’t create an account here.', ['age' => (string) $age]));
+        }
 
         return Form::create('register', ...$fields)->withValues(['timezone' => $timezone, 'locale' => $locale]);
     }
@@ -102,7 +106,7 @@ final readonly class RegisterHandler implements RequestHandlerInterface
         }
         $viewer = Viewer::fromRequest($request, new Viewer($this->site->defaultLocale, $this->site->defaultTimezone));
         $locale = in_array($viewer->locale, $this->site->locales, true) ? $viewer->locale : $this->site->defaultLocale;
-        $form = self::form($this->site->locales, $locale, $this->site->defaultTimezone, $this->passwords->hint());
+        $form = self::form($this->site->locales, $locale, $this->site->defaultTimezone, $this->passwords->hint(), $this->registration->minimumAge());
         if ($request->getMethod() !== 'POST') {
             return $this->show($request, $form, $return);
         }

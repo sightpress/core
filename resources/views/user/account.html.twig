@@ -22,7 +22,8 @@
         {%- if 'locale' in details.fields|map(field => field.name) %}
         {{ f.field(details, 'locale') }}
         {%- endif %}
-        {{ f.submit(t('Save details')) }}
+        {{ f.notice(details, t('We use what you type here for your account on this site and to show who did what.')) }}
+    {{ f.submit(t('Save details'), f.notice_id(details)) }}
     {{ f.end() }}
 </section>
 <section class="account-section" aria-labelledby="account-sign-in-title">
@@ -54,7 +55,8 @@
     <p>{{ avatar_uploaded ? t('This is the picture you uploaded.') : t('Until you upload a picture, your initials are shown.') }}</p>
     {{ f.start(picture, '/account/picture', 'post', 'multipart/form-data') }}
         {{ f.field(picture, 'picture') }}
-        {{ f.submit(t('Upload picture')) }}
+        {{ f.notice(picture, t('Your picture is shown next to your name on this site.')) }}
+    {{ f.submit(t('Upload picture'), f.notice_id(picture)) }}
     {{ f.end() }}
     {%- if avatar_uploaded %}
     <form action="/account/picture/remove" method="post">

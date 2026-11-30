@@ -100,5 +100,6 @@ An ADR records one decision: the context, the decision and its consequences. It 
 | [0080](0080-locale-formats-and-site-languages-contract.md) | Locale formats, money and site languages for modules | Proposed |
 | [0081](0081-shared-sessions.md) | Shared sessions: the database by default, Redis supported | Proposed |
 | [0082](0082-no-third-parties-no-cookies.md) | No third parties and no cookies for visitors who only read | Proposed |
+| [0083](0083-consent-records-and-notices.md) | Consent records, privacy notices on forms and the age confirmation | Proposed |
 
 When an ADR's status changes, update it here too.

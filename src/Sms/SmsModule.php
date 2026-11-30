@@ -21,7 +21,10 @@ use SightPress\Core\Site\Contract\ScheduleDue;
 use SightPress\Core\Tenant\ModuleTurnOnCheck;
 use SightPress\Module\Access\Permission;
 use SightPress\Module\Admin\AdminMenuItem;
+use SightPress\Core\Infrastructure\Sms\TextConsent;
 use SightPress\Module\ModuleInterface;
+use SightPress\Module\Privacy\ConsentPurpose;
+use SightPress\Module\Text\Message;
 use SightPress\Module\ModuleManifest;
 use SightPress\Module\ModuleRegistrar;
 use SightPress\Module\ModuleRequirement;
@@ -71,6 +74,11 @@ final class SmsModule implements ModuleInterface
         }
         $registrar->privacy()->addProvider(SmsLogData::class);
         $registrar->privacy()->addProcessors(SmsProcessors::class);
+        $registrar->privacy()->addConsentPurpose(new ConsentPurpose(
+            TextConsent::PURPOSE,
+            new Message('Text notifications'),
+            new Message('The site sends the notifications you chose to your mobile number by text message. Codes you ask for don’t need this.'),
+        ));
 
         $registrar->permissions()->add(new Permission(self::MANAGE, 'Manage text messages', 'See the text messages the site sent and its monthly budget, and send a test message.', ['admin']));
 

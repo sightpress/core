@@ -23,7 +23,7 @@ test('an admin chooses how long text messages are kept, by keyboard', async ({ p
 
   await sms.focus();
   await sms.selectOption('30');
-  await page.getByRole('button', { name: 'Save' }).focus();
+  await page.getByRole('button', { name: 'Save', exact: true }).focus();
   await page.keyboard.press('Enter');
 
   await expect(page.getByRole('status')).toHaveText('How long personal data is kept has been saved. Older records are deleted within a day.');
@@ -41,6 +41,17 @@ test('an admin chooses how long text messages are kept, by keyboard', async ({ p
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
+test('an admin chooses the Privacy Policy page by keyboard', async ({ page }) => {
+  await signIn(page, SITE, 'ada@example.org', '/admin/settings/privacy');
+  const policy = page.getByLabel('Privacy Policy page');
+  await policy.focus();
+  await policy.selectOption({ index: 1 });
+  await page.getByRole('button', { name: 'Save the Privacy Policy page' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('status')).toHaveText('The Privacy Policy page has been saved. Forms that ask for personal data link to it.');
+  await expectNoViolations(page);
+});
+
 test('an editor can\'t open it', async ({ page }) => {
   await signIn(page, SITE, 'bea@example.org', '/admin/settings/privacy');
 
@@ -53,7 +64,7 @@ test.describe('without JavaScript', () => {
   test('the choices are saved with a plain form', async ({ page }) => {
     await signIn(page, SITE, 'ada@example.org', '/admin/settings/privacy');
     await page.getByLabel('Audit log').selectOption('36');
-    await page.getByRole('button', { name: 'Save' }).click();
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
 
     await expect(page.getByRole('status')).toHaveText('How long personal data is kept has been saved. Older records are deleted within a day.');
     await expect(page.getByLabel('Audit log').locator('option:checked')).toHaveText('36 months');

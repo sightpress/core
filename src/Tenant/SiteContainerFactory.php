@@ -26,6 +26,7 @@ use ReflectionClass;
 use SightPress\Core\Infrastructure\Container\Services;
 use SightPress\Core\Infrastructure\Http\OutboundHosts;
 use SightPress\Core\Infrastructure\Http\OutboundHttp;
+use SightPress\Core\Infrastructure\Privacy\ConsentRecords;
 use SightPress\Core\Infrastructure\Privacy\PrivacyExtensions;
 use SightPress\Core\Infrastructure\Privacy\SiteConsent;
 use SightPress\Module\Privacy\ConsentManager;
@@ -258,6 +259,10 @@ final class SiteContainerFactory
                 Services::get($container, LoggerInterface::class),
             )),
             ConsentManager::class => autowire(SiteConsent::class),
+            ConsentRecords::class => factory(static fn (ContainerInterface $container): ConsentRecords => new ConsentRecords(
+                Services::get($container, Connection::class),
+                Services::get($container, ClockInterface::class),
+            )),
             // Every outgoing request of the site goes only to the hosts of the third parties it uses right now and of
             // the operator's own services (GD-1), read when the request is made.
             HttpClientInterface::class => factory(static fn (ContainerInterface $container): HttpClientInterface => new OutboundHttp(

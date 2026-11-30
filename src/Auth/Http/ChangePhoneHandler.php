@@ -21,6 +21,7 @@ use SightPress\Core\Http\Form\FieldType;
 use SightPress\Core\Http\Form\Form;
 use SightPress\Core\Http\Session\Flash;
 use SightPress\Core\Http\Session\Session;
+use SightPress\Core\Infrastructure\Sms\TextConsent;
 use SightPress\Core\Infrastructure\Sms\TextMessages;
 use SightPress\Core\Sms\Contract\SmsRefused;
 use SightPress\Core\Template\Message;
@@ -191,12 +192,10 @@ final readonly class ChangePhoneHandler implements RequestHandlerInterface
     private function textsForm(int $id): Form
     {
         $phone = $this->phones->phoneOf($id);
-        $choices = TextMessages::notifications();
 
         return Form::create(
             'texts',
-            new Field('texts', 'Send me text messages', FieldType::Checkbox, hint: 'Only the ones you choose below. Each one costs this site money, so we keep them short. You can stop them here at any time, or by replying STOP.', required: false),
-            new Field('notifications', 'Which text messages', FieldType::Checkboxes, required: false, choices: $choices),
+            ...TextConsent::fields(),
         )->withValues([
             'texts' => $phone !== null && $phone->wantsTexts ? '1' : '',
             'notifications' => $phone === null ? [] : $phone->notifications,

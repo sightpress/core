@@ -147,6 +147,7 @@ final class DataExportTest extends TestCase
         $connection->insert('page_revisions', ['page_id' => $page, 'revision' => 1, 'saved_by' => $id, 'snapshot' => '[]', 'created_at' => $at]);
         $connection->insert('site_module', ['module_id' => $tag . '-feature', 'enabled' => false, 'changed_at' => $at, 'changed_by' => $id], ['enabled' => Types::BOOLEAN]);
         $connection->insert('privacy_request', ['kind' => 'export', 'user_id' => $id, 'requested_by' => $id, 'status' => 'ready', 'requested_at' => $at, 'due_at' => $at]);
+        $connection->insert('consent_record', ['user_id' => $id, 'purpose' => 'sms.notifications', 'text_version' => $tag . '-version', 'given_at' => $at]);
         $this->text($slug, $id, $tag . '-text', $phone);
         $this->text($slug, null, $tag . '-unowned-text', $phone);
 
@@ -160,7 +161,7 @@ final class DataExportTest extends TestCase
     {
         return array_map(
             static fn (string $field): string => $tag . '-' . $field,
-            ['first', 'last', 'display', 'avatar', 'lookup', 'invite', 'task', 'model', 'audit', 'detail', 'file', 'unfinished', 'title', 'feature', 'text', 'unowned-text'],
+            ['first', 'last', 'display', 'avatar', 'lookup', 'invite', 'task', 'model', 'audit', 'detail', 'file', 'unfinished', 'title', 'feature', 'text', 'unowned-text', 'version'],
         );
     }
 

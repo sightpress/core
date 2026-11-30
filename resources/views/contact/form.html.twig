@@ -21,7 +21,8 @@
             <label for="{{ form.id }}-{{ honeypot }}">{{ t('Leave this field empty') }}</label>
             <input type="text" id="{{ form.id }}-{{ honeypot }}" name="{{ honeypot }}" value="" tabindex="-1" autocomplete="off">
         </div>
-        {{ f.submit(submit_text ?? t('Send message')) }}
+        {{ f.notice(form, t('We use your name, email address and message only to answer you. They are sent by email and aren’t kept on this site.')) }}
+    {{ f.submit(submit_text ?? t('Send message'), f.notice_id(form)) }}
     {{ f.end() }}
     {%- endif %}
 </section>

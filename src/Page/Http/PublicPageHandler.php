@@ -139,6 +139,10 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
         if ($markdown) {
             return $this->markdown($request, $translation, $blocks, $baseUrl . $url, $baseUrl, $actor);
         }
+        // The site's own words (menus, buttons, forms, the language switcher) are in the page's language.
+        $own = $request->getAttribute(ViewerPreferences::class);
+        $timezone = $own instanceof ViewerPreferences && $own->timezone !== null && $own->timezone !== '' ? $own->timezone : $this->site->defaultTimezone;
+        $request = $request->withAttribute(Viewer::class, new Viewer($translation->locale() === '' ? $this->site->defaultLocale : $translation->locale(), $timezone));
         // Read before rendering: showing what a form's last submission left forgets it, and may empty the session.
         $personal = $actor->isSignedIn() || Session::fromRequest($request)->all() !== [];
         $context = $this->contexts->create($translation->locale(), $baseUrl, $request);
@@ -164,10 +168,6 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
             $content,
         );
         $this->events->dispatch($rendering);
-        // The site's own words (menus, buttons, the language switcher) are in the page's language.
-        $own = $request->getAttribute(ViewerPreferences::class);
-        $timezone = $own instanceof ViewerPreferences && $own->timezone !== null && $own->timezone !== '' ? $own->timezone : $this->site->defaultTimezone;
-        $request = $request->withAttribute(Viewer::class, new Viewer($translation->locale() === '' ? $this->site->defaultLocale : $translation->locale(), $timezone));
         $body = $this->templates->render($request, '@page/public.html.twig', [
             ...$rendering->variables(),
             'head' => $rendering->head(),

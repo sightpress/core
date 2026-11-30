@@ -11611,5 +11611,167 @@
         <target>{count, plural, one {Guardado durante # mês.} other {Guardado durante # meses.}}</target>
       </segment>
     </unit>
+    <unit id="a7b8eb73f468afaf">
+      <segment state="translated">
+        <source>Ask people to confirm their age</source>
+        <target>Pedir às pessoas que confirmem a idade</target>
+      </segment>
+    </unit>
+    <unit id="6d12a78fdbfd84d5">
+      <segment state="translated">
+        <source>Confirm that you are {age} or older. People who are younger can’t create an account here.</source>
+        <target>Confirme que tem {age} anos ou mais. Quem for mais novo não pode criar uma conta aqui.</target>
+      </segment>
+    </unit>
+    <unit id="b1a03162593b8ae8">
+      <segment state="translated">
+        <source>Forms that ask for personal data link to this page, once it is published.</source>
+        <target>Os formulários que pedem dados pessoais têm uma ligação para esta página, depois de publicada.</target>
+      </segment>
+    </unit>
+    <unit id="81e56ecab48c23c7">
+      <segment state="translated">
+        <source>I am {age} or older</source>
+        <target>Tenho {age} anos ou mais</target>
+      </segment>
+    </unit>
+    <unit id="2212422d6989fd59">
+      <segment state="translated">
+        <source>People who create an account must tick a box to say that they are old enough. The box is never ticked for them, and their answer isn’t kept.</source>
+        <target>Quem cria uma conta tem de marcar uma caixa para dizer que tem idade suficiente. A caixa nunca vem marcada e a resposta não é guardada.</target>
+      </segment>
+    </unit>
+    <unit id="506ff394621596dd">
+      <segment state="translated">
+        <source>Privacy Policy</source>
+        <target>Política de Privacidade</target>
+      </segment>
+    </unit>
+    <unit id="8d9e3262e52a3e4d">
+      <segment state="translated">
+        <source>Privacy Policy page</source>
+        <target>Página da Política de Privacidade</target>
+      </segment>
+    </unit>
+    <unit id="eb4432296e55ad31">
+      <segment state="translated">
+        <source>Read our Privacy Policy</source>
+        <target>Leia a nossa Política de Privacidade</target>
+      </segment>
+    </unit>
+    <unit id="4a460b8205cb06d5">
+      <segment state="translated">
+        <source>Save the Privacy Policy page</source>
+        <target>Guardar a página da Política de Privacidade</target>
+      </segment>
+    </unit>
+    <unit id="5db9883d734ec5c2">
+      <segment state="translated">
+        <source>Text notifications</source>
+        <target>Notificações por SMS</target>
+      </segment>
+    </unit>
+    <unit id="6592944c181b0698">
+      <segment state="translated">
+        <source>The Privacy Policy page has been saved. Forms that ask for personal data link to it.</source>
+        <target>A página da Política de Privacidade foi guardada. Os formulários que pedem dados pessoais têm uma ligação para ela.</target>
+      </segment>
+    </unit>
+    <unit id="1ffdcfaa8eff181e">
+      <segment state="translated">
+        <source>The age at which someone can agree to this themselves is 13 in the UK and from 13 to 16 in the countries of the EU. This isn’t legal advice.</source>
+        <target>A idade a partir da qual alguém pode dar este consentimento por si é 13 anos no Reino Unido e entre 13 e 16 nos países da UE. Isto não é aconselhamento jurídico.</target>
+      </segment>
+    </unit>
+    <unit id="ef839e3b4b081bce">
+      <segment state="translated">
+        <source>The site sends the notifications you chose to your mobile number by text message. Codes you ask for don’t need this.</source>
+        <target>O site envia por SMS para o seu número as notificações que escolheu. Os códigos que pedir não precisam disto.</target>
+      </segment>
+    </unit>
+    <unit id="9bcf20089dbcce0b">
+      <segment state="translated">
+        <source>To prove what you agreed to and when, and to stop when you change your mind.</source>
+        <target>Para provar o que aceitou e quando, e para parar quando mudar de ideias.</target>
+      </segment>
+    </unit>
+    <unit id="bf5508a4d724ec89">
+      <segment state="translated">
+        <source>We don’t keep your answer.</source>
+        <target>Não guardamos a sua resposta.</target>
+      </segment>
+    </unit>
+    <unit id="125b8dbe518ed0c2">
+      <segment state="translated">
+        <source>We use what you type here for your account on this site and to show who did what.</source>
+        <target>Usamos o que escrever aqui para a sua conta neste site e para mostrar quem fez o quê.</target>
+      </segment>
+    </unit>
+    <unit id="10c01414745ee249">
+      <segment state="translated">
+        <source>We use your name, email address and message only to answer you. They are sent by email and aren’t kept on this site.</source>
+        <target>Usamos o seu nome, endereço de email e mensagem apenas para lhe responder. São enviados por email e não ficam guardados neste site.</target>
+      </segment>
+    </unit>
+    <unit id="12ed8bbdc38691eb">
+      <segment state="translated">
+        <source>We use your number to check that it is yours, to sign you in, to confirm important changes and to send you the text messages you choose. The company that sends our text messages gets it too.</source>
+        <target>Usamos o seu número para verificar que é seu, para iniciar sessão, para confirmar alterações importantes e para lhe enviar os SMS que escolher. A empresa que envia os nossos SMS também o recebe.</target>
+      </segment>
+    </unit>
+    <unit id="476652eba87c0cf8">
+      <segment state="translated">
+        <source>What you agreed to</source>
+        <target>O que aceitou</target>
+      </segment>
+    </unit>
+    <unit id="77a569e1dc160d71">
+      <segment state="translated">
+        <source>Withdraw your consent</source>
+        <target>Retirar o seu consentimento</target>
+      </segment>
+    </unit>
+    <unit id="258bc2e162982839">
+      <segment state="translated">
+        <source>You agreed on {date} (text version: {version}).</source>
+        <target>Aceitou em {date} (versão do texto: {version}).</target>
+      </segment>
+    </unit>
+    <unit id="98010edb69945902">
+      <segment state="translated">
+        <source>You have withdrawn your consent. It stopped at once.</source>
+        <target>Retirou o seu consentimento. Parou de imediato.</target>
+      </segment>
+    </unit>
+    <unit id="1880c02d03b76b27">
+      <segment state="translated">
+        <source>You haven’t agreed to anything that needs your consent.</source>
+        <target>Não aceitou nada que precise do seu consentimento.</target>
+      </segment>
+    </unit>
+    <unit id="2fad4c01d35475a6">
+      <segment state="translated">
+        <source>You withdrew it on {date}.</source>
+        <target>Retirou-o em {date}.</target>
+      </segment>
+    </unit>
+    <unit id="edcf70f8f074590e">
+      <segment state="translated">
+        <source>Youngest age</source>
+        <target>Idade mínima</target>
+      </segment>
+    </unit>
+    <unit id="3f252b35be5b32b4">
+      <segment state="translated">
+        <source>Your picture is shown next to your name on this site.</source>
+        <target>A sua imagem aparece junto ao seu nome neste site.</target>
+      </segment>
+    </unit>
+    <unit id="2e2c6f0acb168410">
+      <segment state="translated">
+        <source>{title} ({url})</source>
+        <target>{title} ({url})</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

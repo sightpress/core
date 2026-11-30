@@ -1,7 +1,7 @@
 {#
     My account → Your data (/account/data, GD-3): what the site keeps about the signed-in person, why and for how
     long (from the privacy inventory), what it keeps none of, and Download your data. Never indexed.
-    Context: `title`, `messages`, `sets` (label, purpose, retention, notes), `not_stored`, `export` (the newest download asked for, or
+    Context: `title`, `messages`, `sets` (label, purpose, retention, notes), `consents` (GD-7), `not_stored`, `export` (the newest download asked for, or
     null), `now`, `action`, `download_path`.
 #}
 {% extends 'layouts/default.html.twig' %}
@@ -26,6 +26,26 @@
         <li>{{ t(text) }}</li>
         {%- endfor %}
     </ul>
+</section>
+<section class="account-section" aria-labelledby="data-consents-title">
+    <h2 id="data-consents-title">{{ t('What you agreed to') }}</h2>
+    {%- if consents is empty %}
+    <p>{{ t('You haven’t agreed to anything that needs your consent.') }}</p>
+    {%- endif %}
+    {%- for consent in consents %}
+    <h3 id="data-consent-{{ loop.index }}">{{ consent.label }}</h3>
+    {%- if consent.description %}<p>{{ consent.description }}</p>{% endif %}
+    <p>{{ t('You agreed on {date} (text version: {version}).', {'date': consent.given|user_datetime, 'version': consent.version}) }}
+    {%- if consent.withdrawn %} {{ t('You withdrew it on {date}.', {'date': consent.withdrawn|user_datetime}) }}{% endif %}</p>
+    {%- if not consent.withdrawn %}
+    <form action="{{ action }}" method="post">
+        {{ csrf_fields() }}
+        <input type="hidden" name="op" value="withdraw">
+        <input type="hidden" name="purpose" value="{{ consent.purpose }}">
+        <button type="submit" class="button button--secondary" aria-describedby="data-consent-{{ loop.index }}">{{ t('Withdraw your consent') }}</button>
+    </form>
+    {%- endif %}
+    {%- endfor %}
 </section>
 <section class="account-section" aria-labelledby="data-download-title">
     <h2 id="data-download-title">{{ t('Download your data') }}</h2>

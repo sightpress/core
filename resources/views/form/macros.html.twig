@@ -36,8 +36,21 @@
     </form>
 {% endmacro %}
 
-{% macro submit(text) %}
-    <button type="submit">{{ text }}</button>
+{% macro submit(text, described_by = null) %}
+    <button type="submit"{% if described_by %} aria-describedby="{{ described_by }}"{% endif %}>{{ text }}</button>
+{% endmacro %}
+
+{# The id of the form's privacy notice, for submit(). #}
+{% macro notice_id(form) -%}
+    {{ form.id }}-privacy
+{%- endmacro %}
+
+{# What the form's answers are used for, with a link to the site's Privacy Policy. Goes before the submit button:
+   f.submit(t('Save'), f.notice_id(form)). #}
+{% macro notice(form, text) %}
+    {%- import _self as m -%}
+    {%- set policy = privacy_policy_url() %}
+    <p class="field-hint" id="{{ m.notice_id(form) }}">{{ text }}{% if policy %} <a href="{{ policy }}">{{ t('Read our Privacy Policy') }}</a>{% endif %}</p>
 {% endmacro %}
 
 {% macro label_text(field) -%}

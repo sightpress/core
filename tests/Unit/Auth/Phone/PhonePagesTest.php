@@ -7,6 +7,8 @@ namespace SightPress\Core\Tests\Unit\Auth\Phone;
 use SightPress\Core\Infrastructure\Http\OutboundHttp;
 use DateTimeImmutable;
 use DI\Container;
+use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Schema\Schema;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\UsesNamespace;
 use PHPUnit\Framework\TestCase;
@@ -18,6 +20,16 @@ use SightPress\Core\Auth\Http\ChangePhoneHandler;
 use SightPress\Core\Auth\PasswordHasher;
 use SightPress\Core\Auth\PhonePrompt;
 use SightPress\Core\Infrastructure\Container\Services;
+use SightPress\Core\Infrastructure\Privacy\ConsentChanged;
+use SightPress\Core\Infrastructure\Privacy\ConsentEntry;
+use SightPress\Core\Infrastructure\Privacy\ConsentRecords;
+use SightPress\Core\Infrastructure\Sms\TextConsent;
+use SightPress\Core\Privacy\Consent\YourConsents;
+use SightPress\Core\Privacy\Http\YourDataHandler;
+use SightPress\Core\User\FollowTextConsent;
+use SightPress\Core\User\Migrations\Version20261130110000 as CopyTextConsents;
+use SightPress\Module\Privacy\ConsentManager;
+use Psr\Log\NullLogger;
 use SightPress\Core\Infrastructure\Sms\TextMessages;
 use SightPress\Core\Sms\TextRepliesToAccounts;
 use SightPress\Core\Tenant\SiteContainerFactory;
@@ -45,6 +57,11 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 #[CoversClass(AccountPhone::class)]
 #[CoversClass(UserRepository::class)]
 #[CoversClass(User::class)]
+#[CoversClass(YourConsents::class)]
+#[CoversClass(\SightPress\Core\Template\TemplateExtension::class)]
+#[CoversClass(YourDataHandler::class)]
+#[CoversClass(FollowTextConsent::class)]
+#[CoversClass(CopyTextConsents::class)]
 #[CoversClass(AccountPages::class)]
 #[UsesNamespace('SightPress\Core')]
 final class PhonePagesTest extends TestCase
@@ -192,15 +209,23 @@ final class PhonePagesTest extends TestCase
         $phone = $phones->phoneOf($id);
         self::assertNotNull($phone);
         self::assertSame([true, ['review_request'], true], [$phone->wantsTexts, $phone->notifications, $phone->wants('review_request')]);
+        $records = Services::get($this->site->container(), ConsentRecords::class);
+        self::assertTrue($records->stands($id, TextConsent::PURPOSE));
+        self::assertSame(TextConsent::VERSION, $records->of($id)[0]->textVersion);
         self::assertStringContainsString('You get the text messages you chose.', (string) $browser->request('GET', '/account')->getBody());
 
         new TextRepliesToAccounts($phones)(new \SightPress\Core\Sms\Contract\TextMessageOptChanged(new \SightPress\Module\Sms\PhoneNumber('+447400123456'), '+44•••••••456', 'hash', true));
         self::assertFalse($phones->phoneOf($id)?->wantsTexts, 'STOP');
+        self::assertFalse($records->stands($id, TextConsent::PURPOSE), 'STOP is a withdrawal');
+        $phones->textReply('+447400123456', true);
         self::assertNull($phones->textReply('+447400000000', true));
         $phones->textReply('+447400123456', false);
         self::assertTrue($phones->phoneOf($id)?->wantsTexts, 'START');
+        $phones->textReply('+447400123456', false);
+        self::assertSame([TextConsent::START, TextConsent::VERSION], array_map(static fn (ConsentEntry $entry): string => $entry->textVersion, $records->of($id)));
 
         self::assertSame(303, $browser->submit('/account/phone', ['op' => 'texts'])->getStatusCode());
+        self::assertFalse($records->stands($id, TextConsent::PURPOSE));
         $phone = $phones->phoneOf($id);
         self::assertNotNull($phone);
         self::assertSame([false, [], false], [$phone->wantsTexts, $phone->notifications, $phone->optedOutAt === null]);
@@ -211,6 +236,69 @@ final class PhonePagesTest extends TestCase
         self::assertNull($phones->phoneOf(999));
         $phones->chooseTexts(999, true, []);
         self::assertSame(303, $browser->submit('/account/phone', ['op' => 'skip'])->getStatusCode());
+    }
+
+    public function testConsentIsWithdrawnOnYourDataAndTextsStopAtOnce(): void
+    {
+        $this->boot();
+        $container = $this->site->container();
+        $phones = Services::get($container, UserRepository::class);
+        $records = Services::get($container, ConsentRecords::class);
+        $consent = Services::get($container, ConsentManager::class);
+        $browser = $this->signedIn('ada@example.org', '/');
+        $id = $this->userId('ada@example.org');
+        $phones->confirmPhone($id, '+447400123456', 'mobile GB');
+        self::assertStringContainsString('You haven’t agreed to anything that needs your consent.', (string) $browser->request('GET', '/account/data')->getBody());
+        $phones->chooseTexts($id, true, ['review_request']);
+
+        $page = (string) $browser->request('GET', '/account/data')->getBody();
+        self::assertStringContainsString('<h3 id="data-consent-1">Text notifications</h3>', $page);
+        self::assertStringContainsString('(text version: ' . TextConsent::VERSION . ')', $page);
+        self::assertSame(303, $browser->submit('/account/data', ['op' => 'withdraw', 'purpose' => TextConsent::PURPOSE])->getStatusCode());
+        self::assertFalse($phones->phoneOf($id)?->wantsTexts, 'texts stop at once');
+        self::assertSame(['review_request'], $phones->phoneOf($id)?->notifications);
+        $page = (string) $browser->request('GET', '/account/data')->getBody();
+        self::assertStringContainsString('You have withdrawn your consent. It stopped at once.', $page);
+        self::assertStringContainsString('You withdrew it on', $page);
+        self::assertStringNotContainsString('Withdraw your consent', $page);
+        $audit = Services::get($container, AuditLog::class)->find(new AuditFilter(), 10);
+        self::assertStringContainsString('Changed the consent of', $audit[0]->summary);
+        $browser->submit('/account/data', ['op' => 'withdraw', 'purpose' => ['odd']]);
+        self::assertStringNotContainsString('You have withdrawn your consent.', (string) $browser->request('GET', '/account/data')->getBody(), 'nothing stood');
+
+        // A module that asks for the same consent changes the account's copy too.
+        $consent->record($id, TextConsent::PURPOSE, 'a module’s text');
+        self::assertTrue($phones->phoneOf($id)?->wantsTexts);
+        $phones->followTextConsent(999, true);
+
+        // Removing the number withdraws it. A purpose of a feature that is off now shows its key.
+        $phones->removePhone($id);
+        self::assertFalse($records->stands($id, TextConsent::PURPOSE));
+        $records->give($id, 'acme_news.letter', '2026-11-30');
+        self::assertStringContainsString('<h3 id="data-consent-1">acme_news.letter</h3>', (string) $browser->request('GET', '/account/data')->getBody());
+        new FollowTextConsent($phones)(new ConsentChanged($id, 'acme_news.letter', true));
+        self::assertFalse($phones->phoneOf($id)?->wantsTexts);
+    }
+
+    public function testConsentsGivenBeforeTheyWereKeptAreCopied(): void
+    {
+        $this->boot();
+        $connection = Services::get($this->site->container(), Connection::class);
+        $agreed = $this->user('ada@example.org');
+        $stopped = $this->user('bea@example.org');
+        $never = $this->user('cleo@example.org');
+        $connection->update('users', ['sms_consent_at' => '2026-11-26 10:00:00'], ['id' => $agreed]);
+        $connection->update('users', ['sms_consent_at' => '2026-11-26 10:00:00', 'sms_opt_out_at' => '2026-11-27 10:00:00'], ['id' => $stopped]);
+        $migration = new CopyTextConsents($connection, new NullLogger());
+        $migration->up(new Schema());
+        foreach ($migration->getSql() as $query) {
+            $connection->executeStatement($query->getStatement());
+        }
+        $records = Services::get($this->site->container(), ConsentRecords::class);
+        self::assertTrue($records->stands($agreed, TextConsent::PURPOSE));
+        self::assertFalse($records->stands($stopped, TextConsent::PURPOSE));
+        self::assertSame([TextConsent::BEFORE, '2026-11-26', '2026-11-27'], [$records->of($stopped)[0]->textVersion, $records->of($stopped)[0]->givenAt->format('Y-m-d'), $records->of($stopped)[0]->withdrawnAt?->format('Y-m-d')]);
+        self::assertSame([], $records->of($never));
     }
 
     public function testTheOrganisationCanRequireANumber(): void

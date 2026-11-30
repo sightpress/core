@@ -1,6 +1,6 @@
 {#
     Sign-up settings (/admin/settings/sign-up): whether anyone may create an account, and the role they get (only
-    sign-up-safe roles are offered), and whether registration with an organisation email address stays on (only when
+    sign-up-safe roles are offered), whether people confirm their age (GD-7), and whether registration with an organisation email address stays on (only when
     the organisation offers it to this members-only site). What is set now is said in words first. Errors go to the error summary.
     Context: `form`, `action`, `open`, `role` (label of the role new accounts get), `settings_path`.
 #}
@@ -15,6 +15,8 @@
 {{ f.start(form, action) }}
     {{ f.field(form, 'open') }}
     {{ f.field(form, 'role') }}
+    {{ f.field(form, 'age_check') }}
+    {{ f.field(form, 'age') }}
     {%- if form.has('domain_registration') %}
     {{ f.field(form, 'domain_registration') }}
     {%- endif %}

@@ -26,7 +26,8 @@
         <input type="hidden" name="op" value="number">
         {{ f.field(number, 'country') }}
         {{ f.field(number, 'phone') }}
-        {{ f.submit(t('Send the code')) }}
+        {{ f.notice(number, t('We use your number to check that it is yours, to sign you in, to confirm important changes and to send you the text messages you choose. The company that sends our text messages gets it too.')) }}
+    {{ f.submit(t('Send the code'), f.notice_id(number)) }}
     {{ f.end() }}
 </section>
 {%- if may_skip %}

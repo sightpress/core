@@ -59,7 +59,7 @@ final class ContactFormBlockTest extends TestCase
         self::assertMatchesRegularExpression('~<input type="hidden" name="form_token" value="\d+\.[A-Za-z0-9_-]{43}">~', $html);
         self::assertStringNotContainsString('csrf_', $html);
         self::assertSame([], Session::fromRequest($request)->all(), 'showing the form starts no session');
-        self::assertStringContainsString('<button type="submit">Send message</button>', $html);
+        self::assertStringContainsString('<button type="submit" aria-describedby="' . $id . '-privacy">Send message</button>', $html);
         self::assertStringNotContainsString('office@example.org', $html);
         self::assertStringNotContainsString('error-summary', $html);
     }
@@ -78,7 +78,7 @@ final class ContactFormBlockTest extends TestCase
         self::assertStringContainsString('<li><a href="#' . $id . '-email">Enter an email address.</a></li>', $html);
         self::assertStringContainsString('value="Ada &lt;b&gt;"', $html);
         self::assertStringContainsString('aria-invalid="true"', $html);
-        self::assertStringContainsString('<button type="submit">Ask us</button>', $html);
+        self::assertStringContainsString('">Ask us</button>', $html);
 
         self::assertSame([], $session->all(), 'nothing is left to remember');
         ContactForm::remember($session, 'contact-other', [], [], true);

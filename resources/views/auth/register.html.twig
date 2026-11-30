@@ -25,11 +25,15 @@
     {{ f.field(form, 'locale') }}
     {%- endif %}
     {{ f.field(form, 'password') }}
+    {%- if form.has('age') %}
+    {{ f.field(form, 'age') }}
+    {%- endif %}
     <div hidden>
         <label for="{{ form.id }}-{{ honeypot }}">{{ t('Leave this field empty') }}</label>
         <input type="text" id="{{ form.id }}-{{ honeypot }}" name="{{ honeypot }}" value="" tabindex="-1" autocomplete="off">
     </div>
-    {{ f.submit(t('Create my account')) }}
+    {{ f.notice(form, t('We use what you type here for your account on this site and to show who did what.')) }}
+    {{ f.submit(t('Create my account'), f.notice_id(form)) }}
 {{ f.end() }}
 <p>{{ t('Already have an account?') }} <a href="{{ sign_in }}">{{ t('Sign in') }}</a></p>
 {% endblock %}

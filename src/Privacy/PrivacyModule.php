@@ -7,7 +7,10 @@ namespace SightPress\Core\Privacy;
 use SightPress\Core\Rbac\Contract\AdminAccessMiddleware;
 use SightPress\Core\Privacy\Command\ExportUserCommand;
 use SightPress\Core\Privacy\Command\PurgeCommand;
+use SightPress\Core\Privacy\Consent\ConsentData;
+use SightPress\Core\Privacy\Consent\YourConsents;
 use SightPress\Core\Privacy\Contract\PersonRefs;
+use SightPress\Core\Privacy\Contract\PolicyPage;
 use SightPress\Core\Privacy\Contract\PrivacyText;
 use SightPress\Core\Privacy\Export\DataExports;
 use SightPress\Core\Privacy\Export\ExportBuilder;
@@ -43,7 +46,7 @@ final class PrivacyModule implements ModuleInterface
         return new ModuleManifest(
             self::ID,
             '0.1.0',
-            [new ModuleRequirement('site', '^0.1'), new ModuleRequirement('rbac', '^0.1'), new ModuleRequirement('admin', '^0.1'), new ModuleRequirement('user', '^0.1')],
+            [new ModuleRequirement('site', '^0.1'), new ModuleRequirement('rbac', '^0.1'), new ModuleRequirement('admin', '^0.1'), new ModuleRequirement('user', '^0.1'), new ModuleRequirement('page', '^0.1')],
             required: true,
         );
     }
@@ -62,7 +65,11 @@ final class PrivacyModule implements ModuleInterface
         foreach ([PrivacyRequests::class, PersonRefs::class, RetentionText::class, PrivacyText::class, DataSetSummaries::class, ExportBuilder::class, DataExports::class, ExportReadyMail::class, ExportJob::class, RequestData::class, YourDataHandler::class, DownloadHandler::class, UserDataHandler::class] as $class) {
             $services->autowire($class);
         }
+        $services->autowire(PolicyPage::class, public: true);
+        $services->autowire(YourConsents::class);
+        $services->autowire(ConsentData::class);
         $registrar->privacy()->addProvider(RequestData::class);
+        $registrar->privacy()->addProvider(ConsentData::class);
         $registrar->subscribers()->listen(ScheduleDue::class, ExportJob::class);
         $registrar->commands()->add(ExportUserCommand::class);
         $routes = $registrar->routes();

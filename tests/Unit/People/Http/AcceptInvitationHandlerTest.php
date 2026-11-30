@@ -116,6 +116,8 @@ final class AcceptInvitationHandlerTest extends TestCase
         self::assertStringContainsString('value="Nia" name="first_name"', $html);
         self::assertStringContainsString('<option value="Europe/London" selected>London</option>', $html);
         self::assertStringContainsString('autocomplete="new-password"', $html);
+        self::assertStringContainsString('<button type="submit" aria-describedby="accept-privacy">Create my account</button>', $html);
+        self::assertStringNotContainsString(' checked', $html);
         self::assertMatchesRegularExpression('#<script src="/assets/js/timezone\.js[^"]*" data-select="accept-timezone" defer></script>#', $html);
         self::assertStringContainsString('action="/login/invitation/account"', $html);
     }

@@ -54,7 +54,7 @@ final class StarterContentTest extends TestCase
 
         $contact = (string) $browser->request('GET', '/contact')->getBody();
         self::assertStringContainsString('Send us a message with the form below', $contact);
-        self::assertStringContainsString('<button type="submit">Send message</button>', $contact);
+        self::assertStringContainsString('">Send message</button>', $contact);
         self::assertStringNotContainsString('ada@example.org', $contact, 'the recipient is never shown');
         self::assertStringContainsString('This statement applies to https://library.example.', (string) $browser->request('GET', '/accessibility')->getBody());
 

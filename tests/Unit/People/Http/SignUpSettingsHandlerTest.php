@@ -8,6 +8,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\UsesNamespace;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\ResponseInterface;
+use SightPress\Core\Auth\Contract\AgeConfirmation;
 use SightPress\Core\Auth\Contract\SignUp;
 use SightPress\Core\Http\Session\Flash;
 use SightPress\Core\Http\Session\Session;
@@ -22,6 +23,7 @@ use SightPress\Core\User\Entity\User;
 use Slim\Exception\HttpForbiddenException;
 
 #[CoversClass(SignUpSettingsHandler::class)]
+#[CoversClass(AgeConfirmation::class)]
 #[UsesNamespace('SightPress\Core')]
 final class SignUpSettingsHandlerTest extends TestCase
 {
@@ -70,7 +72,7 @@ final class SignUpSettingsHandlerTest extends TestCase
 
     public function testOpensSignUpWithAnotherSafeRoleAndSaysSo(): void
     {
-        $response = $this->handle('POST', ['open' => '1', 'role' => 'contributor']);
+        $response = $this->handle('POST', ['open' => '1', 'role' => 'contributor', 'age' => '13']);
 
         self::assertSame(303, $response->getStatusCode());
         self::assertSame('/admin/settings/sign-up', $response->getHeaderLine('Location'));
@@ -84,12 +86,33 @@ final class SignUpSettingsHandlerTest extends TestCase
         self::assertStringContainsString('value="1" checked name="open"', $html);
 
         $this->events->events = [];
-        $this->handle('POST', ['open' => '1', 'role' => 'contributor']);
+        $this->handle('POST', ['open' => '1', 'role' => 'contributor', 'age' => '13']);
         self::assertSame(['Nothing was changed.'], Text::of(array_map(strval(...), Flash::take($this->session))));
         self::assertSame([], $this->events->events);
 
-        $this->handle('POST', ['role' => 'contributor']);
+        $this->handle('POST', ['role' => 'contributor', 'age' => '13']);
         self::assertSame('0', $this->fixture->auth->database->settings()->get(SignUp::SETTING));
+    }
+
+    public function testAsksPeopleToConfirmTheirAge(): void
+    {
+        $settings = $this->fixture->auth->database->settings();
+        $html = (string) $this->handle('GET')->getBody();
+        self::assertStringContainsString('Ask people to confirm their age', $html);
+        self::assertStringNotContainsString('value="1" checked name="age_check"', $html);
+        self::assertStringContainsString('<option value="13" selected>13</option>', $html);
+
+        $this->handle('POST', ['role' => 'member', 'age_check' => '1', 'age' => '16']);
+        self::assertSame('16', $settings->get(AgeConfirmation::SETTING));
+        self::assertEquals([new SettingsChanged([AgeConfirmation::SETTING], (int) $this->admin->id())], $this->events->events);
+        $html = (string) $this->handle('GET')->getBody();
+        self::assertStringContainsString('value="1" checked name="age_check"', $html);
+        self::assertStringContainsString('<option value="16" selected>16</option>', $html);
+        self::assertSame(422, $this->handle('POST', ['role' => 'member', 'age_check' => '1', 'age' => '7'])->getStatusCode());
+
+        $this->handle('POST', ['role' => 'member', 'age' => '16']);
+        self::assertSame('', $settings->get(AgeConfirmation::SETTING));
+        self::assertSame([null, null, null, 13, null], array_map(AgeConfirmation::required(...), [null, '', '12', '13', '22']));
     }
 
     public function testAMembersOnlySiteCanTurnTheOrganisationsDomainRegistrationOffButNeverOn(): void
@@ -104,17 +127,17 @@ final class SignUpSettingsHandlerTest extends TestCase
         self::assertStringContainsString('Your organisation lets people with an email address at example.org and example.com create an account on members-only sites', $html);
         self::assertStringContainsString('value="tenant" checked', $html);
 
-        $this->handle('POST', ['role' => 'member', 'domain_registration' => 'off'], tenant: $tenant);
+        $this->handle('POST', ['role' => 'member', 'age' => '13', 'domain_registration' => 'off'], tenant: $tenant);
         self::assertSame('off', $settings->get(\SightPress\Core\Auth\Contract\DomainRegistration::SETTING));
         self::assertEquals([new SettingsChanged([\SightPress\Core\Auth\Contract\DomainRegistration::SETTING], (int) $this->admin->id())], $this->events->events);
         self::assertStringContainsString('value="off" checked', (string) $this->handle('GET', tenant: $tenant)->getBody());
 
-        $forged = $this->handle('POST', ['role' => 'member', 'domain_registration' => 'on'], tenant: $tenant);
+        $forged = $this->handle('POST', ['role' => 'member', 'age' => '13', 'domain_registration' => 'on'], tenant: $tenant);
         self::assertSame(422, $forged->getStatusCode());
-        $this->handle('POST', ['role' => 'member', 'domain_registration' => 'tenant'], tenant: $tenant);
+        $this->handle('POST', ['role' => 'member', 'age' => '13', 'domain_registration' => 'tenant'], tenant: $tenant);
         self::assertSame('tenant', $settings->get(\SightPress\Core\Auth\Contract\DomainRegistration::SETTING));
 
-        $this->handle('POST', ['role' => 'member', 'domain_registration' => 'off']);
+        $this->handle('POST', ['role' => 'member', 'age' => '13', 'domain_registration' => 'off']);
         self::assertSame('tenant', $settings->get(\SightPress\Core\Auth\Contract\DomainRegistration::SETTING), 'not offered by the tenant: nothing to change');
     }
 
@@ -136,7 +159,7 @@ final class SignUpSettingsHandlerTest extends TestCase
         $roles->method('name')->willReturn('member');
         $roles->method('change')->willThrowException(new \DomainException('People who sign up can\'t get the "editor" role.'));
 
-        $response = $this->handle('POST', ['open' => '1', 'role' => 'editor'], roles: $roles);
+        $response = $this->handle('POST', ['open' => '1', 'role' => 'editor', 'age' => '13'], roles: $roles);
 
         self::assertSame(422, $response->getStatusCode());
         self::assertStringContainsString('People who sign up can&#039;t get the &quot;editor&quot; role.', (string) $response->getBody());

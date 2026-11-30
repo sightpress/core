@@ -76,8 +76,8 @@ final class SelfRegistrationFlowTest extends TestCase
         $screen = (string) $admin->request('GET', '/admin/settings/sign-up')->getBody();
         self::assertStringContainsString('<option value="member" selected>Member</option>', $screen);
         self::assertStringNotContainsString('<option value="editor"', $screen);
-        self::assertSame(422, $admin->submit('/admin/settings/sign-up', ['open' => '1', 'role' => 'editor'])->getStatusCode(), 'the server refuses an unsafe role');
-        self::assertSame(303, $admin->submit('/admin/settings/sign-up', ['open' => '1', 'role' => 'member'])->getStatusCode());
+        self::assertSame(422, $admin->submit('/admin/settings/sign-up', ['open' => '1', 'role' => 'editor', 'age' => '13'])->getStatusCode(), 'the server refuses an unsafe role');
+        self::assertSame(303, $admin->submit('/admin/settings/sign-up', ['open' => '1', 'role' => 'member', 'age' => '13'])->getStatusCode());
 
         self::assertStringContainsString('<a href="/register">Create an account</a>', (string) $guest->request('GET', '/login')->getBody());
         $form = $guest->request('GET', '/register');

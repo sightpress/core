@@ -28,6 +28,7 @@ use Slim\Exception\HttpNotFoundException;
 use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
 
 #[CoversClass(RegisterHandler::class)]
+#[CoversClass(\SightPress\Core\Auth\Registration\SelfRegistration::class)]
 #[CoversClass(RegisterCodeHandler::class)]
 #[CoversClass(AnyEmailPolicy::class)]
 #[CoversClass(SignUp::class)]
@@ -92,6 +93,26 @@ final class RegisterPagesTest extends TestCase
             }
         }
         self::assertStringNotContainsString('Use your email address at', (string) $this->registerOpen()->getBody());
+    }
+
+    public function testAsksForTheAgeOnlyWhenTheSiteWantsItAndNeverTicksIt(): void
+    {
+        $html = (string) $this->register()->getBody();
+        self::assertStringNotContainsString('name="age"', $html);
+        self::assertStringContainsString('<button type="submit" aria-describedby="register-privacy">Create my account</button>', $html);
+        self::assertStringContainsString('<p class="field-hint" id="register-privacy">We use what you type here for your account', $html);
+
+        $this->auth->database->settings()->set(\SightPress\Core\Auth\Contract\AgeConfirmation::SETTING, '16');
+        $html = (string) $this->register()->getBody();
+        self::assertStringContainsString('<label for="register-age">I am 16 or older</label>', $html);
+        self::assertStringNotContainsString('checked', $html);
+
+        $refused = $this->post([]);
+        self::assertSame(422, $refused->getStatusCode());
+        self::assertStringContainsString('Confirm that you are 16 or older. People who are younger can’t create an account here.', (string) $refused->getBody());
+        self::assertSame([], $this->auth->sent);
+        self::assertSame(303, $this->post(['age' => '1'])->getStatusCode());
+        self::assertCount(1, $this->auth->sent);
     }
 
     public function testAsksForEverythingAnAccountNeedsWithLabelsAndHints(): void

@@ -8,6 +8,8 @@ use SightPress\Core\Template\Message;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
 use SightPress\Core\Infrastructure\Clock\SystemClock;
+use SightPress\Core\Infrastructure\Privacy\ConsentRecords;
+use SightPress\Core\Infrastructure\Sms\TextConsent;
 use SightPress\Core\User\Contract\AccountException;
 use SightPress\Core\User\Contract\AccountPhone;
 use SightPress\Core\User\Contract\AccountPhones;
@@ -65,8 +67,11 @@ final readonly class UserRepository implements Accounts, AccountDirectory, Accou
         if ($user === null || $user->phone() === null) {
             return false;
         }
-        $user->removePhone($this->clock->now());
-        $this->entityManager->flush();
+        $this->entityManager->wrapInTransaction(function () use ($user, $accountId): void {
+            $user->removePhone($this->clock->now());
+            $this->entityManager->flush();
+            $this->consents()->withdraw($accountId, TextConsent::PURPOSE);
+        });
 
         return true;
     }
@@ -74,8 +79,29 @@ final readonly class UserRepository implements Accounts, AccountDirectory, Accou
     public function chooseTexts(int $accountId, bool $wanted, array $notifications): void
     {
         $user = $this->find($accountId);
-        if ($user !== null) {
+        if ($user === null) {
+            return;
+        }
+        $this->entityManager->wrapInTransaction(function () use ($user, $accountId, $wanted, $notifications): void {
             $user->chooseTexts($wanted, $notifications, $this->clock->now());
+            $this->entityManager->flush();
+            if ($wanted) {
+                $this->consents()->give($accountId, TextConsent::PURPOSE, TextConsent::VERSION);
+            } else {
+                $this->consents()->withdraw($accountId, TextConsent::PURPOSE);
+            }
+        });
+    }
+
+    /**
+     * Changes the account's own copy after its consent to text messages was given or withdrawn elsewhere (GD-7). The
+     * notifications it chose stay.
+     */
+    public function followTextConsent(int $accountId, bool $given): void
+    {
+        $user = $this->find($accountId);
+        if ($user !== null) {
+            $user->chooseTexts($given, $user->smsNotifications(), $this->clock->now());
             $this->entityManager->flush();
         }
     }
@@ -86,10 +112,25 @@ final readonly class UserRepository implements Accounts, AccountDirectory, Accou
         if ($user === null) {
             return null;
         }
-        $user->textReply($stopped, $this->clock->now());
-        $this->entityManager->flush();
+        $this->entityManager->wrapInTransaction(function () use ($user, $stopped): void {
+            $user->textReply($stopped, $this->clock->now());
+            $this->entityManager->flush();
+            if (!$user->wantsTexts()) {
+                $this->consents()->withdraw((int) $user->id(), TextConsent::PURPOSE);
+            } elseif (!$this->consents()->stands((int) $user->id(), TextConsent::PURPOSE)) {
+                $this->consents()->give((int) $user->id(), TextConsent::PURPOSE, TextConsent::START);
+            }
+        });
 
         return $user->id();
+    }
+
+    /**
+     * Written in the same transaction as the account's own columns, which are a copy for sending texts.
+     */
+    private function consents(): ConsentRecords
+    {
+        return new ConsentRecords($this->entityManager->getConnection(), $this->clock);
     }
 
     /**

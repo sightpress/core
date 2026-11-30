@@ -109,11 +109,11 @@ final class DomainRegistrationFlowTest extends TestCase
         $admin = new Browser($this->site->kernel, 'http://example.org');
         $admin->submit('/login', ['email' => 'ada@example.org', 'password' => self::PASSWORD]);
 
-        self::assertSame(303, $admin->submit('/admin/settings/sign-up', ['role' => 'member', 'domain_registration' => 'off'])->getStatusCode());
+        self::assertSame(303, $admin->submit('/admin/settings/sign-up', ['role' => 'member', 'age' => '13', 'domain_registration' => 'off'])->getStatusCode());
         $guest = new Browser($this->site->kernel, 'http://example.org');
         self::assertStringNotContainsString('Register with your organisation email', (string) $guest->request('GET', '/login')->getBody());
         self::assertSame(404, $guest->request('GET', '/register')->getStatusCode());
-        self::assertSame(422, $admin->submit('/admin/settings/sign-up', ['role' => 'member', 'domain_registration' => 'on'])->getStatusCode());
+        self::assertSame(422, $admin->submit('/admin/settings/sign-up', ['role' => 'member', 'age' => '13', 'domain_registration' => 'on'])->getStatusCode());
     }
 
     /**
