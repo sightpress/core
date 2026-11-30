@@ -60,7 +60,40 @@ final readonly class DefaultBlockRenderer implements BlockRenderer
             }
         }
 
-        return $nodes;
+        return self::oneFaqPage($nodes);
+    }
+
+    /**
+     * A page is one `FAQPage` at most, so the questions of several FAQ blocks go into one.
+     *
+     * @param list<array<string, mixed>> $nodes
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function oneFaqPage(array $nodes): array
+    {
+        $merged = [];
+        $at = null;
+        foreach ($nodes as $node) {
+            if (($node['@type'] ?? null) !== 'FAQPage' || $at === null) {
+                $at = ($node['@type'] ?? null) === 'FAQPage' ? count($merged) : $at;
+                $merged[] = $node;
+                continue;
+            }
+            $merged[$at]['mainEntity'] = [...self::questions($merged[$at]), ...self::questions($node)];
+        }
+
+        return $merged;
+    }
+
+    /**
+     * @param array<string, mixed> $node
+     *
+     * @return list<mixed>
+     */
+    private static function questions(array $node): array
+    {
+        return is_array($node['mainEntity'] ?? null) ? array_values($node['mainEntity']) : [];
     }
 
     /**

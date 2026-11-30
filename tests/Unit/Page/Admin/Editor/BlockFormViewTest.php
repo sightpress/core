@@ -97,7 +97,7 @@ final class BlockFormViewTest extends TestCase
         self::assertSame(['Item', 'Item 1 of 2', ['down', 'remove']], Text::of([self::get($rows, 'noun'), self::get($rows, 'items', 0, 'legend'), self::get($rows, 'items', 0, 'moves')]));
         self::assertSame(['checkbox', true], Text::of([self::get($every, 'controls', 0, 'kind'), self::get($every, 'controls', 0, 'checked')]));
         self::assertSame('7', Text::of(self::get($every, 'controls', 4, 'value')));
-        self::assertSame(['red' => 'Red', 'blue' => 'Blue', '7' => '7'], Text::of(self::get($every, 'controls', 4, 'choices')));
+        self::assertSame(['red' => 'Bright red', 'blue' => 'Blue', '7' => '7'], Text::of(self::get($every, 'controls', 4, 'choices')));
         self::assertSame(['email', 'number', 'number'], Text::of([self::get($every, 'controls', 5, 'kind'), self::get($every, 'controls', 1, 'kind'), self::get($every, 'controls', 3, 'kind')]));
     }
 

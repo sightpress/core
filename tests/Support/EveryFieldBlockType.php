@@ -40,7 +40,7 @@ final class EveryFieldBlockType implements BlockType
                 'count' => ['type' => 'integer'],
                 'size' => ['type' => 'integer', 'minimum' => 1, 'maximum' => 3],
                 'ratio' => ['type' => 'number'],
-                'colour' => ['enum' => ['red', 'blue', 7]],
+                'colour' => ['enum' => ['red', 'blue', 7], 'enumLabels' => ['red' => 'Bright red']],
                 'contact' => ['type' => 'string', 'format' => 'email'],
                 'rows' => [
                     'type' => 'array',

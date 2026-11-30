@@ -10573,6 +10573,222 @@
         <target>Show each page's summary</target>
       </segment>
     </unit>
+    <unit id="68344d566701b2c9">
+      <segment>
+        <source>Accordion</source>
+        <target>Accordion</target>
+      </segment>
+    </unit>
+    <unit id="b2a3aa602762a782">
+      <segment>
+        <source>Answer</source>
+        <target>Answer</target>
+      </segment>
+    </unit>
+    <unit id="c0763d1dc9ea68d5">
+      <segment>
+        <source>Bulleted</source>
+        <target>Bulleted</target>
+      </segment>
+    </unit>
+    <unit id="14bfdc0e32aa60d3">
+      <segment>
+        <source>Callout</source>
+        <target>Callout</target>
+      </segment>
+    </unit>
+    <unit id="7346030400bf2031">
+      <segment>
+        <source>Checklist</source>
+        <target>Checklist</target>
+      </segment>
+    </unit>
+    <unit id="cc29053ff492a0bc">
+      <segment>
+        <source>Divider</source>
+        <target>Divider</target>
+      </segment>
+    </unit>
+    <unit id="824df14ea03e5706">
+      <segment>
+        <source>Done (only used in a checklist)</source>
+        <target>Done (only used in a checklist)</target>
+      </segment>
+    </unit>
+    <unit id="025136485cfd05f8">
+      <segment>
+        <source>Done:</source>
+        <target>Done:</target>
+      </segment>
+    </unit>
+    <unit id="4d238256ad692183">
+      <segment>
+        <source>First number</source>
+        <target>First number</target>
+      </segment>
+    </unit>
+    <unit id="82a87cc819d738a2">
+      <segment>
+        <source>For example the title of the article or book the words come from.</source>
+        <target>For example the title of the article or book the words come from.</target>
+      </segment>
+    </unit>
+    <unit id="170322a32f3c35b2">
+      <segment>
+        <source>Info</source>
+        <target>Info</target>
+      </segment>
+    </unit>
+    <unit id="131dab1a8b490b36">
+      <segment>
+        <source>Info:</source>
+        <target>Info:</target>
+      </segment>
+    </unit>
+    <unit id="c8dcc1cc92457d0a">
+      <segment>
+        <source>Kind of callout</source>
+        <target>Kind of callout</target>
+      </segment>
+    </unit>
+    <unit id="f61dbbaf5c617acf">
+      <segment>
+        <source>Kind of list</source>
+        <target>Kind of list</target>
+      </segment>
+    </unit>
+    <unit id="c6967d80b1e3fb27">
+      <segment>
+        <source>Link to the source</source>
+        <target>Link to the source</target>
+      </segment>
+    </unit>
+    <unit id="201333ac71bc9aa5">
+      <segment>
+        <source>List item</source>
+        <target>List item</target>
+      </segment>
+    </unit>
+    <unit id="7fdd310bf84aac66">
+      <segment>
+        <source>List items</source>
+        <target>List items</target>
+      </segment>
+    </unit>
+    <unit id="8e5f243bb63ba142">
+      <segment>
+        <source>Name of the source</source>
+        <target>Name of the source</target>
+      </segment>
+    </unit>
+    <unit id="01ea5f12947fe9d8">
+      <segment>
+        <source>Numbered</source>
+        <target>Numbered</target>
+      </segment>
+    </unit>
+    <unit id="1942f0e78a67deb0">
+      <segment>
+        <source>Only used for a numbered list, which starts at 1 when this is empty.</source>
+        <target>Only used for a numbered list, which starts at 1 when this is empty.</target>
+      </segment>
+    </unit>
+    <unit id="8570a2e1669ff057">
+      <segment>
+        <source>Part</source>
+        <target>Part</target>
+      </segment>
+    </unit>
+    <unit id="289aff12b04274cb">
+      <segment>
+        <source>Question</source>
+        <target>Question</target>
+      </segment>
+    </unit>
+    <unit id="9a72221a27476f3e">
+      <segment>
+        <source>Questions</source>
+        <target>Questions</target>
+      </segment>
+    </unit>
+    <unit id="973cb06e505b1c6c">
+      <segment>
+        <source>Questions and answers</source>
+        <target>Questions and answers</target>
+      </segment>
+    </unit>
+    <unit id="eb4cdebd82bf1194">
+      <segment>
+        <source>Quote</source>
+        <target>Quote</target>
+      </segment>
+    </unit>
+    <unit id="7be5c8014f03b15e">
+      <segment>
+        <source>Role or organisation</source>
+        <target>Role or organisation</target>
+      </segment>
+    </unit>
+    <unit id="a252d3c8ac31f492">
+      <segment>
+        <source>Shown after the word, for example "Warning: The lift is closed".</source>
+        <target>Shown after the word, for example "Warning: The lift is closed".</target>
+      </segment>
+    </unit>
+    <unit id="042cc70da84b38eb">
+      <segment>
+        <source>Shown as a word and an icon at the start of the box.</source>
+        <target>Shown as a word and an icon at the start of the box.</target>
+      </segment>
+    </unit>
+    <unit id="20eac5aae274985f">
+      <segment>
+        <source>Space</source>
+        <target>Space</target>
+      </segment>
+    </unit>
+    <unit id="c88a0b907419a70c">
+      <segment>
+        <source>Success</source>
+        <target>Success</target>
+      </segment>
+    </unit>
+    <unit id="8665c3cb3cfd47ef">
+      <segment>
+        <source>The words themselves, without quotation marks. An empty line starts a new paragraph.</source>
+        <target>The words themselves, without quotation marks. An empty line starts a new paragraph.</target>
+      </segment>
+    </unit>
+    <unit id="a4245a3c4f566cab">
+      <segment>
+        <source>Tip</source>
+        <target>Tip</target>
+      </segment>
+    </unit>
+    <unit id="ab744fe26b887abd">
+      <segment>
+        <source>Tip:</source>
+        <target>Tip:</target>
+      </segment>
+    </unit>
+    <unit id="573a0575861faffb">
+      <segment>
+        <source>To do:</source>
+        <target>To do:</target>
+      </segment>
+    </unit>
+    <unit id="e981ddae45d8f4ca">
+      <segment>
+        <source>Warning</source>
+        <target>Warning</target>
+      </segment>
+    </unit>
+    <unit id="d916794e4eb0c19f">
+      <segment>
+        <source>Who said it</source>
+        <target>Who said it</target>
+      </segment>
+    </unit>
     <unit id="7689afda145fde57">
       <segment>
         <source>Show the map: {title}</source>

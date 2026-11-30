@@ -11,7 +11,7 @@
  *    to people: form fields (label, hint, choices, requiredMessage), settings (label, help, choices), permissions,
  *    admin menu items, accessibility issues, publish issues, validation messages (`…Message:` arguments,
  *    `buildViolation()`), flash messages, redirects with a message, the exceptions whose message people read, and
- *    block types (`label()` and the `title` / `description` of their `schema()`).
+ *    block types (`label()` and the `title` / `description` / `enumLabels` of their `schema()`).
  *
  * `check` fails (exit code 1) when
  *  - a text is used but not in the en-GB catalogue (missing key), or the en-GB catalogue has a text nothing uses
@@ -108,6 +108,11 @@ function extractPhp(string $src): array
                 }
                 if ($this->inSchema && $node instanceof Node\ArrayItem && $node->key instanceof Node\Scalar\String_ && in_array($node->key->value, ['title', 'description'], true)) {
                     $this->text($node->value, 'schema ' . $node->key->value);
+                }
+                if ($this->inSchema && $node instanceof Node\ArrayItem && $node->key instanceof Node\Scalar\String_ && $node->key->value === 'enumLabels' && $node->value instanceof Node\Expr\Array_) {
+                    foreach ($node->value->items as $label) {
+                        $this->text($label->value, 'schema enumLabels');
+                    }
                 }
                 if ($node instanceof Node\Expr\New_ && $node->class instanceof Node\Name) {
                     $class = $node->class->getLast();

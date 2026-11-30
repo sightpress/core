@@ -40,6 +40,7 @@ export const ADMIN_SITES = {
   privacy: 'http://127.0.0.1:8053',
   yourdata: 'http://127.0.0.1:8052',
   deletion: 'http://127.0.0.1:8051',
+  blocktypes: 'http://127.0.0.1:8050',
 } as const;
 
 export async function expectNoViolations(page: Page): Promise<void> {

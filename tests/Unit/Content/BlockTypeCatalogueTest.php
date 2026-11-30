@@ -37,7 +37,7 @@ final class BlockTypeCatalogueTest extends TestCase
 
         $catalogue = BlockTypeCatalogue::fromRegistry($registry, self::container());
 
-        self::assertSame(['audio', 'call_to_action', 'columns', 'contact_form', 'embed', 'file_download', 'gallery', 'heading', 'image', 'page_list', 'rich_text', 'sign_language_video', 'video'], array_keys($catalogue->all()));
+        self::assertSame(['accordion', 'audio', 'call_to_action', 'callout', 'columns', 'contact_form', 'divider', 'embed', 'faq', 'file_download', 'gallery', 'heading', 'image', 'list', 'page_list', 'quote', 'rich_text', 'sign_language_video', 'spacer', 'video'], array_keys($catalogue->all()));
         self::assertInstanceOf(HeadingBlock::class, $catalogue->get('heading'));
         self::assertNull($catalogue->get('missing'));
         self::assertSame('block', $catalogue->moduleOf('heading'));
@@ -120,6 +120,7 @@ final class BlockTypeCatalogueTest extends TestCase
         return new ContainerBuilder()->addDefinitions([
             ContactFormBlock::class => new ContactFormBlock($templates),
             EmbedBlock::class => new EmbedBlock($templates),
+            \SightPress\Core\Template\Translations::class => new \SightPress\Core\Template\Translations(new \Symfony\Component\Translation\Translator('en-GB')),
             PageListBlock::class => new ReflectionClass(PageListBlock::class)->newInstanceWithoutConstructor(),
         ])->build();
     }

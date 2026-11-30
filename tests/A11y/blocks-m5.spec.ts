@@ -1,0 +1,112 @@
+// The M5 blocks (BL-3). On the demo site (the `embeds` copy, read only): quotes, lists, callouts, accordions, questions
+// and answers, dividers and spaces have no axe violations in light, dark, forced-colors and more-contrast mode, reflow
+// at 320 px, and open by keyboard, also without JavaScript. In the page editor (the `blocktypes` copy of the admin
+// site): every new type is added and moved by keyboard, with each change announced and no violations.
+import { expect, test, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { ADMIN_SITES, expectNoViolations, signIn } from './support/admin-site';
+
+const SITE = 'http://127.0.0.1:8056';
+const EDITOR = ADMIN_SITES.blocktypes;
+const WCAG_22_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+/** The label of each type in the editor, and how many items a new block of it starts with. */
+const TYPES = ['Quote', 'List', 'Callout', 'Accordion', 'Questions and answers', 'Divider', 'Space'];
+
+test.describe.configure({ mode: 'serial' });
+
+async function expectNoViolationsInAnyMode(page: Page): Promise<void> {
+  for (const media of [{ colorScheme: 'light' }, { colorScheme: 'dark' }, { forcedColors: 'active' }, { contrast: 'more' }] as const) {
+    await page.emulateMedia({ colorScheme: null, forcedColors: null, contrast: null, ...media });
+    const results = await new AxeBuilder({ page }).withTags(WCAG_22_AA).analyze();
+    expect(results.violations, JSON.stringify(media)).toEqual([]);
+  }
+  await page.emulateMedia({ colorScheme: null, forcedColors: null, contrast: null });
+}
+
+test.beforeAll(async ({ request }) => {
+  test.setTimeout(180_000);
+  expect((await request.get(`${SITE}/every-block`, { timeout: 170_000 })).status()).toBe(200);
+});
+
+test('the new blocks have no violations in any mode and reflow at 320 px', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto(`${SITE}/every-block`);
+  for (const details of await page.locator('details.block-accordion__item').all()) {
+    await details.locator('summary').click();
+    await expect(details).toHaveAttribute('open', '');
+  }
+  await expectNoViolationsInAnyMode(page);
+
+  await page.setViewportSize({ width: 320, height: 640 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await expectNoViolations(page);
+});
+
+test('callouts, lists and quotes say in words what they are', async ({ page }) => {
+  await page.goto(`${SITE}/every-block`);
+
+  const notes = page.getByRole('note');
+  await expect(notes).toHaveCount(4);
+  for (const [index, word] of ['Info:', 'Tip:', 'Warning: The lift is closed', 'Success:'].entries()) {
+    await expect(notes.nth(index).locator('strong').first()).toHaveText(word);
+    await expect(notes.nth(index).locator('svg')).toHaveAttribute('aria-hidden', 'true');
+  }
+  await expect(page.locator('ol.block-list')).toHaveAttribute('start', '3');
+  await expect(page.locator('ul.block-list--checklist').getByRole('listitem')).toHaveText(['Done: Open the site', 'To do: Write the first page']);
+  await expect(page.locator('figure.block-quote figcaption')).toHaveText('Amina Yusuf, Reader The visitors’ book');
+  await expect(page.getByRole('separator')).toHaveCount(1);
+});
+
+test('questions open by keyboard without JavaScript, and search engines get them as one FAQPage', async ({ browser, request }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(`${SITE}/every-block`);
+  const answer = page.getByText('there is a water bowl by the door');
+  await expect(answer).toBeHidden();
+  await page.locator('.block-faq summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(answer).toBeVisible();
+  await page.keyboard.press('Space');
+  await expect(answer).toBeHidden();
+  await context.close();
+
+  const html = await (await request.get(`${SITE}/every-block`)).text();
+  const nodes = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap((match) => JSON.parse(match[1])['@graph'] ?? []);
+  const faq = nodes.filter((node: { '@type': string }) => node['@type'] === 'FAQPage');
+  expect(faq).toHaveLength(1);
+  expect(faq[0].mainEntity).toEqual([{ '@type': 'Question', name: 'Can I bring my guide dog?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, and there is a water bowl by the door.' } }]);
+  const markdown = await (await request.get(`${SITE}/every-block.md`)).text();
+  expect(markdown).toContain('**Can I bring my guide dog?**\n\nYes, and there is a water bowl by the door.');
+});
+
+test('every new type is added and moved by keyboard in the editor, with each change announced', async ({ page, request }) => {
+  test.setTimeout(240_000);
+  await request.get(`${EDITOR}/_test/reset`);
+  await signIn(page, EDITOR, 'bea@example.org', '/admin/pages');
+  await page.getByRole('link', { name: 'Volunteer with us' }).click();
+  const status = page.getByRole('status');
+  for (const [index, type] of TYPES.entries()) {
+    const number = index + 1;
+    await page.getByLabel('Type of block to add', { exact: true }).selectOption({ label: type });
+    await page.getByRole('button', { name: 'Add block' }).last().focus();
+    await page.keyboard.press('Enter');
+    await expect(status).toHaveText(`Added a ${type} block. It is block ${number} of ${number}. Save the page to keep this change.`);
+    await expect(page.getByRole('group', { name: `Block ${number} of ${number}: ${type}` })).toBeFocused();
+  }
+  await expectNoViolations(page);
+  for (const [index, type] of TYPES.entries()) {
+    // The last type added is always at the end: move it up past the one before, and back down.
+    if (index === 0) {
+      continue;
+    }
+    await page.getByRole('button', { name: `Move up: block ${index + 1}, ${type}`, exact: true }).focus();
+    await page.keyboard.press('Enter');
+    await expect(status).toHaveText(`Moved block ${index + 1} (${type}) up. It is now block ${index} of ${TYPES.length}. Save the page to keep this change.`);
+    await page.getByRole('button', { name: `Move down: block ${index}, ${type}`, exact: true }).focus();
+    await page.keyboard.press('Enter');
+    await expect(status).toContainText(`It is now block ${index + 1} of ${TYPES.length}.`);
+  }
+  await page.setViewportSize({ width: 320, height: 640 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await expectNoViolations(page);
+});

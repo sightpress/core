@@ -285,9 +285,10 @@ final readonly class BlockFormView
      */
     private static function selectChoices(array $schema): array
     {
+        $labels = is_array($schema['enumLabels'] ?? null) ? $schema['enumLabels'] : [];
         $choices = [];
         foreach (ControlKind::choices($schema) as $choice) {
-            $choices[(string) $choice] = is_int($choice) ? (string) $choice : self::humanise($choice);
+            $choices[(string) $choice] = is_string($labels[$choice] ?? null) ? $labels[$choice] : (is_int($choice) ? (string) $choice : self::humanise($choice));
         }
 
         return $choices;

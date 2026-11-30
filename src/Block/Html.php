@@ -27,6 +27,27 @@ final class Html
     }
 
     /**
+     * The objects in a list of block data.
+     *
+     * @param array<string, mixed> $data
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function items(array $data, string $key): array
+    {
+        /** @var list<array<string, mixed>> */
+        return array_values(array_filter(is_array($data[$key] ?? null) ? $data[$key] : [], is_array(...)));
+    }
+
+    /**
+     * An address as it goes between the brackets of a Markdown link.
+     */
+    public static function markdownUrl(string $url): string
+    {
+        return str_replace([' ', ')'], ['%20', '%29'], $url);
+    }
+
+    /**
      * Plain text as HTML paragraphs: a blank line starts a paragraph, a single line break stays a line break.
      */
     public static function paragraphs(string $text): string

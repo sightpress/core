@@ -22,7 +22,7 @@ final class SearchText
         $text = (string) preg_replace(['/(\[|\*\*)(?:Video|Audio): /', '/^Transcript:$/m'], ['$1', ''], $text);
         $text = (string) preg_replace('/!?\[([^\]]*)\]\([^)]*\)/u', '$1', $text);
         $text = (string) preg_replace('/<(?:https?|mailto):[^>\s]*>/iu', ' ', $text);
-        $text = (string) preg_replace('/^[ \t]*(?:(?:#{1,6}|>|[-*+]|\d+[.)])[ \t]+)+/mu', '', $text);
+        $text = (string) preg_replace('/^[ \t]*(?:(?:#{1,6}|>|[-*+](?:[ \t]+\[[ x]\])?|\d+[.)])[ \t]+)+/mu', '', $text);
         $text = (string) preg_replace('/^[ \t]*\|?(?:[ \t]*:?-{3,}:?[ \t]*\|?)+[ \t]*$/mu', ' ', $text);
         $text = str_replace(['**', '__', '`', '|'], ['', '', '', ' '], $text);
         $text = (string) preg_replace('/(?<![\p{L}\p{N}])[*_]+|[*_]+(?![\p{L}\p{N}])/u', '', $text);

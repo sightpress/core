@@ -30,7 +30,8 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
  * aren't listed), `enum`, `minLength`, `maxLength`, `pattern`, `minimum`, `maximum`, `items`, `minItems`,
  * `maxItems`, `format` (`link`, `email`, and `media` for the id of any file in the media library or `media-image`,
  * `media-video`, `media-audio`, `media-document`, `media-captions` (a WebVTT file) for one kind of file) and `contentMediaType: text/html` (rich
- * text, sanitised on save). `title`, `description`, `default`, `examples` and `$comment` are notes and ignored.
+ * text, sanitised on save). `title`, `description`, `default`, `examples`, `$comment` and
+ * `enumLabels` (what the editor calls each value of `enum`, by value) are notes and ignored.
  * Any other keyword is a mistake in the block type and throws, so a rule is never skipped silently.
  */
 final class SchemaConstraints
@@ -48,7 +49,7 @@ final class SchemaConstraints
     public const string FORMAT_EMAIL = BlockSchema::FORMAT_EMAIL;
     public const string HTML = BlockSchema::HTML;
 
-    private const array NOTES = ['title', 'description', 'default', 'examples', '$comment'];
+    private const array NOTES = ['title', 'description', 'default', 'examples', '$comment', 'enumLabels'];
 
     private const array KNOWN = [
         'type', 'properties', 'required', 'additionalProperties', 'enum', 'minLength', 'maxLength', 'pattern',

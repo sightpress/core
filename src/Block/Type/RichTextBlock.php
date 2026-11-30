@@ -5,11 +5,10 @@ declare(strict_types=1);
 namespace SightPress\Core\Block\Type;
 
 use SightPress\Core\Block\Html;
-use SightPress\Core\Block\RichText\HtmlToMarkdown;
+use SightPress\Core\Block\RichText\BlockRichText;
 use SightPress\Core\Block\RichText\RichTextSanitizer;
 use SightPress\Core\Block\Rule\RichTextLinksRule;
 use SightPress\Core\Block\Schema\SchemaConstraints;
-use SightPress\Core\Block\SiteBlockContext;
 use SightPress\Module\Block\BlockContext;
 use SightPress\Module\Block\BlockOption;
 use SightPress\Module\Block\BlockStyles;
@@ -73,11 +72,7 @@ final class RichTextBlock implements StyledBlockType
 
     public function renderMarkdown(array $data, BlockContext $context): string
     {
-        $converter = new HtmlToMarkdown(
-            static fn (string $href): string => $context instanceof SiteBlockContext ? $context->linkUrl($href) : $href,
-        );
-
-        return $converter->convert(Html::text($data, 'html'));
+        return BlockRichText::markdown(Html::text($data, 'html'), $context);
     }
 
     public function structuredData(array $data, BlockContext $context): ?array

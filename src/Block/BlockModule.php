@@ -10,7 +10,14 @@ use SightPress\Core\Block\Contract\BlockRenderer;
 use SightPress\Core\Block\Contract\BlockValidator;
 use SightPress\Core\Block\RichText\RichTextSanitizer;
 use SightPress\Core\Block\Contract\BlockFinder;
+use SightPress\Core\Block\Type\AccordionBlock;
 use SightPress\Core\Block\Type\AudioBlock;
+use SightPress\Core\Block\Type\CalloutBlock;
+use SightPress\Core\Block\Type\DividerBlock;
+use SightPress\Core\Block\Type\FaqBlock;
+use SightPress\Core\Block\Type\ListBlock;
+use SightPress\Core\Block\Type\QuoteBlock;
+use SightPress\Core\Block\Type\SpacerBlock;
 use SightPress\Core\Block\Type\CallToActionBlock;
 use SightPress\Core\Block\Type\ColumnsBlock;
 use SightPress\Core\Block\Type\EmbedBlock;
@@ -28,7 +35,7 @@ use SightPress\Module\ModuleRequirement;
 
 /**
  * Content blocks (ADR-0005): core's block types (heading, text, image, call to action, columns, gallery, video, audio,
- * file download, embed, sign language video), the
+ * file download, embed, sign language video, quote, list, callout, accordion, FAQ, divider, space), the
  * {@see BlockValidator} that checks blocks against their type's schema before they are stored, and the
  * {@see BlockRenderer} that turns them into HTML, Markdown and schema.org nodes. Other modules add block types
  * through the block type registrar. Always on.
@@ -52,7 +59,8 @@ final class BlockModule implements ModuleInterface
         foreach ([
             HeadingBlock::class, RichTextBlock::class, ImageBlock::class, CallToActionBlock::class, ColumnsBlock::class,
             GalleryBlock::class, VideoBlock::class, AudioBlock::class, FileDownloadBlock::class, EmbedBlock::class,
-            SignLanguageVideoBlock::class,
+            SignLanguageVideoBlock::class, QuoteBlock::class, ListBlock::class, CalloutBlock::class, AccordionBlock::class,
+            FaqBlock::class, DividerBlock::class, SpacerBlock::class,
         ] as $type) {
             $registrar->blockTypes()->add($type);
         }

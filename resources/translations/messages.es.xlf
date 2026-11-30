@@ -10573,6 +10573,222 @@
         <target>Mostrar el resumen de cada página</target>
       </segment>
     </unit>
+    <unit id="68344d566701b2c9">
+      <segment state="translated">
+        <source>Accordion</source>
+        <target>Acordeón</target>
+      </segment>
+    </unit>
+    <unit id="b2a3aa602762a782">
+      <segment state="translated">
+        <source>Answer</source>
+        <target>Respuesta</target>
+      </segment>
+    </unit>
+    <unit id="c0763d1dc9ea68d5">
+      <segment state="translated">
+        <source>Bulleted</source>
+        <target>Con viñetas</target>
+      </segment>
+    </unit>
+    <unit id="14bfdc0e32aa60d3">
+      <segment state="translated">
+        <source>Callout</source>
+        <target>Recuadro destacado</target>
+      </segment>
+    </unit>
+    <unit id="7346030400bf2031">
+      <segment state="translated">
+        <source>Checklist</source>
+        <target>Lista de comprobación</target>
+      </segment>
+    </unit>
+    <unit id="cc29053ff492a0bc">
+      <segment state="translated">
+        <source>Divider</source>
+        <target>Línea divisoria</target>
+      </segment>
+    </unit>
+    <unit id="824df14ea03e5706">
+      <segment state="translated">
+        <source>Done (only used in a checklist)</source>
+        <target>Hecho (solo se usa en una lista de comprobación)</target>
+      </segment>
+    </unit>
+    <unit id="025136485cfd05f8">
+      <segment state="translated">
+        <source>Done:</source>
+        <target>Hecho:</target>
+      </segment>
+    </unit>
+    <unit id="4d238256ad692183">
+      <segment state="translated">
+        <source>First number</source>
+        <target>Primer número</target>
+      </segment>
+    </unit>
+    <unit id="82a87cc819d738a2">
+      <segment state="translated">
+        <source>For example the title of the article or book the words come from.</source>
+        <target>Por ejemplo, el título del artículo o del libro del que proceden las palabras.</target>
+      </segment>
+    </unit>
+    <unit id="170322a32f3c35b2">
+      <segment state="translated">
+        <source>Info</source>
+        <target>Información</target>
+      </segment>
+    </unit>
+    <unit id="131dab1a8b490b36">
+      <segment state="translated">
+        <source>Info:</source>
+        <target>Información:</target>
+      </segment>
+    </unit>
+    <unit id="c8dcc1cc92457d0a">
+      <segment state="translated">
+        <source>Kind of callout</source>
+        <target>Tipo de recuadro</target>
+      </segment>
+    </unit>
+    <unit id="f61dbbaf5c617acf">
+      <segment state="translated">
+        <source>Kind of list</source>
+        <target>Tipo de lista</target>
+      </segment>
+    </unit>
+    <unit id="c6967d80b1e3fb27">
+      <segment state="translated">
+        <source>Link to the source</source>
+        <target>Enlace a la fuente</target>
+      </segment>
+    </unit>
+    <unit id="201333ac71bc9aa5">
+      <segment state="translated">
+        <source>List item</source>
+        <target>Elemento de la lista</target>
+      </segment>
+    </unit>
+    <unit id="7fdd310bf84aac66">
+      <segment state="translated">
+        <source>List items</source>
+        <target>Elementos de la lista</target>
+      </segment>
+    </unit>
+    <unit id="8e5f243bb63ba142">
+      <segment state="translated">
+        <source>Name of the source</source>
+        <target>Nombre de la fuente</target>
+      </segment>
+    </unit>
+    <unit id="01ea5f12947fe9d8">
+      <segment state="translated">
+        <source>Numbered</source>
+        <target>Numerada</target>
+      </segment>
+    </unit>
+    <unit id="1942f0e78a67deb0">
+      <segment state="translated">
+        <source>Only used for a numbered list, which starts at 1 when this is empty.</source>
+        <target>Solo se usa en una lista numerada, que empieza en 1 cuando este campo está vacío.</target>
+      </segment>
+    </unit>
+    <unit id="8570a2e1669ff057">
+      <segment state="translated">
+        <source>Part</source>
+        <target>Parte</target>
+      </segment>
+    </unit>
+    <unit id="289aff12b04274cb">
+      <segment state="translated">
+        <source>Question</source>
+        <target>Pregunta</target>
+      </segment>
+    </unit>
+    <unit id="9a72221a27476f3e">
+      <segment state="translated">
+        <source>Questions</source>
+        <target>Preguntas</target>
+      </segment>
+    </unit>
+    <unit id="973cb06e505b1c6c">
+      <segment state="translated">
+        <source>Questions and answers</source>
+        <target>Preguntas y respuestas</target>
+      </segment>
+    </unit>
+    <unit id="eb4cdebd82bf1194">
+      <segment state="translated">
+        <source>Quote</source>
+        <target>Cita</target>
+      </segment>
+    </unit>
+    <unit id="7be5c8014f03b15e">
+      <segment state="translated">
+        <source>Role or organisation</source>
+        <target>Cargo u organización</target>
+      </segment>
+    </unit>
+    <unit id="a252d3c8ac31f492">
+      <segment state="translated">
+        <source>Shown after the word, for example "Warning: The lift is closed".</source>
+        <target>Se muestra después de la palabra, por ejemplo "Advertencia: El ascensor está cerrado".</target>
+      </segment>
+    </unit>
+    <unit id="042cc70da84b38eb">
+      <segment state="translated">
+        <source>Shown as a word and an icon at the start of the box.</source>
+        <target>Se muestra como una palabra y un icono al principio del recuadro.</target>
+      </segment>
+    </unit>
+    <unit id="20eac5aae274985f">
+      <segment state="translated">
+        <source>Space</source>
+        <target>Espacio</target>
+      </segment>
+    </unit>
+    <unit id="c88a0b907419a70c">
+      <segment state="translated">
+        <source>Success</source>
+        <target>Éxito</target>
+      </segment>
+    </unit>
+    <unit id="8665c3cb3cfd47ef">
+      <segment state="translated">
+        <source>The words themselves, without quotation marks. An empty line starts a new paragraph.</source>
+        <target>Las propias palabras, sin comillas. Una línea vacía empieza un párrafo nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="a4245a3c4f566cab">
+      <segment state="translated">
+        <source>Tip</source>
+        <target>Consejo</target>
+      </segment>
+    </unit>
+    <unit id="ab744fe26b887abd">
+      <segment state="translated">
+        <source>Tip:</source>
+        <target>Consejo:</target>
+      </segment>
+    </unit>
+    <unit id="573a0575861faffb">
+      <segment state="translated">
+        <source>To do:</source>
+        <target>Pendiente:</target>
+      </segment>
+    </unit>
+    <unit id="e981ddae45d8f4ca">
+      <segment state="translated">
+        <source>Warning</source>
+        <target>Advertencia</target>
+      </segment>
+    </unit>
+    <unit id="d916794e4eb0c19f">
+      <segment state="translated">
+        <source>Who said it</source>
+        <target>Quién lo dijo</target>
+      </segment>
+    </unit>
     <unit id="7689afda145fde57">
       <segment>
         <source>Show the map: {title}</source>

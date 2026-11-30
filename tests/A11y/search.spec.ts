@@ -83,7 +83,7 @@ test('queries are shown as text and the results page is never listed', async ({ 
     dialogs++;
     await dialog.dismiss();
   });
-  for (const text of ['<script>alert(1)</script>', '"><img src=x onerror=alert(1)>']) {
+  for (const text of ['<script>alert(987654321)</script>', '"><img src=x onerror=alert(987654321)>']) {
     await page.goto(`${SITE}/search?q=${encodeURIComponent(text)}`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(`No results for “${text}”`);
     await expect(page.getByRole('searchbox', { name: 'Search for' })).toHaveValue(text);
