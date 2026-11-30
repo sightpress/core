@@ -79,7 +79,7 @@ $form = Form::create(
 );
 
 $app = AppFactory::create($factory);
-$app->add(new CsrfMiddleware($factory));
+$app->add(new CsrfMiddleware($factory, new \SightPress\Core\Http\Csrf\FormTokens(null, new SystemClock())));
 $app->addRoutingMiddleware();
 $app->add(new SessionMiddleware(new FileSessionStore(sys_get_temp_dir() . '/sightpress-gallery-sessions', new SystemClock(), 3600)));
 $app->add(new SecurityHeadersMiddleware());

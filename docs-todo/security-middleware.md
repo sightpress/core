@@ -52,6 +52,9 @@ headers of the same names). Without one the answer is **403 — This form has ex
 form only works for a while after you open it, and only on this website. Go back, reload the page and send the
 form again." Tokens stay valid for the whole session, so several open forms and the back button keep working.
 
+The contact form is the exception (GD-6): anyone may send it without an account, so it carries one signed field,
+`form_token`, and showing it sets no cookie. See `no-third-parties.md`.
+
 ## Rate limits
 
 | Policy | Limit | Used for |

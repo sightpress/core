@@ -126,6 +126,16 @@ final class ThemeCheckerTest extends TestCase
         ], new ThemeChecker()->check($folder)->problems);
     }
 
+    public function testRefusesAThemeThatLoadsGoogleFonts(): void
+    {
+        $folder = $this->copy();
+        $this->directory->write('harbour/assets/css/fonts.css', "/* Fonts */\n@import url('https://fonts.googleapis.com/css2?family=Inter');\n");
+
+        self::assertSame([
+            'assets/css/fonts.css line 2 loads @import https://fonts.googleapis.com/css2?family=Inter from another server, which would learn who reads the site and is blocked on every page. Put the file in the theme\'s assets/ folder and use that copy.',
+        ], new ThemeChecker()->check($folder)->problems);
+    }
+
     private function copy(): string
     {
         $source = new HarbourTheme()->paths()->root;

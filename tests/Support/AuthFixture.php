@@ -24,6 +24,7 @@ use SightPress\Core\User\AccountRegistrar;
 use SightPress\Core\Auth\SessionAuthenticator;
 use SightPress\Core\Auth\SignIn;
 use SightPress\Core\Http\Csrf\CsrfTokens;
+use SightPress\Core\Http\Csrf\FormTokens;
 use SightPress\Core\Http\CurrentRequest;
 use SightPress\Core\Http\Form\FormValidator;
 use SightPress\Core\Http\RateLimit\RateLimiters;
@@ -167,7 +168,7 @@ final class AuthFixture implements MailSender
             ->withAttribute(Session::class, $session)
             ->withAttribute(CspNonce::class, new CspNonce('nonce'));
 
-        return $request->withAttribute(CsrfTokens::class, new CsrfTokens($session, $this->http));
+        return $request->withAttribute(CsrfTokens::class, new CsrfTokens($session, $this->http, new FormTokens($this->site->id . str_repeat('s', 32), $this->clock), $this->site->id));
     }
 
     public function signIn(): SignIn

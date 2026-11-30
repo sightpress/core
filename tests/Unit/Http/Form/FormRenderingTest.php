@@ -14,6 +14,7 @@ use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\Attributes\UsesNamespace;
 use PHPUnit\Framework\TestCase;
 use SightPress\Core\Http\Csrf\CsrfTokens;
+use SightPress\Core\Http\Csrf\FormTokens;
 use SightPress\Core\Http\CurrentRequest;
 use SightPress\Core\Http\Form\Field;
 use SightPress\Core\Http\Form\FieldType;
@@ -29,6 +30,7 @@ use SightPress\Core\Template\TemplateRenderer;
 use SightPress\Core\Template\Translations;
 use SightPress\Core\Template\TwigFactory;
 use SightPress\Core\Template\Viewer;
+use SightPress\Core\Tests\Support\FixedClock;
 use SightPress\Core\Tests\Support\TemporaryDirectory;
 use Symfony\Component\Validator\Validation;
 
@@ -43,6 +45,7 @@ use Symfony\Component\Validator\Validation;
 #[UsesClass(CurrentRequest::class)]
 #[UsesClass(Session::class)]
 #[UsesClass(CsrfTokens::class)]
+#[UsesClass(FormTokens::class)]
 #[UsesClass(\SightPress\Core\Http\Csrf\CsrfToken::class)]
 #[UsesClass(ModuleRegistry::class)]
 #[UsesClass(AssetUrls::class)]
@@ -191,7 +194,7 @@ final class FormRenderingTest extends TestCase
             true,
         );
         $request = new ServerRequest('GET', '/')
-            ->withAttribute(CsrfTokens::class, new CsrfTokens(new Session(), $factory));
+            ->withAttribute(CsrfTokens::class, new CsrfTokens(new Session(), $factory, new FormTokens(null, new FixedClock())));
 
         $html = new TemplateRenderer($twig, $current, $factory, $factory)->render($request, 'page.twig', ['form' => $form]);
 

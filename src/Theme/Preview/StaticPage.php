@@ -8,7 +8,7 @@ namespace SightPress\Core\Theme\Preview;
  * Turns the rendered preview page into a page that works as a static file, from `file://` or any static host:
  * every file of the site it uses (stylesheets, scripts, pictures, media, icons) gets a relative address in the
  * folder, the navbar's links jump to their sections, links to other pages of the throwaway site go nowhere (`#`),
- * forms can't send, and what changes on every request (CSRF tokens, CSP nonces) is fixed, so two runs give the same
+ * forms can't send, and what changes on every request (form tokens, CSP nonces) is fixed, so two runs give the same
  * bytes.
  */
 final readonly class StaticPage
@@ -107,7 +107,7 @@ final readonly class StaticPage
             $html,
         );
         $html = (string) preg_replace('/<link rel="manifest"[^>]*>\n?/', '', $html);
-        $html = (string) preg_replace('/(<input type="hidden" name="csrf[^"]*" value=")[^"]*(")/', '$1preview$2', $html);
+        $html = (string) preg_replace('/(<input type="hidden" name="(?:csrf[^"]*|form_token)" value=")[^"]*(")/', '$1preview$2', $html);
         $html = (string) preg_replace('/\snonce="[^"]*"/', ' nonce="preview"', $html);
         $html = (string) preg_replace('#(<form\b[^>]*\smethod="post"[^>]*>.*?)(</form>)#is', '$1<p class="form-note">' . htmlspecialchars(self::FORM_NOTE, ENT_QUOTES | ENT_HTML5) . '</p>$2', $html);
         foreach ($sections as $section) {

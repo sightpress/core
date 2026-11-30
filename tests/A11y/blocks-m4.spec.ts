@@ -19,7 +19,7 @@ test('the map loads nothing from its provider until the reader asks for it', asy
   const outside: string[] = [];
   page.on('request', (request: Request) => {
     const host = new URL(request.url()).hostname;
-    if (PROVIDERS.test(host)) {
+    if (host !== '127.0.0.1') {
       outside.push(request.url());
     }
   });
@@ -42,7 +42,46 @@ test('the map loads nothing from its provider until the reader asks for it', asy
   await expect(frame).toHaveAttribute('title', 'Map of the streets around the demo office');
   await expect(frame).toBeFocused();
   expect(outside.length).toBeGreaterThan(0);
-  expect(new URL(outside[0]).origin).toBe('https://www.openstreetmap.org');
+  expect([...new Set(outside.map((url) => new URL(url).origin))]).toEqual(['https://www.openstreetmap.org']);
+});
+
+test('reading pages, with a form too, sets no cookie, and the contact form works without JavaScript (GD-6)', async ({ browser, request }) => {
+  const locations = async (url: string): Promise<string[]> =>
+    [...(await (await request.get(url)).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  const listed = await locations(`${SITE}/sitemap.xml`);
+  const pages = (await Promise.all(listed.map((url) => (url.endsWith('.xml') ? locations(url) : [url])))).flat();
+  expect(pages).toContain(`${SITE}/contact`);
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  const outside: string[] = [];
+  page.on('request', (sent: Request) => {
+    if (!['127.0.0.1', ''].includes(new URL(sent.url()).hostname)) {
+      outside.push(sent.url());
+    }
+  });
+  for (const url of [...pages, `${SITE}/search?q=block`]) {
+    const response = await page.goto(url);
+    expect(await response?.headerValue('set-cookie'), url).toBeNull();
+    expect(await context.cookies(), url).toEqual([]);
+  }
+  expect(outside).toEqual([]);
+
+  // A failed form is remembered until the page has shown it; what was typed is still there.
+  await page.goto(`${SITE}/contact`);
+  await page.getByLabel('Your name').fill('Ada');
+  await page.getByLabel('Your email address').fill('not an address');
+  await page.getByLabel('Your message').fill('Hello');
+  await page.getByRole('button', { name: 'Send message' }).press('Enter');
+  await expect(page.locator('.error-summary')).toBeVisible();
+  await expect(page.getByLabel('Your name')).toHaveValue('Ada');
+  await page.getByLabel('Your email address').fill('ada@example.org');
+  await page.getByRole('button', { name: 'Send message' }).press('Enter');
+  await expect(page.getByRole('status')).toContainText('Thank you. Your message has been sent.');
+  expect(await context.cookies()).toEqual([]);
+  // The page isn't kept by the browser as it was, so the form is there again.
+  await page.goto(`${SITE}/contact`);
+  await expect(page.getByLabel('Your name')).toHaveValue('');
+  await context.close();
 });
 
 test('without JavaScript the map is a link and nothing is loaded', async ({ browser }) => {
@@ -50,7 +89,7 @@ test('without JavaScript the map is a link and nothing is loaded', async ({ brow
   const page = await context.newPage();
   const outside: string[] = [];
   page.on('request', (request: Request) => {
-    if (PROVIDERS.test(new URL(request.url()).hostname)) {
+    if (new URL(request.url()).hostname !== '127.0.0.1') {
       outside.push(request.url());
     }
   });

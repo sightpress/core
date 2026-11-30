@@ -27,9 +27,9 @@
     {%- endif -%}
 {% endmacro %}
 
-{% macro start(form, action = '', method = 'post', enctype = null) %}
+{% macro start(form, action = '', method = 'post', enctype = null, form_token = null) %}
     <form id="{{ form.id }}" action="{{ action }}" method="{{ method }}"{% if enctype %} enctype="{{ enctype }}"{% endif %} novalidate>
-    {%- if method|lower == 'post' %}{{ csrf_fields() }}{% endif %}
+    {%- if method|lower == 'post' %}{% if form_token is null %}{{ csrf_fields() }}{% else %}<input type="hidden" name="form_token" value="{{ form_token }}">{% endif %}{% endif %}
 {% endmacro %}
 
 {% macro end() %}

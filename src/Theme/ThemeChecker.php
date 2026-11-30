@@ -25,6 +25,7 @@ use SplFileInfo;
  * - the required templates are there, for the required layouts and every layout the manifest lists, and the shell
  *   includes core's `<head>` partial (themes can't drop meta, canonical links or JSON-LD) — the search form is one
  *   of the required templates;
+ * - nothing is loaded from another server ({@see ThemeRemoteAssets});
  * - the package ships no screenshot or preview output (`screenshot.*`, `build/`, `theme-preview/`): screenshots are
  *   always made from the preview page (D52). Files the package leaves out (`export-ignore` in `.gitattributes`)
  *   don't count.
@@ -41,6 +42,7 @@ final readonly class ThemeChecker
     public function __construct(
         private ThemeLoader $loader = new ThemeLoader(),
         private ThemeValidator $validator = new ThemeValidator(),
+        private ThemeRemoteAssets $remote = new ThemeRemoteAssets(),
     ) {
     }
 
@@ -70,7 +72,7 @@ final readonly class ThemeChecker
         foreach ($validation->issues as $issue) {
             $problems[] = $issue->message;
         }
-        array_push($problems, ...self::templates($directory, $manifest), ...self::previewOutput($directory));
+        array_push($problems, ...self::templates($directory, $manifest), ...self::previewOutput($directory), ...$this->remote->problems($loaded));
 
         return new ThemeCheck($manifest->name ?? $loaded->label, $problems, $validation->checks);
     }

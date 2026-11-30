@@ -99,5 +99,6 @@ An ADR records one decision: the context, the decision and its consequences. It 
 | [0079](0079-code-languages-contract.md) | Code languages for the `code` block | Proposed |
 | [0080](0080-locale-formats-and-site-languages-contract.md) | Locale formats, money and site languages for modules | Proposed |
 | [0081](0081-shared-sessions.md) | Shared sessions: the database by default, Redis supported | Proposed |
+| [0082](0082-no-third-parties-no-cookies.md) | No third parties and no cookies for visitors who only read | Proposed |
 
 When an ADR's status changes, update it here too.

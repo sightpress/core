@@ -65,7 +65,15 @@ final readonly class SessionMiddleware implements MiddlewareInterface
                 $store->delete($session->id());
             }
 
-            return is_string($cookie) ? $response->withAddedHeader('Set-Cookie', $this->expired($name, $secure)) : $response;
+            if (!is_string($cookie)) {
+                return $response;
+            }
+            // What the page showed may have come from the session it just emptied (a form's errors, say).
+            if ($loaded !== null) {
+                $response = $response->withHeader('Cache-Control', 'private, no-store');
+            }
+
+            return $response->withAddedHeader('Set-Cookie', $this->expired($name, $secure));
         }
 
         $id = $session->idOrNew();

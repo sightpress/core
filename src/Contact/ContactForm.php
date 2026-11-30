@@ -65,13 +65,15 @@ final class ContactForm
      */
     public static function recall(Session $session, string $id): array
     {
-        $bag = &$session->bag(self::SESSION);
-        $state = $bag[$id] ?? null;
-        unset($bag[$id]);
+        $bag = $session->get(self::SESSION);
+        $state = is_array($bag) ? $bag[$id] ?? null : null;
         $form = self::form($id);
-        if (!is_array($state)) {
+        if (!is_array($bag) || !is_array($state)) {
             return ['form' => $form, 'sent' => false];
         }
+        // Nothing is stored just for showing a form, so a visitor who only reads gets no session and no cookie.
+        unset($bag[$id]);
+        $bag === [] ? $session->remove(self::SESSION) : $session->set(self::SESSION, $bag);
         $values = self::strings($state['values'] ?? null);
         $errors = [];
         foreach (is_array($state['errors'] ?? null) ? $state['errors'] : [] as $name => $error) {

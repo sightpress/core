@@ -27,9 +27,13 @@ final class CsrfTokens
 
     private ?CsrfToken $token = null;
 
+    private bool $used = false;
+
     public function __construct(
         private readonly Session $session,
         private readonly ResponseFactoryInterface $responses,
+        private readonly FormTokens $forms,
+        private readonly string $site = '',
     ) {
     }
 
@@ -48,6 +52,7 @@ final class CsrfTokens
      */
     public function token(): CsrfToken
     {
+        $this->used = true;
         if ($this->token === null) {
             $guard = $this->guard();
             $pair = $guard->generateToken();
@@ -62,6 +67,26 @@ final class CsrfTokens
         }
 
         return $this->token;
+    }
+
+    /**
+     * The token of a form anyone may send ({@see FormTokens}): it needs no session, so it sets no cookie. Only
+     * {@see CsrfMiddleware::PUBLIC_FORMS} accept it.
+     */
+    public function formToken(string $form): string
+    {
+        $this->used = true;
+
+        return $this->forms->issue($this->site, $form);
+    }
+
+    /**
+     * Whether the page being shown holds a form, so a cache must ask again before it shows its copy: what the form
+     * says changes once it is sent, and its token ends.
+     */
+    public function used(): bool
+    {
+        return $this->used;
     }
 
     public function guard(): Guard

@@ -15,6 +15,7 @@ use SightPress\Core\Block\Contract\MediaTexts;
 use SightPress\Core\Http\AcceptNegotiator;
 use SightPress\Core\Http\Contract\AnsweredResource;
 use SightPress\Core\Http\Security\MembersOnlyMiddleware;
+use SightPress\Core\Http\Csrf\CsrfTokens;
 use SightPress\Core\Http\Session\Session;
 use SightPress\Core\Page\Contract\MarkdownAddress;
 use SightPress\Core\Page\Contract\MarkdownPages;
@@ -138,6 +139,8 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
         if ($markdown) {
             return $this->markdown($request, $translation, $blocks, $baseUrl . $url, $baseUrl, $actor);
         }
+        // Read before rendering: showing what a form's last submission left forgets it, and may empty the session.
+        $personal = $actor->isSignedIn() || Session::fromRequest($request)->all() !== [];
         $context = $this->contexts->create($translation->locale(), $baseUrl, $request);
         $content = $this->renderer->html($blocks, $context);
         $rendering = new PublicPageRendering(
@@ -179,7 +182,9 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
             'languages' => $this->languages($translation),
         ]);
 
-        $personal = $actor->isSignedIn() || Session::fromRequest($request)->all() !== [];
+        // A page with a form changes once the form is sent, so browsers must ask for it again.
+        $tokens = $request->getAttribute(CsrfTokens::class);
+        $personal = $personal || ($tokens instanceof CsrfTokens && $tokens->used());
 
         return $this->respond($request, $body, 'text/html; charset=utf-8', $translation->locale(), $rendering->canonicalUrl(), $rendering->robots(), $personal);
     }

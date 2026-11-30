@@ -25,6 +25,14 @@ contrast is.
 Ratios are compared exactly: 4.49:1 fails, even though it would round to 4.5. Messages show ratios rounded down.
 The font size must be written in `rem` or `px` so it can be checked.
 
+## Nothing from other servers (GD-6)
+
+A theme that loads anything from another server is refused, with the file and the line: `@import`, `url()` and
+`image-set()` in CSS, `<style>`, `style="…"`, SVG and `theme.json`; remote `<script>`, `<link>` (stylesheets, fonts, icons,
+`preconnect` …), images, frames and media in templates. Links people follow and `rel="canonical"` are fine. Example:
+`assets/css/fonts.css line 2 loads @import https://fonts.googleapis.com/… from another server, which would learn who reads
+the site and is blocked on every page. Put the file in the theme's assets/ folder and use that copy.`
+
 ## Declaring pairs in `theme.json`
 
 ```json

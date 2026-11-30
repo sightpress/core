@@ -23,7 +23,7 @@ final class StaticPageTest extends TestCase
         <a href="https://site.test/media/ffeeddccbbaa99887766554433221100/hours.pdf" download>Hours</a>
         <video poster="//cdn.test/p.jpg"><source src="/media/x%20y/v.mp4"></video>
         <form method="get" action="/search"><input name="q"></form>
-        <form id="c" action="/contact" method="post"><input type="hidden" name="csrf_name" value="abc"><input type="hidden" name="csrf_value" value="def"><button>Send</button></form>
+        <form id="c" action="/contact" method="post"><input type="hidden" name="csrf_name" value="abc"><input type="hidden" name="csrf_value" value="def"><input type="hidden" name="form_token" value="1.ghi"><button>Send</button></form>
         <script nonce="r4nd0m">1</script>
         <h2 class="block-heading">Text &amp; more</h2><h2 class="block-heading">Gone</h2>
         HTML;
@@ -62,7 +62,7 @@ final class StaticPageTest extends TestCase
         self::assertStringContainsString('href="media/ffeeddccbbaa99887766554433221100/hours.pdf" download', $html);
         self::assertStringContainsString('poster="//cdn.test/p.jpg"><source src="#">', $html);
         self::assertStringContainsString('<form method="get" action="#"><input name="q"></form>', $html);
-        self::assertStringContainsString('name="csrf_name" value="preview"><input type="hidden" name="csrf_value" value="preview"><button>Send</button><p class="form-note">This is a preview: the form doesn&apos;t send anything.</p></form>', $html);
+        self::assertStringContainsString('name="csrf_name" value="preview"><input type="hidden" name="csrf_value" value="preview"><input type="hidden" name="form_token" value="preview"><button>Send</button><p class="form-note">This is a preview: the form doesn&apos;t send anything.</p></form>', $html);
         self::assertStringContainsString('<script nonce="preview">', $html);
         self::assertStringContainsString('<h2 class="block-heading" id="text">Text &amp; more</h2><h2 class="block-heading">Gone</h2>', $html);
     }

@@ -56,7 +56,9 @@ final class ContactFormBlockTest extends TestCase
         self::assertStringContainsString('autocomplete="email"', $html);
         self::assertStringContainsString('<textarea id="' . $id . '-message"', $html);
         self::assertMatchesRegularExpression('~<div hidden>\s*<label for="' . $id . '-website">Leave this field empty</label>\s*<input type="text" id="' . $id . '-website" name="website" value="" tabindex="-1" autocomplete="off">~', $html);
-        self::assertStringContainsString('name="csrf_value"', $html);
+        self::assertMatchesRegularExpression('~<input type="hidden" name="form_token" value="\d+\.[A-Za-z0-9_-]{43}">~', $html);
+        self::assertStringNotContainsString('csrf_', $html);
+        self::assertSame([], Session::fromRequest($request)->all(), 'showing the form starts no session');
         self::assertStringContainsString('<button type="submit">Send message</button>', $html);
         self::assertStringNotContainsString('office@example.org', $html);
         self::assertStringNotContainsString('error-summary', $html);
@@ -78,6 +80,8 @@ final class ContactFormBlockTest extends TestCase
         self::assertStringContainsString('aria-invalid="true"', $html);
         self::assertStringContainsString('<button type="submit">Ask us</button>', $html);
 
+        self::assertSame([], $session->all(), 'nothing is left to remember');
+        ContactForm::remember($session, 'contact-other', [], [], true);
         ContactForm::remember($session, $id, [], [], true);
         $html = $this->fixture->type->render($data, $context);
         self::assertStringContainsString('<div class="alert alert--success" role="status" tabindex="-1" autofocus>', $html);

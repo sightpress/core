@@ -57,6 +57,7 @@ use SightPress\Core\Template\TwigFactory;
 use SightPress\Core\Template\Viewer;
 use SightPress\Core\Tenant\TenantConfig;
 use SightPress\Core\Http\Upload\ServerLimits;
+use SightPress\Core\Http\Csrf\FormTokens;
 use SightPress\Core\Http\Upload\UploadProbe;
 use SightPress\Core\Media\MediaLimits;
 use Symfony\Component\Validator\Validation;
@@ -135,6 +136,7 @@ final class CoreServices
                     => Services::get($container, LoggerFactory::class)->create(),
             ),
             SecretBox::class => autowire()->constructor($config->secret),
+            FormTokens::class => autowire()->constructorParameter('secret', $config->secret),
             SecurityHeadersMiddleware::class => autowire()->constructorParameter('sites', get(SiteRepository::class)),
             SiteFilesystems::class => autowire()->constructorParameter('sitesDir', $config->sitesDir),
             SiteRegistryFile::class => autowire()->constructor($config->registryPath),

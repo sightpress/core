@@ -166,6 +166,7 @@ final class SessionMiddlewareTest extends TestCase
 
         self::assertSame([], $this->stored);
         self::assertStringStartsWith('sightpress_session=; Path=/; Max-Age=0;', $response->getHeaderLine('Set-Cookie'));
+        self::assertSame('private, no-store', $response->getHeaderLine('Cache-Control'), 'the page showed what the session held');
     }
 
     public function testUnknownOrMalformedIdsStartAFreshSession(): void

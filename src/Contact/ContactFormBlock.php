@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SightPress\Core\Contact;
 
 use SightPress\Core\Block\Contract\HttpBlockContext;
+use SightPress\Core\Http\Csrf\CsrfTokens;
 use SightPress\Core\Http\Session\Session;
 use SightPress\Core\Template\TemplateRenderer;
 use SightPress\Module\Block\BlockContext;
@@ -18,7 +19,7 @@ use SightPress\Module\Block\BlockVariant;
  * address is never shown on the page. Spam is kept out with a hidden field people leave empty and a limit of
  * messages per visitor ({@see Http\ContactFormHandler}).
  *
- * The form needs the visitor's request (CSRF token, what the last submission left): without one (Markdown, feeds)
+ * The form needs the visitor's request (its signed token, what the last submission left): without one (Markdown, feeds)
  * the block shows nothing, as it holds no content of its own.
  */
 final readonly class ContactFormBlock implements StyledBlockType
@@ -79,6 +80,7 @@ final readonly class ContactFormBlock implements StyledBlockType
         return $this->templates->render($request, '@contact/form.html.twig', [
             'form' => $state['form'],
             'sent' => $state['sent'],
+            'form_token' => $state['sent'] ? '' : CsrfTokens::fromRequest($request)->formToken($id),
             'action' => ContactForm::PATH,
             'return' => $request->getUri()->getPath(),
             'honeypot' => ContactForm::HONEYPOT,

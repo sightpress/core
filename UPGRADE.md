@@ -20,6 +20,23 @@ answers.
 - Changing `session.store` later signs everyone out once in the same way.
 - `bin/sightpress schedule:run` (once a minute) now also removes ended sessions from the database or the folder.
 
+### Themes may not load anything from another server
+
+`theme:validate` and applying a theme now refuse a theme whose CSS, templates, SVG files or `theme.json` load something
+from another server: `@import` or `url()` of a remote file (web fonts, say), remote scripts, stylesheets, images or
+frames. The site's Content Security Policy already blocked them. A theme that is in use stays in use, but can't be
+applied again until it is fixed.
+
+- Run `bin/sightpress theme:validate` on your own themes. Each message names the file and the line.
+- Put the fonts, images and scripts in the theme's `assets/` folder and use those copies.
+
+### The contact form has a signed token instead of a cookie
+
+Showing a page with a contact form no longer starts a session. Nothing to do, unless a theme or a script of your own
+draws or sends the contact form: it must send the hidden field `form_token` (not `csrf_name` and `csrf_value`). A contact
+form that was open in a browser during the upgrade answers "This form has expired"; reloading the page fixes it. Pages
+with a contact form are sent with `Cache-Control: private, no-cache`.
+
 ### Vonage is no longer a text message provider
 
 Core ships Twilio only; a module can add another provider. A site, or the tenant's `sms.provider`, still set to `vonage`

@@ -11,7 +11,7 @@
     </div>
     {%- else %}
     {{ f.error_summary(form) }}
-    {{ f.start(form, action) }}
+    {{ f.start(form, action, form_token: form_token) }}
         <input type="hidden" name="form" value="{{ form.id }}">
         <input type="hidden" name="return" value="{{ return }}">
         {{ f.field(form, 'name') }}

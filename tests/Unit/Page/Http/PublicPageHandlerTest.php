@@ -64,6 +64,23 @@ final class PublicPageHandlerTest extends TestCase
         self::assertSame($etag, $again->getHeaderLine('ETag'));
     }
 
+    public function testAPageWithAFormIsAskedForAgainEachTime(): void
+    {
+        $contact = new \SightPress\Core\Tests\Support\ContactFixture();
+        $this->fixture = $contact;
+        $contact->page();
+        self::assertSame('public, max-age=300', $this->get('https://demo.example/')->getHeaderLine('Cache-Control'));
+
+        self::assertSame('private, no-cache', $this->get('https://demo.example/contact')->getHeaderLine('Cache-Control'));
+
+        // "Your message has been sent" holds no form, and showing it empties the session.
+        $session = new \SightPress\Core\Http\Session\Session();
+        \SightPress\Core\Contact\ContactForm::remember($session, \SightPress\Core\Contact\ContactForm::id(\SightPress\Core\Tests\Support\ContactFixture::FORM), [], [], true);
+        $sent = $this->handler()->handle($contact->auth->request('GET', 'https://demo.example/contact', session: $session));
+        self::assertStringContainsString('Your message has been sent.', (string) $sent->getBody());
+        self::assertSame('private, no-cache', $sent->getHeaderLine('Cache-Control'));
+    }
+
     public function testPagesAreAtTheirAddressInTheirLocaleAndUnknownLayoutsFallBack(): void
     {
         $this->fixture->pages->published('Welcome');
