@@ -29,6 +29,9 @@ ships in British English (the source), European Portuguese and Spanish.
   translations:check` in a module or theme: language files are complete, region files hold only differences, values,
   plurals and tags match, `trgLang` matches the name. `--report` gives the reviewed share of each file.
 - Write ’ rather than ' in translations: `l'{name}` would be read as a quotation.
+- Drafted regions (I-6): `en-US`, `en-CA`, `en-AU`, `en-NZ`, `en-IE`, `pt-BR`, `es-419`, `es-MX`, `es-AR`, `es-US`.
+- Language selects group the regions under their language once a language has more than one; every option has its
+  `lang`, so a screen reader reads it in its own voice.
 - `resources/translations/offered.php` lists the regions people can choose. The others ship as drafts; set
   `admin.draft_languages` to `true` in `config/tenant.php` to see them while reviewing.
 - A module made for 0.5 (`acme.en-GB.xlf`, `acme.pt-PT.xlf`, no language file) works as before.

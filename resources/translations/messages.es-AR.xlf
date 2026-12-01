@@ -1,0 +1,2459 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en-GB" trgLang="es-AR">
+  <file id="messages">
+    <unit id="04c58d5ff66793fa">
+      <segment state="translated">
+        <source>"{lang}" is not a language code. Use a code such as "fr" or "pt-BR".</source>
+        <target>"{lang}" no es un código de idioma. Usá un código como "fr" o "pt-BR".</target>
+      </segment>
+    </unit>
+    <unit id="bff8bb82dc963fb1">
+      <segment state="translated">
+        <source>"{timezone}" is not a time zone. Use an IANA time zone such as "Europe/London".</source>
+        <target>"{timezone}" no es una zona horaria. Usá una zona horaria IANA, como "America/Argentina/Buenos_Aires".</target>
+      </segment>
+    </unit>
+    <unit id="29171dd79e243fe5">
+      <segment state="translated">
+        <source>A language tag such as en-GB. Leave it empty for the page's language.</source>
+        <target>Una etiqueta de idioma, como es. Dejala vacía para usar el idioma de la página.</target>
+      </segment>
+    </unit>
+    <unit id="225030ee9e7b3a0d">
+      <segment state="translated">
+        <source>A link has no text. Give every link text that says where it goes.</source>
+        <target>Un enlace no tiene texto. Poné en cada enlace un texto que diga adónde lleva.</target>
+      </segment>
+    </unit>
+    <unit id="5ab49fc083432126">
+      <segment state="translated">
+        <source>A page you can’t open</source>
+        <target>Una página que no podés abrir</target>
+      </segment>
+    </unit>
+    <unit id="8f27dd2091dd413c">
+      <segment state="translated">
+        <source>Add a captions file, or say that the video has no speech.</source>
+        <target>Agregá un archivo de subtítulos o indicá que el video no tiene diálogo.</target>
+      </segment>
+    </unit>
+    <unit id="b09e4fcba1ad369f">
+      <segment state="translated">
+        <source>Add a transcript of what is said and shown, for people who can't see or hear the video.</source>
+        <target>Agregá una transcripción de lo que se dice y se muestra, para quien no puede ver ni oír el video.</target>
+      </segment>
+    </unit>
+    <unit id="01ea6af5c8e871da">
+      <segment state="translated">
+        <source>Add a transcript, for people who can't hear the audio.</source>
+        <target>Agregá una transcripción, para quien no puede oír el audio.</target>
+      </segment>
+    </unit>
+    <unit id="96ab9f9f2ceb4e1d">
+      <segment state="translated">
+        <source>Add at least {{ limit }}.</source>
+        <target>Agregá al menos {{ limit }}.</target>
+      </segment>
+    </unit>
+    <unit id="11673112c3dfa89c">
+      <segment state="translated">
+        <source>Add pictures, video, audio and files.</source>
+        <target>Agregá imágenes, video, audio y archivos.</target>
+      </segment>
+    </unit>
+    <unit id="253f82797bf5a8fc">
+      <segment state="translated">
+        <source>Added {added}. Translate pages into it from each page’s editor.</source>
+        <target>Se ha agregado {added}. Traducí las páginas desde el editor de cada una.</target>
+      </segment>
+    </unit>
+    <unit id="e77fea936d3e0118">
+      <segment state="translated">
+        <source>Already have an account?</source>
+        <target>¿Ya tenés una cuenta?</target>
+      </segment>
+    </unit>
+    <unit id="b10533f60ffab30f">
+      <segment state="translated">
+        <source>An account without a password can't be activated; set a password first.</source>
+        <target>Una cuenta sin contraseña no se puede activar; poné primero una contraseña.</target>
+      </segment>
+    </unit>
+    <unit id="45205edbabe40b0c">
+      <segment state="translated">
+        <source>An account without a password can't wait for its email address to be confirmed; set a password first.</source>
+        <target>Una cuenta sin contraseña no puede esperar a que se confirme su dirección de correo; poné primero una contraseña.</target>
+      </segment>
+    </unit>
+    <unit id="a2821b2db245a6ad">
+      <segment state="translated">
+        <source>Archived pages and pages in the trash can’t be scheduled. Restore the page first.</source>
+        <target>No se pueden programar páginas archivadas ni páginas en la papelera. Restaurá primero la página.</target>
+      </segment>
+    </unit>
+    <unit id="b3848685436faacf">
+      <segment state="translated">
+        <source>Change your details in My account</source>
+        <target>Cambiá tus datos en Mi cuenta</target>
+      </segment>
+    </unit>
+    <unit id="ae2a4621d7caadbb">
+      <segment state="translated">
+        <source>Check the spelling of each word.</source>
+        <target>Verificá cómo has escrito cada palabra.</target>
+      </segment>
+    </unit>
+    <unit id="56705b8191556193">
+      <segment state="translated">
+        <source>Choose a file from the media library.</source>
+        <target>Elegí un archivo de la biblioteca multimedia.</target>
+      </segment>
+    </unit>
+    <unit id="e38bc21697727c9a">
+      <segment state="translated">
+        <source>Choose a file to upload.</source>
+        <target>Elegí un archivo para subir.</target>
+      </segment>
+    </unit>
+    <unit id="a6d269081b119281">
+      <segment state="translated">
+        <source>Choose a model of {service}.</source>
+        <target>Elegí un modelo de {service}.</target>
+      </segment>
+    </unit>
+    <unit id="833b8512168fcc88">
+      <segment state="translated">
+        <source>Choose a new password</source>
+        <target>Elegí una contraseña nueva</target>
+      </segment>
+    </unit>
+    <unit id="e8c63d0348a38ba2">
+      <segment state="translated">
+        <source>Choose a picture to upload.</source>
+        <target>Elegí una imagen para subir.</target>
+      </segment>
+    </unit>
+    <unit id="1e8947e8f96744b1">
+      <segment state="translated">
+        <source>Choose a time to publish that is still to come.</source>
+        <target>Elegí una hora de publicación que todavía no haya pasado.</target>
+      </segment>
+    </unit>
+    <unit id="d85244f463db1fbb">
+      <segment state="translated">
+        <source>Choose a time to take the page off the site that is still to come.</source>
+        <target>Elegí una hora para retirar la página del sitio que todavía no haya pasado.</target>
+      </segment>
+    </unit>
+    <unit id="266d00a3653f5472">
+      <segment state="translated">
+        <source>Choose an AI service.</source>
+        <target>Elegí un servicio de IA.</target>
+      </segment>
+    </unit>
+    <unit id="aef4076f194a6de6">
+      <segment state="translated">
+        <source>Choose an option</source>
+        <target>Elegí una opción</target>
+      </segment>
+    </unit>
+    <unit id="784eef53e0e9b2b7">
+      <segment state="translated">
+        <source>Choose at most {days} days</source>
+        <target>Elegí como máximo {days} días</target>
+      </segment>
+    </unit>
+    <unit id="8b878d589548c118">
+      <segment state="translated">
+        <source>Choose how many months to keep analytics for, from 1 to 25.</source>
+        <target>Elegí durante cuántos meses guardar las estadísticas, de 1 a 25.</target>
+      </segment>
+    </unit>
+    <unit id="f031e7ea7dc59260">
+      <segment state="translated">
+        <source>Choose one of the options.</source>
+        <target>Elegí una de las opciones.</target>
+      </segment>
+    </unit>
+    <unit id="c8a50c818e2a05bd">
+      <segment state="translated">
+        <source>Choose the language to add</source>
+        <target>Elegí el idioma que querés agregar</target>
+      </segment>
+    </unit>
+    <unit id="6a97c8601a0aa71f">
+      <segment state="translated">
+        <source>Choose your password</source>
+        <target>Elegí tu contraseña</target>
+      </segment>
+    </unit>
+    <unit id="651d7e2ee68dd15b">
+      <segment state="translated">
+        <source>Choose {field}</source>
+        <target>Elegí {field}</target>
+      </segment>
+    </unit>
+    <unit id="b835b7d6ded7051e">
+      <segment state="translated">
+        <source>Confirm your email address</source>
+        <target>Confirmá tu dirección de correo</target>
+      </segment>
+    </unit>
+    <unit id="a8697d67ebda3089">
+      <segment state="translated">
+        <source>Counting goes on from now; turn analytics off on the Features screen to stop it.</source>
+        <target>El recuento continúa desde ahora; desactivá las estadísticas en la pantalla Funciones para detenerlo.</target>
+      </segment>
+    </unit>
+    <unit id="b95d30a2d5ab6ebf">
+      <segment state="translated">
+        <source>Created the starter pages in {language} as drafts: {pages}. Publish each translation from its page’s editor when it is ready.</source>
+        <target>Se han creado las páginas de inicio en {language} como borradores: {pages}. Publicá cada traducción desde el editor de su página cuando esté lista.</target>
+      </segment>
+    </unit>
+    <unit id="9138fbe730ee5b23">
+      <segment state="translated">
+        <source>Deleted the data of {name}. Turning it on again starts afresh.</source>
+        <target>Se han eliminado los datos de {name}. Si volvés a activarla, empieza de cero.</target>
+      </segment>
+    </unit>
+    <unit id="f83c2abfde5a5fcb">
+      <segment state="translated">
+        <source>Describe the image, or mark it as decorative.</source>
+        <target>Describí la imagen o marcala como decorativa.</target>
+      </segment>
+    </unit>
+    <unit id="43f6eafd1b516de1">
+      <segment state="translated">
+        <source>Describe what the video shows in the transcript, for people who can't see it.</source>
+        <target>Describí en la transcripción lo que muestra el video, para quien no puede verlo.</target>
+      </segment>
+    </unit>
+    <unit id="21eb3ca3e267af93">
+      <segment state="translated">
+        <source>Do you want to sign out of {site}?</source>
+        <target>¿Querés cerrar la sesión en {site}?</target>
+      </segment>
+    </unit>
+    <unit id="35af95f5d792f7ff">
+      <segment state="translated">
+        <source>Each time the page is saved in this language, a new version is kept. Open a version to see what changed in it, and to restore it.</source>
+        <target>Cada vez que se guarda la página en este idioma, se conserva una nueva versión. Abrí una versión para ver qué cambió en ella y para restaurarla.</target>
+      </segment>
+    </unit>
+    <unit id="5bafec02e2558a28">
+      <segment state="translated">
+        <source>Enter a number for “{field}”</source>
+        <target>Escribí un número en «{field}»</target>
+      </segment>
+    </unit>
+    <unit id="2c1678c721775709">
+      <segment state="translated">
+        <source>Enter a real date for “{field}”</source>
+        <target>Escribí una fecha real en «{field}»</target>
+      </segment>
+    </unit>
+    <unit id="23d3a3c23e5a81b3">
+      <segment state="translated">
+        <source>Enter a web address in the right format, like https://example.com</source>
+        <target>Escribí una dirección web con el formato correcto, como https://example.com</target>
+      </segment>
+    </unit>
+    <unit id="a0c3df554e3414b1">
+      <segment state="translated">
+        <source>Enter a web address starting with https://, an address on this site starting with /, or a mailto: or tel: link.</source>
+        <target>Escribí una dirección web que empiece por https://, una dirección de este sitio que empiece por / o un enlace mailto: o tel:.</target>
+      </segment>
+    </unit>
+    <unit id="9043475b1fc7c981">
+      <segment state="translated">
+        <source>Enter a whole number, such as 10</source>
+        <target>Escribí un número entero, como 10</target>
+      </segment>
+    </unit>
+    <unit id="bc8f316043076396">
+      <segment state="translated">
+        <source>Enter a {what}.</source>
+        <target>Escribí {what}.</target>
+      </segment>
+    </unit>
+    <unit id="84a6bb7491d2cac7">
+      <segment state="translated">
+        <source>Enter an email address in the right format, like name@example.com</source>
+        <target>Escribí una dirección de correo con el formato correcto, como nombre@example.com</target>
+      </segment>
+    </unit>
+    <unit id="d92d082ed49ad1e4">
+      <segment state="translated">
+        <source>Enter an email address such as name@example.org.</source>
+        <target>Escribí una dirección de correo, como nombre@example.org.</target>
+      </segment>
+    </unit>
+    <unit id="ffdee41cba99d290">
+      <segment state="translated">
+        <source>Enter the 6 digits of the code, like 123 456</source>
+        <target>Escribí las 6 cifras del código, como 123 456</target>
+      </segment>
+    </unit>
+    <unit id="ac7622f7aa547539">
+      <segment state="translated">
+        <source>Enter the 6-digit code</source>
+        <target>Escribí el código de 6 cifras</target>
+      </segment>
+    </unit>
+    <unit id="6b71de0d6d5fcab4">
+      <segment state="translated">
+        <source>Enter the address of the service, starting with https://.</source>
+        <target>Escribí la dirección del servicio, empezando por https://.</target>
+      </segment>
+    </unit>
+    <unit id="8386dc374e8b31d7">
+      <segment state="translated">
+        <source>Enter the budget as a whole number of tokens, such as 200000, or leave it empty.</source>
+        <target>Escribí el presupuesto como un número entero de tokens, como 200000, o dejalo vacío.</target>
+      </segment>
+    </unit>
+    <unit id="2b10ccd5ca679294">
+      <segment state="translated">
+        <source>Enter the email address you sign in with. We will email you a 6-digit code to type on the next page.</source>
+        <target>Escribí la dirección de correo con la que iniciás sesión. Te enviaremos por correo un código de 6 cifras para escribirlo en la página siguiente.</target>
+      </segment>
+    </unit>
+    <unit id="c17a9bae1cc6c147">
+      <segment state="translated">
+        <source>Enter the first day as a date, for example 2026-11-01</source>
+        <target>Escribí el primer día como fecha, por ejemplo 2026-11-01</target>
+      </segment>
+    </unit>
+    <unit id="8e29950b1843810b">
+      <segment state="translated">
+        <source>Enter the last day as a date, for example 2026-11-30</source>
+        <target>Escribí el último día como fecha, por ejemplo 2026-11-30</target>
+      </segment>
+    </unit>
+    <unit id="a74a8897ad357be1">
+      <segment state="translated">
+        <source>Enter the name of the model to use with {service}.</source>
+        <target>Escribí el nombre del modelo que se usará con {service}.</target>
+      </segment>
+    </unit>
+    <unit id="62fd9988e2dff052">
+      <segment state="translated">
+        <source>Enter your code</source>
+        <target>Escribí tu código</target>
+      </segment>
+    </unit>
+    <unit id="a9e125721d614fac">
+      <segment state="translated">
+        <source>Enter {field}</source>
+        <target>Escribí {field}</target>
+      </segment>
+    </unit>
+    <unit id="5494cca4538b4b5e">
+      <segment state="translated">
+        <source>Files larger than {limit} can’t be uploaded because of your server’s settings, although the site accepts pictures up to {image} and documents up to {document}. Ask your hosting provider to raise {settings}.</source>
+        <target>Los archivos de más de {limit} no se pueden subir por la configuración de tu servidor, aunque el sitio acepta imágenes de hasta {image} y documentos de hasta {document}. Pedí a tu proveedor de hospedaje que suba {settings}.</target>
+      </segment>
+    </unit>
+    <unit id="35a238faf5f16aba">
+      <segment state="translated">
+        <source>Fill in this field.</source>
+        <target>Rellená este campo.</target>
+      </segment>
+    </unit>
+    <unit id="1a3783e4c1771bca">
+      <segment state="translated">
+        <source>For an organisation, its registered name, if it differs from the site name. Leave it empty otherwise.</source>
+        <target>En el caso de una organización, su nombre registrado, si es distinto del nombre del sitio. Si no, dejalo vacío.</target>
+      </segment>
+    </unit>
+    <unit id="070351e3bfb6696c">
+      <segment state="translated">
+        <source>Give the link a label.</source>
+        <target>Ponele un nombre al enlace.</target>
+      </segment>
+    </unit>
+    <unit id="753af4c73750ed02">
+      <segment state="translated">
+        <source>Give the page a title.</source>
+        <target>Ponele un título a la página.</target>
+      </segment>
+    </unit>
+    <unit id="803f5b51a49b5490">
+      <segment state="translated">
+        <source>Given to search engines with the site’s details, so people can reach you. Leave it empty to keep it private.</source>
+        <target>Se da a los buscadores con los datos del sitio, para que puedan contactar con vos. Dejalo vacío para mantenerlo privado.</target>
+      </segment>
+    </unit>
+    <unit id="6c19b783fd6796e5">
+      <segment state="translated">
+        <source>Go back, reload the page and send the form again.</source>
+        <target>Volvé atrás, recargá la página y enviá el formulario de nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="b5efac4b0a381ce5">
+      <segment state="translated">
+        <source>How many tokens (pieces of words, sent and received) the site may use each month. Leave it empty to use your organisation’s budget ({tokens, plural, =0 {no limit} other {# tokens}}); 0 means no limit.</source>
+        <target>Cuántos tokens (fragmentos de palabras, enviados y recibidos) puede usar el sitio cada mes. Dejalo vacío para usar el presupuesto de tu organización ({tokens, plural, =0 {sin límite} other {# tokens}}); 0 significa sin límite.</target>
+      </segment>
+    </unit>
+    <unit id="ed3bcecc81cdaa19">
+      <segment state="translated">
+        <source>If it was you, sign in with your email address and password. If you have forgotten your password, choose “Forgot your password?” on the sign-in page.</source>
+        <target>Si has sido vos, iniciá sesión con tu dirección de correo y tu contraseña. Si has olvidado la contraseña, elegí “¿Has olvidado tu contraseña?” en la página de inicio de sesión.</target>
+      </segment>
+    </unit>
+    <unit id="1646ec7e94017f5b">
+      <segment state="translated">
+        <source>If it wasn’t you, you can ignore this email. Your account and your password stay as they are.</source>
+        <target>Si no has sido vos, podés ignorar este correo. Tu cuenta y tu contraseña siguen como estaban.</target>
+      </segment>
+    </unit>
+    <unit id="6bc71647ef1c73a3">
+      <segment state="translated">
+        <source>If it wasn’t you, you can ignore this email: nothing changes until the code is typed.</source>
+        <target>Si no has sido vos, podés ignorar este correo: nada cambia hasta que se escriba el código.</target>
+      </segment>
+    </unit>
+    <unit id="7945af1636674d68">
+      <segment state="translated">
+        <source>If it wasn’t you, you can ignore this email: the account can’t be used until the code is typed, and it is removed after a week.</source>
+        <target>Si no has sido vos, podés ignorar este correo: la cuenta no se puede usar hasta que se escriba el código, y se borra al cabo de una semana.</target>
+      </segment>
+    </unit>
+    <unit id="5833a166f25ae09d">
+      <segment state="translated">
+        <source>If you did not ask for this, you can ignore this email: nothing changes until the code is used.</source>
+        <target>Si no lo has pedido vos, podés ignorar este correo: no cambia nada hasta que se use el código.</target>
+      </segment>
+    </unit>
+    <unit id="adbb88f873f59bfc">
+      <segment state="translated">
+        <source>If you didn’t, someone else may know your password. Contact the people who run {site} straight away.</source>
+        <target>Si no has sido vos, puede que otra persona sepa tu contraseña. Ponete en contacto de inmediato con las personas que gestionan {site}.</target>
+      </segment>
+    </unit>
+    <unit id="9e8e69a6a9eb04dd">
+      <segment state="translated">
+        <source>If you look after this server, create a site and link this address to it.</source>
+        <target>Si te ocupás de este servidor, creá un sitio y vinculale esta dirección.</target>
+      </segment>
+    </unit>
+    <unit id="161162a1c5b5abf7">
+      <segment state="translated">
+        <source>If you made this change, you don’t need to do anything.</source>
+        <target>Si has hecho este cambio, no tenés que hacer nada.</target>
+      </segment>
+    </unit>
+    <unit id="e11be7652d5e4f28">
+      <segment state="translated">
+        <source>If you need to send something larger, ask the person who looks after this website.</source>
+        <target>Si necesitás enviar algo más grande, preguntá a la persona que se ocupa de este sitio web.</target>
+      </segment>
+    </unit>
+    <unit id="321c2c005347bbd2">
+      <segment state="translated">
+        <source>If you pasted the web address, check you copied the entire address.</source>
+        <target>Si has pegado la dirección web, verificá que la has copiado entera.</target>
+      </segment>
+    </unit>
+    <unit id="95dcb1f2e11f9cfd">
+      <segment state="translated">
+        <source>If you think you should have access, ask the person who looks after this website.</source>
+        <target>Si creés que deberías tener acceso, pedíselo a la persona que se ocupa de este sitio web.</target>
+      </segment>
+    </unit>
+    <unit id="251d7c8df34da1a8">
+      <segment state="translated">
+        <source>If you typed the web address, check it is correct.</source>
+        <target>Si has escrito la dirección web, verificá que es correcta.</target>
+      </segment>
+    </unit>
+    <unit id="0450e21082e73c45">
+      <segment state="translated">
+        <source>If you were uploading a file, choose a smaller one. If you were saving a long page, go back and split it into shorter pages.</source>
+        <target>Si estabas subiendo un archivo, elegí uno más pequeño. Si estabas guardando una página larga, volvé atrás y dividila en páginas más cortas.</target>
+      </segment>
+    </unit>
+    <unit id="f286776611ef7068">
+      <segment state="translated">
+        <source>If you weren’t expecting this, you can ignore this email: no account is made until the code is used.</source>
+        <target>Si no lo esperabas, podés ignorar este correo: no se crea ninguna cuenta hasta que se use el código.</target>
+      </segment>
+    </unit>
+    <unit id="2d07115209d2ad32">
+      <segment state="translated">
+        <source>Inserted. Check it, then save.</source>
+        <target>Insertado. Revisalo y guardá.</target>
+      </segment>
+    </unit>
+    <unit id="82b00fea495ff029">
+      <segment state="translated">
+        <source>It reads the saved page, so save your changes first.</source>
+        <target>Lee la página guardada, así que guardá antes tus cambios.</target>
+      </segment>
+    </unit>
+    <unit id="ce88e3d0735abde8">
+      <segment state="translated">
+        <source>It uses the saved translation: save your changes first. Visitors see it once the page itself is published.</source>
+        <target>Usa la traducción guardada: guardá primero tus cambios. Los visitantes la ven cuando la propia página esté publicada.</target>
+      </segment>
+    </unit>
+    <unit id="50ae2a552f982ddc">
+      <segment state="translated">
+        <source>Its answers are suggestions: check them before you use them.</source>
+        <target>Sus respuestas son sugerencias: revisalas antes de usarlas.</target>
+      </segment>
+    </unit>
+    <unit id="0c2b2aaa884b8c3b">
+      <segment state="translated">
+        <source>Its data is kept. Turn it on again to bring it back as it was.</source>
+        <target>Sus datos se conservan. Volvé a activarla para recuperarla tal como estaba.</target>
+      </segment>
+    </unit>
+    <unit id="a3ee8a66a35bd62a">
+      <segment state="translated">
+        <source>Keep alt text under 250 characters; put longer descriptions in the caption or the text.</source>
+        <target>Mantené el texto alternativo por debajo de 250 caracteres; poné las descripciones más largas en el pie de foto o en el texto.</target>
+      </segment>
+    </unit>
+    <unit id="599cee907358d69e">
+      <segment state="translated">
+        <source>Largest file you can upload: {sizes}.</source>
+        <target>Archivo más grande que podés subir: {sizes}.</target>
+      </segment>
+    </unit>
+    <unit id="c3623ec52b01ef67">
+      <segment state="translated">
+        <source>Leave it empty to keep the saved key. The key is stored encrypted and never shown again.</source>
+        <target>Dejalo vacío para mantener la clave guardada. La clave se guarda cifrada y no se vuelve a mostrar.</target>
+      </segment>
+    </unit>
+    <unit id="c32357f21677b7c3">
+      <segment state="translated">
+        <source>Leave it empty to show the page’s title in this language.</source>
+        <target>Dejalo vacío para mostrar el título de la página en este idioma.</target>
+      </segment>
+    </unit>
+    <unit id="949a7c60426d2f13">
+      <segment state="translated">
+        <source>Leave it empty to show the text in the main language.</source>
+        <target>Dejalo vacío para mostrar el texto en el idioma principal.</target>
+      </segment>
+    </unit>
+    <unit id="253f90712d048f07">
+      <segment state="translated">
+        <source>Leave it empty to use the site’s share image.</source>
+        <target>Dejalo vacío para usar la imagen para compartir del sitio.</target>
+      </segment>
+    </unit>
+    <unit id="8240ddb618c6dcfb">
+      <segment state="translated">
+        <source>Leave it empty to use the transcript in the main language.</source>
+        <target>Dejalo vacío para usar la transcripción en el idioma principal.</target>
+      </segment>
+    </unit>
+    <unit id="7a98b652df9fc0c8">
+      <segment state="translated">
+        <source>Leave this field empty</source>
+        <target>Dejá este campo vacío</target>
+      </segment>
+    </unit>
+    <unit id="38c1c4457cd164cc">
+      <segment state="translated">
+        <source>New here?</source>
+        <target>¿Sos nuevo?</target>
+      </segment>
+    </unit>
+    <unit id="335099e7833025d4">
+      <segment state="translated">
+        <source>No email after a few minutes? Check your spam folder. You can ask for a new code once a minute.</source>
+        <target>¿No te ha llegado el correo en unos minutos? Mirá en la carpeta de spam. Podés pedir un código nuevo una vez por minuto.</target>
+      </segment>
+    </unit>
+    <unit id="7ef521d189ebb075">
+      <segment state="translated">
+        <source>Only if visitors should know it. Leave it empty to keep it private.</source>
+        <target>Solo si los visitantes deben saberla. Dejala vacía para mantenerla privada.</target>
+      </segment>
+    </unit>
+    <unit id="2ec0b2fd72b24d55">
+      <segment state="translated">
+        <source>Only part of the file arrived. Try uploading it again.</source>
+        <target>Solo ha llegado una parte del archivo. Intentá subirlo de nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="cc54070c82dbba3a">
+      <segment state="translated">
+        <source>Only roles that are safe to give to people you don’t know are listed. “Member” can read members-only pages and nothing more.</source>
+        <target>Solo aparecen los roles que es seguro dar a personas que no conocés. “Miembro” puede leer las páginas solo para miembros y nada más.</target>
+      </segment>
+    </unit>
+    <unit id="410c3aa8a88771e1">
+      <segment state="translated">
+        <source>Only tick this on a device that only you use.</source>
+        <target>Marcá esto solo en un dispositivo que uses únicamente vos.</target>
+      </segment>
+    </unit>
+    <unit id="9cacc5298472cd91">
+      <segment state="translated">
+        <source>Only when it should differ from the title. Leave it empty to use the title.</source>
+        <target>Solo cuando deba ser distinto del título. Dejalo vacío para usar el título.</target>
+      </segment>
+    </unit>
+    <unit id="5318d3066bf37f8c">
+      <segment state="translated">
+        <source>Paste only the code: the letters and digits between the quotes after content=</source>
+        <target>Pegá solo el código: las letras y cifras entre las comillas que siguen a content=</target>
+      </segment>
+    </unit>
+    <unit id="3a5be075367a7400">
+      <segment state="translated">
+        <source>Paste text from the page, or a rich text block’s HTML.</source>
+        <target>Pegá texto de la página o el HTML de un bloque de texto enriquecido.</target>
+      </segment>
+    </unit>
+    <unit id="2ddf47e0351e918c">
+      <segment state="translated">
+        <source>Paste the text the assistant should rewrite.</source>
+        <target>Pegá el texto que el asistente debe reescribir.</target>
+      </segment>
+    </unit>
+    <unit id="403976066d8cb25c">
+      <segment state="translated">
+        <source>Please review "{title}" on {site}</source>
+        <target>Revisá "{title}" en {site}</target>
+      </segment>
+    </unit>
+    <unit id="6683c9229ab2464d">
+      <segment state="translated">
+        <source>Read it and change what needs changing. Saving the page, or choosing “I checked this translation”, says a person checked it; until then it can’t be published.</source>
+        <target>Leela y cambiá lo que haga falta. Guardar la página, o elegir «He revisado esta traducción», indica que una persona la revisó; hasta entonces no se puede publicar.</target>
+      </segment>
+    </unit>
+    <unit id="93356de6958c41d1">
+      <segment state="translated">
+        <source>Removed {locale}. Its translations are kept: add the language again to bring them back.</source>
+        <target>Se ha quitado el {locale}. Sus traducciones se conservan: agregá el idioma de nuevo para recuperarlas.</target>
+      </segment>
+    </unit>
+    <unit id="b672347e4f6fe1ba">
+      <segment state="translated">
+        <source>Reply to this email to answer them at {email}.</source>
+        <target>Respondé a este correo para contestarle en {email}.</target>
+      </segment>
+    </unit>
+    <unit id="82cdf25cce6eee23">
+      <segment state="translated">
+        <source>SVG pictures can't be used as a profile picture. Upload a JPEG, PNG or WebP picture.</source>
+        <target>Las imágenes SVG no se pueden usar como foto de perfil. Subí una imagen JPEG, PNG o WebP.</target>
+      </segment>
+    </unit>
+    <unit id="7b015c0fcf9fe632">
+      <segment state="translated">
+        <source>Save the page before making it the home page.</source>
+        <target>Guardá la página antes de convertirla en la página de inicio.</target>
+      </segment>
+    </unit>
+    <unit id="316976ffad84c912">
+      <segment state="translated">
+        <source>Save the page first: the assistant reads the saved page.</source>
+        <target>Guardá primero la página: el asistente lee la página guardada.</target>
+      </segment>
+    </unit>
+    <unit id="43de072bcdc4b364">
+      <segment state="translated">
+        <source>Say what happens, for example "Book a visit".</source>
+        <target>Decí qué ocurre, por ejemplo "Reservar una visita".</target>
+      </segment>
+    </unit>
+    <unit id="26b89304cceed2f5">
+      <segment state="translated">
+        <source>Say what the page should be about.</source>
+        <target>Decí de qué debe tratar la página.</target>
+      </segment>
+    </unit>
+    <unit id="4a45b1cbb51b9eee">
+      <segment state="translated">
+        <source>Say what the picture shows and why it is there, as you would to someone on the phone. Pages can still mark it as decorative where it adds nothing.</source>
+        <target>Decí qué muestra la imagen y por qué está ahí, como se lo dirías a alguien por teléfono. Las páginas pueden marcarla como decorativa si no aporta nada.</target>
+      </segment>
+    </unit>
+    <unit id="918de73b4a19f19a">
+      <segment state="translated">
+        <source>Say where the link goes, for example "Opening hours".</source>
+        <target>Decí adónde lleva el enlace, por ejemplo "Horario".</target>
+      </segment>
+    </unit>
+    <unit id="0ad5d30940debe95">
+      <segment state="translated">
+        <source>Say where the link goes, for example "Read the annual report" instead of "Read more".</source>
+        <target>Decí adónde lleva el enlace, por ejemplo "Leer el informe anual" en lugar de "Leer más".</target>
+      </segment>
+    </unit>
+    <unit id="1dffc51a4f01f54b">
+      <segment state="translated">
+        <source>Say where the link goes, for example “Opening hours”.</source>
+        <target>Decí adónde lleva el enlace, por ejemplo “Horario”.</target>
+      </segment>
+    </unit>
+    <unit id="5c9cb044218cba64">
+      <segment state="translated">
+        <source>Screen readers already say it is an image. Start with what it shows.</source>
+        <target>Los lectores de pantalla ya dicen que es una imagen. Empezá por lo que muestra.</target>
+      </segment>
+    </unit>
+    <unit id="f8fca50366d93bc8">
+      <segment state="translated">
+        <source>Search engines show about {max} characters of the description; this one has {description}. Shorten it.</source>
+        <target>Los buscadores muestran unos {max} caracteres de la descripción; esta tiene {description}. Acortala.</target>
+      </segment>
+    </unit>
+    <unit id="1c7ccd3071e432af">
+      <segment state="translated">
+        <source>Select one of the options for “{field}”</source>
+        <target>Elegí una de las opciones de «{field}»</target>
+      </segment>
+    </unit>
+    <unit id="87dd4440d822305c">
+      <segment state="translated">
+        <source>Select only the options shown for “{field}”</source>
+        <target>Elegí solo las opciones que aparecen en «{field}»</target>
+      </segment>
+    </unit>
+    <unit id="3e19d718d9d051bf">
+      <segment state="translated">
+        <source>Select {field}</source>
+        <target>Elegí {field}</target>
+      </segment>
+    </unit>
+    <unit id="f4b9e6a08daff608">
+      <segment state="translated">
+        <source>Send {name} a message.</source>
+        <target>Enviá un mensaje a {name}.</target>
+      </segment>
+    </unit>
+    <unit id="0cbc2d4920472af9">
+      <segment state="translated">
+        <source>Setup codes work for 7 days, and only once. If yours no longer works, ask the person who set up the site for a new one.</source>
+        <target>Los códigos de configuración funcionan durante 7 días y solo una vez. Si el tuyo ya no funciona, pedí otro a quien configuró el sitio.</target>
+      </segment>
+    </unit>
+    <unit id="b054b0d3f1e537b3">
+      <segment state="translated">
+        <source>Shown next to your name on the site and in emails. Your first name is shown if you leave it empty.</source>
+        <target>Se muestra junto a tu nombre en el sitio y en los correos. Si lo dejás vacío, aparece tu nombre.</target>
+      </segment>
+    </unit>
+    <unit id="d9e5584e729a852c">
+      <segment state="translated">
+        <source>Shown next to your work and in emails. Shown as “{first_name}” if left empty.</source>
+        <target>Se muestra junto a tu trabajo y en los correos. Si lo dejás vacío, aparece «{first_name}».</target>
+      </segment>
+    </unit>
+    <unit id="daa72fc1cb16f30e">
+      <segment state="translated">
+        <source>Shown next to your work and in emails. Your first name is shown if you leave it empty.</source>
+        <target>Se muestra junto a tu trabajo y en los correos. Si lo dejás vacío, aparece tu nombre.</target>
+      </segment>
+    </unit>
+    <unit id="831b4193ccfa012a">
+      <segment state="translated">
+        <source>Sign in to see this page</source>
+        <target>Iniciá sesión para ver esta página</target>
+      </segment>
+    </unit>
+    <unit id="83d507bdc77c1b5d">
+      <segment state="translated">
+        <source>So we know it is you.</source>
+        <target>Para saber que sos vos.</target>
+      </segment>
+    </unit>
+    <unit id="b88b435f3a4f318e">
+      <segment state="translated">
+        <source>Some links don’t say where they go, such as “click here” or “read more”. Say where each link goes.</source>
+        <target>Algunos enlaces no dicen adónde llevan, como «hacé clic aquí» o «leer más». Decí adónde lleva cada enlace.</target>
+      </segment>
+    </unit>
+    <unit id="577bb3786b9ecf7a">
+      <segment state="translated">
+        <source>Some links have no text. Give every link text that says where it goes.</source>
+        <target>Algunos enlaces no tienen texto. Poné en cada enlace un texto que diga adónde lleva.</target>
+      </segment>
+    </unit>
+    <unit id="9bcf81a23f915e32">
+      <segment state="translated">
+        <source>Someone signed up for {site} with this email address. To confirm it is yours, type this code on the page that asks for it:</source>
+        <target>Alguien se ha registrado en {site} con esta dirección de correo. Para confirmar que es tuya, escribí este código en la página que lo pide:</target>
+      </segment>
+    </unit>
+    <unit id="13a56e80ed2cf51d">
+      <segment state="translated">
+        <source>Someone tried to sign up for {site} with your email address. You already have an account there, so nothing was changed and no new account was made.</source>
+        <target>Alguien ha intentado registrarse en {site} con tu dirección de correo. Ya tenés una cuenta allí, así que no se ha cambiado nada ni se ha creado ninguna cuenta nueva.</target>
+      </segment>
+    </unit>
+    <unit id="17a9d1126d36aa2c">
+      <segment state="translated">
+        <source>Something went wrong on our side. Try again later.</source>
+        <target>Algo ha fallado por nuestra parte. Intentalo más tarde.</target>
+      </segment>
+    </unit>
+    <unit id="fed3e414c9ca6120">
+      <segment state="translated">
+        <source>Started the {name} translation as a copy of the {from} page. Translate the text, then publish the translation.</source>
+        <target>Se ha empezado la traducción al {name} como copia de la página en {from}. Traducí el texto y después publicá la traducción.</target>
+      </segment>
+    </unit>
+    <unit id="acc88ce00ba0dbd5">
+      <segment state="translated">
+        <source>That button no longer matches the page. Nothing was changed; try again.</source>
+        <target>Ese botón ya no corresponde a la página. No se ha cambiado nada; intentalo de nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="5a2235ded2686a2f">
+      <segment state="translated">
+        <source>The AI assistant drafted the {language} translation. Read it and change what needs changing, then save it or choose “I checked this translation”. It can’t be published before.</source>
+        <target>El asistente de IA redactó la traducción al {language}. Leela y cambiá lo que haga falta; después guardala o elegí «He revisado esta traducción». Antes no se puede publicar.</target>
+      </segment>
+    </unit>
+    <unit id="d6600a0e36288a35">
+      <segment state="translated">
+        <source>The AI service handles what it receives under its own terms. Check them, and where it processes data, before you choose it.</source>
+        <target>El servicio de IA trata lo que recibe según sus propias condiciones. Revisalas, y dónde trata los datos, antes de elegirlo.</target>
+      </segment>
+    </unit>
+    <unit id="ce58ee2f8cb35bdd">
+      <segment state="translated">
+        <source>The address "/{path}" is already used by the page "{title}". Choose another one.</source>
+        <target>La dirección "/{path}" ya la usa la página "{title}". Elegí otra.</target>
+      </segment>
+    </unit>
+    <unit id="5e01ff3c31b4e842">
+      <segment state="translated">
+        <source>The address "{slug}" is used by the system. Choose another one for a top-level page.</source>
+        <target>La dirección "{slug}" la usa el sistema. Elegí otra para una página de primer nivel.</target>
+      </segment>
+    </unit>
+    <unit id="7d9b242e8f60596e">
+      <segment state="translated">
+        <source>The address you sign in with.</source>
+        <target>La dirección con la que iniciás sesión.</target>
+      </segment>
+    </unit>
+    <unit id="c84dd06be0f9d035">
+      <segment state="translated">
+        <source>The alt text looks like a file name. Describe what the image shows.</source>
+        <target>El texto alternativo parece un nombre de archivo. Describí lo que muestra la imagen.</target>
+      </segment>
+    </unit>
+    <unit id="811eadd6678f6913">
+      <segment state="translated">
+        <source>The alt text of {name} was suggested by the AI assistant, and nobody has checked it yet. Check it on the file’s page in the media library, or write the alt text here.</source>
+        <target>El texto alternativo de {name} lo sugirió el asistente de IA y nadie lo ha revisado todavía. Revisalo en la página del archivo en la biblioteca de medios o escribí aquí el texto alternativo.</target>
+      </segment>
+    </unit>
+    <unit id="4dd98d157b43be20">
+      <segment state="translated">
+        <source>The answer was cut short because it was too long. Check its end.</source>
+        <target>La respuesta se cortó porque era demasiado larga. Revisá el final.</target>
+      </segment>
+    </unit>
+    <unit id="eeb3da1bbb820077">
+      <segment state="translated">
+        <source>The assistant couldn’t be reached. Try again.</source>
+        <target>No se pudo contactar con el asistente. Intentalo de nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="7c79db80e3f0bf10">
+      <segment state="translated">
+        <source>The assistant suggests summaries, descriptions for search engines, alt text and drafts, and answers questions about the site, using an AI service you choose with your own API key. Its suggestions are never used until a person checks them.</source>
+        <target>El asistente sugiere resúmenes, descripciones para buscadores, textos alternativos y borradores, y responde preguntas sobre el sitio, con un servicio de IA que elegís con tu propia clave de API. Sus sugerencias nunca se usan hasta que una persona las revisa.</target>
+      </segment>
+    </unit>
+    <unit id="bc3c70266776ddf6">
+      <segment state="translated">
+        <source>The assistant’s address must not contain a user name or password. Put the key in the key field instead.</source>
+        <target>La dirección del asistente no debe contener un nombre de usuario ni una contraseña. Poné la clave en el campo de la clave.</target>
+      </segment>
+    </unit>
+    <unit id="4ee29b5c1b1eea31">
+      <segment state="translated">
+        <source>The draft is at the end of the page’s blocks. Check it, then save.</source>
+        <target>El borrador está al final de los bloques de la página. Revisalo y guardá.</target>
+      </segment>
+    </unit>
+    <unit id="f1c4c6c380315cc7">
+      <segment state="translated">
+        <source>The email address of your account on {site} is now {email}. From now on you sign in with that address, and our emails go there.</source>
+        <target>La dirección de correo de tu cuenta en {site} es ahora {email}. A partir de ahora iniciás sesión con esa dirección, y nuestros correos van allí.</target>
+      </segment>
+    </unit>
+    <unit id="848c3ff391ad1451">
+      <segment state="translated">
+        <source>The file could not be uploaded. Try again.</source>
+        <target>No se ha podido subir el archivo. Intentalo de nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="aef400309e8af6cb">
+      <segment state="translated">
+        <source>The file is empty. Choose another file.</source>
+        <target>El archivo está vacío. Elegí otro archivo.</target>
+      </segment>
+    </unit>
+    <unit id="ffd9b5df0adaef26">
+      <segment state="translated">
+        <source>The file is larger than this server accepts. Make it smaller and try again.</source>
+        <target>El archivo es más grande de lo que acepta este servidor. Reducilo e intentalo de nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="7886fea4db50de0a">
+      <segment state="translated">
+        <source>The file is larger than this server accepts. Make it smaller or ask your site administrator to raise the limit.</source>
+        <target>El archivo es más grande de lo que acepta este servidor. Reducilo o pedí a quien administra el sitio que suba el límite.</target>
+      </segment>
+    </unit>
+    <unit id="be5654e05712ce8f">
+      <segment state="translated">
+        <source>The file is larger than {max}. Make it smaller and try again.</source>
+        <target>El archivo ocupa más de {max}. Reducilo e intentalo de nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="baeee79188e5817c">
+      <segment state="translated">
+        <source>The folder for files being uploaded ({folder}) has only {free} free, so large files can fail. Free some space, or set upload_tmp_dir to a folder with more room.</source>
+        <target>La carpeta de los archivos que se están subiendo ({folder}) solo tiene {free} libres, así que los archivos grandes pueden fallar. Liberá espacio o poné en upload_tmp_dir una carpeta con más sitio.</target>
+      </segment>
+    </unit>
+    <unit id="abadec6065ba02ab">
+      <segment state="translated">
+        <source>The folder for files being uploaded ({folder}) is missing or PHP can’t write to it, so no file can be uploaded. Set upload_tmp_dir to a folder PHP can write to.</source>
+        <target>La carpeta de los archivos que se están subiendo ({folder}) no existe o PHP no puede escribir en ella, así que no se puede subir ningún archivo. Poné en upload_tmp_dir una carpeta en la que PHP pueda escribir.</target>
+      </segment>
+    </unit>
+    <unit id="8031a4750fcadeb1">
+      <segment state="translated">
+        <source>The last part of the page’s web address, after {path}. Lower-case letters a to z, digits and hyphens. Leave it empty to make one from the title. Pages below this one move with it.</source>
+        <target>La última parte de la dirección web de la página, después de {path}. Letras minúsculas de la a a la z, cifras y guiones. Dejala vacía para crearla a partir del título. Las páginas que están debajo de esta cambian con ella.</target>
+      </segment>
+    </unit>
+    <unit id="7a555406af0e0878">
+      <segment state="translated">
+        <source>The page above this one isn't written in "{locale}" yet. Translate it first.</source>
+        <target>La página que está encima de esta aún no está escrita en "{locale}". Traducila primero.</target>
+      </segment>
+    </unit>
+    <unit id="88f2e744f2e6d707">
+      <segment state="translated">
+        <source>The page does not accept this kind of request. Go back and try again.</source>
+        <target>La página no acepta este tipo de solicitud. Volvé atrás e intentalo de nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="71e431c30ab7ac7c">
+      <segment state="translated">
+        <source>The page is already written in "{locale}". Change that translation instead.</source>
+        <target>La página ya está escrita en "{locale}". Cambiá esa traducción.</target>
+      </segment>
+    </unit>
+    <unit id="d6f8feb3000921f1">
+      <segment state="translated">
+        <source>The page you are looking for is no longer available.</source>
+        <target>La página que buscás ya no está disponible.</target>
+      </segment>
+    </unit>
+    <unit id="f2d847afddbe135b">
+      <segment state="translated">
+        <source>The picture didn't arrive. Try uploading it again.</source>
+        <target>La imagen no ha llegado. Intentá subirla de nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="87a46a41a2e809ec">
+      <segment state="translated">
+        <source>The previews show your changes. Save the page to keep them.</source>
+        <target>Las vistas previas muestran tus cambios. Guardá la página para conservarlos.</target>
+      </segment>
+    </unit>
+    <unit id="d88e2db22f8a5f65">
+      <segment state="translated">
+        <source>The server can't store uploads right now. Ask the person who runs it to check the upload folder.</source>
+        <target>El servidor no puede guardar subidas ahora mismo. Pedí a la persona que lo gestiona que revise la carpeta de subidas.</target>
+      </segment>
+    </unit>
+    <unit id="60e35a52d5d41e41">
+      <segment state="translated">
+        <source>The server doesn't have enough free space for this file. Ask the person who runs it to free some space.</source>
+        <target>El servidor no tiene espacio libre suficiente para este archivo. Pedí a la persona que lo gestiona que libere espacio.</target>
+      </segment>
+    </unit>
+    <unit id="6f2ca070aa1d5632">
+      <segment state="translated">
+        <source>The server setting max_input_vars is {vars}, so saving a long page in the block editor can lose some of its content. Raise it to at least {needed}.</source>
+        <target>El ajuste del servidor max_input_vars es {vars}, así que al guardar una página larga en el editor de bloques se puede perder parte de su contenido. Subilo a {needed} como mínimo.</target>
+      </segment>
+    </unit>
+    <unit id="4f4caabef67e160b">
+      <segment state="translated">
+        <source>The server setting memory_limit ({memory}) is too low to resize pictures of up to {pixels} million pixels. Raise it to at least {needed}.</source>
+        <target>El ajuste del servidor memory_limit ({memory}) es demasiado bajo para redimensionar imágenes de hasta {pixels} millones de píxeles. Subilo a {needed} como mínimo.</target>
+      </segment>
+    </unit>
+    <unit id="ee475d3ad652b523">
+      <segment state="translated">
+        <source>The server setting post_max_size ({post}) is smaller than upload_max_filesize ({upload}), so large files fail with a confusing error. Set post_max_size to at least {needed}.</source>
+        <target>El ajuste del servidor post_max_size ({post}) es menor que upload_max_filesize ({upload}), así que los archivos grandes fallan con un error confuso. Poné post_max_size a {needed} como mínimo.</target>
+      </segment>
+    </unit>
+    <unit id="084c9d28e93bf657">
+      <segment state="translated">
+        <source>The site isn't written in "{locale}" any more. Remove this language from the page, or add it to the site.</source>
+        <target>El sitio ya no está escrito en "{locale}". Quitá este idioma de la página o agregalo al sitio.</target>
+      </segment>
+    </unit>
+    <unit id="3cf090fd18937ed9">
+      <segment state="translated">
+        <source>The subject of the emails you get.</source>
+        <target>El asunto de los correos que recibís.</target>
+      </segment>
+    </unit>
+    <unit id="f631f232668330d4">
+      <segment state="translated">
+        <source>The suggestion is in “{field}”. Check it, then save.</source>
+        <target>La sugerencia está en «{field}». Revisala y guardá.</target>
+      </segment>
+    </unit>
+    <unit id="852c98d41ff32e43">
+      <segment state="translated">
+        <source>The text colour {foreground} on {behind} has a contrast of {ratio}:1{mode}; it needs at least 4.5:1. Choose another colour, add a background colour that goes with it, or remove it.</source>
+        <target>El color del texto {foreground} sobre {behind} tiene un contraste de {ratio}:1{mode}; necesita al menos 4,5:1. Elegí otro color, agregá un color de fondo que vaya con él o quitalo.</target>
+      </segment>
+    </unit>
+    <unit id="761476a0ff478a0e">
+      <segment state="translated">
+        <source>The translation can’t be started: the page changed, or you can’t change it now.</source>
+        <target>No se puede empezar la traducción: la página ha cambiado o ahora no podés cambiarla.</target>
+      </segment>
+    </unit>
+    <unit id="bece0f39ee3543aa">
+      <segment state="translated">
+        <source>The translations are kept. Add {language} again to bring them back as they were.</source>
+        <target>Las traducciones se conservan. Agregá el {language} de nuevo para recuperarlas tal como estaban.</target>
+      </segment>
+    </unit>
+    <unit id="faddea156dd2c1a9">
+      <segment state="translated">
+        <source>The translation’s blocks didn’t pass the checks, so it wasn’t saved. Try again.</source>
+        <target>Los bloques de la traducción no pasaron las verificaciones, así que no se guardó. Intentalo de nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="f7fc50d1d0318e0d">
+      <segment state="translated">
+        <source>The upload stopped because the connection was lost. Choose Resume to go on.</source>
+        <target>La subida se detuvo porque se perdió la conexión. Elegí Reanudar para continuar.</target>
+      </segment>
+    </unit>
+    <unit id="84e91fdf4a44672e">
+      <segment state="translated">
+        <source>The uploaded file can't be read. Try uploading it again.</source>
+        <target>No se puede leer el archivo subido. Intentá subirlo de nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="3324277becdc4490">
+      <segment state="translated">
+        <source>The web server accepts at most {proxy} per request, less than PHP’s upload_max_filesize ({upload}) allows. Raise the web server’s limit (for nginx, client_max_body_size) to at least {needed}, and set uploads.proxy_body_limit in config/tenant.php to match.</source>
+        <target>El servidor web acepta como máximo {proxy} por petición, menos de lo que permite upload_max_filesize de PHP ({upload}). Subí el límite del servidor web (en nginx, client_max_body_size) a {needed} como mínimo y poné el mismo valor en uploads.proxy_body_limit de config/tenant.php.</target>
+      </segment>
+    </unit>
+    <unit id="9dd80ea3cf8063b8">
+      <segment state="translated">
+        <source>The website could not understand the request. Go back, check what you entered and try again.</source>
+        <target>El sitio web no ha entendido la solicitud. Volvé atrás, verificá lo que has escrito e intentalo de nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="0ed13939e87c6efb">
+      <segment state="translated">
+        <source>The {label} can't be read. It may be damaged; save it again and try the new file.</source>
+        <target>No se puede leer el {label}. Puede estar dañado; guardalo de nuevo y probá con el archivo nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="6940e4bfb7fd2bea">
+      <segment state="translated">
+        <source>The {label} is {size} × {size2} pixels, which is too large. Make it smaller than 40 million pixels.</source>
+        <target>El {label} mide {size} × {size2} píxeles, que es demasiado grande. Reducilo a menos de 40 millones de píxeles.</target>
+      </segment>
+    </unit>
+    <unit id="346d867592183370">
+      <segment state="translated">
+        <source>There are no blocks yet. Add the first one below.</source>
+        <target>Aún no hay bloques. Agregá el primero abajo.</target>
+      </segment>
+    </unit>
+    <unit id="15f60c4ba653b802">
+      <segment state="translated">
+        <source>There are no files yet. Upload one above.</source>
+        <target>Aún no hay archivos. Subí uno arriba.</target>
+      </segment>
+    </unit>
+    <unit id="f969054419804c34">
+      <segment state="translated">
+        <source>These features are on for this site, but they are no longer installed. The site works without them and their data is kept: ask whoever runs the server to install them again to bring them back.</source>
+        <target>Estas funciones están activadas en este sitio, pero ya no están instaladas. El sitio funciona sin ellas y sus datos se conservan: pedí a quien gestiona el servidor que las vuelva a instalar para recuperarlas.</target>
+      </segment>
+    </unit>
+    <unit id="20f15ec43e2a8d26">
+      <segment state="translated">
+        <source>These features are installed but can’t be used on any site. Everything else keeps working. Give the reason to whoever runs the server.</source>
+        <target>Estas funciones están instaladas, pero no se pueden usar en ningún sitio. Todo lo demás sigue funcionando. Indicá el motivo a quien gestiona el servidor.</target>
+      </segment>
+    </unit>
+    <unit id="814df74d93882015">
+      <segment state="translated">
+        <source>There are no starter pages in {language} yet, so they are in {other}: translate them before you publish them.</source>
+        <target>Aún no hay páginas de inicio en {language}, así que están en {other}: traducilas antes de publicarlas.</target>
+      </segment>
+    </unit>
+    <unit id="6c10ed12e5bf4e46">
+      <segment state="translated">
+        <source>There is no block type "{type}" on this site. Remove the block or turn on the module that adds it.</source>
+        <target>No hay ningún tipo de bloque "{type}" en este sitio. Quitá el bloque o activá el módulo que lo agrega.</target>
+      </segment>
+    </unit>
+    <unit id="de410bbe2db097fe">
+      <segment state="translated">
+        <source>These buttons use the saved page. Save your changes first.</source>
+        <target>Estos botones usan la página guardada. Guardá primero tus cambios.</target>
+      </segment>
+    </unit>
+    <unit id="f27f74ba5ce7a460">
+      <segment state="translated">
+        <source>These colours replace the ones of {name}, the site’s theme, on every page of the site. They must keep enough contrast: text 4.5 to 1, borders and buttons 3 to 1. The admin panel keeps its own colours.</source>
+        <target>Estos colores sustituyen a los de {name}, el tema del sitio, en todas las páginas del sitio. Deben mantener suficiente contraste: texto 4,5 a 1, bordes y botones 3 a 1. El panel de administración conserva sus propios colores.</target>
+      </segment>
+    </unit>
+    <unit id="4f41f24e94af1857">
+      <segment state="translated">
+        <source>This SVG file can't be read. Export it again from your drawing program, or upload a PNG instead.</source>
+        <target>No se puede leer este archivo SVG. Exportalo de nuevo desde tu programa de dibujo o subí un PNG en su lugar.</target>
+      </segment>
+    </unit>
+    <unit id="31d2f6047a73b98b">
+      <segment state="translated">
+        <source>This SVG file has no size: give it a viewBox, or a width and a height, and upload it again.</source>
+        <target>Este archivo SVG no tiene tamaño: ponele un viewBox, o un ancho y un alto, y subilo de nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="223b82dc84300cc2">
+      <segment state="translated">
+        <source>This SVG file has nothing left to show once it is made safe. Upload a PNG instead.</source>
+        <target>A este archivo SVG no le queda nada que mostrar una vez hecho seguro. Subí un PNG en su lugar.</target>
+      </segment>
+    </unit>
+    <unit id="e7ca5d58fa6f183e">
+      <segment state="translated">
+        <source>This block was saved by a newer version of the "{label}" block. Update the module that adds it.</source>
+        <target>Este bloque lo guardó una versión más reciente del bloque "{label}". Actualizá el módulo que lo agrega.</target>
+      </segment>
+    </unit>
+    <unit id="73a7fe9c2246ebe3">
+      <segment state="translated">
+        <source>This file isn't in the media library any more. Choose another one.</source>
+        <target>Este archivo ya no está en la biblioteca multimedia. Elegí otro.</target>
+      </segment>
+    </unit>
+    <unit id="09a89f87d85763e5">
+      <segment state="translated">
+        <source>This heading jumps from level {heading} to level {level}. Use level {heading2}, or add the missing level before it.</source>
+        <target>Este encabezado salta del nivel {heading} al nivel {level}. Usá el nivel {heading2} o agregá antes el nivel que falta.</target>
+      </segment>
+    </unit>
+    <unit id="e84eb1f4667bd986">
+      <segment state="translated">
+        <source>This is a suggestion: check it before you use it.</source>
+        <target>Es una sugerencia: revisala antes de usarla.</target>
+      </segment>
+    </unit>
+    <unit id="a5fa1f0ba99b488d">
+      <segment state="translated">
+        <source>This is your own account. You can’t change your own role or deactivate yourself; ask another admin.</source>
+        <target>Esta es tu propia cuenta. No podés cambiar tu propio rol ni desactivarte; pedíselo a otro administrador.</target>
+      </segment>
+    </unit>
+    <unit id="90592e12a47a1c14">
+      <segment state="translated">
+        <source>This kind of block isn’t installed on the site, so it can’t be changed here. Saving the page keeps it as it is; remove it if it is no longer needed.</source>
+        <target>Este tipo de bloque no está instalado en el sitio, así que no se puede cambiar aquí. Al guardar la página se conserva tal cual; quitalo si ya no hace falta.</target>
+      </segment>
+    </unit>
+    <unit id="369ea12094bf19a2">
+      <segment state="translated">
+        <source>This menu is empty. Add a page or a link below.</source>
+        <target>Este menú está vacío. Agregá una página o un enlace abajo.</target>
+      </segment>
+    </unit>
+    <unit id="878b2fc4d54a52c7">
+      <segment state="translated">
+        <source>This page is too long for the assistant to translate in one go. Start the translation with “Translate”, then ask for parts of it with “Rewrite text”.</source>
+        <target>Esta página es demasiado larga para que el asistente la traduzca de una vez. Empezá la traducción con «Traducir» y luego pedí partes con «Reescribir texto».</target>
+      </segment>
+    </unit>
+    <unit id="1e636a03b968c9da">
+      <segment state="translated">
+        <source>This picture can't be read. It may be damaged; save it again and try the new file.</source>
+        <target>No se puede leer esta imagen. Puede estar dañada; guardala de nuevo y probá con el archivo nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="86783ede31effb10">
+      <segment state="translated">
+        <source>This picture can't be read. It may be damaged; try saving it again and uploading the new file.</source>
+        <target>No se puede leer esta imagen. Puede estar dañada; probá a guardarla de nuevo y subir el archivo nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="3a7a0b440eda651e">
+      <segment state="translated">
+        <source>This picture has too many pixels. Make it smaller and upload it again.</source>
+        <target>Esta imagen tiene demasiados píxeles. Reducila y subila de nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="f8d1e16f83f1e1c9">
+      <segment state="translated">
+        <source>This picture is {size} × {size2} pixels, which is more than {_000_000} million pixels. Make it smaller and upload it again.</source>
+        <target>Esta imagen mide {size} × {size2} píxeles, más de {_000_000} millones de píxeles. Reducila y subila de nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="c7df7a533bf8915c">
+      <segment state="translated">
+        <source>This searches the pages in {language}. To search in another language, choose it in the list of languages.</source>
+        <target>Esta búsqueda busca en las páginas en {language}. Para buscar en otro idioma, elegilo en la lista de idiomas.</target>
+      </segment>
+    </unit>
+    <unit id="caea5f92bda1d0f2">
+      <segment state="translated">
+        <source>This server doesn't have the file's earlier parts. If the site runs on several servers, their upload folder isn't shared. Start the upload again, and tell the person who runs the server if it keeps happening.</source>
+        <target>Este servidor no tiene las partes anteriores del archivo. Si el sitio funciona en varios servidores, su carpeta de subidas no está compartida. Volvé a iniciar la subida y avisá a la persona que gestiona el servidor si sigue ocurriendo.</target>
+      </segment>
+    </unit>
+    <unit id="1aca1ffa176218b1">
+      <segment state="translated">
+        <source>This site is for its members. Sign in to read it.</source>
+        <target>Este sitio es para sus miembros. Iniciá sesión para leerlo.</target>
+      </segment>
+    </unit>
+    <unit id="0e4d5811f6f7df35">
+      <segment state="translated">
+        <source>Times are in your time zone, {timezone}. Leave a field empty for no time. The page is published and taken off the site within a minute of the time.</source>
+        <target>Las horas están en tu zona horaria, {timezone}. Dejá un campo vacío para no poner hora. La página se publica y se retira del sitio en el minuto siguiente a la hora.</target>
+      </segment>
+    </unit>
+    <unit id="6a204b3de85a373e">
+      <segment state="translated">
+        <source>To accept, go to the sign-in page of {site}, choose “Accept an invitation”, and type your email address and this invitation code:</source>
+        <target>Para aceptar, andá a la página de inicio de sesión de {site}, elegí «Aceptar una invitación» y escribí tu dirección de correo y este código de invitación:</target>
+      </segment>
+    </unit>
+    <unit id="62bc2af82966b2e9">
+      <segment state="translated">
+        <source>Too many accounts have been made from here. Wait {minutes, plural, one {# minute} other {# minutes}} and try again.</source>
+        <target>Se han creado demasiadas cuentas desde aquí. Esperá {minutes, plural, one {# minuto} other {# minutos}} y volvé a intentarlo.</target>
+      </segment>
+    </unit>
+    <unit id="d49e7a43789a5e16">
+      <segment state="translated">
+        <source>Try again in {minutes} minutes.</source>
+        <target>Intentalo de nuevo dentro de {minutes} minutos.</target>
+      </segment>
+    </unit>
+    <unit id="dcc253137d58ac22">
+      <segment state="translated">
+        <source>Try fewer words, or other words that mean the same.</source>
+        <target>Probá con menos palabras, o con otras que signifiquen lo mismo.</target>
+      </segment>
+    </unit>
+    <unit id="9ec8ca6f35a92d51">
+      <segment state="translated">
+        <source>Turn off {name} before you delete its data.</source>
+        <target>Desactivá {name} antes de eliminar sus datos.</target>
+      </segment>
+    </unit>
+    <unit id="ac99f7b8c6a0c806">
+      <segment state="translated">
+        <source>Turn the site’s optional features on or off. Turning one off hides everything it adds, on the site and in the admin panel, and keeps its data, so turning it on again brings it back.</source>
+        <target>Activá o desactivá las funciones opcionales del sitio. Desactivar una oculta todo lo que agrega, en el sitio y en el panel de administración, y conserva sus datos, así que al volver a activarla vuelve tal como estaba.</target>
+      </segment>
+    </unit>
+    <unit id="72392f24d7f0c64b">
+      <segment state="translated">
+        <source>Turning it on again later starts afresh, with no data.</source>
+        <target>Si la volvés a activar más adelante, empieza de cero, sin datos.</target>
+      </segment>
+    </unit>
+    <unit id="f2c58c086d34f3df">
+      <segment state="translated">
+        <source>Type one or more words, then choose Search.</source>
+        <target>Escribí una o más palabras y elegí Buscar.</target>
+      </segment>
+    </unit>
+    <unit id="ac60345e79847ef3">
+      <segment state="translated">
+        <source>Type the email address of your account and the setup code you were given. Then you choose your password.</source>
+        <target>Escribí la dirección de correo de tu cuenta y el código de configuración que te dieron. Después elegís tu contraseña.</target>
+      </segment>
+    </unit>
+    <unit id="c54839f88a5fdf73">
+      <segment state="translated">
+        <source>Type the email address the invitation was sent to and the 6-digit invitation code from the email. Then you set up your account.</source>
+        <target>Escribí la dirección de correo a la que se envió la invitación y el código de invitación de 6 cifras del correo. Después configurás tu cuenta.</target>
+      </segment>
+    </unit>
+    <unit id="00d9facd85c68f8e">
+      <segment state="translated">
+        <source>Type the first letters of its name to move through the list. Pages are then translated into it one by one; nothing is published in it until you publish each translation.</source>
+        <target>Escribí las primeras letras de su nombre para moverte por la lista. Después las páginas se traducen a él una a una; no se publica nada en ese idioma hasta que publiques cada traducción.</target>
+      </segment>
+    </unit>
+    <unit id="7a44e34c1705259a">
+      <segment state="translated">
+        <source>Type your question for the assistant.</source>
+        <target>Escribí tu pregunta para el asistente.</target>
+      </segment>
+    </unit>
+    <unit id="81a53c5aaa74430d">
+      <segment state="translated">
+        <source>Upload them in the media library</source>
+        <target>Subilos a la biblioteca multimedia</target>
+      </segment>
+    </unit>
+    <unit id="cabb0a1d1f7a2b15">
+      <segment state="translated">
+        <source>Use at least {{ limit }} characters.</source>
+        <target>Usá al menos {{ limit }} caracteres.</target>
+      </segment>
+    </unit>
+    <unit id="addf32b6d0f2ea7c">
+      <segment state="translated">
+        <source>Use at most {{ limit }}.</source>
+        <target>Usá como máximo {{ limit }}.</target>
+      </segment>
+    </unit>
+    <unit id="96cb79324a257f15">
+      <segment state="translated">
+        <source>Use {{ compared_value }} or less.</source>
+        <target>Usá {{ compared_value }} o menos.</target>
+      </segment>
+    </unit>
+    <unit id="40e5db834f8ce8e6">
+      <segment state="translated">
+        <source>Use {{ compared_value }} or more.</source>
+        <target>Usá {{ compared_value }} o más.</target>
+      </segment>
+    </unit>
+    <unit id="3c79e48462417d3d">
+      <segment state="translated">
+        <source>Use {{ limit }} characters or fewer.</source>
+        <target>Usá {{ limit }} caracteres o menos.</target>
+      </segment>
+    </unit>
+    <unit id="9ed19a054dc5de8c">
+      <segment state="translated">
+        <source>Version {number} can’t be restored: some of its blocks no longer pass the checks. Copy what you need from it instead.</source>
+        <target>No se puede restaurar la versión {number}: algunos de sus bloques ya no pasan las verificaciones. Copiá de ella lo que necesites.</target>
+      </segment>
+    </unit>
+    <unit id="0bdad74b6411096a">
+      <segment state="translated">
+        <source>Visitors can read this translation now, and restoring never publishes. Take the page back to draft, or make this translation a draft again, then restore the older version.</source>
+        <target>Los visitantes ya pueden leer esta traducción y restaurar nunca publica. Volvé a poner la página en borrador, o volvé a convertir esta traducción en borrador, y después restaurá la versión anterior.</target>
+      </segment>
+    </unit>
+    <unit id="52b53d31e55600c5">
+      <segment state="translated">
+        <source>Wait {retry_after}, then ask again. The code we sent before still works.</source>
+        <target>Esperá {retry_after} y después volvé a pedirlo. El código que enviamos antes sigue funcionando.</target>
+      </segment>
+    </unit>
+    <unit id="cf1f703c161d6b4e">
+      <segment state="translated">
+        <source>Wait {retry_after}, then send a new code. The code we sent before still works.</source>
+        <target>Esperá {retry_after} y después enviá un código nuevo. El código que enviamos antes sigue funcionando.</target>
+      </segment>
+    </unit>
+    <unit id="abc36c9c6eee7a79">
+      <segment state="translated">
+        <source>We email you a code to check it is yours. You sign in with it.</source>
+        <target>Te enviamos un código por correo para verificar que la dirección es tuya. Con ella iniciás sesión.</target>
+      </segment>
+    </unit>
+    <unit id="e1bbb0d2ce73cbc1">
+      <segment state="translated">
+        <source>We never send links. Invitation codes work for 7 days, and only once. If yours no longer works, ask the person who invited you to invite you again.</source>
+        <target>Nunca enviamos enlaces. Los códigos de invitación funcionan durante 7 días y solo una vez. Si el tuyo ya no funciona, pedí a quien te invitó que te invite de nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="b918f2a22b101567">
+      <segment state="translated">
+        <source>We never send links. Type the code here, on this site.</source>
+        <target>Nunca enviamos enlaces. Escribí el código aquí, en este sitio.</target>
+      </segment>
+    </unit>
+    <unit id="ac44260169ab69f6">
+      <segment state="translated">
+        <source>We sent it by email to {email}. You can type it with or without spaces.</source>
+        <target>Te lo hemos enviado por correo a {email}. Podés escribirlo con o sin espacios.</target>
+      </segment>
+    </unit>
+    <unit id="60192f608c3771b8">
+      <segment state="translated">
+        <source>We will never send you a link. Type this code on the page where you asked for it. Never share it with anyone.</source>
+        <target>Nunca te enviaremos un enlace. Escribí este código en la página donde lo pediste. No lo compartas nunca con nadie.</target>
+      </segment>
+    </unit>
+    <unit id="bbaffb3e96128c93">
+      <segment state="translated">
+        <source>What the picture shows, for people who can't see it. Leave it empty only for a decorative picture.</source>
+        <target>Lo que muestra la imagen, para quien no puede verla. Dejalo vacío solo en una imagen decorativa.</target>
+      </segment>
+    </unit>
+    <unit id="ea66a754cf1cc732">
+      <segment state="translated">
+        <source>With the country code, for example +44 20 7946 0000. Leave it empty to keep it private.</source>
+        <target>Con el prefijo del país, por ejemplo +54 11 2345 6789. Dejalo vacío para mantenerlo privado.</target>
+      </segment>
+    </unit>
+    <unit id="a8ccb988984f0cdf">
+      <segment state="translated">
+        <source>Written by you</source>
+        <target>Escrita por vos</target>
+      </segment>
+    </unit>
+    <unit id="5710417f4dafd80a">
+      <segment state="translated">
+        <source>You already have {count} uploads in progress. Finish or cancel one first.</source>
+        <target>Ya tenés {count} subidas en curso. Terminá o cancelá una primero.</target>
+      </segment>
+    </unit>
+    <unit id="974211c59013dad1">
+      <segment state="translated">
+        <source>You asked to sign in to {site} with this email address from now on. To confirm it is yours, type this code on the page that asks for it:</source>
+        <target>Has pedido iniciar sesión en {site} con esta dirección de correo a partir de ahora. Para confirmar que es tuya, escribí este código en la página que lo pide:</target>
+      </segment>
+    </unit>
+    <unit id="4a4b1e51aa69b57e">
+      <segment state="translated">
+        <source>You can change it later.</source>
+        <target>Podés cambiarlo más tarde.</target>
+      </segment>
+    </unit>
+    <unit id="4da00046f3053ff8">
+      <segment state="translated">
+        <source>You can type the start of the last word: “librar” also finds “library”.</source>
+        <target>Podés escribir solo el principio de la última palabra: «bibliot» también encuentra «biblioteca».</target>
+      </segment>
+    </unit>
+    <unit id="55184fa2cf345fe1">
+      <segment state="translated">
+        <source>You can upload pictures ({pictures}), video ({video}), audio ({audio}) and documents ({documents}).</source>
+        <target>Podés subir imágenes ({pictures}), video ({video}), audio ({audio}) y documentos ({documents}).</target>
+      </segment>
+    </unit>
+    <unit id="c657514dedda5f2f">
+      <segment state="translated">
+        <source>You can't use the admin panel</source>
+        <target>No podés usar la administración</target>
+      </segment>
+    </unit>
+    <unit id="606c4165c25860e5">
+      <segment state="translated">
+        <source>You can’t change this page now: it is {state}. You can still view it and use the buttons below.</source>
+        <target>No podés cambiar esta página ahora: está {state}. Aun así podés verla y usar los botones de abajo.</target>
+      </segment>
+    </unit>
+    <unit id="d402cfaad3855cfb">
+      <segment state="translated">
+        <source>You can’t deactivate your own account.</source>
+        <target>No podés desactivar tu propia cuenta.</target>
+      </segment>
+    </unit>
+    <unit id="6be54543aa7b7a95">
+      <segment state="translated">
+        <source>You do not have permission to see this page</source>
+        <target>No tenés permiso para ver esta página</target>
+      </segment>
+    </unit>
+    <unit id="280913c915eb9a08">
+      <segment state="translated">
+        <source>You don't have permission to do "{label}" on this page.</source>
+        <target>No tenés permiso para "{label}" en esta página.</target>
+      </segment>
+    </unit>
+    <unit id="0c31c28291228cff">
+      <segment state="translated">
+        <source>You have asked for a code too many times. Wait {minutes, plural, one {# minute} other {# minutes}} and try again.</source>
+        <target>Has pedido un código demasiadas veces. Esperá {minutes, plural, one {# minuto} other {# minutos}} e intentalo de nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="be391d69d5e45d4c">
+      <segment state="translated">
+        <source>You have no drafts.</source>
+        <target>No tenés borradores.</target>
+      </segment>
+    </unit>
+    <unit id="6b4d6f14d4a87ad7">
+      <segment state="translated">
+        <source>You have searched many times in a short while. Wait {minutes, plural, one {# minute} other {# minutes}}, then search again.</source>
+        <target>Has hecho muchas búsquedas en poco tiempo. Esperá {minutes, plural, one {# minuto} other {# minutos}} y volvé a buscar.</target>
+      </segment>
+    </unit>
+    <unit id="c0f5c7fe2cfe8049">
+      <segment state="translated">
+        <source>You have sent a lot of messages. Try again in {minutes, plural, one {# minute} other {# minutes}}.</source>
+        <target>Has enviado muchos mensajes. Intentalo de nuevo dentro de {minutes, plural, one {# minuto} other {# minutos}}.</target>
+      </segment>
+    </unit>
+    <unit id="2dc2d5f0e211cd30">
+      <segment state="translated">
+        <source>You have tried a code too many times. Wait {minutes, plural, one {# minute} other {# minutes}} and try again.</source>
+        <target>Has probado un código demasiadas veces. Esperá {minutes, plural, one {# minuto} other {# minutos}} e intentalo de nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="5fb0a23314d2b329">
+      <segment state="translated">
+        <source>You have tried to sign in too many times. Wait {minutes, plural, one {# minute} other {# minutes}} and try again.</source>
+        <target>Has intentado iniciar sesión demasiadas veces. Esperá {minutes, plural, one {# minuto} other {# minutos}} e intentalo de nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="72d271b68bc80f4d">
+      <segment state="translated">
+        <source>You have typed a wrong password too many times. Wait {minutes, plural, one {# minute} other {# minutes}} and try again.</source>
+        <target>Has escrito una contraseña incorrecta demasiadas veces. Esperá {minutes, plural, one {# minuto} other {# minutos}} e intentalo de nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="c40382596d108085">
+      <segment state="translated">
+        <source>You haven’t confirmed your email address yet. Type the code we emailed you, or send a new one.</source>
+        <target>Aún no has confirmado tu dirección de correo. Escribí el código que te enviamos por correo o pedí uno nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="816fca558e8ad8aa">
+      <segment state="translated">
+        <source>You need to sign in before you can see this page.</source>
+        <target>Tenés que iniciar sesión para ver esta página.</target>
+      </segment>
+    </unit>
+    <unit id="5444419c5f5b64d7">
+      <segment state="translated">
+        <source>You sign in with {email} now.</source>
+        <target>Ahora iniciás sesión con {email}.</target>
+      </segment>
+    </unit>
+    <unit id="86a135ff23acad25">
+      <segment state="translated">
+        <source>You stay signed in here. Everywhere else, including devices where you chose “Keep me signed in”, you are signed out.</source>
+        <target>Seguís con la sesión iniciada aquí. En todos los demás sitios, incluidos los dispositivos donde elegiste “Mantener la sesión iniciada”, se cierra la sesión.</target>
+      </segment>
+    </unit>
+    <unit id="88ef35011933b42c">
+      <segment state="translated">
+        <source>Your account doesn't give you access to the admin panel. You can still read the site and change your own details.</source>
+        <target>Tu cuenta no te da acceso a la administración. Aun así podés leer el sitio y cambiar tus propios datos.</target>
+      </segment>
+    </unit>
+    <unit id="86b78ecd6cf30465">
+      <segment state="translated">
+        <source>Your account is ready. Sign in with {email} and your new password.</source>
+        <target>Tu cuenta está lista. Iniciá sesión con {email} y tu contraseña nueva.</target>
+      </segment>
+    </unit>
+    <unit id="1adf839155d9c4c9">
+      <segment state="translated">
+        <source>Your code has run out of time. Ask for a new code to choose your password.</source>
+        <target>Tu código ha vencido. Pedí un código nuevo para elegir tu contraseña.</target>
+      </segment>
+    </unit>
+    <unit id="3c449814eee4b6dd">
+      <segment state="translated">
+        <source>Your email address is confirmed and your account is ready. Sign in with {email} and your password.</source>
+        <target>Tu dirección de correo está confirmada y tu cuenta está lista. Iniciá sesión con {email} y tu contraseña.</target>
+      </segment>
+    </unit>
+    <unit id="7d1073a221c2dc46">
+      <segment state="translated">
+        <source>Your email address is now {email}. Sign in with it from now on.</source>
+        <target>Tu dirección de correo es ahora {email}. A partir de ahora, iniciá sesión con ella.</target>
+      </segment>
+    </unit>
+    <unit id="c4f7329ffbd542ee">
+      <segment state="translated">
+        <source>Your password has been changed. Sign in with your new password.</source>
+        <target>Se ha cambiado tu contraseña. Iniciá sesión con la nueva.</target>
+      </segment>
+    </unit>
+    <unit id="dacba6c94cdc71f1">
+      <segment state="translated">
+        <source>Your password has been changed. You are still signed in here, and signed out everywhere else.</source>
+        <target>Tu contraseña se ha cambiado. Seguís con la sesión iniciada aquí y se ha cerrado en todos los demás sitios.</target>
+      </segment>
+    </unit>
+    <unit id="12bdb14f867be0fd">
+      <segment state="translated">
+        <source>Your password has been set. Sign in with it now.</source>
+        <target>Ya tenés contraseña. Iniciá sesión con ella ahora.</target>
+      </segment>
+    </unit>
+    <unit id="01e3016818f3072d">
+      <segment state="translated">
+        <source>Your uploads in progress are too large together. Finish or cancel one first.</source>
+        <target>Tus subidas en curso son demasiado grandes en conjunto. Terminá o cancelá una primero.</target>
+      </segment>
+    </unit>
+    <unit id="a3aa1735e3536b13">
+      <segment state="translated">
+        <source>{author} submitted the page "{title}" on {site} for review. To check it and approve it or send it back, open this link:</source>
+        <target>{author} ha enviado a revisión la página "{title}" de {site}. Para revisarla y aprobarla o devolverla, abrí este enlace:</target>
+      </segment>
+    </unit>
+    <unit id="1422f4f1bb980c6e">
+      <segment state="translated">
+        <source>{change} Save the page to keep this change.</source>
+        <target>{change} Guardá la página para conservar este cambio.</target>
+      </segment>
+    </unit>
+    <unit id="183b4ba002fd8422">
+      <segment state="translated">
+        <source>{count, plural, one {# upload was} other {# uploads were}} refused by the web server in the last 7 days because the file was too large. Check the limits, or tell the people uploading how large a file can be.</source>
+        <target>{count, plural, one {# subida fue rechazada} other {# subidas fueron rechazadas}} por el servidor web en los últimos 7 días porque el archivo era demasiado grande. Revisá los límites o indicá a quienes suben archivos el tamaño máximo.</target>
+      </segment>
+    </unit>
+    <unit id="c86d92998be6905d">
+      <segment state="translated">
+        <source>{field}: enter a date and time, for example 2026-12-01 09:00.</source>
+        <target>{field}: escribí una fecha y una hora, por ejemplo 2026-12-01 09:00.</target>
+      </segment>
+    </unit>
+    <unit id="2c3910817b0edafb">
+      <segment state="translated">
+        <source>{field}: that time doesn’t exist in your time zone, because the clocks go forward then. Choose another time.</source>
+        <target>{field}: esa hora no existe en tu zona horaria, porque los relojes se adelantan entonces. Elegí otra hora.</target>
+      </segment>
+    </unit>
+    <unit id="c4c169f78f4da7a1">
+      <segment state="translated">
+        <source>{locale} ({locale2}) is the main language, so it can’t be removed. Make another language the main one first.</source>
+        <target>{locale} ({locale2}) es el idioma principal, así que no se puede quitar. Hacé antes de otro idioma el principal.</target>
+      </segment>
+    </unit>
+    <unit id="fc9c8ae2c85be5e3">
+      <segment state="translated">
+        <source>{modules} needs it: turn that off first to turn this off.</source>
+        <target>{modules} la necesita: desactivala primero para desactivar esta.</target>
+      </segment>
+    </unit>
+    <unit id="ffeed099d7ba845c">
+      <segment state="translated">
+        <source>{name} has been uploaded. Describe it below, so everyone can understand it.</source>
+        <target>Se ha subido {name}. Describilo abajo, para que todo el mundo pueda entenderlo.</target>
+      </segment>
+    </unit>
+    <unit id="56c04276fde4878e">
+      <segment state="translated">
+        <source>{name} is off. Its data is kept: turn it on again to bring it back.</source>
+        <target>{name} está desactivada. Sus datos se conservan: volvé a activarla para recuperarla.</target>
+      </segment>
+    </unit>
+    <unit id="c90811603d702279">
+      <segment state="translated">
+        <source>{name} needs {required}, which is off. Turn on {required} first.</source>
+        <target>{name} necesita {required}, que está desactivada. Activá {required} primero.</target>
+      </segment>
+    </unit>
+    <unit id="c9acb770441c8e6d">
+      <segment state="translated">
+        <source>{name} won’t be able to sign in, and is signed out straight away. Their pages stay. You can reactivate the account later.</source>
+        <target>{name} no podrá iniciar sesión y se cerrará su sesión enseguida. Sus páginas se quedan. Podés reactivar la cuenta más tarde.</target>
+      </segment>
+    </unit>
+    <unit id="58c83f3da7c2d08d">
+      <segment state="translated">
+        <source>{needer} needs {name}, so {name} can’t be turned off while {needer} is on. Turn off {needer} first.</source>
+        <target>{needer} necesita {name}, así que {name} no se puede desactivar mientras {needer} esté activada. Desactivá {needer} primero.</target>
+      </segment>
+    </unit>
+    <unit id="f9a7925449efef54">
+      <segment state="translated">
+        <source>“{id}” is not an optional module. Choose from: {modules}.</source>
+        <target>«{id}» no es un módulo opcional. Elegí entre: {modules}.</target>
+      </segment>
+    </unit>
+    <unit id="36d747060c7fe568">
+      <segment state="translated">
+        <source>“{title}” has been started as a draft. Add its content, then save it.</source>
+        <target>Se ha empezado «{title}» como borrador. Agregá su contenido y después guardala.</target>
+      </segment>
+    </unit>
+    <unit id="59d372831f77b917">
+      <segment state="translated">
+        <source>“{{ line }}” is not a full web address starting with https://. Put one address on each line.</source>
+        <target>«{{ line }}» no es una dirección web completa que empiece por https://. Poné una dirección en cada línea.</target>
+      </segment>
+    </unit>
+    <unit id="fe4c58bb32727e3c">
+      <segment state="translated">
+        <source>This picture is {width} × {height} pixels and needs about {memory} MB of memory. Run the import again with --memory-limit={memory}M.</source>
+        <target>Esta imagen tiene {width} × {height} píxeles y necesita unos {memory} MB de memoria. Volvé a ejecutar la importación con --memory-limit={memory}M.</target>
+      </segment>
+    </unit>
+    <unit id="8caf499c05fab744">
+      <segment state="translated">
+        <source>Choose a provider.</source>
+        <target>Elegí un proveedor.</target>
+      </segment>
+    </unit>
+    <unit id="a50146acc13a2c42">
+      <segment state="translated">
+        <source>Choose a captions file in WebVTT format (.vtt).</source>
+        <target>Elegí un archivo de subtítulos en formato WebVTT (.vtt).</target>
+      </segment>
+    </unit>
+    <unit id="bc157e4b6235d938">
+      <segment state="translated">
+        <source>The AI assistant tidied the transcript of {name}, and nobody has checked it yet. Check it on the file’s page in the media library, or write the transcript here.</source>
+        <target>El asistente de IA ha ordenado la transcripción de {name} y nadie la ha verificado todavía. Verificala en la página del archivo en la biblioteca de medios o escribí aquí la transcripción.</target>
+      </segment>
+    </unit>
+    <unit id="e5a3f4c90179b606">
+      <segment state="translated">
+        <source>A role is a set of things people may do on the site. Everyone has one role; change it on their page in People.</source>
+        <target>Un rol es un conjunto de cosas que las personas pueden hacer en el sitio. Cada persona tiene un rol; cambialo en su página de Personas.</target>
+      </segment>
+    </unit>
+    <unit id="d56622bc90d126fa">
+      <segment state="translated">
+        <source>Enter a name for the role of 1 to 100 characters.</source>
+        <target>Escribí un nombre para el rol, de 1 a 100 caracteres.</target>
+      </segment>
+    </unit>
+    <unit id="25e00d5aa73c4256">
+      <segment state="translated">
+        <source>People who sign up get this role, so it can only have permissions that are safe for people you don’t know.</source>
+        <target>Quienes se registran reciben este rol, así que solo puede tener permisos seguros para personas que no conocés.</target>
+      </segment>
+    </unit>
+    <unit id="9b268861b605448a">
+      <segment state="translated">
+        <source>There is already a role called “{label}”. Choose another name.</source>
+        <target>Ya hay un rol llamado “{label}”. Elegí otro nombre.</target>
+      </segment>
+    </unit>
+    <unit id="0988c20751297f8b">
+      <segment state="translated">
+        <source>There is no role called “{name}”. See the roles with site:role:list.</source>
+        <target>No hay ningún rol llamado “{name}”. Consultá los roles con site:role:list.</target>
+      </segment>
+    </unit>
+    <unit id="1619a8704cce8359">
+      <segment state="translated">
+        <source>Tick what people with this role may do. A role with any permission can also use the admin panel. Features that are off aren’t listed; the role keeps what it had for them.</source>
+        <target>Marcá lo que pueden hacer las personas con este rol. Un rol con algún permiso también puede usar la administración. Las funciones desactivadas no aparecen; el rol conserva lo que tenía para ellas.</target>
+      </segment>
+    </unit>
+    <unit id="caddf330ce278d7e">
+      <segment state="translated">
+        <source>You manage roles through the “{role}” role, so you can’t take “Manage roles” away from it. Ask another admin to do it.</source>
+        <target>Gestionás los roles a través del rol “{role}”, así que no podés quitarle “Gestionar roles”. Pedíselo a otro administrador.</target>
+      </segment>
+    </unit>
+    <unit id="13b6afa6893c2461">
+      <segment state="translated">
+        <source>“{role}” is the role of people who sign up, and they can’t get “{permission}”: it isn’t safe for people you don’t know. Choose another sign-up role first.</source>
+        <target>“{role}” es el rol de quienes se registran, y no pueden tener “{permission}”: no es seguro para personas que no conocés. Elegí antes otro rol de registro.</target>
+      </segment>
+    </unit>
+    <unit id="bd7acfcc48e7a450">
+      <segment state="translated">
+        <source>“{role}” is the role of people who sign up. Choose another sign-up role in the sign-up settings first.</source>
+        <target>“{role}” es el rol de quienes se registran. Elegí antes otro rol de registro en la configuración de registro.</target>
+      </segment>
+    </unit>
+    <unit id="5ce253d53811d94c">
+      <segment state="translated">
+        <source>“{role}” keeps “Use the admin panel” while it has other permissions. Take those away first.</source>
+        <target>“{role}” conserva “Usar la administración” mientras tenga otros permisos. Quitalos primero.</target>
+      </segment>
+    </unit>
+    <unit id="00d07bcf7be10f76">
+      <segment state="translated">
+        <source>Only email addresses at {domains} can join this site. Use an address there.</source>
+        <target>Solo las direcciones de correo de {domains} pueden unirse a este sitio. Usá una dirección de ese dominio.</target>
+      </segment>
+    </unit>
+    <unit id="bb9d1aaff9947693">
+      <segment state="translated">
+        <source>Only people with an email address at {domains} can create an account here. Use your address there.</source>
+        <target>Solo las personas con una dirección de correo de {domains} pueden crear una cuenta aquí. Usá tu dirección de ese dominio.</target>
+      </segment>
+    </unit>
+    <unit id="117a23fc08475b88">
+      <segment state="translated">
+        <source>Register with your organisation email</source>
+        <target>Registrate con el correo de tu organización</target>
+      </segment>
+    </unit>
+    <unit id="0fb575293eefaeb3">
+      <segment state="translated">
+        <source>Use your email address at {domains}. Only people with an address there can create an account on this site.</source>
+        <target>Usá tu dirección de correo de {domains}. Solo las personas con una dirección de ese dominio pueden crear una cuenta en este sitio.</target>
+      </segment>
+    </unit>
+    <unit id="d3193f68506439c8">
+      <segment state="translated">
+        <source>Text messages can’t be sent to this number. Check it, or use another mobile number.</source>
+        <target>No se pueden enviar mensajes de texto a este número. Verificalo o usá otro número de celular.</target>
+      </segment>
+    </unit>
+    <unit id="04d6780ea5107e42">
+      <segment state="translated">
+        <source>Text messages can’t be turned on yet: {problem} Ask whoever runs your sites to set up a provider.</source>
+        <target>Todavía no se pueden activar los mensajes de texto: {problem} Pedí a quien gestiona tus sitios que configure un proveedor.</target>
+      </segment>
+    </unit>
+    <unit id="1a50a7437682039a">
+      <segment state="translated">
+        <source>The text message account has no credit left. Ask whoever runs your sites to top it up.</source>
+        <target>La cuenta de mensajes de texto se ha quedado sin saldo. Pedí a quien gestiona tus sitios que la recargue.</target>
+      </segment>
+    </unit>
+    <unit id="6bd3676549724209">
+      <segment state="translated">
+        <source>The text message provider couldn’t be reached. Try again later.</source>
+        <target>No se pudo contactar con el proveedor de mensajes de texto. Intentalo más tarde.</target>
+      </segment>
+    </unit>
+    <unit id="da3bffaa4d1cb552">
+      <segment state="translated">
+        <source>The text message provider didn’t answer in time. Try again.</source>
+        <target>El proveedor de mensajes de texto no respondió a tiempo. Intentalo de nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="f0cb9a785ab22bd3">
+      <segment state="translated">
+        <source>The text message provider is busy. Try again in a few minutes.</source>
+        <target>El proveedor de mensajes de texto está ocupado. Intentalo de nuevo dentro de unos minutos.</target>
+      </segment>
+    </unit>
+    <unit id="d255fb89ec205030">
+      <segment state="translated">
+        <source>The text message provider refused the site’s key. Ask whoever runs your sites to check it.</source>
+        <target>El proveedor de mensajes de texto rechazó la clave del sitio. Pedí a quien gestiona tus sitios que la revise.</target>
+      </segment>
+    </unit>
+    <unit id="c94f2548555b803c">
+      <segment state="translated">
+        <source>The text message sender or region isn’t valid. Set the provider up again.</source>
+        <target>El remitente o la región de los mensajes de texto no son válidos. Volvé a configurar el proveedor.</target>
+      </segment>
+    </unit>
+    <unit id="dd2afb3ce9a805cf">
+      <segment state="translated">
+        <source>This isn’t a mobile number, so it can’t get text messages. Use a mobile number.</source>
+        <target>Este no es un número de celular, así que no puede recibir mensajes de texto. Usá un número de celular.</target>
+      </segment>
+    </unit>
+    <unit id="64ac55400f4c5129">
+      <segment state="translated">
+        <source>This number replied STOP to the site’s messages. Reply START to the site’s last message, or ask an admin for help.</source>
+        <target>Este número respondió STOP a los mensajes del sitio. Respondé START al último mensaje del sitio o pedí ayuda a un administrador.</target>
+      </segment>
+    </unit>
+    <unit id="963e82faf8598a8d">
+      <segment state="translated">
+        <source>This site has used its text message budget for this month. Ask whoever runs your sites to raise it.</source>
+        <target>Este sitio ya ha gastado el presupuesto de mensajes de texto de este mes. Pedí a quien gestiona tus sitios que lo aumente.</target>
+      </segment>
+    </unit>
+    <unit id="0869cc3462d227ff">
+      <segment state="translated">
+        <source>Too many text messages were asked for. Try again in {minutes, plural, one {# minute} other {# minutes}}.</source>
+        <target>Se han pedido demasiados mensajes de texto. Intentalo de nuevo dentro de {minutes, plural, one {# minuto} other {# minutos}}.</target>
+      </segment>
+    </unit>
+    <unit id="2437591f77d77707">
+      <segment state="translated">
+        <source>Add your mobile number</source>
+        <target>Agregá tu número de celular</target>
+      </segment>
+    </unit>
+    <unit id="aadce5ee2650bce4">
+      <segment state="translated">
+        <source>Add your mobile number first, then choose the text messages you want.</source>
+        <target>Agregá primero tu número de celular y luego elegí los mensajes de texto que querés recibir.</target>
+      </segment>
+    </unit>
+    <unit id="f212bb06f2d0b74b">
+      <segment state="translated">
+        <source>Confirm your mobile number</source>
+        <target>Confirmá tu número de celular</target>
+      </segment>
+    </unit>
+    <unit id="0fca31f7da2cfb58">
+      <segment state="translated">
+        <source>Enter a mobile number, like 07700 900123, or with the country code, like +44 7700 900123</source>
+        <target>Escribí un número de celular, como 11 2345 6789, o con el prefijo del país, como +54 11 2345 6789</target>
+      </segment>
+    </unit>
+    <unit id="3d3e0b4c3786383c">
+      <segment state="translated">
+        <source>Enter your mobile number</source>
+        <target>Escribí tu número de celular</target>
+      </segment>
+    </unit>
+    <unit id="16480e93b2730d1e">
+      <segment state="translated">
+        <source>For example 07700 900123. We send a 6-digit code to it by text message to check it is yours.</source>
+        <target>Por ejemplo 11 2345 6789. Le enviamos un código de 6 cifras por mensaje de texto para verificar que es tuyo.</target>
+      </segment>
+    </unit>
+    <unit id="754d6c9de308acfa">
+      <segment state="translated">
+        <source>No text message after a few minutes? Check the number. You can ask for a new code once a minute.</source>
+        <target>¿No llega el mensaje después de unos minutos? Verificá el número. Podés pedir un código nuevo una vez por minuto.</target>
+      </segment>
+    </unit>
+    <unit id="c11dd762153f6c9a">
+      <segment state="translated">
+        <source>Only the ones you choose below. Each one costs this site money, so we keep them short. You can stop them here at any time, or by replying STOP.</source>
+        <target>Solo los que elijas abajo. Cada uno le cuesta dinero a este sitio, así que son breves. Podés pararlos aquí en cualquier momento, o respondiendo STOP.</target>
+      </segment>
+    </unit>
+    <unit id="b6042aa6d90d9b00">
+      <segment state="translated">
+        <source>The site forgets your number and sends you no more text messages. You can add a number again at any time.</source>
+        <target>El sitio olvida tu número y no te envía más mensajes de texto. Podés volver a agregar un número en cualquier momento.</target>
+      </segment>
+    </unit>
+    <unit id="60553e7618f3e137">
+      <segment state="translated">
+        <source>This site can send you text messages, if you want them. A mobile number also lets you sign in with it instead of your email address.</source>
+        <target>Este sitio puede enviarte mensajes de texto, si los querés. Con un número de celular también podés entrar con él en lugar de tu dirección de correo.</target>
+      </segment>
+    </unit>
+    <unit id="cf4e11d55ef13f74">
+      <segment state="translated">
+        <source>We sent it by text message to {phone}. You can type it with or without spaces.</source>
+        <target>Lo enviamos por mensaje de texto a {phone}. Podés escribirlo con o sin espacios.</target>
+      </segment>
+    </unit>
+    <unit id="3f2d4f795433852b">
+      <segment state="translated">
+        <source>You get no text messages.</source>
+        <target>No recibís mensajes de texto.</target>
+      </segment>
+    </unit>
+    <unit id="2f27d71bc665afb5">
+      <segment state="translated">
+        <source>You get the text messages you chose.</source>
+        <target>Recibís los mensajes de texto que elegiste.</target>
+      </segment>
+    </unit>
+    <unit id="5c28c3f802c75a66">
+      <segment state="translated">
+        <source>For example 07700 900123, or with the country code. The test message counts towards the budget.</source>
+        <target>Por ejemplo 11 2345 6789, o con el prefijo del país. El mensaje de prueba cuenta para el presupuesto.</target>
+      </segment>
+    </unit>
+    <unit id="0a4c58d81cbfaab3">
+      <segment state="translated">
+        <source>Only security codes can still be sent, from a small reserve, until next month. Ask whoever runs your sites to raise the budget.</source>
+        <target>Hasta el mes que viene solo se pueden enviar códigos de seguridad, de una pequeña reserva. Pedí a quien gestiona tus sitios que aumente el presupuesto.</target>
+      </segment>
+    </unit>
+    <unit id="84542053a6a23eaf">
+      <segment state="translated">
+        <source>{site}: a page is waiting for your review. Sign in to the admin panel to see it.</source>
+        <target>{site}: hay una página esperando tu revisión. Entrá en el panel de administración para verla.</target>
+      </segment>
+    </unit>
+    <unit id="4ea5e8ceaa84fb5e">
+      <segment state="translated">
+        <source>Enter a correct email address or mobile number, and password.</source>
+        <target>Escribí una dirección de correo o un número de celular correctos, y la contraseña.</target>
+      </segment>
+    </unit>
+    <unit id="55d635a5bb1b3916">
+      <segment state="translated">
+        <source>Enter the email address or the confirmed mobile number you sign in with. We will send you a 6-digit code to type on the next page: by text to a number, by email to an address.</source>
+        <target>Escribí la dirección de correo o el número de celular confirmado con el que entrás. Te enviaremos un código de 6 cifras para escribir en la página siguiente: por mensaje de texto a un número, por correo a una dirección.</target>
+      </segment>
+    </unit>
+    <unit id="7d7f90f5fc555470">
+      <segment state="translated">
+        <source>Enter your email address or mobile number</source>
+        <target>Escribí tu dirección de correo o número de celular</target>
+      </segment>
+    </unit>
+    <unit id="1424e6471439b90b">
+      <segment state="translated">
+        <source>If that number belongs to an account that may reset its password by text, we have sent it a 6-digit code. The code works for {duration}, and only once. If nothing comes, reset with your email address instead.</source>
+        <target>Si ese número pertenece a una cuenta que puede restablecer su contraseña por mensaje de texto, le hemos enviado un código de 6 cifras. El código funciona durante {duration}, y solo una vez. Si no llega nada, restablecela con tu dirección de correo.</target>
+      </segment>
+    </unit>
+    <unit id="2532965439f33708">
+      <segment state="translated">
+        <source>If you didn’t, choose “Forgot your password?” on the sign-in page of {site} to choose a new one, and contact the people who run it straight away.</source>
+        <target>Si no fuiste vos, elegí «¿Olvidaste tu contraseña?» en la página de inicio de sesión de {site} para elegir una nueva, y contactá enseguida con quien lo gestiona.</target>
+      </segment>
+    </unit>
+    <unit id="1dabed4f6fae709f">
+      <segment state="translated">
+        <source>The address or confirmed number you sign in with. Mobile numbers can start with + and the country code.</source>
+        <target>La dirección o el número confirmado con el que entrás. Los números de celular pueden empezar por + y el prefijo del país.</target>
+      </segment>
+    </unit>
+    <unit id="9c05878f62d320cd">
+      <segment state="translated">
+        <source>Names the video, for example "This page in British Sign Language".</source>
+        <target>Da nombre al video, por ejemplo "Esta página en Lengua de Señas Argentina".</target>
+      </segment>
+    </unit>
+    <unit id="bd32756f5c6bc4d8">
+      <segment state="translated">
+        <source>Only one button can be primary. Make the others secondary, so the main thing to do stands out.</source>
+        <target>Solo un botón puede ser principal. Hacé secundarios los demás, para que destaque la acción principal.</target>
+      </segment>
+    </unit>
+    <unit id="a5967b7127f6b71b">
+      <segment state="translated">
+        <source>Only the first block of the page can be its title. Move this block to the top, or untick this.</source>
+        <target>Solo el primer bloque de la página puede ser su título. Mové este bloque al principio o desmarcá esta opción.</target>
+      </segment>
+    </unit>
+    <unit id="4292082f23f48421">
+      <segment state="translated">
+        <source>It could not be copied. Select the code and copy it yourself.</source>
+        <target>No se ha podido copiar. Seleccioná el código y copialo.</target>
+      </segment>
+    </unit>
+    <unit id="7c21fb7d72653b4c">
+      <segment state="translated">
+        <source>Pick a language, so readers know what this is.</source>
+        <target>Elegí un lenguaje, para que los lectores sepan qué es.</target>
+      </segment>
+    </unit>
+    <unit id="3c0db28347e39a4b">
+      <segment state="translated">
+        <source>Details you can put in the text</source>
+        <target>Datos que podés poner en el texto</target>
+      </segment>
+    </unit>
+    <unit id="eb05f8017eee996b">
+      <segment state="translated">
+        <source>Write one of these in a text or a link, and it shows the value the site has when the page is read. To show something else when there is no value, add it in quotation marks, for example {example}.</source>
+        <target>Escribí uno de estos en un texto o en un enlace, y muestra el valor que tiene el sitio cuando se lee la página. Para mostrar otra cosa cuando no hay valor, agregala entre comillas, por ejemplo {example}.</target>
+      </segment>
+    </unit>
+    <unit id="0337bd6a9e8eb46c">
+      <segment state="translated">
+        <source>{detail} isn’t a known detail. Choose one with “Insert detail”, or write it in another way.</source>
+        <target>{detail} no es un dato conocido. Elegí uno con «Insertar dato» o escribilo de otra forma.</target>
+      </segment>
+    </unit>
+    <unit id="dd26901adb2427c2">
+      <segment state="translated">
+        <source>{{ detail }} isn’t a detail that can be used here. Choose one with “Insert detail”, or write it in another way.</source>
+        <target>{{ detail }} no es un dato que se pueda usar aquí. Elegí uno con «Insertar dato» o escribilo de otra forma.</target>
+      </segment>
+    </unit>
+    <unit id="6c1bdcad31715c85">
+      <segment state="translated">
+        <source>“{label}” is only shown on pages for members only, so here the text will show nothing. Add a fallback, such as {example}.</source>
+        <target>«{label}» solo se muestra en páginas solo para miembros, así que aquí el texto no mostrará nada. Agregá un texto alternativo, como {example}.</target>
+      </segment>
+    </unit>
+    <unit id="6014f899f2e2a3c8">
+      <segment state="translated">
+        <source>Shown exactly as you write it.</source>
+        <target>Se muestra exactamente como lo escribís.</target>
+      </segment>
+    </unit>
+    <unit id="e4c086c8972f0a6a">
+      <segment state="translated">
+        <source>Some brand colours are hard to see on this site’s background, so those icons are shown in the text colour there. Choose badges to keep every brand colour.</source>
+        <target>Algunos colores de marca se ven mal sobre el fondo de este sitio, así que esos iconos se muestran ahí con el color del texto. Elegí insignias para conservar todos los colores de las marcas.</target>
+      </segment>
+    </unit>
+    <unit id="50f340d761aca5fb">
+      <segment state="translated">
+        <source>Add your own mobile number first, on My account: you need it to confirm changes once this is on.</source>
+        <target>Agregá primero tu propio número de celular, en Mi cuenta: lo necesitarás para confirmar cambios cuando esto esté activado.</target>
+      </segment>
+    </unit>
+    <unit id="da81bd0f191a507e">
+      <segment state="translated">
+        <source>Confirm it’s you</source>
+        <target>Confirmá que sos vos</target>
+      </segment>
+    </unit>
+    <unit id="7d325bd14049d38b">
+      <segment state="translated">
+        <source>First add your mobile number. We send the code to it, and no other way.</source>
+        <target>Agregá primero tu número de celular. Enviamos el código a él, y de ninguna otra forma.</target>
+      </segment>
+    </unit>
+    <unit id="733a80b7356116d5">
+      <segment state="translated">
+        <source>For the next {minutes} minutes you can make important changes without another code.</source>
+        <target>Durante los próximos {minutes} minutos podés hacer cambios importantes sin otro código.</target>
+      </segment>
+    </unit>
+    <unit id="fec03e6adc82675a">
+      <segment state="translated">
+        <source>If it keeps happening, ask whoever runs your sites. They can make this change for you from the console, or check the text message provider.</source>
+        <target>Si sigue pasando, hablá con quien gestiona tus sitios. Pueden hacer este cambio por vos desde la consola, o revisar el proveedor de mensajes de texto.</target>
+      </segment>
+    </unit>
+    <unit id="6449b2d88677bd38">
+      <segment state="translated">
+        <source>If {name} lost their phone or changed number, remove it here. They then add their new number on My account. Until then they can’t confirm important changes.</source>
+        <target>Si {name} perdió el celular o cambió de número, quitalo aquí. Después agrega su nuevo número en Mi cuenta. Hasta entonces no puede confirmar cambios importantes.</target>
+      </segment>
+    </unit>
+    <unit id="b57904b95e3216aa">
+      <segment state="translated">
+        <source>It needs text messages, which are off for this site. Ask whoever runs your sites to set them up.</source>
+        <target>Necesita mensajes de texto, que están desactivados en este sitio. Pedí a quien gestiona tus sitios que los configure.</target>
+      </segment>
+    </unit>
+    <unit id="c317d7b6997be6d5">
+      <segment state="translated">
+        <source>Lost your phone? Ask someone who manages people on this site, or whoever runs your sites, to remove your number. Then add your new one.</source>
+        <target>¿Perdiste el celular? Pedí a quien gestiona las personas en este sitio, o a quien gestiona tus sitios, que quite tu número. Luego agregá el nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="6e1d523f57dc586c">
+      <segment state="translated">
+        <source>No text message after a few minutes? You can ask for a new code once a minute. If your number has stopped our texts, reply START to our last message.</source>
+        <target>¿No llega el mensaje después de unos minutos? Podés pedir un código nuevo una vez por minuto. Si tu número ha parado nuestros mensajes, respondé START a nuestro último mensaje.</target>
+      </segment>
+    </unit>
+    <unit id="15100146689aea15">
+      <segment state="translated">
+        <source>Remove your own number on My account.</source>
+        <target>Quitá tu propio número en Mi cuenta.</target>
+      </segment>
+    </unit>
+    <unit id="2f3ac2e4fcf4376b">
+      <segment state="translated">
+        <source>Text messages are off for this site, so no code can be sent. Ask whoever runs your sites.</source>
+        <target>Los mensajes de texto están desactivados en este sitio, así que no se puede enviar un código. Hablá con quien gestiona tus sitios.</target>
+      </segment>
+    </unit>
+    <unit id="238d283f105f9213">
+      <segment state="translated">
+        <source>We don’t keep passwords or files. Go back to the form and type or choose them again.</source>
+        <target>No guardamos contraseñas ni archivos. Volvé al formulario y escribilos o elegilos otra vez.</target>
+      </segment>
+    </unit>
+    <unit id="10a4587ceba1a8c5">
+      <segment state="translated">
+        <source>You confirmed it’s you</source>
+        <target>Has confirmado que sos vos</target>
+      </segment>
+    </unit>
+    <unit id="43422b7b52e0f326">
+      <segment state="translated">
+        <source>To keep you signed in, to protect the forms you send and to show you messages about what you just did.</source>
+        <target>Para mantener tu sesión iniciada, proteger los formularios que enviás y mostrarte mensajes sobre lo que acabás de hacer.</target>
+      </segment>
+    </unit>
+    <unit id="af5a05db419fe1f3">
+      <segment state="translated">
+        <source>A session ends after a time without using the site (2 hours, unless whoever runs the site changed it) or when you sign out, and is then deleted. Only a scrambled form of its code is kept.</source>
+        <target>Una sesión termina tras un tiempo sin usar el sitio (2 horas, salvo que quien gestiona el sitio lo haya cambiado) o cuando cerrás sesión, y entonces se elimina. Solo se guarda una forma cifrada de su código.</target>
+      </segment>
+    </unit>
+    <unit id="0ed96f2003c7b218">
+      <segment state="translated">
+        <source>Keeps you signed in and protects the forms you send. It is only set once you sign in or fill in a form, and ends when you close the browser.</source>
+        <target>Mantiene tu sesión iniciada y protege los formularios que enviás. Solo se crea cuando iniciás sesión o rellenás un formulario, y termina cuando cerrás el navegador.</target>
+      </segment>
+    </unit>
+    <unit id="954968f3d7485f05">
+      <segment state="translated">
+        <source>Only counts are kept, under a scrambled form of the email address or account and the internet address that tried, so they can’t be linked back to you or listed. They end by themselves within a day.</source>
+        <target>Solo se guardan recuentos, con una forma cifrada de la dirección de correo o la cuenta y de la dirección de internet que lo intentó, así que no se pueden relacionar con vos ni listar. Terminan solas en un día como máximo.</target>
+      </segment>
+    </unit>
+    <unit id="1949ccefe27916d3">
+      <segment state="translated">
+        <source>Only if you added a number. Text notifications are sent only while you agree to them, and you can stop them at any time.</source>
+        <target>Solo si agregaste un número. Los avisos por mensaje solo se envían mientras lo aceptes, y podés pararlos en cualquier momento.</target>
+      </segment>
+    </unit>
+    <unit id="875fe2051ab01227">
+      <segment state="translated">
+        <source>They end after 30 days, when you sign out, or when your password changes.</source>
+        <target>Terminan a los 30 días, cuando cerrás la sesión o cuando cambia tu contraseña.</target>
+      </segment>
+    </unit>
+    <unit id="64d99f52eb742dd5">
+      <segment state="translated">
+        <source>To check the 6-digit codes we send by email or text when you sign up, sign in or change something important.</source>
+        <target>Para verificar los códigos de 6 cifras que enviamos por correo o mensaje cuando te registrás, iniciás sesión o cambiás algo importante.</target>
+      </segment>
+    </unit>
+    <unit id="506984abeed012ef">
+      <segment state="translated">
+        <source>To decide what you may do on the site.</source>
+        <target>Para decidir qué podés hacer en el sitio.</target>
+      </segment>
+    </unit>
+    <unit id="e16d9fa160b7d45d">
+      <segment state="translated">
+        <source>To let you sign in and work on the site, and to show your name next to what you do in the admin.</source>
+        <target>Para que puedas iniciar sesión y trabajar en el sitio, y para mostrar tu nombre junto a lo que hacés en la administración.</target>
+      </segment>
+    </unit>
+    <unit id="d7e7d63e49a00644">
+      <segment state="translated">
+        <source>Choose how long the site keeps each kind of personal data. Records older than what you choose are deleted once a day. The suggested times are a starting point: you decide what your site needs, within the limits whoever runs your sites set. This isn’t legal advice.</source>
+        <target>Elegí cuánto tiempo guarda el sitio cada tipo de datos personales. Los registros más antiguos de lo que elijas se borran una vez al día. Los tiempos sugeridos son un punto de partida: vos decidís lo que necesita tu sitio, dentro de los límites que fijó quien gestiona tus sitios. Esto no es asesoramiento jurídico.</target>
+      </segment>
+    </unit>
+    <unit id="f08059cf2ebeb5e7">
+      <segment state="translated">
+        <source>A ZIP file with everything above that is about you: a page you can open in any browser, and the same data as a JSON file for other services.</source>
+        <target>Un archivo ZIP con todo lo anterior que trata sobre vos: una página que podés abrir en cualquier navegador, y los mismos datos en un archivo JSON para otros servicios.</target>
+      </segment>
+    </unit>
+    <unit id="865a2bf0fb7279fd">
+      <segment state="translated">
+        <source>Everything {site} keeps about you, on {date}. The file data.json next to this page has the same data, for taking it to another service.</source>
+        <target>Todo lo que {site} guarda sobre vos, a {date}. El archivo data.json junto a esta página tiene los mismos datos, para llevarlos a otro servicio.</target>
+      </segment>
+    </unit>
+    <unit id="58f01a5e66be97a7">
+      <segment state="translated">
+        <source>It can be downloaded until {date}, only by you. Then it is deleted.</source>
+        <target>Se puede descargar hasta el {date}, solo vos. Después se borra.</target>
+      </segment>
+    </unit>
+    <unit id="09eb45f3e8edcf4f">
+      <segment state="translated">
+        <source>Nothing is kept about you here.</source>
+        <target>Aquí no se guarda nada sobre vos.</target>
+      </segment>
+    </unit>
+    <unit id="d9704f7a4948828b">
+      <segment state="translated">
+        <source>See what the site keeps about you, and download a copy of it.</source>
+        <target>Mirá lo que el sitio guarda sobre vos y descargá una copia.</target>
+      </segment>
+    </unit>
+    <unit id="b3b66b32080604c1">
+      <segment state="translated">
+        <source>The last download couldn’t be prepared. Please ask again.</source>
+        <target>No se pudo preparar la última descarga. Volvé a pedirla, por favor.</target>
+      </segment>
+    </unit>
+    <unit id="ee0cbb760d769bf3">
+      <segment state="translated">
+        <source>This email has no link on purpose: type the site’s address yourself.</source>
+        <target>Este correo no tiene ningún enlace a propósito: escribí vos la dirección del sitio.</target>
+      </segment>
+    </unit>
+    <unit id="e3d63462756d2355">
+      <segment state="translated">
+        <source>To get it, sign in to {site} and go to My account, then Your data. It is kept for 7 days.</source>
+        <target>Para conseguirla, iniciá sesión en {site} y andá a Mi cuenta y luego a Tus datos. Se guarda 7 días.</target>
+      </segment>
+    </unit>
+    <unit id="5bb95c73ae195d53">
+      <segment state="translated">
+        <source>To get it, sign in to {site} and open the account in People, then Data. It is kept for 7 days.</source>
+        <target>Para conseguirla, iniciá sesión en {site} y abrí la cuenta en Personas y luego en Datos. Se guarda 7 días.</target>
+      </segment>
+    </unit>
+    <unit id="dbe1740064ea4707">
+      <segment state="translated">
+        <source>To prepare the downloads of your data you ask for, and to delete your account when you ask.</source>
+        <target>Para preparar las descargas de tus datos que pedís, y para borrar tu cuenta cuando lo pidas.</target>
+      </segment>
+    </unit>
+    <unit id="640ae2951ba4a4f0">
+      <segment state="translated">
+        <source>What this site keeps about you, why, and for how long. Whoever runs the site decides some of the times.</source>
+        <target>Lo que este sitio guarda sobre vos, por qué y durante cuánto tiempo. Quien gestiona el sitio decide algunos de estos tiempos.</target>
+      </segment>
+    </unit>
+    <unit id="59d1a66d4f7f8c20">
+      <segment state="translated">
+        <source>When someone asks for the data the site keeps about them, download it here and send it to them in a safe way, or ask them to download it themselves from My account → Your data.</source>
+        <target>Cuando alguien pida los datos que el sitio guarda sobre él, descargalos aquí y enviáselos de forma segura, o pedile que los descargue en Mi cuenta → Tus datos.</target>
+      </segment>
+    </unit>
+    <unit id="ae443c439ae8ceca">
+      <segment state="translated">
+        <source>Your last download was deleted after 7 days. You can ask for a new one.</source>
+        <target>Tu última descarga se borró a los 7 días. Podés pedir una nueva.</target>
+      </segment>
+    </unit>
+    <unit id="6d12a78fdbfd84d5">
+      <segment state="translated">
+        <source>Confirm that you are {age} or older. People who are younger can’t create an account here.</source>
+        <target>Confirmá que tenés {age} años o más. Las personas más jóvenes no pueden crear una cuenta aquí.</target>
+      </segment>
+    </unit>
+    <unit id="eb4432296e55ad31">
+      <segment state="translated">
+        <source>Read our Privacy Policy</source>
+        <target>Leé nuestra política de privacidad</target>
+      </segment>
+    </unit>
+    <unit id="b8da0d41ec07bdb1">
+      <segment state="translated">
+        <source>Contact forms that send their messages to this email address. Change the address on those pages first.</source>
+        <target>Los formularios de contacto que envían sus mensajes a esta dirección de correo. Cambiá antes la dirección en esas páginas.</target>
+      </segment>
+    </unit>
+    <unit id="3c9226487bc53f30">
+      <segment state="translated">
+        <source>Download your data first, if you want to keep a copy</source>
+        <target>Descargá antes tus datos, si querés guardar una copia</target>
+      </segment>
+    </unit>
+    <unit id="c7a8aebdedbffe82">
+      <segment state="translated">
+        <source>This is the only admin account that can sign in, so it can’t be deleted. Make someone else an admin first.</source>
+        <target>Esta es la única cuenta de administrador que puede iniciar sesión, así que no se puede eliminar. Hacé antes administrador a otra persona.</target>
+      </segment>
+    </unit>
+    <unit id="63a0f37c768dba37">
+      <segment state="translated">
+        <source>Tick the box to say that you want to delete this account</source>
+        <target>Marcá la casilla para decir que querés eliminar esta cuenta</target>
+      </segment>
+    </unit>
+    <unit id="dbac7f5f7460ff7d">
+      <segment state="translated">
+        <source>To keep it, sign in before then. If you didn’t ask for this, sign in and change your password.</source>
+        <target>Para conservarla, iniciá sesión antes. Si no lo pediste, iniciá sesión y cambiá tu contraseña.</target>
+      </segment>
+    </unit>
+    <unit id="b9c301391b9a496c">
+      <segment state="translated">
+        <source>You are signed out everywhere at once. The account is deleted after {days, plural, one {# day} other {# days}}; to keep it, sign in before then. After that it can’t be undone.</source>
+        <target>Tu sesión se cierra de inmediato en todas partes. La cuenta se elimina al cabo de {days, plural, one {# día} other {# días}}; para conservarla, iniciá sesión antes. Después no se puede deshacer.</target>
+      </segment>
+    </unit>
+    <unit id="e6e2037a11de48b9">
+      <segment state="translated">
+        <source>Your account is deactivated and you are signed out. It will be deleted in {days, plural, one {# day} other {# days}}. To keep it, sign in before then.</source>
+        <target>Tu cuenta está desactivada y tu sesión se ha cerrado. Se eliminará en {days, plural, one {# día} other {# días}}. Para conservarla, iniciá sesión antes.</target>
+      </segment>
+    </unit>
+    <unit id="09531de83e4ef429">
+      <segment state="translated">
+        <source>Contact me for anything else</source>
+        <target>Ponete en contacto conmigo para cualquier otra cosa</target>
+      </segment>
+    </unit>
+    <unit id="8cfde22375aef8f8">
+      <segment state="translated">
+        <source>Contact us for anything else</source>
+        <target>Ponete en contacto con nosotros para cualquier otra cosa</target>
+      </segment>
+    </unit>
+    <unit id="bbc202fbf3ff74eb">
+      <segment state="translated">
+        <source>If you are not happy with how your personal information is handled, you can complain to the data protection authority of the country you live in.</source>
+        <target>Si no estás de acuerdo con cómo se tratan tus datos personales, podés reclamar ante la autoridad de protección de datos del país en el que vivís.</target>
+      </segment>
+    </unit>
+    <unit id="4ae8cdc8ddf9978e">
+      <segment state="translated">
+        <source>If you are not happy with how your personal information is handled, you can complain to the supervisory authority:</source>
+        <target>Si no estás de acuerdo con cómo se tratan tus datos personales, podés reclamar ante la autoridad de control:</target>
+      </segment>
+    </unit>
+    <unit id="9a1da69412d7d064">
+      <segment state="translated">
+        <source>If you have an account, you can do most of this yourself in My account: see and download your data, change your details, withdraw your consent and delete your account.</source>
+        <target>Si tenés una cuenta, podés hacer casi todo esto en Mi cuenta: ver y descargar tus datos, cambiarlos, retirar tu consentimiento y eliminar tu cuenta.</target>
+      </segment>
+    </unit>
+    <unit id="7729222bac475953">
+      <segment state="translated">
+        <source>In Germany you can also go to the authority of your federal state.</source>
+        <target>En Alemania también podés acudir a la autoridad de tu estado federado.</target>
+      </segment>
+    </unit>
+    <unit id="16b826f2780e1ecb">
+      <segment state="translated">
+        <source>It is set only if you agree.</source>
+        <target>Solo se usa si aceptás.</target>
+      </segment>
+    </unit>
+    <unit id="6d410e2255e3933a">
+      <segment state="translated">
+        <source>The law needs a reason for keeping each kind of data. These are suggestions: you decide which one fits your site.</source>
+        <target>La ley exige un motivo para guardar cada tipo de datos. Estos son sugerencias: vos decidís cuál se ajusta a tu sitio.</target>
+      </segment>
+    </unit>
+    <unit id="755a1925792d45f7">
+      <segment state="translated">
+        <source>The new text is version {version} of the page. Visitors don’t see it: compare it here, then open it in the editor to use it.</source>
+        <target>El nuevo texto es la versión {version} de la página. Los visitantes no lo ven: comparalo aquí y después abrilo en el editor para usarlo.</target>
+      </segment>
+    </unit>
+    <unit id="4bd84943b3ca892c">
+      <segment state="translated">
+        <source>The page is yours and never changes by itself. It also doesn’t know what you do outside this website, such as mailing lists or paper forms: add that yourself. This isn’t legal advice.</source>
+        <target>La página es tuya y nunca cambia por sí sola. Tampoco sabe lo que hacés fuera de este sitio, como listas de correo o formularios en papel: agregalo vos. Esto no es asesoramiento jurídico.</target>
+      </segment>
+    </unit>
+    <unit id="8732f943a9c04ebc">
+      <segment state="translated">
+        <source>This notice explains what personal information {site} collects, why, for how long, and what you can do about it. It was last updated on {date}.</source>
+        <target>Este aviso explica qué datos personales recoge {site}, por qué, durante cuánto tiempo y qué podés hacer. Se actualizó por última vez el {date}.</target>
+      </segment>
+    </unit>
+    <unit id="bf64e3746deb78f0">
+      <segment state="translated">
+        <source>This site has no Privacy Policy page. Make a page, then choose it in the privacy settings.</source>
+        <target>Este sitio no tiene una página de política de privacidad. Creá una página y elegila en los ajustes de privacidad.</target>
+      </segment>
+    </unit>
+    <unit id="ba337b263df49ffb">
+      <segment state="translated">
+        <source>This website sets no cookie while you only read it, and no advertising or tracking cookies. It sets these, each only when you do something that needs it:</source>
+        <target>Este sitio no usa ninguna cookie mientras solo lo leés, ni cookies de publicidad o de seguimiento. Usa estas, cada una solo cuando hacés algo que la necesita:</target>
+      </segment>
+    </unit>
+    <unit id="7d97ef4db20bd472">
+      <segment state="translated">
+        <source>What is kept if you have an account</source>
+        <target>Qué se guarda si tenés una cuenta</target>
+      </segment>
+    </unit>
+    <unit id="d01eb249f0e1b185">
+      <segment state="translated">
+        <source>What this site keeps about people, why, for how long, and who else gets it, from the features that are on now. Add what you do outside this website yourself. This isn’t legal advice.</source>
+        <target>Qué guarda este sitio sobre las personas, por qué, durante cuánto tiempo y quién más lo recibe, según las funciones activas ahora. Agregá vos lo que hacés fuera de este sitio. Esto no es asesoramiento jurídico.</target>
+      </segment>
+    </unit>
+    <unit id="9ae91f6ff1d8e453">
+      <segment state="translated">
+        <source>Who is responsible has been saved. Review the Privacy Policy to show it there.</source>
+        <target>Se ha guardado quién es responsable. Revisá la política de privacidad para mostrarlo ahí.</target>
+      </segment>
+    </unit>
+    <unit id="b8f1a310f1f0b2b2">
+      <segment state="translated">
+        <source>You can ask to see your personal information, to have it corrected or deleted, to get a copy of it that you can take elsewhere, and to limit what is done with it. You can object to it being used, and you can withdraw what you agreed to at any time.</source>
+        <target>Podés pedir ver tus datos personales, corregirlos o eliminarlos, recibir una copia que puedas llevarte a otro sitio y limitar lo que se hace con ellos. Podés oponerte a que se usen y retirar lo que aceptaste en cualquier momento.</target>
+      </segment>
+    </unit>
+    <unit id="241bdde72d974c0d">
+      <segment state="translated">
+        <source>{basis} (suggested: you decide)</source>
+        <target>{basis} (sugerida: vos decidís)</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

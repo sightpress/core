@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Admin;
 
-use SightPress\Core\Tenant\LocaleCode;
+use SightPress\Core\Template\LanguageChoices;
 use SightPress\Core\Template\ViewerPreferences;
 use SightPress\Core\Template\Viewer;
 use SightPress\Core\Template\Translations;
@@ -64,7 +64,7 @@ final readonly class AdminShell implements AdminScreens
                 'admin_nav' => $this->navigation->for($actor->permissions(), $request->getUri()->getPath()),
                 'admin_user_name' => $account?->effectiveName(),
                 'error_count' => $form instanceof Form ? count($form->errors()) : 0,
-                'admin_languages' => $this->languages($viewer->locale),
+                'admin_languages' => LanguageChoices::of($this->translations->locales()),
                 'admin_language' => $this->translations->catalogueLocale($viewer->locale),
                 'admin_display' => self::display($request),
             ], $status)
@@ -94,15 +94,5 @@ final readonly class AdminShell implements AdminScreens
         }
 
         return implode(' ', array_keys(array_filter(['admin-reduced-motion' => $own->reducedMotion, 'admin-larger-text' => $own->largerText])));
-    }
-
-    /**
-     * The languages the admin panel is translated into, each named in its own language, for the switcher.
-     *
-     * @return list<array{code: string, name: string}>
-     */
-    private function languages(string $current): array
-    {
-        return array_map(static fn (string $locale): array => ['code' => $locale, 'name' => LocaleCode::ownName($locale)], $this->translations->locales());
     }
 }

@@ -41,6 +41,7 @@ export const ADMIN_SITES = {
   yourdata: 'http://127.0.0.1:8052',
   deletion: 'http://127.0.0.1:8051',
   blocktypes: 'http://127.0.0.1:8050',
+  regions: 'http://127.0.0.1:8048',
 } as const;
 
 export async function expectNoViolations(page: Page): Promise<void> {

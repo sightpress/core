@@ -134,6 +134,10 @@ if (!is_file($project . '/config/sites.php')) {
     $policies = basename($project) === 'sightpress-a11y-domains'
         ? ['email_policy' => ['domains' => ['example.org']], 'domain_registration' => 'on']
         : [];
+    // The `regions` copy (I-6, I-7): the languages nobody has reviewed yet are offered too, as to a reviewer.
+    if (basename($project) === 'sightpress-a11y-regions') {
+        $policies['admin'] = ['default_locale' => 'en-GB', 'draft_languages' => true];
+    }
     file_put_contents($project . '/config/tenant.php', '<?php return ' . var_export([
         'log' => ['path' => $project . '/var/log/test.log'],
         'session' => ['path' => $project . '/var/sessions'],

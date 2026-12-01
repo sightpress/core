@@ -41,8 +41,16 @@
                 <input type="hidden" name="return" value="{{ current_path() }}">
                 <label for="admin-language">{{ t('Language') }}</label>
                 <select id="admin-language" name="locale">
-                    {%- for language in admin_languages %}
-                    <option value="{{ language.code }}" lang="{{ language.code }}"{% if language.code == admin_language %} selected{% endif %}>{{ language.name }}</option>
+                    {%- for code, name in admin_languages %}
+                    {%- if name is iterable %}
+                    <optgroup label="{{ code }}" lang="{{ name|keys|first|split('-')|first }}">
+                        {%- for code, name in name %}
+                        <option value="{{ code }}" lang="{{ code }}"{% if code == admin_language %} selected{% endif %}>{{ name }}</option>
+                        {%- endfor %}
+                    </optgroup>
+                    {%- else %}
+                    <option value="{{ code }}" lang="{{ code }}"{% if code == admin_language %} selected{% endif %}>{{ name }}</option>
+                    {%- endif %}
                     {%- endfor %}
                 </select>
                 <button type="submit" class="button button--secondary">{{ t('Change language') }}</button>

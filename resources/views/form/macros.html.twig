@@ -120,9 +120,9 @@
                 <option value="">{{ t('Choose an option') }}</option>
                 {%- for optionValue, optionLabel in field.choices %}
                 {%- if optionLabel is iterable %}
-                <optgroup label="{{ t(optionValue) }}">
+                <optgroup label="{{ t(optionValue) }}"{% if field.localeChoices %} lang="{{ optionLabel|keys|first|split('-')|first }}"{% endif %}>
                     {%- for groupedValue, groupedLabel in optionLabel %}
-                    <option value="{{ groupedValue }}"{% if value == groupedValue ~ '' %} selected{% endif %}>{{ t(groupedLabel) }}</option>
+                    <option value="{{ groupedValue }}"{% if field.localeChoices %} lang="{{ groupedValue }}"{% endif %}{% if value == groupedValue ~ '' %} selected{% endif %}>{{ t(groupedLabel) }}</option>
                     {%- endfor %}
                 </optgroup>
                 {%- else %}

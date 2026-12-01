@@ -6,6 +6,7 @@ namespace SightPress\Core\User\Http;
 
 use SightPress\Core\Tenant\LocaleCode;
 use SightPress\Core\Template\Translations;
+use SightPress\Core\Template\LanguageChoices;
 use SightPress\Core\Template\Message;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -85,9 +86,7 @@ final readonly class AccountPages
         $locales = array_values(array_unique([...$this->site->locales, ...$this->translations->locales()]));
         if (count($locales) > 1) {
             $choices = ['default' => new Message('Site default ({language})', ['language' => LocaleCode::ownName($this->site->defaultLocale)])];
-            foreach ($locales as $locale) {
-                $choices[$locale] = LocaleCode::ownName($locale);
-            }
+            $choices = [...$choices, ...LanguageChoices::of($locales)];
             $fields[] = new Field('locale', 'Language', FieldType::Select, hint: 'The language of your emails and of the admin panel, where it has been translated.', required: false, choices: $choices, localeChoices: true);
         }
 
