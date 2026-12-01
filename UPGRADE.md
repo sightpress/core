@@ -73,3 +73,16 @@ sends no texts, so phone sign-in codes and two-step confirmation codes sent by t
 
 - Before you upgrade, set up another provider: `bin/sightpress site:sms:set <site> --provider=twilio …` for each site,
   or `sms.provider` in `config/tenant.php` and its key in `SMS_API_KEY`.
+
+### Translations are one file per language and one per region
+
+Interface text is kept in a file per language with every text (`messages.pt.xlf`) and a file per region with only what
+differs there (`messages.pt-BR.xlf`). People choose a region, so "Spanish" is now "Spanish of Spain".
+
+- Run `bin/sightpress site:migrate`: people who had chosen Spanish (`es`) move to `es-ES`, with the same texts. Sites
+  written in `es` keep their language and their addresses.
+- Modules with translations work as they are. To take part in the new layout, rename `acme.en-GB.xlf` to `acme.en.xlf`
+  (and `acme.pt-PT.xlf` to `acme.pt.xlf`, and so on), change its `trgLang` to match, and add an empty file for each
+  region you support. `vendor/bin/sightpress-translations translations:check` checks them.
+- Code that read `messages.en-GB.xlf` or `messages.pt-PT.xlf` from core finds the texts in `messages.en.xlf` and
+  `messages.pt.xlf`.

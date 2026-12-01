@@ -16,6 +16,8 @@ final class LocaleCodeTest extends TestCase
     #[TestWith(['cy', true])]
     #[TestWith(['zh-Hant-TW', true])]
     #[TestWith(['en_GB', false])]
+    #[TestWith(['es-419', true])]
+    #[TestWith(['en-001', false])]
     #[TestWith(['EN', false])]
     #[TestWith(['', false])]
     public function testValidatesLocaleCodes(string $locale, bool $valid): void
@@ -27,6 +29,7 @@ final class LocaleCodeTest extends TestCase
     #[TestWith([' pt_br ', 'pt-BR'])]
     #[TestWith(['EN_gb', 'en-GB'])]
     #[TestWith(['CY', 'cy'])]
+    #[TestWith(['ES_419', 'es-419'])]
     #[TestWith(['zh_HANT_tw', 'zh-Hant-TW'])]
     #[TestWith(['sr-latn', 'sr-Latn'])]
     public function testWritesALocaleTheSightPressWayWhateverItsCaseAndSeparator(string $typed, string $locale): void
@@ -65,7 +68,8 @@ final class LocaleCodeTest extends TestCase
         self::assertSame('British English', $available['en-GB']);
         self::assertSame('Spanish', $available['es']);
         self::assertSame('European Portuguese', $available['pt-PT']);
-        self::assertArrayNotHasKey('es-419', $available, 'only codes SightPress can write');
+        self::assertSame('Latin American Spanish', $available['es-419']);
+        self::assertArrayNotHasKey('en-001', $available, 'only codes SightPress can write');
         foreach (array_keys($available) as $code) {
             self::assertTrue(LocaleCode::isValid($code), $code);
         }

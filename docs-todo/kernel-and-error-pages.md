@@ -31,6 +31,7 @@ Environment variables:
 | `log.path` | `var/log/<env>.log` | Log file, or a stream such as `php://stderr`. |
 | `log.level` | `notice` | Lowest level written: `debug`, `info`, `notice`, `warning`, `error` … |
 | `admin.default_locale` | `en-GB` | The admin panel's default and fallback language. |
+| `admin.draft_languages` | `false` | Whether interface languages nobody has reviewed yet are offered too, for reviewers. Not on a live site. |
 | `timezone` | `UTC` | Time zone used to show dates to visitors when the site and the user have none. Dates are always stored in UTC. |
 
 An invalid setting stops the start with a message that names it; visitors then see the "problem with the

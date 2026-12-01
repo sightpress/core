@@ -56,7 +56,7 @@ final class TranslationsTest extends TestCase
     {
         $translations = Translations::fromDirectories([$this->directory->path], 'en-GB');
 
-        self::assertEqualsCanonicalizing(['en-GB', 'pt-BR', 'cy'], $translations->locales());
+        self::assertSame(['en-GB', 'pt-BR'], $translations->locales(), 'never a language without a region');
         self::assertSame('en-GB', $translations->defaultLocale());
         self::assertSame('pt-BR', $translations->catalogueLocale('pt-PT'), 'the same language in another region');
         self::assertSame('en-GB', $translations->catalogueLocale('de-DE'));
@@ -73,6 +73,89 @@ final class TranslationsTest extends TestCase
             },
             'd' => [],
         ], 'pt-BR'));
+    }
+
+    public function testLooksInTheRegionTheParentRegionTheLanguageAndEnglish(): void
+    {
+        $translations = Translations::fromDirectories([$this->layout()]);
+        $text = static fn (string $text, string $locale, string $domain = 'messages'): string => $translations->translate($text, [], $locale, $domain);
+
+        self::assertSame(['en-GB', 'de-DE', 'en-US', 'es-419', 'es-AR', 'es-ES', 'pt-PT'], $translations->locales());
+        // text => locale => what it says
+        foreach ([
+            'File' => ['es-AR' => 'Archivo', 'es-MX' => 'Archivo', 'es-ES' => 'Fichero', 'es' => 'Fichero', 'es-GQ' => 'Fichero', 'pt-AO' => 'Ficheiro', 'de-LI' => 'Datei', 'fr-FR' => 'File'],
+            'Use' => ['es-AR' => 'Usá', 'es-MX' => 'Usa', 'es-419' => 'Usa'],
+            'Colour' => ['en-US' => 'Color', 'en-GB' => 'Colour', 'en-AU' => 'Colour', 'pt-BR' => 'Cor'],
+            'Nowhere' => ['es-AR' => 'Nowhere'],
+        ] as $source => $expected) {
+            foreach ($expected as $locale => $translation) {
+                self::assertSame($translation, $text($source, $locale), $source . ' in ' . $locale);
+            }
+        }
+        foreach (['es-MX' => 'es-419', 'es-GQ' => 'es-ES', 'es' => 'es-ES', 'pt-AO' => 'pt-PT', 'de-LI' => 'de-DE', 'en' => 'en-GB', 'fr-FR' => 'en-GB'] as $locale => $region) {
+            self::assertSame($region, $translations->catalogueLocale($locale), $locale);
+        }
+        self::assertSame('Evento', $text('Event', 'pt-BR', 'old'), 'a package in the old layout serves the closest region');
+    }
+
+    public function testDraftsAreNeitherUsedNorOfferedUnlessAskedFor(): void
+    {
+        $folder = $this->layout();
+        $this->directory->write('layout/offered.php', "<?php return ['en-GB', 'es-ES', 'pt-PT', 7];");
+        $translations = Translations::fromDirectories([$folder]);
+
+        self::assertSame(['en-GB', 'es-ES', 'pt-PT'], $translations->locales());
+        self::assertSame(['es-ES', 'en-GB'], [$translations->catalogueLocale('es-AR'), $translations->catalogueLocale('de-DE')]);
+        self::assertSame(['Fichero', 'File', 'Colour'], [
+            $translations->translate('File', [], 'es-AR'),
+            $translations->translate('File', [], 'de-DE'),
+            $translations->translate('Colour', [], 'en-US'),
+        ]);
+        self::assertSame('en-GB', Translations::fromDirectories([$folder], 'de-DE')->locales()[0], 'nor as the tenant\'s language');
+
+        $drafts = Translations::fromDirectories([$folder], drafts: true);
+        self::assertContains('de-DE', $drafts->locales());
+        self::assertSame('Datei', $drafts->translate('File', [], 'de-DE'));
+    }
+
+    public function testTheTenantsLanguageComesBeforeEnglish(): void
+    {
+        $translations = Translations::fromDirectories([$this->layout()], 'pt');
+
+        self::assertSame(['pt', 'pt-PT'], [$translations->defaultLocale(), $translations->locales()[0]]);
+        self::assertSame('Ficheiro', $translations->translate('File', [], 'fr-FR'));
+        self::assertSame('fi', Translations::fromDirectories([], 'fi')->locales()[0], 'a language nothing is translated into');
+    }
+
+    public function testValuesAreWrittenAsTheRegionChosenOrTheLanguageOfTheText(): void
+    {
+        $this->directory->write('admin.cy.xlf', self::xliff('cy', ['{n, plural, other {# pages}}' => '{n, plural, zero {dim} two {dwy} other {#}}']));
+        $translations = Translations::fromDirectories([$this->layout(), $this->directory->path]);
+
+        self::assertSame('dwy', $translations->translate('{n, plural, other {# pages}}', ['n' => 2], 'cy', 'admin'), 'a module\'s own language');
+        self::assertSame('12.500', $translations->translate('{n, number}', ['n' => 12500], 'de-AT', 'other'));
+    }
+
+    private function layout(): string
+    {
+        foreach ([
+            'messages.en' => ['File' => 'File', 'Colour' => 'Colour', 'Use' => 'Use'],
+            'messages.en-GB' => [],
+            'messages.en-US' => ['Colour' => 'Color'],
+            'messages.es' => ['File' => 'Fichero', 'Use' => 'Usa'],
+            'messages.es-ES' => [],
+            'messages.es-419' => ['File' => 'Archivo'],
+            'messages.es-AR' => ['Use' => 'Usá'],
+            'messages.pt' => ['File' => 'Ficheiro', 'Colour' => 'Cor'],
+            'messages.pt-PT' => [],
+            'messages.de' => ['File' => 'Datei'],
+            'messages.de-DE' => [],
+            'old.pt-PT' => ['Event' => 'Evento'],
+        ] as $name => $units) {
+            $this->directory->write('layout/' . $name . '.xlf', self::xliff(explode('.', $name)[1], $units));
+        }
+
+        return $this->directory->path . '/layout/';
     }
 
     /**

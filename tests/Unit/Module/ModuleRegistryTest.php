@@ -437,11 +437,11 @@ final class ModuleRegistryTest extends TestCase
         ];
         yield 'translations in core\'s domain' => [
             static fn (ModuleRegistrar $r) => $r->translations()->add(dirname(__DIR__, 2) . '/Fixtures/translations/messages-domain'),
-            'Module "acme" registers translations in the "messages" domain, which is core\'s. Name its files after its own domain, for example "acme.en-GB.xlf".',
+            'Module "acme" registers translations in the "messages" domain, which is core\'s. Name its files after its own domain, for example "acme.en.xlf".',
         ];
         yield 'translations without the source' => [
             static fn (ModuleRegistrar $r) => $r->translations()->add(dirname(__DIR__, 2) . '/Fixtures/translations/no-source'),
-            'without an en-GB file, the source language.',
+            'without an English file ("<domain>.en.xlf"), the source language.',
         ];
         yield 'personal data provider is not a provider' => [
             static fn (ModuleRegistrar $r) => $r->privacy()->addProvider(stdClass::class), // @phpstan-ignore argument.type (deliberately invalid)

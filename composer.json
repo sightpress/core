@@ -99,7 +99,8 @@
     "ext-redis": "Needed to keep sign-ins in Redis (session.store = redis)."
   },
   "bin": [
-    "bin/sightpress-theme"
+    "bin/sightpress-theme",
+    "bin/sightpress-translations"
   ],
   "autoload": {
     "psr-4": {
@@ -129,7 +130,10 @@
     "cs-check": "php-cs-fixer check --diff",
     "cs-fix": "php-cs-fixer fix",
     "phpstan": "phpstan analyse --no-progress",
-    "translations": "@php tools/translations.php check",
+    "translations": [
+      "@php tools/translations.php check",
+      "@php bin/sightpress-translations translations:check"
+    ],
     "privacy": "@php tools/privacy-check.php",
     "rector": "rector process",
     "test": "phpunit",

@@ -11,11 +11,11 @@ use ResourceBundle;
 
 /**
  * A locale code as SightPress writes it: language, optional script, optional region, for example `en-GB`, `cy`,
- * `pt-BR` or `zh-Hant-TW`.
+ * `pt-BR`, `es-419` (Latin America, the only region that isn't a country) or `zh-Hant-TW`.
  */
 final class LocaleCode
 {
-    public const string PATTERN = '/^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-[A-Z]{2})?$/';
+    public const string PATTERN = '/^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|419))?$/';
 
     public static function isValid(string $locale): bool
     {

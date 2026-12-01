@@ -64,6 +64,8 @@ final readonly class TenantConfig
      * @param TenantPolicies   $policies          `domain_policy` and `email_policy`: the domains sites may use and the
      *                                            email addresses that may join (X-5)
      * @param TenantSms        $sms               `sms`: text messages' tenant default provider, budget and limits (N-2)
+     * @param bool             $draftLanguages    `admin.draft_languages`: whether the interface languages nobody has
+     *                                            reviewed yet are offered too (for reviewers, never on a live site)
      * @param int              $erasureGraceDays  `privacy.erasure_grace_days`: days before a deleted account is erased (D44)
      * @param string|null      $erasureKey        `PRIVACY_ERASURE_KEY`: the key of the hashes in the erasure log (GD-4)
      * @param TwoStepPolicy    $twoStep           `two_step`: whether sites may, must or must not ask for a code before
@@ -100,6 +102,7 @@ final readonly class TenantConfig
         public TenantSms $sms = new TenantSms(),
         public TwoStepPolicy $twoStep = TwoStepPolicy::Optional,
         public TenantRetention $retention = new TenantRetention(),
+        public bool $draftLanguages = false,
         public int $erasureGraceDays = self::DEFAULT_ERASURE_GRACE_DAYS,
         #[SensitiveParameter] public ?string $erasureKey = null,
     ) {
@@ -160,6 +163,7 @@ final readonly class TenantConfig
             erasureGraceDays: self::erasureGraceDays(self::section($config, 'privacy')),
             erasureKey: self::secret($environment['PRIVACY_ERASURE_KEY'] ?? null, 'PRIVACY_ERASURE_KEY'),
             retention: TenantRetention::fromArray(self::section(self::section($config, 'privacy'), 'retention')),
+            draftLanguages: self::draftLanguages($admin),
         );
     }
 
@@ -451,6 +455,19 @@ final readonly class TenantConfig
         }
 
         return $locale;
+    }
+
+    /**
+     * @param array<mixed> $admin
+     */
+    private static function draftLanguages(array $admin): bool
+    {
+        $drafts = $admin['draft_languages'] ?? false;
+        if (!is_bool($drafts)) {
+            throw new TenantConfigException('Tenant setting "admin.draft_languages" must be true or false.');
+        }
+
+        return $drafts;
     }
 
     /**

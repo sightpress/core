@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en-GB" trgLang="pt-BR">
+  <file id="acme_events">
+    <unit id="starts"><segment state="translated"><source>Starts at</source><target>Começa em</target></segment></unit>
+    <unit id="showing"><segment state="translated"><source>Showing up to {count} events per page.</source><target>Mostrando até {count} eventos por página.</target></segment></unit>
+  </file>
+</xliff>

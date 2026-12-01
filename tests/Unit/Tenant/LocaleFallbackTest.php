@@ -6,6 +6,7 @@ namespace SightPress\Core\Tests\Unit\Tenant;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use SightPress\Core\Tenant\LocaleCode;
@@ -34,6 +35,10 @@ final class LocaleFallbackTest extends TestCase
         yield 'empty' => ['', ['en-GB', 'en-US'], ['en-GB']];
         yield 'only a separator' => ['_', self::SITE, ['en-GB']];
         yield 'the default itself' => ['en-GB', self::SITE, ['en-GB']];
+        yield 'Mexico by way of Latin America' => ['es-MX', ['es', 'es-419', 'es-AR', 'en-GB'], ['es-419', 'es', 'es-AR', 'en-GB']];
+        yield 'Latin America by way of the language' => ['es-419', ['es-AR', 'es', 'en-GB'], ['es', 'es-AR', 'en-GB']];
+        yield 'Spain has no parent region' => ['es-ES', ['es-419', 'es', 'en-GB'], ['es', 'es-419', 'en-GB']];
+        yield 'the main country before the others' => ['pt', ['pt-AO', 'pt-PT', 'en-GB'], ['pt-PT', 'pt-AO', 'en-GB']];
         yield 'another English' => ['en-US', self::SITE, ['en-GB']];
     }
 
@@ -65,5 +70,28 @@ final class LocaleFallbackTest extends TestCase
     public function testPicksASiteLanguageFromAcceptLanguage(string $header, ?string $locale): void
     {
         self::assertSame($locale, LocaleFallback::negotiate($header, self::SITE));
+    }
+
+    /**
+     * @param list<string> $lineage
+     */
+    #[TestWith(['es-MX', ['es-MX', 'es-419', 'es']])]
+    #[TestWith(['es_us', ['es-US', 'es-419', 'es']])]
+    #[TestWith(['es-419', ['es-419', 'es']])]
+    #[TestWith(['es-ES', ['es-ES', 'es']])]
+    #[TestWith(['de-LI', ['de-LI', 'de']])]
+    #[TestWith(['pt-AO', ['pt-AO', 'pt']])]
+    #[TestWith(['pt', ['pt']])]
+    #[TestWith(['zh-Hant-TW', ['zh-Hant-TW', 'zh-Hant']])]
+    #[TestWith(['', []])]
+    public function testALocaleItsParentRegionAndItsLanguage(string $locale, array $lineage): void
+    {
+        self::assertSame($lineage, LocaleFallback::lineage($locale));
+    }
+
+    public function testTellsARegionFromALanguage(): void
+    {
+        self::assertSame([true, true, false, false], array_map(LocaleFallback::hasRegion(...), ['pt-BR', 'es-419', 'pt', 'zh-Hant']));
+        self::assertSame(['pt', 'es', 'zh-Hant', ''], array_map(LocaleFallback::language(...), ['pt-BR', 'es-419', 'zh-Hant-TW', '']));
     }
 }

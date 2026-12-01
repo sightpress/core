@@ -89,7 +89,7 @@ final class TenantConfigTest extends TestCase
             'sites_dir' => '/data/sites',
             'cache_dir' => '/tmp/cache',
             'log' => ['path' => 'php://stderr', 'level' => 'WARNING'],
-            'admin' => ['default_locale' => 'pt-BR'],
+            'admin' => ['default_locale' => 'pt-BR', 'draft_languages' => true],
             'timezone' => 'Europe/London',
             'session' => ['path' => '/var/lib/sessions', 'idle_timeout' => 900],
             'themes' => ['allowed' => ['default', 'acme-harbour'], 'default' => 'acme-harbour'],
@@ -97,6 +97,7 @@ final class TenantConfigTest extends TestCase
 
         self::assertSame(Environment::Staging, $config->environment);
         self::assertTrue($config->debug);
+        self::assertTrue($config->draftLanguages);
         self::assertSame('/etc/sites.php', $config->registryPath);
         self::assertSame('/data/sites', $config->sitesDir);
         self::assertSame('/tmp/cache', $config->cacheDir);
@@ -165,6 +166,12 @@ final class TenantConfigTest extends TestCase
             [],
             '/srv',
             'Tenant setting "admin.default_locale" is not valid ("english")',
+        ];
+        yield 'draft languages' => [
+            ['admin' => ['draft_languages' => 'yes']],
+            [],
+            '/srv',
+            'Tenant setting "admin.draft_languages" must be true or false.',
         ];
         yield 'idle timeout' => [
             ['session' => ['idle_timeout' => 30]],

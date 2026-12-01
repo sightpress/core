@@ -14,14 +14,14 @@
  *    block types (`label()` and the `title` / `description` / `enumLabels` of their `schema()`).
  *
  * `check` fails (exit code 1) when
- *  - a text is used but not in the en-GB catalogue (missing key), or the en-GB catalogue has a text nothing uses
- *    (unused key);
- *  - a shipped catalogue (every other `messages.<locale>.xlf`) lacks a translation or has one for a text that isn't in
- *    en-GB, or a translation doesn't have the same {placeholders} as its text;
+ *  - a text is used but not in the English language file, `messages.en.xlf` (missing key), or that has a text nothing
+ *    uses (unused key);
  *  - one of the places above gets text built at run time (`sprintf()`, concatenation …): it can't be translated, so
  *    it must be a `Message` with values.
- * `update` writes the en-GB catalogue from what is used and adds or removes the same units in the other catalogues
- * (new ones without a translation, so `check` lists them), then reports what is left to translate.
+ * What is in the other files is checked by `bin/sightpress-translations translations:check` (ADR-0090).
+ * `update` adds the texts that are used to the English language file, adds them without a translation to the other
+ * language files, and takes the ones nothing uses out of every file, region files too. It doesn't touch the rest of the
+ * files: reviewed translations stay reviewed.
  */
 
 declare(strict_types=1);
@@ -33,7 +33,7 @@ use PhpParser\ParserFactory;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
-const SOURCE = 'en-GB';
+const SOURCE = 'en';
 
 /** Classes whose constructor takes text people read: class => [argument position or name, …]. */
 const TEXT_ARGUMENTS = [
@@ -261,74 +261,49 @@ function extractTwig(array $directories): array
 }
 
 /**
- * @return array<string, string> source => target
+ * @return array<string, string> source => the whole `<unit>` element, as it is written
  */
 function readCatalogue(string $file): array
 {
-    if (!is_file($file)) {
-        return [];
-    }
-    $xml = simplexml_load_file($file);
-    if ($xml === false) {
-        throw new RuntimeException($file . ' is not valid XML.');
-    }
-    $xml->registerXPathNamespace('x', 'urn:oasis:names:tc:xliff:document:2.0');
+    preg_match_all('#[ \t]*<unit\b.*?</unit>\n?#s', is_file($file) ? (string) file_get_contents($file) : '', $matches);
     $units = [];
-    $found = $xml->xpath('//x:unit');
-    foreach (is_array($found) ? $found : [] as $unit) {
-        $unit->registerXPathNamespace('x', 'urn:oasis:names:tc:xliff:document:2.0');
-        $source = (string) ($unit->xpath('x:segment/x:source')[0] ?? '');
-        $units[$source] = (string) ($unit->xpath('x:segment/x:target')[0] ?? '');
+    foreach ($matches[0] as $unit) {
+        preg_match('#<source>(.*?)</source>#s', $unit, $source);
+        $units[html_entity_decode($source[1] ?? '', ENT_QUOTES | ENT_XML1)] = $unit;
     }
 
     return $units;
 }
 
 /**
- * @param array<string, string> $units source => target ('' for none yet)
+ * @param array<string, string> $old the units in the file
+ * @param array<string, string> $new the units it should have, the ones to add last
  */
-function writeCatalogue(string $file, string $locale, array $units): void
+function writeCatalogue(string $file, string $locale, array $old, array $new): void
 {
-    $xml = new XMLWriter();
-    $xml->openMemory();
-    $xml->setIndent(true);
-    $xml->setIndentString('  ');
-    $xml->startDocument('1.0', 'UTF-8');
-    $xml->startElement('xliff');
-    $xml->writeAttribute('xmlns', 'urn:oasis:names:tc:xliff:document:2.0');
-    $xml->writeAttribute('version', '2.0');
-    $xml->writeAttribute('srcLang', SOURCE);
-    $xml->writeAttribute('trgLang', $locale);
-    $xml->startElement('file');
-    $xml->writeAttribute('id', 'messages');
-    foreach ($units as $source => $target) {
-        $xml->startElement('unit');
-        $xml->writeAttribute('id', substr(hash('sha256', $source), 0, 16));
-        $xml->startElement('segment');
-        if ($target === '') {
-            $xml->writeAttribute('state', 'initial');
-        }
-        $xml->writeElement('source', $source);
-        $xml->writeElement('target', $target);
-        $xml->endElement();
-        $xml->endElement();
+    $xml = is_file($file)
+        ? (string) file_get_contents($file)
+        : "<?xml version='1.0' encoding='UTF-8'?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.0\" version=\"2.0\" srcLang=\"en-GB\" trgLang=\"" . $locale . "\">\n  <file id=\"messages\">\n  </file>\n</xliff>\n";
+    foreach (array_diff_key($old, $new) as $unit) {
+        $xml = str_replace($unit, '', $xml);
     }
-    $xml->endElement();
-    $xml->endElement();
-    $xml->endDocument();
-    file_put_contents($file, $xml->outputMemory());
+    $end = (int) strrpos($xml, '</file>');
+    $end = strspn(strrev(substr($xml, 0, $end)), ' ') > 0 ? (int) strrpos(substr($xml, 0, $end), "\n") + 1 : $end;
+    file_put_contents($file, substr($xml, 0, $end) . implode('', array_diff_key($new, $old)) . substr($xml, $end));
 }
 
-/**
- * @return list<string> the {placeholders} of an ICU message (top level only), sorted
- */
-function placeholders(string $text): array
+function unit(string $source, string $target): string
 {
-    preg_match_all('/\{\{ ?(\w+) ?\}\}|\{(\w+)[,}]/', $text, $matches);
-    $names = array_values(array_unique(array_filter([...$matches[1], ...$matches[2]], static fn (string $name): bool => $name !== '')));
-    sort($names);
+    $source = htmlspecialchars($source, ENT_NOQUOTES | ENT_XML1);
+    $target = htmlspecialchars($target, ENT_NOQUOTES | ENT_XML1);
 
-    return $names;
+    return sprintf(
+        "    <unit id=\"%s\">\n      <segment%s>\n        <source>%s</source>\n        <target>%s</target>\n      </segment>\n    </unit>\n",
+        substr(hash('sha256', htmlspecialchars_decode($source, ENT_NOQUOTES | ENT_XML1)), 0, 16),
+        $target === '' ? ' state="initial"' : '',
+        $source,
+        $target,
+    );
 }
 
 $options = getopt('', ['src::', 'views::', 'catalogues::']);
@@ -355,21 +330,17 @@ foreach (is_array($files) ? $files : [] as $file) {
 }
 
 if ($command === 'update') {
-    $units = [];
-    foreach (array_keys($used) as $text) {
-        $units[(string) $text] = (string) $text;
-    }
-    writeCatalogue($sourceFile, SOURCE, $units);
-    foreach ($others as $locale => $file) {
-        $existing = readCatalogue($file);
-        $merged = [];
-        foreach (array_keys($units) as $text) {
-            $merged[$text] = $existing[$text] ?? '';
+    $texts = array_map(strval(...), array_keys($used));
+    foreach ([SOURCE => $sourceFile, ...$others] as $locale => $file) {
+        $old = readCatalogue($file);
+        $new = array_intersect_key($old, array_flip($texts));
+        // A region file only has the texts that differ there.
+        foreach (str_contains($locale, '-') ? [] : $texts as $text) {
+            $new[$text] ??= unit($text, $locale === SOURCE ? $text : '');
         }
-        writeCatalogue($file, $locale, $merged);
-        printf("%s: %d texts, %d to translate.\n", $locale, count($merged), count(array_filter($merged, static fn (string $target): bool => $target === '')));
+        writeCatalogue($file, $locale, $old, $new);
+        printf("%s: %d texts, %d to translate.\n", $locale, count($new), count(array_filter($new, static fn (string $unit): bool => preg_match('#<target>.+</target>#s', $unit) !== 1)));
     }
-    printf("%s: %d texts.\n", SOURCE, count($units));
     foreach ($problems as $problem) {
         echo $problem, "\n";
     }
@@ -388,22 +359,8 @@ foreach (array_keys($source) as $text) {
         $errors[] = sprintf('Unused key "%s" in %s: nothing shows it any more.', $text, basename($sourceFile));
     }
 }
-foreach ($others as $locale => $file) {
-    $units = readCatalogue($file);
-    foreach (array_keys($source) as $text) {
-        $target = $units[$text] ?? '';
-        if ($target === '') {
-            $errors[] = sprintf('%s: no translation of "%s".', $locale, $text);
-        } elseif (placeholders($target) !== placeholders((string) $text)) {
-            $errors[] = sprintf('%s: the translation of "%s" has other placeholders: "%s".', $locale, $text, $target);
-        }
-    }
-    foreach (array_diff_key($units, $source) as $text => $target) {
-        $errors[] = sprintf('%s: translates "%s", which isn\'t in %s.', $locale, $text, basename($sourceFile));
-    }
-}
 foreach ($errors as $error) {
     fwrite(STDERR, $error . "\n");
 }
-printf("Translations: %d texts, %d catalogues besides %s, %d problems.\n", count($used), count($others), SOURCE, count($errors));
+printf("Translations: %d texts used, %d problems.\n", count($used), count($errors));
 exit($errors === [] ? 0 : 1);

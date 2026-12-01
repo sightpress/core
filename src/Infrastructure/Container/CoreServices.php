@@ -54,6 +54,7 @@ use SightPress\Core\Template\AssetUrls;
 use SightPress\Core\Template\TemplateExtension;
 use SightPress\Core\Template\TemplatePaths;
 use SightPress\Core\Theme\ThemeRegistry;
+use SightPress\Core\Template\CatalogueFolders;
 use SightPress\Core\Template\Translations;
 use SightPress\Core\Template\TwigFactory;
 use SightPress\Core\Template\Viewer;
@@ -98,10 +99,14 @@ final class CoreServices
                 TemplatePaths::core(),
             )),
             AssetUrls::class => autowire()->constructorParameter('version', \Composer\InstalledVersions::getReference('sightpress/core')),
-            Translations::class => factory(static fn (): Translations => Translations::fromDirectories(
-                // Core's catalogue first, then each module's own domain (module-interface translations(), ADR-0059).
+            // Core's catalogues first, then each module's own domain (module-interface translations(), ADR-0059).
+            CatalogueFolders::class => factory(static fn (): CatalogueFolders => new CatalogueFolders(
                 [dirname(TemplatePaths::core()) . '/translations', ...$modules->translations()],
+            )),
+            Translations::class => factory(static fn (ContainerInterface $container): Translations => Translations::fromDirectories(
+                Services::get($container, CatalogueFolders::class)->folders,
                 $config->adminLocale,
+                $config->draftLanguages,
             )),
             TemplateExtension::class => autowire()
                 ->constructorParameter('defaultViewer', new Viewer($config->adminLocale, $config->defaultTimezone))

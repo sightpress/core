@@ -150,6 +150,11 @@ final class ExternalModuleContractTest extends TestCase
         $translations = Services::get($this->site->kernel->container(), Translations::class);
         self::assertSame('Eventos', $translations->translate(new Message('Events'), [], 'pt-PT', 'acme_events'));
         self::assertSame('“Open day” foi adicionado.', $translations->translate(new Message('Added “{title}”.', ['title' => 'Open day']), [], 'pt-PT', 'acme_events'));
+        self::assertSame(['Começa a', 'Começa em', 'Eventos'], [
+            $translations->translate(new Message('Starts at'), [], 'pt-AO', 'acme_events'),
+            $translations->translate(new Message('Starts at'), [], 'pt-BR', 'acme_events'),
+            $translations->translate(new Message('Events'), [], 'pt-BR', 'acme_events'),
+        ], 'the language file, what differs in Brazil, and the rest');
 
         Services::get($services, EventDispatcherInterface::class)->dispatch(new PageTransitioned(7, 'publish', 'approved', 'published', null));
         self::assertSame(['Noticed that page 7 was published.'], $this->connection()->createQueryBuilder()->select('summary')->from('audit_log')->where("event_action = 'acme.events.page_seen'")->fetchFirstColumn());

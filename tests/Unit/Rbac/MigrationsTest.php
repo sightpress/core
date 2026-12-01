@@ -44,6 +44,7 @@ use SightPress\Core\User\Migrations\Version20261114120000 as UsersTable;
 #[CoversClass(\SightPress\Core\Privacy\Migrations\Version20261130100000::class)]
 #[CoversClass(\SightPress\Core\Privacy\Migrations\Version20261130200000::class)]
 #[CoversClass(\SightPress\Core\User\Migrations\Version20261130110000::class)]
+#[CoversClass(\SightPress\Core\User\Migrations\Version20261201100000::class)]
 #[CoversClass(UsersTable::class)]
 #[CoversClass(MediaTable::class)]
 #[CoversClass(PageTables::class)]

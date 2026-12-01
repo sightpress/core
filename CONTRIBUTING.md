@@ -115,8 +115,9 @@ has the full set-up. In short:
 - If your PHP has no coverage extension, run the checks in the development image in `docker/dev-php/`.
 - For any change to a screen, start the [skeleton](https://github.com/sightpress/skeleton) next to this repository
   and run `composer a11y`. It must report no accessibility violations (WCAG 2.2 AA).
-- Translations live in `resources/translations/`, one `messages.<locale>.xlf` file per language.
-  `messages.en-GB.xlf` is the source.
+- Translations live in `resources/translations/`: one `messages.<lang>.xlf` file per language with every text, and one
+  `messages.<lang>-<REGION>.xlf` file per region with only what differs there. `messages.en.xlf` is the source.
+  `composer translations` checks them.
 
 ## Licence
 

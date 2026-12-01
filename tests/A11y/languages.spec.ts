@@ -63,15 +63,15 @@ test('a page is translated from the editor’s translations table', async ({ pag
 test('the admin panel changes language from its header, by keyboard', async ({ page }) => {
   await signIn(page, SITE, 'ada@example.org', '/admin/pages');
   const language = page.getByLabel('Language', { exact: true });
-  await expect(language.locator('option[value="es"]')).toHaveText('Español');
-  await expect(language.locator('option[value="es"]')).toHaveAttribute('lang', 'es');
-  await language.selectOption('es');
+  await expect(language.locator('option[value="es-ES"]')).toHaveText('Español de España');
+  await expect(language.locator('option[value="es-ES"]')).toHaveAttribute('lang', 'es-ES');
+  await language.selectOption('es-ES');
   await page.getByRole('button', { name: 'Change language' }).focus();
   await page.keyboard.press('Enter');
 
   await expect(page).toHaveURL(`${SITE}/admin/pages`);
-  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-  await expect(page.getByRole('status')).toHaveText('La administración está ahora en Español.');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es-ES');
+  await expect(page.getByRole('status')).toHaveText('La administración está ahora en Español de España.');
   await expect(page).toHaveTitle('Páginas - Administración - Riverside Library');
   await expectNoViolations(page);
 

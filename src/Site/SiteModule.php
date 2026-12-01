@@ -23,6 +23,7 @@ use SightPress\Core\Site\Command\SiteStorageMigrateCommand;
 use SightPress\Core\Site\Command\SiteStorageProvisionCommand;
 use SightPress\Core\Site\Command\SiteStorageS3Command;
 use SightPress\Core\Site\Command\UpgradeRegistryCommand;
+use SightPress\Core\Template\Command\CheckTranslationsCommand;
 use SightPress\Module\Event\SettingsChanged;
 use SightPress\Core\Site\Contract\ScheduleDue;
 use SightPress\Core\Site\Contract\SiteLanguages;
@@ -71,6 +72,7 @@ final class SiteModule implements ModuleInterface
             DefaultSiteLocaleCommand::class,
             RunScheduleCommand::class,
             ClearCacheCommand::class,
+            CheckTranslationsCommand::class,
         ] as $command) {
             $registrar->commands()->add($command);
         }

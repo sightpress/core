@@ -1,0 +1,24 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * Translation tools for module and theme authors and CI, without a tenant project: `translations:check` on the package
+ * in the current folder, or the one given. Installed as vendor/bin/sightpress-translations with core as a dev
+ * dependency.
+ */
+
+declare(strict_types=1);
+
+use SightPress\Core\Cli\ModuleCommand;
+use SightPress\Core\Template\CatalogueFolders;
+use SightPress\Core\Template\Command\CheckTranslationsCommand;
+use Symfony\Component\Console\Application;
+
+require $GLOBALS['_composer_autoload_path'] ?? dirname(__DIR__) . '/vendor/autoload.php';
+
+date_default_timezone_set('UTC');
+$folder = (string) getcwd();
+$folder = array_find([$folder . '/resources/translations', $folder . '/translations'], static fn (string $path): bool => is_dir($path)) ?? $folder;
+$application = new Application('SightPress translation tools');
+$application->addCommand(new ModuleCommand(new CheckTranslationsCommand(new CatalogueFolders([$folder]))));
+$application->run();

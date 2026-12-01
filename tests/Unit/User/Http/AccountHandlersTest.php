@@ -80,7 +80,7 @@ final class AccountHandlersTest extends TestCase implements EventDispatcherInter
         self::assertStringContainsString('Shown as “Zoë” if left empty.', $html);
         self::assertStringContainsString('<optgroup label="Asia">', $html);
         self::assertStringContainsString('<option value="Asia/Tokyo" selected>Tokyo</option>', $html);
-        self::assertStringContainsString('<option value="es" lang="es">Español</option>', $html, 'the admin languages are offered too');
+        self::assertStringContainsString('<option value="es-ES" lang="es-ES">Español de España</option>', $html, 'the admin languages are offered too');
         self::assertMatchesRegularExpression('#<img class="avatar avatar--large" src="/avatars/[0-9a-f]{32}\.svg" alt="Zoë"#', $html);
         self::assertStringContainsString('Until you upload a picture, your initials are shown.', $html);
         self::assertStringContainsString('enctype="multipart/form-data"', $html);
@@ -290,17 +290,17 @@ final class AccountHandlersTest extends TestCase implements EventDispatcherInter
         $max = $this->member();
         $handler = new \SightPress\Core\User\Http\AccountLanguageHandler($this->pages(), $this->auth->users, $this->auth->translations, $this->auth->site, $this->auth->clock, $this, $this->auth->http);
 
-        $response = $handler->handle($this->request($max, 'POST', ['locale' => 'es', 'return' => '/admin/pages?state=draft']));
+        $response = $handler->handle($this->request($max, 'POST', ['locale' => 'es-ES', 'return' => '/admin/pages?state=draft']));
 
         self::assertSame([303, '/admin/pages?state=draft'], [$response->getStatusCode(), $response->getHeaderLine('Location')]);
-        self::assertSame('es', $this->auth->users->find((int) $max->id())?->locale());
-        self::assertSame(['The admin panel is now in Español.'], Text::of(\SightPress\Core\Http\Session\Flash::take($this->session)));
+        self::assertSame('es-ES', $this->auth->users->find((int) $max->id())?->locale());
+        self::assertSame(['The admin panel is now in Español de España.'], Text::of(\SightPress\Core\Http\Session\Flash::take($this->session)));
         self::assertCount(1, $this->events);
 
-        $again = $handler->handle($this->request($max, 'POST', ['locale' => 'es', 'return' => '//elsewhere.example/']));
+        $again = $handler->handle($this->request($max, 'POST', ['locale' => 'es-ES', 'return' => '//elsewhere.example/']));
         self::assertSame('/account', $again->getHeaderLine('Location'), 'only addresses on this site');
         self::assertCount(1, $this->events, 'nothing changed');
-        self::assertSame(303, $handler->handle($this->request(null, 'POST', ['locale' => 'es']))->getStatusCode(), 'visitors are sent to sign in');
+        self::assertSame(303, $handler->handle($this->request(null, 'POST', ['locale' => 'es-ES']))->getStatusCode(), 'visitors are sent to sign in');
 
         $this->expectException(\Slim\Exception\HttpBadRequestException::class);
         $handler->handle($this->request($max, 'POST', ['locale' => 'klingon']));

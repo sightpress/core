@@ -50,15 +50,15 @@ final class AdminInSpanishTest extends TestCase
         $ada->submit('/login', ['email' => 'ada@example.org', 'password' => self::PASSWORD]);
         $english = (string) $ada->request('GET', '/admin')->getBody();
         self::assertStringContainsString('<html lang="en-GB" dir="ltr">', $english);
-        self::assertStringContainsString('<option value="es" lang="es">Español</option>', $english);
+        self::assertStringContainsString('<option value="es-ES" lang="es-ES">Español de España</option>', $english);
         self::assertStringContainsString('<option value="pt-PT" lang="pt-PT">Português europeu</option>', $english);
 
-        $switched = $ada->submit('/admin', ['locale' => 'es', 'return' => '/admin/pages'], '/account/language');
+        $switched = $ada->submit('/admin', ['locale' => 'es-ES', 'return' => '/admin/pages'], '/account/language');
         self::assertSame([303, '/admin/pages'], [$switched->getStatusCode(), $switched->getHeaderLine('Location')]);
         $pages = (string) $ada->request('GET', '/admin/pages')->getBody();
-        self::assertStringContainsString('<html lang="es" dir="ltr">', $pages);
+        self::assertStringContainsString('<html lang="es-ES" dir="ltr">', $pages);
         self::assertStringContainsString('<title>Páginas - Administración - ', $pages);
-        self::assertStringContainsString('La administración está ahora en Español.', $pages);
+        self::assertStringContainsString('La administración está ahora en Español de España.', $pages);
         self::assertStringContainsString('Saltar al contenido principal', $pages);
 
         $invalid = (string) $ada->submit('/admin/settings', ['name' => str_repeat('x', 121), 'timezone' => 'Europe/London'])->getBody();
@@ -67,7 +67,7 @@ final class AdminInSpanishTest extends TestCase
 
         $missing = $ada->request('GET', '/admin/pages/99999');
         self::assertSame(404, $missing->getStatusCode());
-        self::assertStringContainsString('<html lang="es" dir="ltr">', (string) $missing->getBody());
+        self::assertStringContainsString('<html lang="es-ES" dir="ltr">', (string) $missing->getBody());
 
         $visitor = new Browser($this->site->kernel, 'https://example.org');
         $portuguese = (string) $visitor->request('GET', '/pt-pt/nada')->getBody();
