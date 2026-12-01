@@ -35,7 +35,7 @@ final class PreviewSiteTest extends TestCase
 
         self::assertStringContainsString('<html lang="en-GB" dir="ltr">', $html);
         self::assertStringContainsString('<title>SightPress Default - Riverside Reading Room</title>', $html);
-        self::assertStringContainsString('<h1>SightPress Default</h1>', $html);
+        self::assertStringContainsString('<h1 class="block-hero__heading">SightPress Default</h1>', $html);
         self::assertMatchesRegularExpression('#<a class="button" href="https://github.com/sightpress/theme-default"(?: aria-label="Download SightPress Default")?>Download#', $html);
         foreach (['text' => 'Text and buttons', 'sound' => 'Sound and video', 'contact' => 'Contact'] as $id => $heading) {
             self::assertStringContainsString(sprintf('<a href="#%s">%s</a>', $id, $heading), $html);

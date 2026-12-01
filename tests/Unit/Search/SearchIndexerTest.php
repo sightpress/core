@@ -123,7 +123,7 @@ final class SearchIndexerTest extends TestCase
     public function testSiteWideChangesMarkTheIndexOutOfDate(): void
     {
         $this->index->reindex();
-        ($this->indexer)(new SettingsChanged(['site.name'], 5));
+        ($this->indexer)(new SettingsChanged(['mail.from'], 5));
         ($this->indexer)(new SiteModuleChanged('acme.events', 'Events', SiteModuleChanged::ENABLED, 5));
         ($this->indexer)(new \stdClass());
         self::assertTrue($this->index->isReady());
@@ -132,6 +132,7 @@ final class SearchIndexerTest extends TestCase
             new SettingsChanged([SiteVisibility::SETTING], 5),
             new SettingsChanged(['site.name', SiteProfile::LOCALES], 5),
             new SettingsChanged([SiteProfile::DEFAULT_LOCALE], null),
+            new SettingsChanged([SiteProfile::PHONE], 5),
             new SiteModuleChanged('search', 'Site search', SiteModuleChanged::DISABLED, 5),
             new SiteModuleChanged('search', 'Site search', SiteModuleChanged::ENABLED, 5),
         ] as $event) {

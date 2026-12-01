@@ -4,7 +4,8 @@
     to PublicPageRendering escaped, is printed by core's head partial (`@seo/head.html.twig`), which every theme's
     shell includes.
     Context: `layout_template`, `title`, `lead` (the summary, optional), `locale`, `site_name`, `content`, `head`,
-    `updated_at` (UTC), and whatever the modules added (`main_menu`, `footer_menu`, `breadcrumbs` …). `hero` is HTML a
+    `updated_at` (UTC), `title_in_content` (the content starts with the page's <h1>, so the layout leaves out its own
+    title), and whatever the modules added (`main_menu`, `footer_menu`, `breadcrumbs` …). `hero` is HTML a
     module escaped for the `hero` block of layouts that have one (`home`, `landing`), such as the Download button on a
     theme's preview page; `aside` is the side column of the `sidebar` layout ("In this section", SectionAside).
 #}

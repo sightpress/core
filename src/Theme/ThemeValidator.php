@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Theme;
 
+use SightPress\Theme\Token\ScrimTokens;
+
 /**
  * Checks a theme can be used (WCAG 2.2 AA): every foreground / background pair it declares has enough contrast
  * (4.5:1 for text, 3:1 for interface colours) in light and dark mode, each with and without more contrast, and the
@@ -11,7 +13,8 @@ namespace SightPress\Core\Theme;
  * colours are always checked, whether the theme lists them or not: chart lines and bars 3:1 and chart text 4.5:1 on
  * the background and the surface (AN-2); a theme without them fails. Block backgrounds editors can choose (ADR-0064)
  * are always checked too: text and links on `surface` and `muted`, and `on-accent` on `accent`, each falling back to
- * the colour core draws when the theme doesn't define it ({@see BLOCK_BACKGROUNDS}).
+ * the colour core draws when the theme doesn't define it ({@see BLOCK_BACKGROUNDS}), and so is the text of a hero on
+ * the theme's scrim, over any picture.
  *
  * Ratios are compared unrounded, so 4.49:1 never passes as 4.5:1; messages show them rounded down.
  */
@@ -109,6 +112,10 @@ final readonly class ThemeValidator
             }
         }
 
+        [$scrimIssues, $scrimChecks] = self::scrim($theme);
+        $issues = [...$issues, ...$scrimIssues];
+        $checks += $scrimChecks;
+
         $size = (string) $theme->tokens->value('typography', 'size-base');
         $pixels = self::pixels($size);
         if ($pixels === null) {
@@ -125,6 +132,45 @@ final readonly class ThemeValidator
         }
 
         return new ThemeValidation($theme, $issues, $checks);
+    }
+
+    /**
+     * The text of a hero on the scrim over any picture: the lightest (white) and the darkest (black) there can be,
+     * which are the worst two. A theme without a scrim of its own gets core's, which passes.
+     *
+     * @return array{list<ThemeIssue>, int<0, max>} the problems, and how many pairs were checked
+     */
+    private static function scrim(Theme $theme): array
+    {
+        $own = $theme->tokens->value('hero', ScrimTokens::OPACITY);
+        if ($own === null && $theme->tokens->color(ScrimTokens::COLOR, ColorMode::Light) === null) {
+            return [[], 0];
+        }
+        $opacity = $own === null ? ScrimTokens::DEFAULT_OPACITY : (float) $own;
+        $issues = [];
+        $checks = 0;
+        foreach (ColorMode::cases() as $mode) {
+            $scrim = $theme->tokens->color(ScrimTokens::COLOR, $mode) ?? Color::fromHex(ScrimTokens::DEFAULT_COLOR);
+            $text = $theme->tokens->color(ScrimTokens::TEXT, $mode) ?? Color::fromHex(ScrimTokens::DEFAULT_TEXT);
+            foreach (['#ffffff' => 'white', '#000000' => 'black'] as $picture => $name) {
+                $checks++;
+                $ratio = $text->contrastWith($scrim->over(Color::fromHex($picture), $opacity));
+                if ($ratio < ContrastUse::Text->minimum()) {
+                    $issues[] = new ThemeIssue(sprintf(
+                        'In %s, text "%s" (%s) on the scrim (%s at %s) over a %s picture has a contrast of %s:1; it needs at least 4.50:1. Use a stronger scrim.',
+                        $mode->label(),
+                        ScrimTokens::TEXT,
+                        $text->hex,
+                        $scrim->hex,
+                        $opacity,
+                        $name,
+                        self::ratio($ratio),
+                    ), null, $mode, $ratio);
+                }
+            }
+        }
+
+        return [$issues, $checks];
     }
 
     /**

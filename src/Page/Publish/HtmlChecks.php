@@ -22,10 +22,11 @@ final class HtmlChecks
      * @param int                                                    $heading level of the heading before this block
      *                                                                        (1 for the page title); updated
      * @param array<string, array{text: string, background: string}> $modes   theme colours by colour mode name
+     * @param bool                                                   $isPageTitle the block's heading is the page's title
      *
      * @return list<array{rule: string, message: string|Message, severity: A11ySeverity, wcag: list<string>}>
      */
-    public static function check(string $html, int &$heading, array $modes): array
+    public static function check(string $html, int &$heading, array $modes, bool $isPageTitle = false): array
     {
         if (trim($html) === '') {
             return [];
@@ -33,7 +34,7 @@ final class HtmlChecks
         $document = HTMLDocument::createFromString('<!DOCTYPE html><html><body>' . $html . '</body></html>', LIBXML_NOERROR);
         $issues = [];
         foreach ($document->querySelectorAll('h1, h2, h3, h4, h5, h6, img:not([alt]), [lang]') as $element) {
-            $issues = [...$issues, ...self::element($element, $heading)];
+            $issues = [...$issues, ...self::element($element, $heading, $isPageTitle)];
         }
         $seen = [];
         if ($document->body !== null) {
@@ -46,13 +47,13 @@ final class HtmlChecks
     /**
      * @return list<array{rule: string, message: string|Message, severity: A11ySeverity, wcag: list<string>}>
      */
-    private static function element(Element $element, int &$heading): array
+    private static function element(Element $element, int &$heading, bool $isPageTitle): array
     {
         $issues = [];
         $name = $element->localName;
         if (preg_match('/^h([1-6])$/', $name, $match) === 1) {
             $level = (int) $match[1];
-            if ($level === 1) {
+            if ($level === 1 && !$isPageTitle) {
                 $issues[] = self::issue('page.heading_h1', 'Only the page title is a level 1 heading. Use level 2 here.', ['1.3.1']);
             } elseif ($level > $heading + 1) {
                 $issues[] = self::issue('page.heading_skipped', new Message('This heading jumps from level {heading} to level {level}. Use level {heading2}, or add the missing level before it.', ['heading' => (string) $heading, 'level' => (string) $level, 'heading2' => $heading + 1]), ['1.3.1']);

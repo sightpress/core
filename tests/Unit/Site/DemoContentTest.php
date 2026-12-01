@@ -13,7 +13,17 @@ use SightPress\Core\Auth\Contract\VerificationCodes;
 use SightPress\Core\Auth\Provisioning\DemoAccounts;
 use SightPress\Core\Block\Type\AccordionBlock;
 use SightPress\Core\Block\Type\AudioBlock;
+use SightPress\Core\Block\Social\SocialIcons;
+use SightPress\Core\Block\Social\SocialLinks;
+use SightPress\Core\Block\Type\ButtonGroupBlock;
 use SightPress\Core\Block\Type\CalloutBlock;
+use SightPress\Core\Block\Type\ContactDetailsBlock;
+use SightPress\Core\Block\Type\SocialLinksBlock;
+use SightPress\Core\Content\BlockIconCatalogue;
+use SightPress\Core\Site\Contract\SiteSettings;
+use SightPress\Core\Template\TemplatePaths;
+use SightPress\Core\Theme\ThemeBlockColours;
+use SightPress\Core\Theme\ThemeLoader;
 use SightPress\Core\Block\Type\DividerBlock;
 use SightPress\Core\Block\Type\EmbedBlock;
 use SightPress\Core\Block\Type\FaqBlock;
@@ -76,11 +86,19 @@ final class DemoContentTest extends TestCase
         $this->media = new MediaFixture(database: $this->auth->database);
         $this->pages = new PageFixture($this->auth->database, [
             new GalleryBlock(), new VideoBlock(), new AudioBlock(), new FileDownloadBlock(), new ContactFormBlock($this->auth->templates),
+            new ButtonGroupBlock(), new ContactDetailsBlock(PageFixture::site(['en-GB', 'pt-PT']), $this->auth->database->settings(), new Translations(new Translator('en-GB'))), self::socialLinks($this->auth->database->settings()),
             new QuoteBlock(), new ListBlock(new Translations(new Translator('en-GB'))), new CalloutBlock(new Translations(new Translator('en-GB'))), new AccordionBlock(), new FaqBlock(), new DividerBlock(), new SpacerBlock(),
             new EmbedBlock($this->auth->templates), new SignLanguageVideoBlock(),
             new PageListBlock(new PageListQuery($this->auth->database->entityManager, new PageAddresses(PageFixture::site(['en-GB', 'pt-PT']), new PageRepository($this->auth->database->entityManager), $this->auth->database->settings()), $this->auth->database->settings())),
         ]);
         $this->menus = new MenuEditor($this->auth->database->entityManager, new RecordingEvents());
+    }
+
+    private static function socialLinks(SiteSettings $settings): SocialLinksBlock
+    {
+        $icons = new BlockIconCatalogue(SocialIcons::all());
+
+        return new SocialLinksBlock(new SocialLinks($settings, $icons), $icons, new ThemeBlockColours(new ThemeLoader()->load(TemplatePaths::defaultTheme())));
     }
 
     protected function tearDown(): void
@@ -128,7 +146,7 @@ final class DemoContentTest extends TestCase
         self::assertNotNull($page);
         self::assertSame(PageState::Published, $page->state());
         $types = array_values(array_unique(array_map(static fn (array $block): string => $block['type'], $page->translation('en-GB')?->blocks() ?? [])));
-        self::assertSame(['heading', 'rich_text', 'image', 'call_to_action', 'quote', 'list', 'callout', 'accordion', 'divider', 'faq', 'spacer', 'columns', 'gallery', 'video', 'audio', 'file_download', 'contact_form', 'page_list', 'embed', 'sign_language_video'], $types);
+        self::assertSame(['heading', 'rich_text', 'image', 'call_to_action', 'button_group', 'hero', 'contact_details', 'social_links', 'quote', 'list', 'callout', 'accordion', 'divider', 'faq', 'spacer', 'columns', 'gallery', 'video', 'audio', 'file_download', 'contact_form', 'page_list', 'embed', 'sign_language_video'], $types);
         $subpage = $this->pages->repository()->find((int) $event->shared('demo.subpage'));
         self::assertSame(['every-block/under', $event->shared('demo.contributor')], [$subpage?->translation('en-GB')?->path(), $subpage?->authorId()]);
 

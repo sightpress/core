@@ -91,6 +91,15 @@ export default defineConfig({
       stdout: 'ignore',
       stderr: 'ignore',
     },
+    // A copy of the demo site for the M5 blocks (blocks-m5.spec.ts), whose settings the spec changes.
+    {
+      command: 'SIGHTPRESS_A11Y_SITE=blocks5 php -S 127.0.0.1:8049 tests/A11y/demo/index.php',
+      url: 'http://127.0.0.1:8049/robots.txt',
+      reuseExistingServer: !process.env.CI,
+      timeout: 180_000,
+      stdout: 'ignore',
+      stderr: 'ignore',
+    },
     // Two copies of the demo site for M4 (Q-1, Q-2): a tenant with external modules, a custom role, a members-only
     // site with domain registration and text messages through a pretend provider. `extended` for the crawl
     // (crawl-m4.spec.ts), `extjourney` for the journeys (journeys-m4.spec.ts). No opcode cache, because the journey

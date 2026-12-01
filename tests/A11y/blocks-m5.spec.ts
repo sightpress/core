@@ -1,16 +1,16 @@
-// The M5 blocks (BL-3). On the demo site (the `embeds` copy, read only): quotes, lists, callouts, accordions, questions
+// The M5 blocks (BL-3, BL-5). On the demo site (the `blocks5` copy): quotes, lists, callouts, accordions, questions
 // and answers, dividers and spaces have no axe violations in light, dark, forced-colors and more-contrast mode, reflow
 // at 320 px, and open by keyboard, also without JavaScript. In the page editor (the `blocktypes` copy of the admin
 // site): every new type is added and moved by keyboard, with each change announced and no violations.
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { ADMIN_SITES, expectNoViolations, signIn } from './support/admin-site';
+import { ADMIN_SITES, PASSWORD, expectNoViolations, signIn } from './support/admin-site';
 
-const SITE = 'http://127.0.0.1:8056';
+const SITE = 'http://127.0.0.1:8049';
 const EDITOR = ADMIN_SITES.blocktypes;
 const WCAG_22_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 /** The label of each type in the editor, and how many items a new block of it starts with. */
-const TYPES = ['Quote', 'List', 'Callout', 'Accordion', 'Questions and answers', 'Divider', 'Space'];
+const TYPES = ['Quote', 'List', 'Callout', 'Accordion', 'Questions and answers', 'Divider', 'Space', 'Hero', 'Buttons in a row', 'Contact details', 'Links to social networks'];
 
 test.describe.configure({ mode: 'serial' });
 
@@ -77,6 +77,74 @@ test('questions open by keyboard without JavaScript, and search engines get them
   expect(faq[0].mainEntity).toEqual([{ '@type': 'Question', name: 'Can I bring my guide dog?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, and there is a water bowl by the door.' } }]);
   const markdown = await (await request.get(`${SITE}/every-block.md`)).text();
   expect(markdown).toContain('**Can I bring my guide dog?**\n\nYes, and there is a water bowl by the door.');
+});
+
+test('contact details and social links follow the site settings, in every colour mode', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto(`${SITE}/login?return=/admin/settings`);
+  await page.getByLabel('Email address').fill('ada@example.org');
+  await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.getByLabel('Contact phone number').fill('+44 20 7946 0018');
+  await page.getByLabel('Contact email address').fill('hello@example.org');
+  await page.getByLabel('Postal address').fill('12 Example Street\nLondon');
+  await page.getByLabel('Profiles on other sites').fill('https://www.facebook.com/library\nhttps://www.snapchat.com/add/library\nhttps://social.example.org/@library');
+  await page.getByRole('button', { name: 'Save settings' }).click();
+  await expect(page.getByRole('status')).toHaveText('The settings have been saved.');
+
+  await page.goto(`${SITE}/every-block`);
+  const address = page.locator('.block-contact-details address');
+  await expect(address.getByRole('link', { name: '+44 20 7946 0018' })).toHaveAttribute('href', 'tel:+442079460018');
+  await expect(address.getByRole('link', { name: 'hello@example.org' })).toHaveAttribute('href', 'mailto:hello@example.org');
+  const lists = page.locator('ul.block-social-links');
+  await expect(lists).toHaveCount(2);
+  for (const list of await lists.all()) {
+    await expect(list.getByRole('link')).toHaveText(['Facebook', 'Snapchat', 'social.example.org']);
+    await expect(list.locator('a > svg:not([aria-hidden="true"])')).toHaveCount(0);
+  }
+  // Snapchat's yellow can't be seen on white, so its icon takes the text colour there, and keeps it on a dark page.
+  const snapchat = lists.first().getByRole('link', { name: 'Snapchat' });
+  const colours = () => snapchat.evaluate((link) => [getComputedStyle(link.querySelector('svg')!).color, getComputedStyle(link).color]);
+  await page.emulateMedia({ colorScheme: 'light' });
+  const [icon, text] = await colours();
+  expect(icon).toBe(text);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  expect((await colours())[0]).toBe('rgb(255, 252, 0)');
+  await expectNoViolationsInAnyMode(page);
+
+  await page.goto(`${SITE}/admin/settings`);
+  await page.getByLabel('Contact phone number').fill('+44 20 7946 0999');
+  await page.getByRole('button', { name: 'Save settings' }).click();
+  await page.goto(`${SITE}/every-block`);
+  await expect(address.getByRole('link', { name: '+44 20 7946 0999' })).toBeVisible();
+});
+
+test('every page has one level 1 heading, and text on a picture has 4.5:1 in every colour mode', async ({ page }) => {
+  for (const path of ['/every-block', '/landing-page']) {
+    await page.goto(`${SITE}${path}`);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+  }
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('A hero that is the page’s title');
+  await expectNoViolationsInAnyMode(page);
+
+  await page.goto(`${SITE}/every-block`);
+  for (const media of [{ colorScheme: 'light' }, { colorScheme: 'dark' }, { colorScheme: 'light', contrast: 'more' }, { colorScheme: 'dark', contrast: 'more' }] as const) {
+    await page.emulateMedia({ contrast: null, ...media });
+    const worst = await page.locator('.block-hero--image-background').evaluate((hero) => {
+      const rgb = (value: string) => (value.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+      const luminance = (c: number[]) => c.map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+      const scrim = getComputedStyle(hero.querySelector('.block-hero__scrim')!);
+      const below = [0, 255].map((picture) => rgb(scrim.backgroundColor).map((v) => v * Number(scrim.opacity) + picture * (1 - Number(scrim.opacity))));
+      return Math.min(...['.block-hero__heading', '.block-hero__lead'].flatMap((selector) => below.map((background) => {
+        const [a, b] = [luminance(rgb(getComputedStyle(hero.querySelector(selector)!).color)), luminance(background)];
+        return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      })));
+    });
+    expect(worst, JSON.stringify(media)).toBeGreaterThanOrEqual(4.5);
+  }
+  const picture = page.locator('.block-hero--image-background img');
+  await expect(picture).toHaveAttribute('alt', '');
+  await expect(picture).toHaveAttribute('fetchpriority', 'high');
 });
 
 test('every new type is added and moved by keyboard in the editor, with each change announced', async ({ page, request }) => {

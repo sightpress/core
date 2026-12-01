@@ -150,7 +150,7 @@ final class BlockFormViewTest extends TestCase
     {
         $top = $this->view->addable(true);
 
-        self::assertSame(['call_to_action', 'columns', 'acme.every_field', 'gallery', 'heading', 'image', 'rich_text'], Text::of(array_keys($top)));
+        self::assertSame(['call_to_action', 'columns', 'acme.every_field', 'gallery', 'heading', 'hero', 'image', 'rich_text'], Text::of(array_keys($top)));
         self::assertArrayNotHasKey('columns', $this->view->addable(false));
         self::assertArrayHasKey('acme.every_field', $this->view->addable(false));
     }

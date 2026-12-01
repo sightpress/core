@@ -48,6 +48,14 @@ final readonly class DemoPages
                 ['type' => 'image', 'version' => 1, 'data' => ['media' => $media('picture'), 'alt' => 'A test pattern: coloured bars, a gradient and circles.', 'caption' => 'The demo picture.']],
                 $heading('A button'),
                 ['type' => 'call_to_action', 'version' => 1, 'data' => ['text' => 'Go to the home page', 'url' => '/', 'style' => 'primary']],
+                $heading('Buttons in a row'),
+                ['type' => 'button_group', 'version' => 1, 'data' => ['buttons' => [['text' => 'Contact the demo office', 'url' => '/contact', 'style' => 'primary'], ['text' => 'About the demo', 'url' => '/about', 'style' => 'secondary']]]],
+                ['type' => 'hero', 'version' => 1, 'data' => ['heading' => 'A picture beside a heading', 'lead' => 'It moves under the text when there isn’t room.', 'layout' => 'image_end', 'media' => $media('picture'), 'alt' => 'The test pattern, beside the text.']],
+                ['type' => 'hero', 'version' => 1, 'data' => ['heading' => 'A picture behind a heading', 'lead' => 'The text is readable on any picture.', 'layout' => 'image_background', 'media' => $media('picture'), 'buttons' => [['text' => 'Go to the home page', 'url' => '/', 'style' => 'primary']]], 'styles' => ['width' => 'wide']],
+                $heading('Contact details'),
+                ['type' => 'contact_details', 'version' => 1, 'data' => ['opening_hours' => "Monday to Friday, 10:00 to 18:00\nSaturday, 10:00 to 16:00"]],
+                ['type' => 'social_links', 'version' => 1, 'data' => ['colour' => 'brand', 'text' => 'hidden']],
+                ['type' => 'social_links', 'version' => 1, 'data' => ['colour' => 'brand_badge', 'text' => 'visible'], 'styles' => ['background' => 'accent']],
                 $heading('A quote'),
                 ['type' => 'quote', 'version' => 1, 'data' => ['text' => 'I came in from the rain and stayed for the whole afternoon.', 'name' => 'Amina Yusuf', 'role' => 'Reader', 'source_text' => 'The visitors’ book', 'source_url' => '/about']],
                 $heading('Lists'),
@@ -126,7 +134,7 @@ final readonly class DemoPages
                 $layout . '-page',
                 sprintf('A demo page in the %s layout.', $layout),
                 sprintf('A demo page that shows the %s layout of the site\'s theme.', $layout),
-                [$heading('About this layout'), $text('<p>Themes that don\'t have this layout show this page in their standard one.</p>')],
+                [...$layout === 'landing' ? [['type' => 'hero', 'version' => 1, 'data' => ['heading' => 'A hero that is the page’s title', 'lead' => 'The layout leaves out its own title.', 'layout' => 'text_only', 'heading_is_page_title' => true]]] : [], $heading('About this layout'), $text('<p>Themes that don\'t have this layout show this page in their standard one.</p>')],
             ), null, $event->adminId());
             $layouts[$layout]->setLayout($layout, $now);
             $layouts[$layout]->changeState(PageState::Published, $now);

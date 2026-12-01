@@ -12,6 +12,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 use SightPress\Core\Block\Contract\BlockContexts;
 use SightPress\Core\Block\Contract\BlockRenderer;
 use SightPress\Core\Block\Contract\MediaTexts;
+use SightPress\Core\Block\Contract\PageTitle;
 use SightPress\Core\Http\AcceptNegotiator;
 use SightPress\Core\Http\Contract\AnsweredResource;
 use SightPress\Core\Http\Security\MembersOnlyMiddleware;
@@ -168,7 +169,8 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
             $content,
         );
         $this->events->dispatch($rendering);
-        $body = $this->templates->render($request, '@page/public.html.twig', [
+        $titled = PageTitle::inContent($blocks);
+        $variables = [
             ...$rendering->variables(),
             'head' => $rendering->head(),
             'layout_template' => $this->layouts->template($page->layout()),
@@ -177,10 +179,16 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
             'locale' => $translation->locale(),
             'site_name' => $this->site->name,
             'content' => $content,
+            'title_in_content' => $titled,
             'updated_at' => $translation->updatedAt(),
             'home_url' => $this->homeUrl($translation->locale()),
             'languages' => $this->languages($translation),
-        ]);
+        ];
+        $body = $this->templates->render($request, '@page/public.html.twig', $variables);
+        if ($titled && substr_count($body, '<h1') > 1) {
+            // The theme's layout shows the title anyway (made for theme-interface 0.3): it stays the only one.
+            $body = $this->templates->render($request, '@page/public.html.twig', ['content' => PageTitle::demote($content), 'title_in_content' => false] + $variables);
+        }
 
         // A page with a form changes once the form is sent, so browsers must ask for it again.
         $tokens = $request->getAttribute(CsrfTokens::class);

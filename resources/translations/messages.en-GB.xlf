@@ -10789,6 +10789,276 @@
         <target>Who said it</target>
       </segment>
     </unit>
+    <unit id="0a17d4360156840d">
+      <segment>
+        <source>A picture behind the text is darkened so the text stays readable, and is only decoration.</source>
+        <target>A picture behind the text is darkened so the text stays readable, and is only decoration.</target>
+      </segment>
+    </unit>
+    <unit id="c600bd3d06d8d15d">
+      <segment>
+        <source>A picture from the media library. Not shown in the layout with only text.</source>
+        <target>A picture from the media library. Not shown in the layout with only text.</target>
+      </segment>
+    </unit>
+    <unit id="3c5896b146a45bd9">
+      <segment>
+        <source>Address of the profile</source>
+        <target>Address of the profile</target>
+      </segment>
+    </unit>
+    <unit id="3ae766d8fb1bcceb">
+      <segment>
+        <source>Badges in brand colours</source>
+        <target>Badges in brand colours</target>
+      </segment>
+    </unit>
+    <unit id="ec7322ddb77748c8">
+      <segment>
+        <source>Brand colours, where they are easy to see</source>
+        <target>Brand colours, where they are easy to see</target>
+      </segment>
+    </unit>
+    <unit id="707eab0c23ecbf6e">
+      <segment>
+        <source>Button</source>
+        <target>Button</target>
+      </segment>
+    </unit>
+    <unit id="d452583a74d0e772">
+      <segment>
+        <source>Buttons</source>
+        <target>Buttons</target>
+      </segment>
+    </unit>
+    <unit id="c281df7a0b298f6b">
+      <segment>
+        <source>Buttons in a row</source>
+        <target>Buttons in a row</target>
+      </segment>
+    </unit>
+    <unit id="975222cf186e4d84">
+      <segment>
+        <source>Changes to links</source>
+        <target>Changes to links</target>
+      </segment>
+    </unit>
+    <unit id="3b9dd6f5859ea8e0">
+      <segment>
+        <source>Colour of the icons</source>
+        <target>Colour of the icons</target>
+      </segment>
+    </unit>
+    <unit id="9681395de456c72b">
+      <segment>
+        <source>Contact details</source>
+        <target>Contact details</target>
+      </segment>
+    </unit>
+    <unit id="17507dcf845793fa">
+      <segment>
+        <source>Email:</source>
+        <target>Email:</target>
+      </segment>
+    </unit>
+    <unit id="3334ce204006e56d">
+      <segment>
+        <source>Exactly as in the site settings.</source>
+        <target>Exactly as in the site settings.</target>
+      </segment>
+    </unit>
+    <unit id="72a9345fb29494a4">
+      <segment>
+        <source>Hero</source>
+        <target>Hero</target>
+      </segment>
+    </unit>
+    <unit id="a35abcd6dac9a2e5">
+      <segment>
+        <source>Icon</source>
+        <target>Icon</target>
+      </segment>
+    </unit>
+    <unit id="645978287991a6f4">
+      <segment>
+        <source>Lead</source>
+        <target>Lead</target>
+      </segment>
+    </unit>
+    <unit id="3a4efd5fe2ca4665">
+      <segment>
+        <source>Leave out the address</source>
+        <target>Leave out the address</target>
+      </segment>
+    </unit>
+    <unit id="859b7996b8d6fe5f">
+      <segment>
+        <source>Leave out the email address</source>
+        <target>Leave out the email address</target>
+      </segment>
+    </unit>
+    <unit id="3447ba49c7e6af54">
+      <segment>
+        <source>Leave out the name</source>
+        <target>Leave out the name</target>
+      </segment>
+    </unit>
+    <unit id="4f2f99da563c1858">
+      <segment>
+        <source>Leave out the phone number</source>
+        <target>Leave out the phone number</target>
+      </segment>
+    </unit>
+    <unit id="c7abe55074d6d93d">
+      <segment>
+        <source>Links to social networks</source>
+        <target>Links to social networks</target>
+      </segment>
+    </unit>
+    <unit id="b3a9c511a3ef7017">
+      <segment>
+        <source>Name to show</source>
+        <target>Name to show</target>
+      </segment>
+    </unit>
+    <unit id="bf4106db9473566a">
+      <segment>
+        <source>Names of the networks</source>
+        <target>Names of the networks</target>
+      </segment>
+    </unit>
+    <unit id="ac766d58e0062193">
+      <segment>
+        <source>One line for each day or group of days, for example "Monday to Friday, 10:00 to 18:00".</source>
+        <target>One line for each day or group of days, for example "Monday to Friday, 10:00 to 18:00".</target>
+      </segment>
+    </unit>
+    <unit id="716acb9c27d6db9e">
+      <segment>
+        <source>One or two short sentences under the heading.</source>
+        <target>One or two short sentences under the heading.</target>
+      </segment>
+    </unit>
+    <unit id="7541fef0f6fddbff">
+      <segment>
+        <source>Only for screen readers</source>
+        <target>Only for screen readers</target>
+      </segment>
+    </unit>
+    <unit id="bd32756f5c6bc4d8">
+      <segment>
+        <source>Only one button can be primary. Make the others secondary, so the main thing to do stands out.</source>
+        <target>Only one button can be primary. Make the others secondary, so the main thing to do stands out.</target>
+      </segment>
+    </unit>
+    <unit id="3d08b9727f892d92">
+      <segment>
+        <source>Only one button can be primary: the main thing to do.</source>
+        <target>Only one button can be primary: the main thing to do.</target>
+      </segment>
+    </unit>
+    <unit id="15593ba3c3ed0f7b">
+      <segment>
+        <source>Only text</source>
+        <target>Only text</target>
+      </segment>
+    </unit>
+    <unit id="a5967b7127f6b71b">
+      <segment>
+        <source>Only the first block of the page can be its title. Move this block to the top, or untick this.</source>
+        <target>Only the first block of the page can be its title. Move this block to the top, or untick this.</target>
+      </segment>
+    </unit>
+    <unit id="7c01795782fe2bc4">
+      <segment>
+        <source>Opening hours</source>
+        <target>Opening hours</target>
+      </segment>
+    </unit>
+    <unit id="ee38c59125954b88">
+      <segment>
+        <source>Opening hours:</source>
+        <target>Opening hours:</target>
+      </segment>
+    </unit>
+    <unit id="3305eb58093dce17">
+      <segment>
+        <source>Phone:</source>
+        <target>Phone:</target>
+      </segment>
+    </unit>
+    <unit id="9cd2646326a67677">
+      <segment>
+        <source>Picture after the text</source>
+        <target>Picture after the text</target>
+      </segment>
+    </unit>
+    <unit id="965c4676111a19dc">
+      <segment>
+        <source>Picture before the text</source>
+        <target>Picture before the text</target>
+      </segment>
+    </unit>
+    <unit id="1a787a859af4da96">
+      <segment>
+        <source>Picture behind the text</source>
+        <target>Picture behind the text</target>
+      </segment>
+    </unit>
+    <unit id="efe10c80ec8a9f38">
+      <segment>
+        <source>Primary</source>
+        <target>Primary</target>
+      </segment>
+    </unit>
+    <unit id="62f2ccfffcc5103e">
+      <segment>
+        <source>Secondary</source>
+        <target>Secondary</target>
+      </segment>
+    </unit>
+    <unit id="60216b7c9e6754e2">
+      <segment>
+        <source>Shown next to the icons</source>
+        <target>Shown next to the icons</target>
+      </segment>
+    </unit>
+    <unit id="e4c086c8972f0a6a">
+      <segment>
+        <source>Some brand colours are hard to see on this site’s background, so those icons are shown in the text colour there. Choose badges to keep every brand colour.</source>
+        <target>Some brand colours are hard to see on this site’s background, so those icons are shown in the text colour there. Choose badges to keep every brand colour.</target>
+      </segment>
+    </unit>
+    <unit id="4e5ec044ca6d2be0">
+      <segment>
+        <source>The colour of the text</source>
+        <target>The colour of the text</target>
+      </segment>
+    </unit>
+    <unit id="df992f6e9aebb8eb">
+      <segment>
+        <source>The links come from the site settings (“Profiles on other sites”).</source>
+        <target>The links come from the site settings (“Profiles on other sites”).</target>
+      </segment>
+    </unit>
+    <unit id="ea9e31005f2198a8">
+      <segment>
+        <source>The name of an icon, for example "mastodon", when the address doesn't say which network it is. "link" is the plain one.</source>
+        <target>The name of an icon, for example "mastodon", when the address doesn't say which network it is. "link" is the plain one.</target>
+      </segment>
+    </unit>
+    <unit id="f603b4589483df2a">
+      <segment>
+        <source>The name, address, phone number and email address come from the site settings.</source>
+        <target>The name, address, phone number and email address come from the site settings.</target>
+      </segment>
+    </unit>
+    <unit id="d15478ebbf612bbc">
+      <segment>
+        <source>This heading is the title of the page (only in the first block): it takes the place of the page’s own title</source>
+        <target>This heading is the title of the page (only in the first block): it takes the place of the page’s own title</target>
+      </segment>
+    </unit>
     <unit id="7689afda145fde57">
       <segment>
         <source>Show the map: {title}</source>

@@ -10789,6 +10789,276 @@
         <target>Quem o disse</target>
       </segment>
     </unit>
+    <unit id="0a17d4360156840d">
+      <segment state="translated">
+        <source>A picture behind the text is darkened so the text stays readable, and is only decoration.</source>
+        <target>Uma imagem atrás do texto é escurecida para o texto continuar legível, e é só decoração.</target>
+      </segment>
+    </unit>
+    <unit id="c600bd3d06d8d15d">
+      <segment state="translated">
+        <source>A picture from the media library. Not shown in the layout with only text.</source>
+        <target>Uma imagem da biblioteca multimédia. Não é mostrada na disposição só com texto.</target>
+      </segment>
+    </unit>
+    <unit id="3c5896b146a45bd9">
+      <segment state="translated">
+        <source>Address of the profile</source>
+        <target>Endereço do perfil</target>
+      </segment>
+    </unit>
+    <unit id="3ae766d8fb1bcceb">
+      <segment state="translated">
+        <source>Badges in brand colours</source>
+        <target>Distintivos nas cores das marcas</target>
+      </segment>
+    </unit>
+    <unit id="ec7322ddb77748c8">
+      <segment state="translated">
+        <source>Brand colours, where they are easy to see</source>
+        <target>Cores das marcas, onde se veem bem</target>
+      </segment>
+    </unit>
+    <unit id="707eab0c23ecbf6e">
+      <segment state="translated">
+        <source>Button</source>
+        <target>Botão</target>
+      </segment>
+    </unit>
+    <unit id="d452583a74d0e772">
+      <segment state="translated">
+        <source>Buttons</source>
+        <target>Botões</target>
+      </segment>
+    </unit>
+    <unit id="c281df7a0b298f6b">
+      <segment state="translated">
+        <source>Buttons in a row</source>
+        <target>Botões em linha</target>
+      </segment>
+    </unit>
+    <unit id="975222cf186e4d84">
+      <segment state="translated">
+        <source>Changes to links</source>
+        <target>Alterações às ligações</target>
+      </segment>
+    </unit>
+    <unit id="3b9dd6f5859ea8e0">
+      <segment state="translated">
+        <source>Colour of the icons</source>
+        <target>Cor dos ícones</target>
+      </segment>
+    </unit>
+    <unit id="9681395de456c72b">
+      <segment state="translated">
+        <source>Contact details</source>
+        <target>Contactos</target>
+      </segment>
+    </unit>
+    <unit id="17507dcf845793fa">
+      <segment state="translated">
+        <source>Email:</source>
+        <target>Email:</target>
+      </segment>
+    </unit>
+    <unit id="3334ce204006e56d">
+      <segment state="translated">
+        <source>Exactly as in the site settings.</source>
+        <target>Exatamente como nas definições do site.</target>
+      </segment>
+    </unit>
+    <unit id="72a9345fb29494a4">
+      <segment state="translated">
+        <source>Hero</source>
+        <target>Destaque de abertura</target>
+      </segment>
+    </unit>
+    <unit id="a35abcd6dac9a2e5">
+      <segment state="translated">
+        <source>Icon</source>
+        <target>Ícone</target>
+      </segment>
+    </unit>
+    <unit id="645978287991a6f4">
+      <segment state="translated">
+        <source>Lead</source>
+        <target>Texto de abertura</target>
+      </segment>
+    </unit>
+    <unit id="3a4efd5fe2ca4665">
+      <segment state="translated">
+        <source>Leave out the address</source>
+        <target>Omitir a morada</target>
+      </segment>
+    </unit>
+    <unit id="859b7996b8d6fe5f">
+      <segment state="translated">
+        <source>Leave out the email address</source>
+        <target>Omitir o endereço de email</target>
+      </segment>
+    </unit>
+    <unit id="3447ba49c7e6af54">
+      <segment state="translated">
+        <source>Leave out the name</source>
+        <target>Omitir o nome</target>
+      </segment>
+    </unit>
+    <unit id="4f2f99da563c1858">
+      <segment state="translated">
+        <source>Leave out the phone number</source>
+        <target>Omitir o número de telefone</target>
+      </segment>
+    </unit>
+    <unit id="c7abe55074d6d93d">
+      <segment state="translated">
+        <source>Links to social networks</source>
+        <target>Ligações para redes sociais</target>
+      </segment>
+    </unit>
+    <unit id="b3a9c511a3ef7017">
+      <segment state="translated">
+        <source>Name to show</source>
+        <target>Nome a mostrar</target>
+      </segment>
+    </unit>
+    <unit id="bf4106db9473566a">
+      <segment state="translated">
+        <source>Names of the networks</source>
+        <target>Nomes das redes</target>
+      </segment>
+    </unit>
+    <unit id="ac766d58e0062193">
+      <segment state="translated">
+        <source>One line for each day or group of days, for example "Monday to Friday, 10:00 to 18:00".</source>
+        <target>Uma linha para cada dia ou grupo de dias, por exemplo "Segunda a sexta, das 10:00 às 18:00".</target>
+      </segment>
+    </unit>
+    <unit id="716acb9c27d6db9e">
+      <segment state="translated">
+        <source>One or two short sentences under the heading.</source>
+        <target>Uma ou duas frases curtas por baixo do título.</target>
+      </segment>
+    </unit>
+    <unit id="7541fef0f6fddbff">
+      <segment state="translated">
+        <source>Only for screen readers</source>
+        <target>Só para leitores de ecrã</target>
+      </segment>
+    </unit>
+    <unit id="bd32756f5c6bc4d8">
+      <segment state="translated">
+        <source>Only one button can be primary. Make the others secondary, so the main thing to do stands out.</source>
+        <target>Só um botão pode ser principal. Torne os outros secundários, para a ação principal se destacar.</target>
+      </segment>
+    </unit>
+    <unit id="3d08b9727f892d92">
+      <segment state="translated">
+        <source>Only one button can be primary: the main thing to do.</source>
+        <target>Só um botão pode ser principal: a ação mais importante.</target>
+      </segment>
+    </unit>
+    <unit id="15593ba3c3ed0f7b">
+      <segment state="translated">
+        <source>Only text</source>
+        <target>Só texto</target>
+      </segment>
+    </unit>
+    <unit id="a5967b7127f6b71b">
+      <segment state="translated">
+        <source>Only the first block of the page can be its title. Move this block to the top, or untick this.</source>
+        <target>Só o primeiro bloco da página pode ser o título. Mova este bloco para o início ou desmarque esta opção.</target>
+      </segment>
+    </unit>
+    <unit id="7c01795782fe2bc4">
+      <segment state="translated">
+        <source>Opening hours</source>
+        <target>Horário de abertura</target>
+      </segment>
+    </unit>
+    <unit id="ee38c59125954b88">
+      <segment state="translated">
+        <source>Opening hours:</source>
+        <target>Horário de abertura:</target>
+      </segment>
+    </unit>
+    <unit id="3305eb58093dce17">
+      <segment state="translated">
+        <source>Phone:</source>
+        <target>Telefone:</target>
+      </segment>
+    </unit>
+    <unit id="9cd2646326a67677">
+      <segment state="translated">
+        <source>Picture after the text</source>
+        <target>Imagem depois do texto</target>
+      </segment>
+    </unit>
+    <unit id="965c4676111a19dc">
+      <segment state="translated">
+        <source>Picture before the text</source>
+        <target>Imagem antes do texto</target>
+      </segment>
+    </unit>
+    <unit id="1a787a859af4da96">
+      <segment state="translated">
+        <source>Picture behind the text</source>
+        <target>Imagem atrás do texto</target>
+      </segment>
+    </unit>
+    <unit id="efe10c80ec8a9f38">
+      <segment state="translated">
+        <source>Primary</source>
+        <target>Principal</target>
+      </segment>
+    </unit>
+    <unit id="62f2ccfffcc5103e">
+      <segment state="translated">
+        <source>Secondary</source>
+        <target>Secundário</target>
+      </segment>
+    </unit>
+    <unit id="60216b7c9e6754e2">
+      <segment state="translated">
+        <source>Shown next to the icons</source>
+        <target>Mostrados ao lado dos ícones</target>
+      </segment>
+    </unit>
+    <unit id="e4c086c8972f0a6a">
+      <segment state="translated">
+        <source>Some brand colours are hard to see on this site’s background, so those icons are shown in the text colour there. Choose badges to keep every brand colour.</source>
+        <target>Algumas cores de marcas veem-se mal no fundo deste site, por isso esses ícones são mostrados aí na cor do texto. Escolha distintivos para manter todas as cores das marcas.</target>
+      </segment>
+    </unit>
+    <unit id="4e5ec044ca6d2be0">
+      <segment state="translated">
+        <source>The colour of the text</source>
+        <target>A cor do texto</target>
+      </segment>
+    </unit>
+    <unit id="df992f6e9aebb8eb">
+      <segment state="translated">
+        <source>The links come from the site settings (“Profiles on other sites”).</source>
+        <target>As ligações vêm das definições do site (“Perfis noutros sites”).</target>
+      </segment>
+    </unit>
+    <unit id="ea9e31005f2198a8">
+      <segment state="translated">
+        <source>The name of an icon, for example "mastodon", when the address doesn't say which network it is. "link" is the plain one.</source>
+        <target>O nome de um ícone, por exemplo "mastodon", quando o endereço não diz que rede é. "link" é o ícone simples.</target>
+      </segment>
+    </unit>
+    <unit id="f603b4589483df2a">
+      <segment state="translated">
+        <source>The name, address, phone number and email address come from the site settings.</source>
+        <target>O nome, a morada, o número de telefone e o endereço de email vêm das definições do site.</target>
+      </segment>
+    </unit>
+    <unit id="d15478ebbf612bbc">
+      <segment state="translated">
+        <source>This heading is the title of the page (only in the first block): it takes the place of the page’s own title</source>
+        <target>Este título é o título da página (só no primeiro bloco): toma o lugar do título próprio da página</target>
+      </segment>
+    </unit>
     <unit id="7689afda145fde57">
       <segment>
         <source>Show the map: {title}</source>

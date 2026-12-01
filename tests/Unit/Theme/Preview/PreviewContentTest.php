@@ -25,8 +25,9 @@ final class PreviewContentTest extends TestCase
 
         self::assertSame('Riverside Reading Room', $content->siteName);
         self::assertNotSame('', $content->tagline);
-        self::assertStringStartsWith('Download', $content->button['label']);
-        self::assertSame(['Download Harbour', 'https://acme.example/harbour'], [$content->button['accessible_name'], $content->button['url']]);
+        self::assertSame('hero', $content->blocks[0]['type']);
+        self::assertIsArray($content->blocks[0]['data']);
+        self::assertSame([['text' => 'Download Harbour', 'url' => 'https://acme.example/harbour', 'style' => 'primary']], $content->blocks[0]['data']['buttons']);
         self::assertSame(['text', 'media', 'layout', 'sound', 'contact', 'around'], array_values(array_diff(array_column($content->sections, 'id'), ['code'])));
         self::assertContains(['type' => 'heading', 'version' => 1, 'data' => ['text' => 'Text and buttons', 'level' => 2]], $content->blocks);
         $json = (string) json_encode($content->blocks);
@@ -55,7 +56,6 @@ final class PreviewContentTest extends TestCase
             self::assertSame([['id' => 'a', 'heading' => 'A']], $some->sections);
             self::assertSame(['heading', 'quote'], array_column($some->blocks, 'type'));
             self::assertSame(['hero', 'heading', 'quote', 'table', 'heading', 'table'], array_column($all->blocks, 'type'));
-            self::assertSame(['label' => 'Download Harbour', 'accessible_name' => 'Download Harbour', 'url' => 'https://acme.example/harbour'], $some->button);
             self::assertSame('hello@example.org', $some->profile['email'] ?? null);
             self::assertSame(['https://example.org/me'], $some->profile['profiles'] ?? null);
         } finally {
@@ -63,18 +63,15 @@ final class PreviewContentTest extends TestCase
         }
     }
 
-    public function testTakesTheOpeningBandOfAnOlderPage(): void
+    public function testShortensALongDescription(): void
     {
-        $directory = new TemporaryDirectory();
-        try {
-            $file = $directory->write('page.json', (string) json_encode(['site' => ['name' => 'Site', 'tagline' => 'Line'], 'hero' => ['button' => ['label' => 'Get', 'accessible_name' => 'Get it', 'url' => '/']], 'sections' => []]));
-            $content = PreviewContent::build(self::theme(), [], $file);
+        $theme = new PreviewTheme('acme-harbour', 'Harbour', str_repeat('Calm blues. ', 40), '1.0.0', 'https://acme.example/harbour', '/themes/harbour');
+        $data = PreviewContent::build($theme, self::MEDIA)->blocks[0]['data'];
 
-            self::assertSame(['label' => 'Get', 'accessible_name' => 'Get it', 'url' => '/'], $content->button);
-            self::assertSame([], $content->blocks);
-        } finally {
-            $directory->remove();
-        }
+        self::assertIsArray($data);
+        self::assertIsString($data['lead']);
+        self::assertSame(300, mb_strlen($data['lead']));
+        self::assertStringEndsWith('…', $data['lead']);
     }
 
     public function testEveryCoreSampleFileIsNeeded(): void

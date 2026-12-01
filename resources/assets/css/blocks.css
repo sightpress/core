@@ -170,3 +170,58 @@
 :where(.block-spacer--small) { block-size: var(--space-3, 1rem); }
 :where(.block-spacer--medium) { block-size: var(--space-5, 2rem); }
 :where(.block-spacer--large) { block-size: calc(2 * var(--space-5, 2rem)); }
+
+/* Hero (BL-5): the height follows the content. The scrim between a picture and the text on it can't be turned off;
+   ThemeValidator checks the text on it over any picture. */
+:where(.block-hero) { position: relative; margin: 0 0 var(--space-5, 2rem); padding-block: var(--space-5, 2rem); }
+:where(.block-hero__heading) { margin-block-start: 0; }
+:where(h2.block-hero__heading) { font-size: var(--font-size-h1, 2.25rem); }
+:where(.block-hero__lead) { font-size: 1.25em; }
+:where(.block-hero__text > :last-child) { margin-block-end: 0; }
+:where(.block-hero__picture) :where(img) { display: block; max-inline-size: 100%; block-size: auto; }
+:where(.block-hero--image-start, .block-hero--image-end) { display: flex; flex-wrap: wrap; gap: var(--space-4, 1.5rem); align-items: center; }
+:where(.block-hero--image-start, .block-hero--image-end) > :where(*) { flex: 1 1 18rem; min-inline-size: 0; }
+:where(.block-hero--image-start) > :where(.block-hero__picture) { order: -1; }
+:where(.block-hero--image-background) { display: grid; min-block-size: 18rem; overflow: hidden; isolation: isolate; padding: 0; background: var(--color-scrim, #000000); --color-focus: var(--color-on-scrim, #ffffff); }
+:where(.block-hero--image-background) > :where(*) { grid-area: 1 / 1; }
+.block-hero--image-background > .block-hero__picture { position: absolute; inset: 0; z-index: -2; }
+.block-hero--image-background > .block-hero__picture img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.block-hero__scrim { position: absolute; inset: 0; z-index: -1; background: var(--color-scrim, #000000); opacity: var(--hero-scrim-opacity, 0.75); }
+.block-hero--image-background > .block-hero__text, .block-hero--image-background > .block-hero__text :is(h1, h2, p) { color: var(--color-on-scrim, #ffffff); }
+:where(.block-hero--image-background) > :where(.block-hero__text) { align-self: center; padding: var(--space-5, 2rem) var(--space-4, 1.5rem); }
+.block-hero--image-background .button { background: var(--color-on-scrim, #ffffff); color: var(--color-scrim, #000000); border-color: var(--color-on-scrim, #ffffff); }
+@media (forced-colors: active) {
+  .block-hero--image-background > .block-hero__picture, .block-hero__scrim { display: none; }
+}
+
+/* Buttons in a row. */
+:where(.block-button-group, ul.block-hero__buttons) { display: flex; flex-wrap: wrap; gap: var(--space-3, 1rem); margin: 0 0 var(--space-4, 1.5rem); padding: 0; list-style: none; }
+:where(.has-text-align-center) :where(.block-button-group, .block-hero__buttons, .block-social-links) { justify-content: center; }
+:where(.has-text-align-end) :where(.block-button-group, .block-hero__buttons, .block-social-links) { justify-content: flex-end; }
+
+/* Contact details and social links. */
+:where(.block-contact-details) { margin: 0 0 var(--space-4, 1.5rem); }
+:where(.block-contact-details) :where(address) { font-style: normal; }
+:where(.block-contact-details) :where(p) { margin: 0 0 var(--space-2, 0.5rem); }
+:where(.block-contact-details__name) { font-weight: 700; }
+:where(.block-social-links) { display: flex; flex-wrap: wrap; gap: var(--space-3, 1rem); margin: 0 0 var(--space-4, 1.5rem); padding: 0; list-style: none; }
+:where(.block-social-links__link) { display: inline-flex; gap: 0.5em; align-items: center; min-block-size: 2.75rem; min-inline-size: 2.75rem; }
+:where(.block-social-links--icons .block-social-links__link) { justify-content: center; }
+:where(.block-social-links__link > svg) { flex: none; inline-size: 1.5rem; block-size: 1.5rem; }
+:where(.block-social-links__link > .block-social-links__badge) { inline-size: 2.5rem; block-size: 2.5rem; }
+/* A brand colour that is hard to see on what is behind it gives way to the text colour (SocialLinksBlock). */
+@media not (prefers-color-scheme: dark) {
+  .not-on-light-base:not(:where(.block--background-surface, .block--background-muted, .block--background-accent) *) > svg,
+  .block--background-surface .not-on-light-surface > svg,
+  .block--background-muted .not-on-light-muted > svg,
+  .block--background-accent .not-on-light-accent > svg { color: inherit; }
+}
+@media (prefers-color-scheme: dark) {
+  .not-on-dark-base:not(:where(.block--background-surface, .block--background-muted, .block--background-accent) *) > svg,
+  .block--background-surface .not-on-dark-surface > svg,
+  .block--background-muted .not-on-dark-muted > svg,
+  .block--background-accent .not-on-dark-accent > svg { color: inherit; }
+}
+@media (forced-colors: active) {
+  .block-social-links__link > svg:not(.block-social-links__badge) { color: inherit; }
+}

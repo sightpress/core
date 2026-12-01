@@ -20,6 +20,7 @@ use SightPress\Core\Theme\Command\ListThemesCommand;
 use SightPress\Core\Theme\Command\PreviewThemeCommand;
 use SightPress\Core\Theme\Command\ValidateThemeCommand;
 use SightPress\Core\Theme\Http\ThemeAssetHandler;
+use SightPress\Core\Theme\Contract\BlockColours;
 use SightPress\Core\Theme\Contract\PageColours;
 use SightPress\Module\ModuleInterface;
 use SightPress\Module\ModuleManifest;
@@ -62,6 +63,7 @@ final class ThemeModule implements ModuleInterface
         $services->autowire(ThemeChecker::class, public: true);
         $services->autowire(ThemeApplier::class, public: true);
         $services->autowire(ThemePageColours::class, PageColours::class, public: true);
+        $services->autowire(ThemeBlockColours::class, BlockColours::class, public: true);
 
         $services->autowire(PublishedPreviews::class);
         $services->autowire(ThemeChanged::class);

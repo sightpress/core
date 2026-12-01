@@ -28,7 +28,10 @@ final class BlockIconCatalogueTest extends TestCase
 
         $icons = BlockIconCatalogue::fromRegistry($registry);
 
-        self::assertSame(['ant', 'zebra'], array_keys($icons->all()));
+        $names = array_keys($icons->all());
+        self::assertSame('ant', array_first($names));
+        self::assertSame('zebra', array_last($names));
+        self::assertContains('mastodon', $names, 'core\'s own icons');
         self::assertSame('Zebra', $icons->get('zebra')?->label);
         self::assertNull($icons->get('missing'));
     }

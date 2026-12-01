@@ -10,6 +10,7 @@ use SightPress\Core\Block\Contract\BlockStyleChoices;
 use SightPress\Core\Block\Contract\BlockValidator;
 use SightPress\Core\Block\Contract\BlockViolation;
 use SightPress\Core\Block\Contract\InvalidBlocks;
+use SightPress\Core\Block\Contract\PageTitle;
 use SightPress\Core\Block\Contract\ValidatedBlocks;
 use SightPress\Core\Block\RichText\RichTextSanitizer;
 use SightPress\Core\Block\Schema\SchemaConstraints;
@@ -135,6 +136,11 @@ final readonly class DefaultBlockValidator implements BlockValidator
             return null;
         }
 
+        if (($pointer !== '/0') && PageTitle::of(['type' => $type->name(), 'data' => $data])) {
+            $violations[] = new BlockViolation($pointer . '/data/' . PageTitle::FIELD, 'Only the first block of the page can be its title. Move this block to the top, or untick this.');
+
+            return null;
+        }
         $schema = $type->schema();
         $found = $this->validator->validate($data, SchemaConstraints::for($schema, $type->name()));
         if (count($found) > 0) {

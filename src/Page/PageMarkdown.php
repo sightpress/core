@@ -8,6 +8,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use SightPress\Core\Block\Contract\BlockContexts;
 use SightPress\Core\Block\Contract\BlockRenderer;
+use SightPress\Core\Block\Contract\PageTitle;
 use SightPress\Core\Page\Contract\MarkdownPages;
 
 /**
@@ -24,8 +25,10 @@ final readonly class PageMarkdown implements MarkdownPages
 
     public function document(string $locale, string $title, ?string $summary, array $blocks, string $canonicalUrl, DateTimeImmutable $updatedAt, string $baseUrl): string
     {
-        $parts = ['# ' . self::line($title)];
-        if ($summary !== null && trim($summary) !== '') {
+        // A hero that is the page's title prints it, with its lead.
+        $titled = PageTitle::inContent($blocks);
+        $parts = $titled ? [] : ['# ' . self::line($title)];
+        if (!$titled && $summary !== null && trim($summary) !== '') {
             $parts[] = '> ' . self::line($summary);
         }
         $body = trim($this->renderer->markdown($blocks, $this->contexts->create($locale, rtrim($baseUrl, '/'))));

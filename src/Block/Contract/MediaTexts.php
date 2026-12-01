@@ -111,6 +111,7 @@ final class MediaTexts
             'gallery' => $this->gallery($data, $files, $locale),
             'video' => $this->captions($this->recording($data, $files, $locale), $files, $locale),
             'audio' => $this->recording($data, $files, $locale),
+            PageTitle::BLOCK => array_diff_key($this->picture($data, $files, $locale), ['caption' => true]),
             default => $data,
         };
 

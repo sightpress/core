@@ -49,6 +49,19 @@ final readonly class Color
     }
 
     /**
+     * This colour at an opacity (0 to 1) over another one.
+     */
+    public function over(self $below, float $opacity): self
+    {
+        $hex = '#';
+        foreach ([1, 3, 5] as $at) {
+            $hex .= sprintf('%02x', (int) round(hexdec(substr($this->hex, $at, 2)) * $opacity + hexdec(substr($below->hex, $at, 2)) * (1 - $opacity)));
+        }
+
+        return self::fromHex($hex);
+    }
+
+    /**
      * Contrast ratio with another colour (WCAG 2.2), from 1 (the same) to 21 (black on white).
      */
     public function contrastWith(self $other): float

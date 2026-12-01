@@ -16,7 +16,6 @@ use SightPress\Core\Media\Admin\Provisioning\DemoMedia;
 use SightPress\Core\Menu\Contract\MenuName;
 use SightPress\Core\Menu\MenuEditor;
 use SightPress\Core\Module\CoreModules;
-use SightPress\Core\Module\ModuleCandidate;
 use SightPress\Core\Page\PageAddresses;
 use SightPress\Core\Page\PageContent;
 use SightPress\Core\Page\PageEditor;
@@ -32,7 +31,6 @@ use SightPress\Core\Tenant\TenantConfigLoader;
 use SightPress\Core\Theme\Preview\PreviewContent;
 use SightPress\Core\Theme\Preview\PreviewTheme;
 use SightPress\Core\Theme\Preview\StaticPage;
-use SightPress\Core\Theme\Preview\ThemePreviewModule;
 use SightPress\Core\Theme\ThemeException;
 use SightPress\Core\User\UserRepository;
 use SightPress\Theme\Preview\PreviewPage;
@@ -73,7 +71,7 @@ final readonly class PreviewSite
     public function render(PreviewTheme $theme, string $locale): array
     {
         $roles = array_fill_keys(PreviewPage::MEDIA, 0);
-        $kernel = $this->kernel(PreviewContent::build($theme, $roles)->button, $theme);
+        $kernel = $this->kernel($theme);
         $this->createSite($kernel, PreviewContent::build($theme, $roles)->siteName, $locale);
 
         $site = Services::get($kernel->container(), SiteRepository::class)->find('preview') ?? throw new ThemeException('The preview site was not created.');
@@ -126,10 +124,7 @@ final readonly class PreviewSite
         return $static->stabilise(['/' => $static->rewrite($html, array_keys($files), $content->sections)] + $files);
     }
 
-    /**
-     * @param array{label: string, accessible_name: string, url: string} $button
-     */
-    private function kernel(array $button, PreviewTheme $theme): Kernel
+    private function kernel(PreviewTheme $theme): Kernel
     {
         @mkdir($this->workspace . '/config', 0o777, true);
         file_put_contents($this->workspace . '/config/tenant.php', '<?php return ' . var_export([
@@ -139,10 +134,7 @@ final readonly class PreviewSite
         file_put_contents($this->workspace . '/config/sites.php', '<?php return ' . var_export(['version' => SiteRegistryFormat::VERSION, 'sites' => []], true) . ';');
 
         $config = new TenantConfigLoader()->load($this->workspace, ['APP_ENV' => 'production', 'APP_SECRET' => self::SECRET]);
-        $kernel = Kernel::fromConfig($config, [
-            ...CoreModules::candidates(),
-            new ModuleCandidate(new ThemePreviewModule($button), 'sightpress/core'),
-        ]);
+        $kernel = Kernel::fromConfig($config, CoreModules::candidates());
         $container = $kernel->container() instanceof Container ? $kernel->container() : throw new ThemeException('The preview can\'t apply the theme: the kernel\'s container can\'t be changed.');
         $container->set(ThemeRegistry::class, new ThemeRegistry([new FolderTheme($theme)]));
         $container->set(ClockInterface::class, new FrozenClock(new DateTimeImmutable(self::NOW)));

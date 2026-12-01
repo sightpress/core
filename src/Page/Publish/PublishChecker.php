@@ -10,6 +10,7 @@ use SightPress\Core\Block\Contract\BlockRenderer;
 use SightPress\Core\Block\Contract\BlockValidator;
 use SightPress\Core\Block\Contract\InvalidBlocks;
 use SightPress\Core\Block\Contract\MediaTexts;
+use SightPress\Core\Block\Contract\PageTitle;
 use SightPress\Core\Media\Contract\MediaFile;
 use SightPress\Core\Media\Contract\MediaLibrary;
 use SightPress\Core\Page\Contract\PublishIssue;
@@ -128,7 +129,7 @@ final readonly class PublishChecker
         $modes = $this->colours->pageColours();
         $heading = 1;
         foreach ($validated->blocks as $index => $block) {
-            foreach (HtmlChecks::check($this->renderer->html([$block], $context), $heading, $modes) as $found) {
+            foreach (HtmlChecks::check($this->renderer->html([$block], $context), $heading, $modes, $index === 0 && PageTitle::of($block)) as $found) {
                 $issues[] = new PublishIssue($locale, $found['severity'], PublishIssue::ACCESSIBILITY, $found['rule'], $found['message'], '/blocks/' . $index, $found['wcag']);
             }
         }

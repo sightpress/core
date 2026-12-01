@@ -7,7 +7,7 @@ namespace SightPress\Core\Theme;
 /**
  * The design tokens of a theme: colours for each {@see ColorMode}, and the typography, spacing, radius and focus
  * ring values. They become CSS custom properties ({@see TokenStylesheet}): `--color-<name>`, `--font-<name>`,
- * `--space-<name>`, `--radius-<name>` and `--focus-<name>`.
+ * `--space-<name>`, `--radius-<name>`, `--focus-<name>` and `--hero-<name>`.
  */
 final readonly class ThemeTokens
 {
@@ -17,6 +17,7 @@ final readonly class ThemeTokens
         'spacing' => 'space',
         'radius' => 'radius',
         'focus' => 'focus',
+        'hero' => 'hero',
     ];
 
     /**

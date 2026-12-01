@@ -334,6 +334,45 @@ final class PublicPageHandlerTest extends TestCase
         self::assertStringContainsString('![A lighthouse at dusk]', (string) $this->get('https://demo.example/lighthouse.md')->getBody());
     }
 
+    public function testAHeroThatIsThePagesTitleIsItsOnlyLevelOneHeadingInEveryLayout(): void
+    {
+        $pages = $this->fixture->pages;
+        $pages->published('Welcome');
+        $hero = ['type' => 'hero', 'version' => 1, 'data' => ['heading' => 'Read by the river', 'lead' => 'Every day.', 'layout' => 'text_only', 'heading_is_page_title' => true]];
+        $page = $pages->published('Visit us', [$hero]);
+        $pages->editor()->save($page, 'en-GB', new PageContent('Visit us', 'visit-us', 'A summary.', null, [$hero]));
+        foreach (['default', 'home', 'landing', 'sidebar', 'full-width'] as $layout) {
+            $page->setLayout($layout, $pages->clock->now());
+            $html = (string) $this->get('https://demo.example/visit-us')->getBody();
+
+            self::assertSame(1, substr_count($html, '<h1'), $layout);
+            self::assertStringContainsString('<h1 class="block-hero__heading">Read by the river</h1>', $html, $layout);
+            self::assertStringNotContainsString('class="lead"', $html, $layout);
+            self::assertStringContainsString('<title>Visit us - Demo</title>', $html, $layout);
+        }
+        $markdown = (string) $this->get('https://demo.example/visit-us.md')->getBody();
+        self::assertStringStartsWith("# Read by the river\n\nEvery day.", $markdown);
+        self::assertStringNotContainsString('# Visit us', $markdown);
+    }
+
+    public function testALayoutThatShowsTheTitleAnywayKeepsItAsTheOnlyOne(): void
+    {
+        $pages = $this->fixture->pages;
+        $pages->published('Welcome');
+        $hero = ['type' => 'hero', 'version' => 1, 'data' => ['heading' => 'Read by the river', 'layout' => 'text_only', 'heading_is_page_title' => true]];
+        $pages->published('Visit us', [$hero]);
+        $paths = $this->project->path() . '/old';
+        mkdir($paths . '/layouts', 0o777, true);
+        file_put_contents($paths . '/layouts/default.html.twig', '<h1>{{ title }}</h1>{% block content %}{% endblock %}');
+        $loader = $this->fixture->auth->twig->getLoader();
+        $this->fixture->auth->twig->setLoader(new \Twig\Loader\ChainLoader([new \Twig\Loader\FilesystemLoader($paths), $loader]));
+        $html = (string) $this->get('https://demo.example/visit-us')->getBody();
+
+        self::assertSame(1, substr_count($html, '<h1'));
+        self::assertStringContainsString('<h1>Visit us</h1>', $html);
+        self::assertStringContainsString('<h2 class="block-hero__heading">Read by the river</h2>', $html);
+    }
+
     public function testOldAddressesLeadToTheNewOnesAndDeletedOrTrashedPagesAreGone(): void
     {
         $pages = $this->fixture->pages;

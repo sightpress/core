@@ -49,7 +49,7 @@ test('opens offline with every section in order and no request leaving the folde
   const nav = page.getByRole('navigation', { name: 'Main' });
   await expect(nav.getByRole('link')).toHaveText(SECTIONS);
   await expect(page.getByRole('link', { name: 'Download SightPress Default' })).toBeVisible();
-  for (const selector of ['.block-call-to-action', '.block-image', '.block-file-download', '.block-columns', '.block-gallery', '.block-audio', '.block-video', '.block-page-list', '.block-embed', '.block-sign-language-video']) {
+  for (const selector of ['.block-call-to-action', '.block-image', '.block-file-download', '.block-columns', '.block-gallery', '.block-audio', '.block-video', '.block-hero', '.block-list', '.block-quote', '.block-callout', '.block-button-group', '.block-accordion', '.block-faq', '.block-contact-details', '.block-social-links', '.block-page-list', '.block-embed', '.block-sign-language-video']) {
     await expect(page.locator(selector).first(), selector).toBeVisible();
   }
   await expect(page.getByText('This is a preview: the form doesn\'t send anything.')).toBeVisible();

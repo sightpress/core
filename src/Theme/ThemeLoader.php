@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace SightPress\Core\Theme;
 
 use JsonException;
+use SightPress\Theme\Token\CodeTokens;
+use SightPress\Theme\Token\ScrimTokens;
 
 /**
  * Reads a theme folder's `theme.json` and checks its shape: name, label, version, colours for light and dark mode
@@ -101,6 +103,7 @@ final readonly class ThemeLoader
         if (!isset($values['typography']['size-base'])) {
             throw new ThemeException('"typography" must define "size-base", the base font size.');
         }
+        $this->blockTokens($light, $values);
 
         return new Theme(
             $name,
@@ -110,6 +113,28 @@ final readonly class ThemeLoader
             new ThemeTokens($light, $dark, $lightMore, $darkMore, $values),
             array_key_exists('contrast', $data) ? self::pairs(self::object($data, 'contrast'), $light) : [],
         );
+    }
+
+    /**
+     * The optional tokens of blocks (theme-interface 0.4): a monospace font stack ends with the generic family, the
+     * scrim has both its colours and an opacity from 0 to 1.
+     *
+     * @param array<non-empty-string, Color>          $colors
+     * @param array<string, array<array-key, string>> $values
+     */
+    private function blockTokens(array $colors, array $values): void
+    {
+        $mono = $values['typography'][CodeTokens::FONT] ?? null;
+        if ($mono !== null && preg_match('/(?:^|,)\s*monospace\s*$/', $mono) !== 1) {
+            throw new ThemeException(sprintf('"typography.%s" must end with the generic family monospace.', CodeTokens::FONT));
+        }
+        if (isset($colors[ScrimTokens::COLOR]) !== isset($colors[ScrimTokens::TEXT])) {
+            throw new ThemeException(sprintf('"colors.light" must define both "%s" and "%s", or neither.', ScrimTokens::COLOR, ScrimTokens::TEXT));
+        }
+        $opacity = $values['hero'][ScrimTokens::OPACITY] ?? null;
+        if ($opacity !== null && (!is_numeric($opacity) || (float) $opacity < 0 || (float) $opacity > 1)) {
+            throw new ThemeException(sprintf('"hero.%s" must be a number from 0 to 1, for example 0.75.', ScrimTokens::OPACITY));
+        }
     }
 
     /**

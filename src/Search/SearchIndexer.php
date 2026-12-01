@@ -26,12 +26,16 @@ use Throwable;
  * transaction): a page published, unpublished, archived, put in the trash, saved, moved or deleted for good (with the
  * pages below it, whose addresses and breadcrumbs follow it); a media file whose texts changed (the pages that show
  * it). Changes to the whole site mark the index out of date for {@see SearchReindexJob}: its languages, who can read
- * it, search turned off or on. A failure is logged and marks the index out of date; it never stops the change itself.
+ * it, search turned off or on, the profile its blocks show. A failure is logged and marks the index out of date; it never stops the change itself.
  */
 final readonly class SearchIndexer
 {
     /** Site settings whose change touches every document. */
-    private const array SITE_WIDE = [SiteVisibility::SETTING, SiteProfile::LOCALES, SiteProfile::DEFAULT_LOCALE];
+    private const array SITE_WIDE = [
+        SiteVisibility::SETTING, SiteProfile::LOCALES, SiteProfile::DEFAULT_LOCALE,
+        // Blocks show the site's profile (contact details, social links).
+        SiteProfile::NAME, SiteProfile::LEGAL_NAME, SiteProfile::DESCRIPTION, SiteProfile::EMAIL, SiteProfile::PHONE, SiteProfile::ADDRESS, SiteProfile::SAME_AS,
+    ];
 
     public function __construct(
         private SearchIndex $index,

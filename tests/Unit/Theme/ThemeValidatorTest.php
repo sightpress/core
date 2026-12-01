@@ -20,11 +20,11 @@ use SightPress\Core\Theme\ThemeTokens;
 use SightPress\Core\Theme\ThemeValidation;
 use SightPress\Core\Theme\ThemeValidator;
 
+#[CoversClass(Color::class)]
 #[CoversClass(ThemeValidator::class)]
 #[CoversClass(ThemeValidation::class)]
 #[CoversClass(ThemeIssue::class)]
 #[CoversClass(ContrastPair::class)]
-#[UsesClass(Color::class)]
 #[UsesClass(ColorMode::class)]
 #[UsesClass(ContrastUse::class)]
 #[UsesClass(Theme::class)]
@@ -135,6 +135,27 @@ final class ThemeValidatorTest extends TestCase
         $result = new ThemeValidator()->validate(self::theme(size: $size));
 
         self::assertSame($message === null ? [] : [$message], array_map(static fn (ThemeIssue $i): string => $i->message, $result->issues));
+    }
+
+    public function testTheScrimIsCheckedOverAnyPicture(): void
+    {
+        $check = static function (array $hero, array $colors): ThemeValidation {
+            /** @var array<string, string> $hero */
+            /** @var array<non-empty-string, string> $colors */
+            $theme = self::theme(light: ['text' => '#000000', 'background' => '#ffffff', 'border' => '#000000'] + $colors, dark: ['text' => '#ffffff', 'background' => '#000000', 'border' => '#ffffff'] + $colors);
+
+            return new ThemeValidator()->validate(new Theme('t', 'T', '1', '/themes/t', new ThemeTokens($theme->tokens->light, $theme->tokens->dark, [], [], ['hero' => $hero] + $theme->tokens->values), $theme->contrast));
+        };
+        $plain = $check([], []);
+        $strong = $check(['scrim-opacity' => '0.75'], []);
+        $weak = $check(['scrim-opacity' => '0.3'], []);
+        $own = $check([], ['scrim' => '#ffffff', 'on-scrim' => '#1a1a1f']);
+
+        self::assertSame([], $strong->issues, 'core\'s own scrim passes');
+        self::assertSame($plain->checks + 8, $strong->checks);
+        self::assertCount(4, $weak->issues, 'white text on a white picture, in every mode');
+        self::assertSame('In light mode, text "on-scrim" (#ffffff) on the scrim (#000000 at 0.3) over a white picture has a contrast of 2.09:1; it needs at least 4.50:1. Use a stronger scrim.', $weak->issues[0]->message);
+        self::assertSame([], $own->issues, 'a light scrim with dark text');
     }
 
     /**

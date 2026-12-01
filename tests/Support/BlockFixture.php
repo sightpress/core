@@ -14,6 +14,7 @@ use SightPress\Core\Block\SiteBlockContexts;
 use SightPress\Core\Block\Type\CallToActionBlock;
 use SightPress\Core\Block\Type\ColumnsBlock;
 use SightPress\Core\Block\Type\HeadingBlock;
+use SightPress\Core\Block\Type\HeroBlock;
 use SightPress\Core\Block\Type\ImageBlock;
 use SightPress\Core\Block\Type\RichTextBlock;
 use SightPress\Core\Content\BlockTypeCatalogue;
@@ -45,8 +46,16 @@ final class BlockFixture
         $this->database = $database ?? new CoreSiteDatabase();
         $this->types = new BlockTypeCatalogue(array_map(
             static fn (BlockType $type): array => ['module' => 'test', 'type' => $type],
-            [new HeadingBlock(), new RichTextBlock(), new ImageBlock(), new CallToActionBlock(), new ColumnsBlock(), ...$extraTypes],
+            [new HeadingBlock(), new RichTextBlock(), new ImageBlock(), new CallToActionBlock(), new ColumnsBlock(), ...self::without('hero', $extraTypes) ? [new HeroBlock()] : [], ...$extraTypes],
         ));
+    }
+
+    /**
+     * @param list<BlockType> $types
+     */
+    private static function without(string $name, array $types): bool
+    {
+        return array_all($types, static fn (BlockType $type): bool => $type->name() !== $name);
     }
 
     public function media(): MediaRepository

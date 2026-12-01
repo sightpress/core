@@ -40,6 +40,14 @@ final class HtmlChecksTest extends TestCase
         self::assertSame(3, $level);
     }
 
+    public function testAHeroMayBeThePagesTitle(): void
+    {
+        $level = 1;
+
+        self::assertSame([], Text::of(HtmlChecks::check('<h1>The title</h1>', $level, self::MODES, true)));
+        self::assertSame([], Text::of(HtmlChecks::check('<h2>A part</h2>', $level, self::MODES)));
+    }
+
     public function testPicturesNeedAlt(): void
     {
         $level = 1;

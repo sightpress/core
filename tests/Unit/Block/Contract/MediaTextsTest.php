@@ -53,11 +53,13 @@ final class MediaTextsTest extends TestCase
             self::block('file', ['media' => $this->picture]),
             self::block('image', ['media' => 999]),
             self::block('image', ['media' => 'x']),
+            self::block('hero', ['media' => $this->picture]),
         ];
 
         $filled = $this->texts->fill($blocks, 'pt-BR');
 
         self::assertSame(['media' => $this->picture, 'alt' => 'Um farol', 'caption' => 'Sagres, 2026'], $filled[0]['data']);
+        self::assertSame(['media' => $this->picture, 'alt' => 'Um farol'], $filled[9]['data'], 'a hero has no caption');
         self::assertSame(['media' => $this->picture, 'alt' => 'Own words', 'caption' => 'Sagres, 2026'], $filled[1]['data']);
         self::assertSame(['media' => $this->picture, 'decorative' => true, 'caption' => 'Sagres, 2026'], $filled[2]['data']);
         self::assertSame([['media' => $this->picture, 'alt' => 'Um farol', 'caption' => 'Sagres, 2026'], 'not a picture'], $filled[3]['data']['images']);
