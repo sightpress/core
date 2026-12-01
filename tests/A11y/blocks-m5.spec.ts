@@ -1,4 +1,4 @@
-// The M5 blocks (BL-3, BL-5). On the demo site (the `blocks5` copy): quotes, lists, callouts, accordions, questions
+// The M5 blocks (BL-3, BL-4, BL-5). On the demo site (the `blocks5` copy): quotes, lists, callouts, accordions, questions
 // and answers, dividers and spaces have no axe violations in light, dark, forced-colors and more-contrast mode, reflow
 // at 320 px, and open by keyboard, also without JavaScript. In the page editor (the `blocktypes` copy of the admin
 // site): every new type is added and moved by keyboard, with each change announced and no violations.
@@ -10,7 +10,7 @@ const SITE = 'http://127.0.0.1:8049';
 const EDITOR = ADMIN_SITES.blocktypes;
 const WCAG_22_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 /** The label of each type in the editor, and how many items a new block of it starts with. */
-const TYPES = ['Quote', 'List', 'Callout', 'Accordion', 'Questions and answers', 'Divider', 'Space', 'Hero', 'Buttons in a row', 'Contact details', 'Links to social networks'];
+const TYPES = ['Quote', 'List', 'Callout', 'Accordion', 'Questions and answers', 'Divider', 'Space', 'Hero', 'Buttons in a row', 'Contact details', 'Links to social networks', 'Code'];
 
 test.describe.configure({ mode: 'serial' });
 
@@ -77,6 +77,87 @@ test('questions open by keyboard without JavaScript, and search engines get them
   expect(faq[0].mainEntity).toEqual([{ '@type': 'Question', name: 'Can I bring my guide dog?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, and there is a water bowl by the door.' } }]);
   const markdown = await (await request.get(`${SITE}/every-block.md`)).text();
   expect(markdown).toContain('**Can I bring my guide dog?**\n\nYes, and there is a water bowl by the door.');
+});
+
+test('code tabs work by keyboard, the choice is kept, and the copy button says what happened', async ({ browser }) => {
+  const context = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] });
+  const page = await context.newPage();
+  await page.goto(`${SITE}/every-block`);
+  await page.waitForLoadState('load');
+  const first = page.getByRole('tablist', { name: 'Versions of this code' }).first();
+  const tab = (name: string) => first.getByRole('tab', { name, exact: true });
+  await expect(tab('JavaScript')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('tabpanel', { name: 'JavaScript' })).toBeVisible();
+  await expect(page.getByText('file_get_contents')).toBeHidden();
+  await expect(page.locator('.block-code script:not([src])')).toHaveCount(0);
+
+  await tab('JavaScript').focus();
+  await page.keyboard.press('End');
+  await expect(tab('cURL')).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(tab('JavaScript')).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(tab('PHP')).toBeFocused();
+  await expect(tab('PHP')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('.block-code').nth(1).getByRole('tab', { name: 'PHP' })).toHaveAttribute('aria-selected', 'true');
+
+  // Tab goes to the code (which scrolls), then to the copy button, and is never trapped.
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('region', { name: 'PHP code: Ask the site for a page as text.' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  const copy = page.locator('.block-code').first().getByRole('button', { name: 'Copy PHP code' });
+  await expect(copy).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.block-code').first().getByRole('status').filter({ visible: true })).toHaveText('Copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("<?php\n\necho file_get_contents('https://example.org/every-block.md');");
+
+  // Another page, later: the choice is kept in the browser only.
+  await page.reload();
+  await expect(tab('PHP')).toHaveAttribute('aria-selected', 'true');
+  expect(await context.cookies()).toEqual([]);
+  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual(['sightpress_code_language']);
+
+  await tab('JavaScript').click();
+  await page.locator('.block-code').first().getByRole('button', { name: 'Copy JavaScript code' }).click();
+  await expect(page.locator('.block-code').first().getByRole('status').filter({ visible: true })).toHaveText('Copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("const page = await fetch('/every-block.md');\nconsole.log(await page.text()); // <style> is only text here");
+  await page.locator('.block-code').nth(1).getByRole('tab', { name: 'Terminal' }).click();
+  await page.locator('.block-code').nth(1).getByRole('button', { name: 'Copy Terminal code' }).click();
+  await expect(page.locator('.block-code').nth(1).getByRole('status').filter({ visible: true })).toHaveText('Copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('bin/sightpress site:list\nbin/sightpress schedule:run');
+  await context.close();
+});
+
+test('without JavaScript every version of the code is on the page after its name', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(`${SITE}/every-block`);
+  const code = page.locator('.block-code').first();
+  await expect(code.locator('.block-code__label')).toHaveText(['JavaScript', 'PHP', 'cURL']);
+  for (const version of await code.locator('.block-code__variant').all()) {
+    await expect(version).toBeVisible();
+  }
+  await expect(code.getByRole('button')).toHaveCount(0);
+  await context.close();
+});
+
+test('code in the editor keeps its spaces, and Tab leaves the field', async ({ page, request }) => {
+  await request.get(`${EDITOR}/_test/reset`);
+  await signIn(page, EDITOR, 'bea@example.org', '/admin/pages');
+  await page.getByRole('link', { name: 'Volunteer with us' }).click();
+  await page.getByLabel('Type of block to add', { exact: true }).selectOption({ label: 'Code' });
+  await page.getByRole('button', { name: 'Add block' }).last().click();
+  const field = page.getByRole('textbox', { name: 'Code', exact: true });
+  await page.getByLabel('Programming language').selectOption({ label: 'PHP' });
+  await field.fill('\n\t$a = 1;  \n');
+  await field.focus();
+  await page.keyboard.press('Tab');
+  await expect(field).not.toBeFocused();
+  await page.getByRole('button', { name: 'Save', exact: false }).first().click();
+  await page.waitForLoadState('load');
+  await expect(page.getByRole('textbox', { name: 'Code', exact: true })).toHaveValue('\n\t$a = 1;  \n');
+  expect(await field.evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/monospace/);
+  await expectNoViolations(page);
 });
 
 test('contact details and social links follow the site settings, in every colour mode', async ({ page }) => {

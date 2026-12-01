@@ -11023,6 +11023,150 @@
         <target>Se muestran junto a los iconos</target>
       </segment>
     </unit>
+    <unit id="2a5940c3407a3512">
+      <segment state="translated">
+        <source>Code can only hold text, tabs and line breaks.</source>
+        <target>El código solo puede tener texto, tabulaciones y saltos de línea.</target>
+      </segment>
+    </unit>
+    <unit id="8d525e5f158b9afe">
+      <segment state="translated">
+        <source>Copied</source>
+        <target>Copiado</target>
+      </segment>
+    </unit>
+    <unit id="335c9e97dc8885ca">
+      <segment state="translated">
+        <source>Copy {language} code</source>
+        <target>Copiar el código {language}</target>
+      </segment>
+    </unit>
+    <unit id="3efed3de9d4b5170">
+      <segment state="translated">
+        <source>File name</source>
+        <target>Nombre del archivo</target>
+      </segment>
+    </unit>
+    <unit id="4292082f23f48421">
+      <segment state="translated">
+        <source>It could not be copied. Select the code and copy it yourself.</source>
+        <target>No se ha podido copiar. Selecciona el código y cópialo.</target>
+      </segment>
+    </unit>
+    <unit id="46d7f0121abc941d">
+      <segment state="translated">
+        <source>It is 1 when this is empty.</source>
+        <target>Es 1 cuando este campo está vacío.</target>
+      </segment>
+    </unit>
+    <unit id="3b74471552cbc389">
+      <segment state="translated">
+        <source>Lines to highlight</source>
+        <target>Líneas que se resaltan</target>
+      </segment>
+    </unit>
+    <unit id="d6ea5e7e5b8f5f9c">
+      <segment state="translated">
+        <source>Name of the version</source>
+        <target>Nombre de la versión</target>
+      </segment>
+    </unit>
+    <unit id="3d14b2b7269bad99">
+      <segment state="translated">
+        <source>Number of the first line</source>
+        <target>Número de la primera línea</target>
+      </segment>
+    </unit>
+    <unit id="a3f789c93bbd56fb">
+      <segment state="translated">
+        <source>Numbers and ranges, for example 3-5,9.</source>
+        <target>Números e intervalos, por ejemplo 3-5,9.</target>
+      </segment>
+    </unit>
+    <unit id="7c21fb7d72653b4c">
+      <segment state="translated">
+        <source>Pick a language, so readers know what this is.</source>
+        <target>Elige un lenguaje, para que los lectores sepan qué es.</target>
+      </segment>
+    </unit>
+    <unit id="31abc4783a764edb">
+      <segment state="translated">
+        <source>Programming language</source>
+        <target>Lenguaje de programación</target>
+      </segment>
+    </unit>
+    <unit id="270d256e5679de11">
+      <segment state="translated">
+        <source>Remembers which programming language you picked in a code example, so other examples show it too. It stays in your browser.</source>
+        <target>Recuerda el lenguaje de programación que elegiste en un ejemplo de código, para que los demás ejemplos también lo muestren. Se queda en tu navegador.</target>
+      </segment>
+    </unit>
+    <unit id="d03262ba19b05a7d">
+      <segment state="translated">
+        <source>Show line numbers</source>
+        <target>Mostrar números de línea</target>
+      </segment>
+    </unit>
+    <unit id="6014f899f2e2a3c8">
+      <segment state="translated">
+        <source>Shown exactly as you write it.</source>
+        <target>Se muestra exactamente como lo escribes.</target>
+      </segment>
+    </unit>
+    <unit id="191cc707c7cd147b">
+      <segment state="translated">
+        <source>Shown under the code, for everyone.</source>
+        <target>Se muestra debajo del código, para todo el mundo.</target>
+      </segment>
+    </unit>
+    <unit id="38e30eba3b925d1f">
+      <segment state="translated">
+        <source>The name of the language when this is empty.</source>
+        <target>El nombre del lenguaje cuando este campo está vacío.</target>
+      </segment>
+    </unit>
+    <unit id="a2e86fe3b7c009c9">
+      <segment state="translated">
+        <source>The same code in each language you want to show. Readers pick the one they use.</source>
+        <target>El mismo código en cada lenguaje que quieras mostrar. Los lectores eligen el que usan.</target>
+      </segment>
+    </unit>
+    <unit id="88a464d944469eed">
+      <segment state="translated">
+        <source>Two versions have the same name. Give each its own, for example "PHP 8" and "PHP 7".</source>
+        <target>Dos versiones tienen el mismo nombre. Dale a cada una el suyo, por ejemplo "PHP 8" y "PHP 7".</target>
+      </segment>
+    </unit>
+    <unit id="f89ea27036ac1d31">
+      <segment state="translated">
+        <source>Versions</source>
+        <target>Versiones</target>
+      </segment>
+    </unit>
+    <unit id="55e30ac2c658eae6">
+      <segment state="translated">
+        <source>Versions of this code</source>
+        <target>Versiones de este código</target>
+      </segment>
+    </unit>
+    <unit id="df46f0603d045426">
+      <segment state="translated">
+        <source>Wrap long lines instead of scrolling sideways</source>
+        <target>Dividir las líneas largas en lugar de desplazarse hacia los lados</target>
+      </segment>
+    </unit>
+    <unit id="65656cbc18a57cba">
+      <segment state="translated">
+        <source>highlighted:</source>
+        <target>resaltado:</target>
+      </segment>
+    </unit>
+    <unit id="3c38d11dedef5b6f">
+      <segment state="translated">
+        <source>{language} code</source>
+        <target>Código {language}</target>
+      </segment>
+    </unit>
     <unit id="e4c086c8972f0a6a">
       <segment state="translated">
         <source>Some brand colours are hard to see on this site’s background, so those icons are shown in the text colour there. Choose badges to keep every brand colour.</source>

@@ -76,6 +76,7 @@
     "symfony/translation": "^8",
     "symfony/validator": "^8",
     "symfony/workflow": "^8",
+    "tempest/highlight": "^2.30",
     "twig/twig": "^3",
     "wamania/php-stemmer": "^4"
   },

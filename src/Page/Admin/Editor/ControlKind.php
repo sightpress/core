@@ -15,6 +15,9 @@ enum ControlKind: string
     case Email = 'email';
     case Textarea = 'textarea';
     case Html = 'html';
+
+    /** Code: a text area in a monospace font that keeps the text as it is and never traps the Tab key. */
+    case Code = 'code';
     case Number = 'number';
     case Select = 'select';
     case Checkbox = 'checkbox';
@@ -46,6 +49,7 @@ enum ControlKind: string
         return match (true) {
             in_array($format, BlockSchema::MEDIA_FORMATS, true) => self::Media,
             ($schema['contentMediaType'] ?? null) === BlockSchema::HTML => self::Html,
+            $format === BlockSchema::FORMAT_CODE => self::Code,
             isset($schema['enum']) => self::Select,
             $type === 'boolean' => self::Checkbox,
             $type === 'array' => self::isBlockList($schema) ? self::Blocks : self::Items,

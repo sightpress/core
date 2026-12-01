@@ -117,6 +117,7 @@ final readonly class ThemeLoader
 
     /**
      * The optional tokens of blocks (theme-interface 0.4): a monospace font stack ends with the generic family, the
+     * code colours are all there or none is, the
      * scrim has both its colours and an opacity from 0 to 1.
      *
      * @param array<non-empty-string, Color>          $colors
@@ -127,6 +128,10 @@ final readonly class ThemeLoader
         $mono = $values['typography'][CodeTokens::FONT] ?? null;
         if ($mono !== null && preg_match('/(?:^|,)\s*monospace\s*$/', $mono) !== 1) {
             throw new ThemeException(sprintf('"typography.%s" must end with the generic family monospace.', CodeTokens::FONT));
+        }
+        $missing = array_diff(CodeTokens::COLORS, array_keys($colors));
+        if ($missing !== [] && count($missing) !== count(CodeTokens::COLORS)) {
+            throw new ThemeException(sprintf('"colors.light" defines some code colours but not "%s": define them all, or none.', implode('", "', $missing)));
         }
         if (isset($colors[ScrimTokens::COLOR]) !== isset($colors[ScrimTokens::TEXT])) {
             throw new ThemeException(sprintf('"colors.light" must define both "%s" and "%s", or neither.', ScrimTokens::COLOR, ScrimTokens::TEXT));

@@ -19,6 +19,7 @@ use SightPress\Core\Theme\ThemeLoader;
 use SightPress\Core\Theme\ThemeTokens;
 use SightPress\Core\Theme\ThemeValidation;
 use SightPress\Core\Theme\ThemeValidator;
+use SightPress\Theme\Token\CodeTokens;
 
 #[CoversClass(Color::class)]
 #[CoversClass(ThemeValidator::class)]
@@ -135,6 +136,16 @@ final class ThemeValidatorTest extends TestCase
         $result = new ThemeValidator()->validate(self::theme(size: $size));
 
         self::assertSame($message === null ? [] : [$message], array_map(static fn (ThemeIssue $i): string => $i->message, $result->issues));
+    }
+
+    public function testAThemesOwnCodeColoursAreChecked(): void
+    {
+        $code = array_fill_keys(CodeTokens::COLORS, '#000000');
+        $theme = self::theme(light: ['text' => '#000000', 'background' => '#ffffff', 'border' => '#000000'] + ['code-background' => '#ffffff', 'code-highlight' => '#ffffff', 'code-comment' => '#999999'] + $code);
+        $result = new ThemeValidator()->validate($theme);
+
+        self::assertCount(8, $result->issues, 'the comment on both backgrounds, in every mode');
+        self::assertStringStartsWith('In light mode, text "code-comment" (#999999) on "code-background" (#ffffff) has a contrast of 2.8', $result->issues[0]->message);
     }
 
     public function testTheScrimIsCheckedOverAnyPicture(): void

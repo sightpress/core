@@ -31,7 +31,7 @@ has and how it looks. Core comes with five types; modules can add more.
   Names of other modules' types need a vendor prefix: `acme.event_card`.
 - Schemas are JSON Schema (draft 2020-12), limited to what core can enforce: `type`, `properties`, `required`,
   `additionalProperties`, `enum`, `minLength`, `maxLength`, `pattern`, `minimum`, `maximum`, `items`, `minItems`,
-  `maxItems`, `format` (`link`, `email`, `media`, `media-image`, `media-video`, `media-audio`, `media-document`)
+  `maxItems`, `format` (`link`, `email`, `code`, `media`, `media-image`, `media-video`, `media-audio`, `media-document`)
   and `contentMediaType: text/html` (rich text, sanitised on save). Any other keyword throws when the type is first
   used, so a rule is never skipped silently.
 - Services: `BlockValidator` (checks, upgrades old versions, sanitises, runs `a11yRules()`, throws `InvalidBlocks`

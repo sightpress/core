@@ -225,3 +225,58 @@
 @media (forced-colors: active) {
   .block-social-links__link > svg:not(.block-social-links__badge) { color: inherit; }
 }
+
+/* Code (BL-4). The palette is fixed, unless the theme brings its own (code-* colours, checked at theme load): every
+   colour has 4.5:1 on both backgrounds, and weight, slant or underline say the same as the colour. */
+:where(:root) {
+  --color-code-background: #f4f5f7;
+  --color-code-highlight: #fff3c4;
+  --color-code-text: #1a1a1f;
+  --color-code-keyword: #8a1c7c;
+  --color-code-type: #7a3e00;
+  --color-code-name: #0b4f9e;
+  --color-code-string: #1b5e2e;
+  --color-code-number: #9c2500;
+  --color-code-comment: #55555f;
+  --color-code-attribute: #5b3fa0;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root) {
+    --color-code-background: #17181d;
+    --color-code-highlight: #3a3420;
+    --color-code-text: #ececf1;
+    --color-code-keyword: #f0a6e6;
+    --color-code-type: #ffcf8f;
+    --color-code-name: #9cc7ff;
+    --color-code-string: #9fe0b0;
+    --color-code-number: #ffb59c;
+    --color-code-comment: #c2c2cf;
+    --color-code-attribute: #cdb8ff;
+  }
+}
+:where(.block-code) { margin: 0 0 var(--space-4, 1.5rem); color: var(--color-text); }
+:where(.block--background-accent) :where(.block-code) { color: inherit; }
+:where(.block-code__label) { margin: 0 0 var(--space-1, 0.25rem); font-weight: 700; }
+:where(.block-code__filename) { margin: 0; padding: var(--space-1, 0.25rem) var(--space-3, 1rem); font-family: var(--font-family-mono, monospace); }
+:where(.block-code__scroll) { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-small, 0.25rem); background: var(--color-code-background); color: var(--color-code-text); }
+.block-code__scroll pre, .block-code__scroll code { margin: 0; padding: 0; border: 0; background: none; color: inherit; font-family: var(--font-family-mono, monospace); font-size: 1em; white-space: pre; tab-size: 4; overflow: visible; text-align: start; }
+:where(.block-code__scroll pre) { inline-size: max-content; min-inline-size: 100%; box-sizing: border-box; padding: var(--space-3, 1rem); }
+.block-code__scroll pre { padding: var(--space-3, 1rem); }
+.block-code--wrap pre, .block-code--wrap code { white-space: pre-wrap; overflow-wrap: anywhere; inline-size: auto; }
+:where(.block-code__line) { display: block; padding-inline-start: 0.5em; border-inline-start: 4px solid transparent; }
+:where(.block-code--wrap .block-code__line) { padding-inline-start: 2.5em; text-indent: -2em; }
+.block-code__line--highlighted { border-inline-start-color: currentColor; background: var(--color-code-highlight); }
+.block-code__numbered .block-code__line::before { content: attr(data-line); content: attr(data-line) / ""; display: inline-block; min-inline-size: 3ch; margin-inline-end: 1.5ch; text-align: end; text-indent: 0; color: var(--color-code-comment); user-select: none; }
+[data-code-note] { user-select: none; }
+.code-keyword { color: var(--color-code-keyword); font-weight: 700; }
+.code-type { color: var(--color-code-type); font-weight: 700; }
+.code-name { color: var(--color-code-name); }
+.code-string { color: var(--color-code-string); }
+.code-number { color: var(--color-code-number); }
+.code-comment { color: var(--color-code-comment); font-style: italic; }
+.code-attribute { color: var(--color-code-attribute); font-style: italic; }
+:where(.block-code__tabs) { display: flex; flex-wrap: wrap; gap: var(--space-1, 0.25rem); margin: 0 0 var(--space-1, 0.25rem); }
+:where(.block-code__tab, .block-code__copy) { min-block-size: 2.75rem; padding: var(--space-1, 0.25rem) var(--space-3, 1rem); border: 1px solid currentColor; border-radius: var(--radius-small, 0.25rem); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+:where(.block-code__tab[aria-selected="true"]) { font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; border-block-end-width: 4px; }
+:where(.block-code__actions) { display: flex; flex-wrap: wrap; gap: var(--space-2, 0.5rem); align-items: center; margin: var(--space-1, 0.25rem) 0 var(--space-3, 1rem); }
+[data-code-copy][hidden], [data-code] [data-code-label][hidden] { display: none !important; }

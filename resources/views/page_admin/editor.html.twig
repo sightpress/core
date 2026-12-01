@@ -416,6 +416,9 @@
         {{ notes }}
         {%- if c.kind == 'textarea' or c.kind == 'html' %}
         <textarea id="{{ c.id }}" rows="{{ c.kind == 'html' ? 10 : 5 }}"{% if c.kind == 'html' %} spellcheck="true"{% endif %}{{ common }}>{{ c.value }}</textarea>
+        {%- elseif c.kind == 'code' %}
+        {#- HTML leaves out a line break right after <textarea>, so one is always there. #}
+        <textarea id="{{ c.id }}" class="code-field" rows="12" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" translate="no"{{ common }}>{{ "\n" }}{{ c.value }}</textarea>
         {%- elseif c.kind == 'select' or c.kind == 'media' %}
         <select id="{{ c.id }}"{{ common }}>
             {%- if c.kind == 'media' or not c.required %}

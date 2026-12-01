@@ -198,3 +198,6 @@ html.admin-reduced-motion *::after {
 
 /* A checkbox or radio with its own description (the permissions of a role): the text sits under the label. */
 .field-option__hint { flex-basis: 100%; margin: 0 0 var(--space-2); padding-inline-start: calc(1.25rem + var(--space-2)); }
+
+/* Code in the page editor (BL-4): always monospace, lines never wrap. */
+.code-field { max-width: none; font-family: var(--font-family-mono, monospace); tab-size: 4; }

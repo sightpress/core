@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Theme;
 
+use SightPress\Theme\Token\CodeTokens;
 use SightPress\Theme\Token\ScrimTokens;
 
 /**
@@ -14,7 +15,7 @@ use SightPress\Theme\Token\ScrimTokens;
  * the background and the surface (AN-2); a theme without them fails. Block backgrounds editors can choose (ADR-0064)
  * are always checked too: text and links on `surface` and `muted`, and `on-accent` on `accent`, each falling back to
  * the colour core draws when the theme doesn't define it ({@see BLOCK_BACKGROUNDS}), and so is the text of a hero on
- * the theme's scrim, over any picture.
+ * the theme's scrim, over any picture, and a theme's own code colours (core's palette is checked by its tests).
  *
  * Ratios are compared unrounded, so 4.49:1 never passes as 4.5:1; messages show them rounded down.
  */
@@ -78,6 +79,14 @@ final readonly class ThemeValidator
                 $foreground = self::defined($theme, $text);
                 if ($background !== null && $foreground !== null) {
                     $charts[] = new ContrastPair($foreground, $background, ContrastUse::Text);
+                }
+            }
+        }
+
+        foreach ([CodeTokens::BACKGROUND, CodeTokens::HIGHLIGHT] as $background) {
+            foreach ([CodeTokens::TEXT, ...CodeTokens::TOKENS] as $text) {
+                if ($theme->tokens->color($background, ColorMode::Light) !== null && $theme->tokens->color($text, ColorMode::Light) !== null) {
+                    $charts[] = new ContrastPair($text, $background, ContrastUse::Text);
                 }
             }
         }

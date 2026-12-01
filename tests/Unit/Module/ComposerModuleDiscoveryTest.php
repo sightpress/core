@@ -27,6 +27,7 @@ use stdClass;
 #[CoversClass(CoreModules::class)]
 #[CoversClass(ModuleDiscovery::class)]
 #[\PHPUnit\Framework\Attributes\UsesNamespace('SightPress\Core\Block\Social')]
+#[\PHPUnit\Framework\Attributes\UsesNamespace('SightPress\Core\Block\Code')]
 #[UsesClass(UnavailableModule::class)]
 #[UsesNamespace('SightPress\Core\Search')]
 #[UsesNamespace('SightPress\Core\Analytics')]

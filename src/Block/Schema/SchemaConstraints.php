@@ -28,7 +28,7 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
  *
  * Supported: `type` (one or a list), `properties`, `required`, `additionalProperties` (`false` refuses fields that
  * aren't listed), `enum`, `minLength`, `maxLength`, `pattern`, `minimum`, `maximum`, `items`, `minItems`,
- * `maxItems`, `format` (`link`, `email`, and `media` for the id of any file in the media library or `media-image`,
+ * `maxItems`, `format` (`link`, `email`, `code` (text without control characters), and `media` for the id of any file in the media library or `media-image`,
  * `media-video`, `media-audio`, `media-document`, `media-captions` (a WebVTT file) for one kind of file) and `contentMediaType: text/html` (rich
  * text, sanitised on save). `title`, `description`, `default`, `examples`, `$comment` and
  * `enumLabels` (what the editor calls each value of `enum`, by value) are notes and ignored.
@@ -46,6 +46,7 @@ final class SchemaConstraints
 
     /** Formats of media library ids. */
     public const array MEDIA_FORMATS = BlockSchema::MEDIA_FORMATS;
+    public const string FORMAT_CODE = BlockSchema::FORMAT_CODE;
     public const string FORMAT_EMAIL = BlockSchema::FORMAT_EMAIL;
     public const string HTML = BlockSchema::HTML;
 
@@ -197,6 +198,7 @@ final class SchemaConstraints
                     $context->buildViolation('Enter a web address starting with https://, an address on this site starting with /, or a mailto: or tel: link.')->addViolation();
                 }
             })],
+            self::FORMAT_CODE => [new Regex(pattern: '/[\x00-\x08\x0B-\x1F\x7F]/', match: false, message: 'Code can only hold text, tabs and line breaks.')],
             self::FORMAT_EMAIL => [new Email(message: 'Enter an email address such as name@example.org.')],
             self::FORMAT_MEDIA, self::FORMAT_IMAGE, self::FORMAT_VIDEO, self::FORMAT_AUDIO, self::FORMAT_DOCUMENT, self::FORMAT_CAPTIONS => [
                 new GreaterThanOrEqual(value: 1, message: 'Choose a file from the media library.'),

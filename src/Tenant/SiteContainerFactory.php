@@ -62,6 +62,7 @@ use SightPress\Core\Infrastructure\Search\SearchExtensions;
 use SightPress\Core\Infrastructure\Seo\SeoExtensions;
 use SightPress\Core\Content\BlockIconCatalogue;
 use SightPress\Core\Content\BlockTypeCatalogue;
+use SightPress\Core\Content\CodeLanguageCatalogue;
 use Psr\Log\LoggerInterface;
 use SightPress\Core\Module\SiteModuleStore;
 use SightPress\Core\Navigation\AdminNavigation;
@@ -355,6 +356,10 @@ final class SiteContainerFactory
             )),
             // A module that is off adds no block type to the site's editor, and its blocks aren't shown (ADR-0057).
             BlockTypeCatalogue::class => factory(static fn (ContainerInterface $container): BlockTypeCatalogue => BlockTypeCatalogue::fromRegistry(
+                Services::get($container, ModuleRegistry::class),
+                $container,
+            )),
+            CodeLanguageCatalogue::class => factory(static fn (ContainerInterface $container): CodeLanguageCatalogue => CodeLanguageCatalogue::fromRegistry(
                 Services::get($container, ModuleRegistry::class),
                 $container,
             )),

@@ -11023,6 +11023,150 @@
         <target>Shown next to the icons</target>
       </segment>
     </unit>
+    <unit id="2a5940c3407a3512">
+      <segment>
+        <source>Code can only hold text, tabs and line breaks.</source>
+        <target>Code can only hold text, tabs and line breaks.</target>
+      </segment>
+    </unit>
+    <unit id="8d525e5f158b9afe">
+      <segment>
+        <source>Copied</source>
+        <target>Copied</target>
+      </segment>
+    </unit>
+    <unit id="335c9e97dc8885ca">
+      <segment>
+        <source>Copy {language} code</source>
+        <target>Copy {language} code</target>
+      </segment>
+    </unit>
+    <unit id="3efed3de9d4b5170">
+      <segment>
+        <source>File name</source>
+        <target>File name</target>
+      </segment>
+    </unit>
+    <unit id="4292082f23f48421">
+      <segment>
+        <source>It could not be copied. Select the code and copy it yourself.</source>
+        <target>It could not be copied. Select the code and copy it yourself.</target>
+      </segment>
+    </unit>
+    <unit id="46d7f0121abc941d">
+      <segment>
+        <source>It is 1 when this is empty.</source>
+        <target>It is 1 when this is empty.</target>
+      </segment>
+    </unit>
+    <unit id="3b74471552cbc389">
+      <segment>
+        <source>Lines to highlight</source>
+        <target>Lines to highlight</target>
+      </segment>
+    </unit>
+    <unit id="d6ea5e7e5b8f5f9c">
+      <segment>
+        <source>Name of the version</source>
+        <target>Name of the version</target>
+      </segment>
+    </unit>
+    <unit id="3d14b2b7269bad99">
+      <segment>
+        <source>Number of the first line</source>
+        <target>Number of the first line</target>
+      </segment>
+    </unit>
+    <unit id="a3f789c93bbd56fb">
+      <segment>
+        <source>Numbers and ranges, for example 3-5,9.</source>
+        <target>Numbers and ranges, for example 3-5,9.</target>
+      </segment>
+    </unit>
+    <unit id="7c21fb7d72653b4c">
+      <segment>
+        <source>Pick a language, so readers know what this is.</source>
+        <target>Pick a language, so readers know what this is.</target>
+      </segment>
+    </unit>
+    <unit id="31abc4783a764edb">
+      <segment>
+        <source>Programming language</source>
+        <target>Programming language</target>
+      </segment>
+    </unit>
+    <unit id="270d256e5679de11">
+      <segment>
+        <source>Remembers which programming language you picked in a code example, so other examples show it too. It stays in your browser.</source>
+        <target>Remembers which programming language you picked in a code example, so other examples show it too. It stays in your browser.</target>
+      </segment>
+    </unit>
+    <unit id="d03262ba19b05a7d">
+      <segment>
+        <source>Show line numbers</source>
+        <target>Show line numbers</target>
+      </segment>
+    </unit>
+    <unit id="6014f899f2e2a3c8">
+      <segment>
+        <source>Shown exactly as you write it.</source>
+        <target>Shown exactly as you write it.</target>
+      </segment>
+    </unit>
+    <unit id="191cc707c7cd147b">
+      <segment>
+        <source>Shown under the code, for everyone.</source>
+        <target>Shown under the code, for everyone.</target>
+      </segment>
+    </unit>
+    <unit id="38e30eba3b925d1f">
+      <segment>
+        <source>The name of the language when this is empty.</source>
+        <target>The name of the language when this is empty.</target>
+      </segment>
+    </unit>
+    <unit id="a2e86fe3b7c009c9">
+      <segment>
+        <source>The same code in each language you want to show. Readers pick the one they use.</source>
+        <target>The same code in each language you want to show. Readers pick the one they use.</target>
+      </segment>
+    </unit>
+    <unit id="88a464d944469eed">
+      <segment>
+        <source>Two versions have the same name. Give each its own, for example "PHP 8" and "PHP 7".</source>
+        <target>Two versions have the same name. Give each its own, for example "PHP 8" and "PHP 7".</target>
+      </segment>
+    </unit>
+    <unit id="f89ea27036ac1d31">
+      <segment>
+        <source>Versions</source>
+        <target>Versions</target>
+      </segment>
+    </unit>
+    <unit id="55e30ac2c658eae6">
+      <segment>
+        <source>Versions of this code</source>
+        <target>Versions of this code</target>
+      </segment>
+    </unit>
+    <unit id="df46f0603d045426">
+      <segment>
+        <source>Wrap long lines instead of scrolling sideways</source>
+        <target>Wrap long lines instead of scrolling sideways</target>
+      </segment>
+    </unit>
+    <unit id="65656cbc18a57cba">
+      <segment>
+        <source>highlighted:</source>
+        <target>highlighted:</target>
+      </segment>
+    </unit>
+    <unit id="3c38d11dedef5b6f">
+      <segment>
+        <source>{language} code</source>
+        <target>{language} code</target>
+      </segment>
+    </unit>
     <unit id="e4c086c8972f0a6a">
       <segment>
         <source>Some brand colours are hard to see on this site’s background, so those icons are shown in the text colour there. Choose badges to keep every brand colour.</source>

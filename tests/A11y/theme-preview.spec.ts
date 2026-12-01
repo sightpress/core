@@ -14,7 +14,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 const WCAG_22_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 // The sections of theme-interface's page, without those that only hold blocks core doesn't have yet.
-const NOT_YET = ['code'];
+const NOT_YET = ['table'];
 const PAGE = JSON.parse(readFileSync('vendor/sightpress/theme-interface/resources/preview/page.json', 'utf8')) as { sections: { heading: string; blocks: { type: string }[] }[] };
 const SECTIONS = PAGE.sections.filter((section) => section.blocks.some((block) => !NOT_YET.includes(block.type))).map((section) => section.heading);
 let folder = process.env.SIGHTPRESS_THEME_PREVIEW ?? '';
@@ -49,7 +49,7 @@ test('opens offline with every section in order and no request leaving the folde
   const nav = page.getByRole('navigation', { name: 'Main' });
   await expect(nav.getByRole('link')).toHaveText(SECTIONS);
   await expect(page.getByRole('link', { name: 'Download SightPress Default' })).toBeVisible();
-  for (const selector of ['.block-call-to-action', '.block-image', '.block-file-download', '.block-columns', '.block-gallery', '.block-audio', '.block-video', '.block-hero', '.block-list', '.block-quote', '.block-callout', '.block-button-group', '.block-accordion', '.block-faq', '.block-contact-details', '.block-social-links', '.block-page-list', '.block-embed', '.block-sign-language-video']) {
+  for (const selector of ['.block-call-to-action', '.block-image', '.block-file-download', '.block-columns', '.block-gallery', '.block-audio', '.block-video', '.block-hero', '.block-list', '.block-quote', '.block-callout', '.block-button-group', '.block-accordion', '.block-faq', '.block-contact-details', '.block-social-links', '.block-code', '.block-page-list', '.block-embed', '.block-sign-language-video']) {
     await expect(page.locator(selector).first(), selector).toBeVisible();
   }
   await expect(page.getByText('This is a preview: the form doesn\'t send anything.')).toBeVisible();

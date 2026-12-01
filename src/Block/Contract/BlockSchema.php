@@ -16,6 +16,9 @@ final class BlockSchema
 
     public const string FORMAT_EMAIL = 'email';
 
+    /** Code: text kept exactly as it is, with no control characters but tabs and line breaks. */
+    public const string FORMAT_CODE = 'code';
+
     /** The id of any file in the media library. */
     public const string FORMAT_MEDIA = 'media';
 

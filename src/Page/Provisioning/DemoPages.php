@@ -75,6 +75,16 @@ final readonly class DemoPages
                 $heading('Questions and answers'),
                 ['type' => 'faq', 'version' => 1, 'data' => ['items' => [['question' => 'Can I bring my guide dog?', 'answer' => '<p>Yes, and there is a water bowl by the door.</p>']]]],
                 ['type' => 'spacer', 'version' => 1, 'data' => ['size' => 'small']],
+                $heading('Code'),
+                ['type' => 'code', 'version' => 1, 'data' => ['caption' => 'Ask the site for a page as text.', 'line_numbers' => true, 'variants' => [
+                    ['language' => 'javascript', 'code' => "const page = await fetch('/every-block.md');\nconsole.log(await page.text()); // <style> is only text here", 'highlight_lines' => '2'],
+                    ['language' => 'php', 'code' => "<?php\n\necho file_get_contents('https://example.org/every-block.md');"],
+                    ['language' => 'bash', 'label' => 'cURL', 'code' => 'curl https://example.org/every-block.md'],
+                ]]],
+                ['type' => 'code', 'version' => 1, 'data' => ['variants' => [
+                    ['language' => 'shell-session', 'label' => 'Terminal', 'code' => "$ bin/sightpress site:list\ndemo  enabled\n$ bin/sightpress schedule:run", 'filename' => 'Terminal'],
+                    ['language' => 'php', 'code' => '$sites = $repository->all();'],
+                ]]],
                 $heading('Two columns'),
                 ['type' => 'columns', 'version' => 1, 'data' => ['columns' => [
                     ['blocks' => [$text('<p>The first column.</p>')]],

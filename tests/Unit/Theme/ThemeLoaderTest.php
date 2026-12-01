@@ -144,6 +144,7 @@ final class ThemeLoaderTest extends TestCase
             '"colors.more" can only change colours that "colors.light" defines; unknown: "glow".',
         ];
         yield 'code font without monospace' => [['typography' => ['size-base' => '1rem', 'family-mono' => 'Menlo']], '"typography.family-mono" must end with the generic family monospace.'];
+        yield 'some code colours' => [['colors.light.code-text' => '#000', 'colors.dark.code-text' => '#000'], '"colors.light" defines some code colours but not "code-background", "code-highlight"'];
         yield 'half a scrim' => [['colors.light.scrim' => '#000', 'colors.dark.scrim' => '#000'], '"colors.light" must define both "scrim" and "on-scrim", or neither.'];
         yield 'scrim opacity' => [['hero' => ['scrim-opacity' => 2]], '"hero.scrim-opacity" must be a number from 0 to 1, for example 0.75.'];
         yield 'no base size' => [['typography' => []], '"typography" must define "size-base", the base font size.'];
