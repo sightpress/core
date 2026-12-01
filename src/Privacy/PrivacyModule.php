@@ -15,6 +15,17 @@ use SightPress\Core\Privacy\Contract\PrivacyText;
 use SightPress\Core\Auth\Contract\DeactivatedSignIn;
 use SightPress\Core\Privacy\Command\EraseUserCommand;
 use SightPress\Core\Privacy\Command\ReapplyErasuresCommand;
+use SightPress\Core\Page\Contract\StarterPolicy;
+use SightPress\Core\Privacy\Command\PrivacyReportCommand;
+use SightPress\Core\Privacy\Http\PolicyHandler;
+use SightPress\Core\Privacy\Http\ProcessingRecordHandler;
+use SightPress\Core\Privacy\Policy\Controllers;
+use SightPress\Core\Privacy\Policy\LawfulBases;
+use SightPress\Core\Privacy\Policy\PolicyFacts;
+use SightPress\Core\Privacy\Policy\PolicyReview;
+use SightPress\Core\Privacy\Policy\PolicyText;
+use SightPress\Core\Privacy\Policy\PolicyWidget;
+use SightPress\Core\Privacy\Policy\ProcessingRecord;
 use SightPress\Core\Privacy\Erasure\CancelErasure;
 use SightPress\Core\Privacy\Erasure\ErasureJob;
 use SightPress\Core\Privacy\Erasure\ErasureKey;
@@ -92,6 +103,15 @@ final class PrivacyModule implements ModuleInterface
         foreach ([ErasureKey::class, ErasureLog::class, ErasureLogData::class, PersonEraser::class, SignedInDevices::class, ErasureMail::class, Erasures::class, ErasureJob::class, CancelErasure::class, ReapplyErasures::class, UserDataTarget::class, DeleteAccountHandler::class, DeleteUserHandler::class] as $class) {
             $services->autowire($class);
         }
+        foreach ([Controllers::class, LawfulBases::class, PolicyFacts::class, PolicyReview::class, PolicyWidget::class, PolicyText::class, ProcessingRecord::class, PolicyHandler::class, ProcessingRecordHandler::class] as $class) {
+            $services->autowire($class);
+        }
+        $services->autowire(PolicyText::class, StarterPolicy::class, public: true);
+        $registrar->dashboard()->add(PolicyWidget::class);
+        $registrar->commands()->add(PrivacyReportCommand::class);
+        $registrar->routes()->add(new Route('privacy.policy', PolicyHandler::PATH, PolicyHandler::class, ['GET', 'POST'], [AdminAccessMiddleware::class]));
+        $registrar->routes()->add(new Route('privacy.record', ProcessingRecordHandler::PATH, ProcessingRecordHandler::class, ['GET', 'POST'], [AdminAccessMiddleware::class]));
+        $registrar->routes()->add(new Route('privacy.record.csv', ProcessingRecordHandler::CSV_PATH, ProcessingRecordHandler::class, ['GET'], [AdminAccessMiddleware::class]));
         $registrar->privacy()->addProvider(ErasureLogData::class);
         $registrar->subscribers()->listen(ScheduleDue::class, ErasureJob::class);
         $registrar->subscribers()->listen(DeactivatedSignIn::class, CancelErasure::class);

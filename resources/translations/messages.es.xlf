@@ -12817,5 +12817,701 @@
         <target>Tu cuenta está desactivada y tu sesión se ha cerrado. Se eliminará en {days, plural, one {# día} other {# días}}. Para conservarla, inicia sesión antes.</target>
       </segment>
     </unit>
+    <unit id="a21f382138507d04">
+      <segment state="translated">
+        <source>A name and an address. Only if the owner is outside the EU and offers something to people in it.</source>
+        <target>Un nombre y una dirección. Solo si el propietario está fuera de la UE y ofrece algo a personas en ella.</target>
+      </segment>
+    </unit>
+    <unit id="8e1918f40798adc7">
+      <segment state="translated">
+        <source>A name and an address. Only if the owner is outside the UK and offers something to people in it.</source>
+        <target>Un nombre y una dirección. Solo si el propietario está fuera del Reino Unido y ofrece algo a personas en él.</target>
+      </segment>
+    </unit>
+    <unit id="09cbc5a6fdd4930d">
+      <segment state="translated">
+        <source>Address: {address}.</source>
+        <target>Dirección: {address}.</target>
+      </segment>
+    </unit>
+    <unit id="eea65de9d92960b3">
+      <segment state="translated">
+        <source>Another country</source>
+        <target>Otro país</target>
+      </segment>
+    </unit>
+    <unit id="73f3ce02609ffbab">
+      <segment state="translated">
+        <source>As suggested: {basis}</source>
+        <target>Como se sugiere: {basis}</target>
+      </segment>
+    </unit>
+    <unit id="27ad21795a729291">
+      <segment state="translated">
+        <source>Back to the privacy settings</source>
+        <target>Volver a los ajustes de privacidad</target>
+      </segment>
+    </unit>
+    <unit id="b92479ea421b240e">
+      <segment state="translated">
+        <source>Changed: {what}</source>
+        <target>Ha cambiado: {what}</target>
+      </segment>
+    </unit>
+    <unit id="09531de83e4ef429">
+      <segment state="translated">
+        <source>Contact me for anything else</source>
+        <target>Ponte en contacto conmigo para cualquier otra cosa</target>
+      </segment>
+    </unit>
+    <unit id="8cfde22375aef8f8">
+      <segment state="translated">
+        <source>Contact us for anything else</source>
+        <target>Ponte en contacto con nosotros para cualquier otra cosa</target>
+      </segment>
+    </unit>
+    <unit id="141395eb35564fe5">
+      <segment state="translated">
+        <source>Cookies</source>
+        <target>Cookies</target>
+      </segment>
+    </unit>
+    <unit id="d06112390e54c04b">
+      <segment state="translated">
+        <source>Country: {country}.</source>
+        <target>País: {country}.</target>
+      </segment>
+    </unit>
+    <unit id="90d16651a152b546">
+      <segment state="translated">
+        <source>Data protection officer</source>
+        <target>Delegado de protección de datos</target>
+      </segment>
+    </unit>
+    <unit id="a87fe178d0b76cbf">
+      <segment state="translated">
+        <source>Data protection officer: {who}</source>
+        <target>Delegado de protección de datos: {who}</target>
+      </segment>
+    </unit>
+    <unit id="b48ff39c2e0f5451">
+      <segment state="translated">
+        <source>Deleted</source>
+        <target>Se elimina</target>
+      </segment>
+    </unit>
+    <unit id="3b5e8d07e9100c6d">
+      <segment state="translated">
+        <source>Download the record as a CSV file</source>
+        <target>Descargar el registro como archivo CSV</target>
+      </segment>
+    </unit>
+    <unit id="3d377ae910dce03a">
+      <segment state="translated">
+        <source>Feature</source>
+        <target>Función</target>
+      </segment>
+    </unit>
+    <unit id="8ddab050d5e09f41">
+      <segment state="translated">
+        <source>How long</source>
+        <target>Durante cuánto tiempo</target>
+      </segment>
+    </unit>
+    <unit id="83e4ae48b54741d2">
+      <segment state="translated">
+        <source>How that is protected</source>
+        <target>Cómo se protege</target>
+      </segment>
+    </unit>
+    <unit id="3df30f7a3c29a1a4">
+      <segment state="translated">
+        <source>How to complain</source>
+        <target>Cómo presentar una reclamación</target>
+      </segment>
+    </unit>
+    <unit id="4e1be212d78807b9">
+      <segment state="translated">
+        <source>How to reach them, for example a name and an email address. Only some organisations need one.</source>
+        <target>Cómo contactar con él, por ejemplo un nombre y una dirección de correo. Solo algunas organizaciones lo necesitan.</target>
+      </segment>
+    </unit>
+    <unit id="cf899f30a1bc78cb">
+      <segment state="translated">
+        <source>I have checked the page: it is right</source>
+        <target>He comprobado la página: es correcta</target>
+      </segment>
+    </unit>
+    <unit id="bbc202fbf3ff74eb">
+      <segment state="translated">
+        <source>If you are not happy with how your personal information is handled, you can complain to the data protection authority of the country you live in.</source>
+        <target>Si no estás de acuerdo con cómo se tratan tus datos personales, puedes reclamar ante la autoridad de protección de datos del país en el que vives.</target>
+      </segment>
+    </unit>
+    <unit id="4ae8cdc8ddf9978e">
+      <segment state="translated">
+        <source>If you are not happy with how your personal information is handled, you can complain to the supervisory authority:</source>
+        <target>Si no estás de acuerdo con cómo se tratan tus datos personales, puedes reclamar ante la autoridad de control:</target>
+      </segment>
+    </unit>
+    <unit id="9a1da69412d7d064">
+      <segment state="translated">
+        <source>If you have an account, you can do most of this yourself in My account: see and download your data, change your details, withdraw your consent and delete your account.</source>
+        <target>Si tienes una cuenta, puedes hacer casi todo esto en Mi cuenta: ver y descargar tus datos, cambiarlos, retirar tu consentimiento y eliminar tu cuenta.</target>
+      </segment>
+    </unit>
+    <unit id="7729222bac475953">
+      <segment state="translated">
+        <source>In Germany you can also go to the authority of your federal state.</source>
+        <target>En Alemania también puedes acudir a la autoridad de tu estado federado.</target>
+      </segment>
+    </unit>
+    <unit id="f2305477de0c70db">
+      <segment state="translated">
+        <source>It is handled in: {countries}, and other countries.</source>
+        <target>Se trata en: {countries}, y en otros países.</target>
+      </segment>
+    </unit>
+    <unit id="e5f8c99ed22df1cf">
+      <segment state="translated">
+        <source>It is handled in: {countries}.</source>
+        <target>Se trata en: {countries}.</target>
+      </segment>
+    </unit>
+    <unit id="16b826f2780e1ecb">
+      <segment state="translated">
+        <source>It is set only if you agree.</source>
+        <target>Solo se usa si aceptas.</target>
+      </segment>
+    </unit>
+    <unit id="9aa710b5a9872582">
+      <segment state="translated">
+        <source>It is strictly necessary.</source>
+        <target>Es estrictamente necesaria.</target>
+      </segment>
+    </unit>
+    <unit id="c81daf424a5bec03">
+      <segment state="translated">
+        <source>It lasts: {lifetime}.</source>
+        <target>Dura: {lifetime}.</target>
+      </segment>
+    </unit>
+    <unit id="cb4f03471aec4db3">
+      <segment state="translated">
+        <source>Kinds of data</source>
+        <target>Tipos de datos</target>
+      </segment>
+    </unit>
+    <unit id="f97e20ac02dbe68b">
+      <segment state="translated">
+        <source>Lawful bases</source>
+        <target>Bases jurídicas</target>
+      </segment>
+    </unit>
+    <unit id="988015bfb5ebea95">
+      <segment state="translated">
+        <source>Lawful basis</source>
+        <target>Base jurídica</target>
+      </segment>
+    </unit>
+    <unit id="a36e53baabebc169">
+      <segment state="translated">
+        <source>Legal basis: {basis}.</source>
+        <target>Base jurídica: {basis}.</target>
+      </segment>
+    </unit>
+    <unit id="feb6cd04c9d5a982">
+      <segment state="translated">
+        <source>New: {what}</source>
+        <target>Nuevo: {what}</target>
+      </segment>
+    </unit>
+    <unit id="eff81da6e3e31b9d">
+      <segment state="translated">
+        <source>No longer there: {what}</source>
+        <target>Ya no está: {what}</target>
+      </segment>
+    </unit>
+    <unit id="2fafe51480419779">
+      <segment state="translated">
+        <source>No other company gets personal data from this website, apart from the one that hosts it.</source>
+        <target>Ninguna otra empresa recibe datos personales de este sitio, aparte de la que lo aloja.</target>
+      </segment>
+    </unit>
+    <unit id="cf43bee1411c94db">
+      <segment state="translated">
+        <source>No other company gets your personal information from this website, apart from the one that hosts it.</source>
+        <target>Ninguna otra empresa recibe tus datos personales de este sitio, aparte de la que lo aloja.</target>
+      </segment>
+    </unit>
+    <unit id="be71c56252603aec">
+      <segment state="translated">
+        <source>Not given</source>
+        <target>No indicado</target>
+      </segment>
+    </unit>
+    <unit id="068109fd3f73fbbb">
+      <segment state="translated">
+        <source>Not stated</source>
+        <target>No declarado</target>
+      </segment>
+    </unit>
+    <unit id="f3a8de7787e55b5b">
+      <segment state="translated">
+        <source>Nothing changes until you save it there.</source>
+        <target>Nada cambia hasta que lo guardes ahí.</target>
+      </segment>
+    </unit>
+    <unit id="044cce59a838b071">
+      <segment state="translated">
+        <source>Nothing has changed.</source>
+        <target>No ha cambiado nada.</target>
+      </segment>
+    </unit>
+    <unit id="981e1bdbb97678ca">
+      <segment state="translated">
+        <source>Open the Privacy Policy page in the editor</source>
+        <target>Abrir la página de la política de privacidad en el editor</target>
+      </segment>
+    </unit>
+    <unit id="ba7c4ca58d3d5835">
+      <segment state="translated">
+        <source>Open this version in the editor</source>
+        <target>Abrir esta versión en el editor</target>
+      </segment>
+    </unit>
+    <unit id="1c8e6dadaac31f3f">
+      <segment state="translated">
+        <source>Outside the UK, the EEA and Switzerland</source>
+        <target>Fuera del Reino Unido, el EEE y Suiza</target>
+      </segment>
+    </unit>
+    <unit id="306f1bb20677a622">
+      <segment state="translated">
+        <source>Phone number</source>
+        <target>Número de teléfono</target>
+      </segment>
+    </unit>
+    <unit id="a3283c235a43c461">
+      <segment state="translated">
+        <source>Phone number: {phone}.</source>
+        <target>Número de teléfono: {phone}.</target>
+      </segment>
+    </unit>
+    <unit id="cb828c2953902146">
+      <segment state="translated">
+        <source>Privacy notice of {name}</source>
+        <target>Aviso de privacidad de {name}</target>
+      </segment>
+    </unit>
+    <unit id="562aebb54fa6ce1e">
+      <segment state="translated">
+        <source>Put the text below in the page’s history, to compare it</source>
+        <target>Poner el texto de abajo en el historial de la página, para compararlo</target>
+      </segment>
+    </unit>
+    <unit id="9795e4aa56a7ad9a">
+      <segment state="translated">
+        <source>Record of processing</source>
+        <target>Registro de actividades de tratamiento</target>
+      </segment>
+    </unit>
+    <unit id="9e3edae08181060b">
+      <segment state="translated">
+        <source>Representative in the EU</source>
+        <target>Representante en la UE</target>
+      </segment>
+    </unit>
+    <unit id="4461d4c505b9293a">
+      <segment state="translated">
+        <source>Representative in the European Union: {who}</source>
+        <target>Representante en la Unión Europea: {who}</target>
+      </segment>
+    </unit>
+    <unit id="d498b80d93eb3f77">
+      <segment state="translated">
+        <source>Representative in the UK</source>
+        <target>Representante en el Reino Unido</target>
+      </segment>
+    </unit>
+    <unit id="788c43a8b8b9440b">
+      <segment state="translated">
+        <source>Representative in the United Kingdom: {who}</source>
+        <target>Representante en el Reino Unido: {who}</target>
+      </segment>
+    </unit>
+    <unit id="d2003712ffe558cb">
+      <segment state="translated">
+        <source>Review the Privacy Policy</source>
+        <target>Revisar la política de privacidad</target>
+      </segment>
+    </unit>
+    <unit id="0cce4e7ce3e7bc3f">
+      <segment state="translated">
+        <source>Save the lawful bases</source>
+        <target>Guardar las bases jurídicas</target>
+      </segment>
+    </unit>
+    <unit id="97604b2e7e962578">
+      <segment state="translated">
+        <source>Save who is responsible</source>
+        <target>Guardar quién es responsable</target>
+      </segment>
+    </unit>
+    <unit id="cd797aae8e52c1e2">
+      <segment state="translated">
+        <source>Stays</source>
+        <target>Se queda</target>
+      </segment>
+    </unit>
+    <unit id="0a1a064a5b2483e2">
+      <segment state="translated">
+        <source>Stays without names or contact details</source>
+        <target>Se queda sin nombres ni datos de contacto</target>
+      </segment>
+    </unit>
+    <unit id="201781ce6b223300">
+      <segment state="translated">
+        <source>Supervisory authority</source>
+        <target>Autoridad de control</target>
+      </segment>
+    </unit>
+    <unit id="27446084cda0e9e6">
+      <segment state="translated">
+        <source>Thank you. You’ll be told when what the site keeps changes again.</source>
+        <target>Gracias. Se te avisará cuando vuelva a cambiar lo que guarda el sitio.</target>
+      </segment>
+    </unit>
+    <unit id="12116be9588b2904">
+      <segment state="translated">
+        <source>The Privacy Policy hasn’t been compared with what this site keeps yet.</source>
+        <target>La política de privacidad aún no se ha comparado con lo que guarda este sitio.</target>
+      </segment>
+    </unit>
+    <unit id="2e876f0c1d1e91dd">
+      <segment state="translated">
+        <source>The Privacy Policy needs a review</source>
+        <target>La política de privacidad necesita una revisión</target>
+      </segment>
+    </unit>
+    <unit id="8a4a3f20e4ba12e0">
+      <segment state="translated">
+        <source>The editor shows the older or proposed version you chose. Nothing changes until you save.</source>
+        <target>El editor muestra la versión anterior o propuesta que elegiste. Nada cambia hasta que guardes.</target>
+      </segment>
+    </unit>
+    <unit id="6d410e2255e3933a">
+      <segment state="translated">
+        <source>The law needs a reason for keeping each kind of data. These are suggestions: you decide which one fits your site.</source>
+        <target>La ley exige un motivo para guardar cada tipo de datos. Estos son sugerencias: tú decides cuál se ajusta a tu sitio.</target>
+      </segment>
+    </unit>
+    <unit id="a0c1331d0071aed1">
+      <segment state="translated">
+        <source>The lawful bases have been saved.</source>
+        <target>Las bases jurídicas se han guardado.</target>
+      </segment>
+    </unit>
+    <unit id="755a1925792d45f7">
+      <segment state="translated">
+        <source>The new text is version {version} of the page. Visitors don’t see it: compare it here, then open it in the editor to use it.</source>
+        <target>El nuevo texto es la versión {version} de la página. Los visitantes no lo ven: compáralo aquí y después ábrelo en el editor para usarlo.</target>
+      </segment>
+    </unit>
+    <unit id="5de34af7f72d56f8">
+      <segment state="translated">
+        <source>The owner’s name, email address, phone number and postal address are in the site settings.</source>
+        <target>El nombre, la dirección de correo, el teléfono y la dirección postal del propietario están en los ajustes del sitio.</target>
+      </segment>
+    </unit>
+    <unit id="4bd84943b3ca892c">
+      <segment state="translated">
+        <source>The page is yours and never changes by itself. It also doesn’t know what you do outside this website, such as mailing lists or paper forms: add that yourself. This isn’t legal advice.</source>
+        <target>La página es tuya y nunca cambia por sí sola. Tampoco sabe lo que haces fuera de este sitio, como listas de correo o formularios en papel: añádelo tú. Esto no es asesoramiento jurídico.</target>
+      </segment>
+    </unit>
+    <unit id="ce6f402ca3f0c924">
+      <segment state="translated">
+        <source>The text from what this site keeps now: {language}</source>
+        <target>El texto a partir de lo que guarda este sitio ahora: {language}</target>
+      </segment>
+    </unit>
+    <unit id="961a3e2cfeef406d">
+      <segment state="translated">
+        <source>The web server keeps short-lived logs of requests, such as the address of the page and your internet address, to keep the website secure.</source>
+        <target>El servidor web guarda durante poco tiempo registros de las peticiones, como la dirección de la página y tu dirección de internet, para mantener seguro el sitio.</target>
+      </segment>
+    </unit>
+    <unit id="a1028bfb5ba8dc9e">
+      <segment state="translated">
+        <source>They don’t state in which countries it is handled.</source>
+        <target>No declaran en qué países se trata.</target>
+      </segment>
+    </unit>
+    <unit id="c7b6981ddd579f66">
+      <segment state="translated">
+        <source>This can be outside the United Kingdom, the European Economic Area and Switzerland.</source>
+        <target>Esto puede ser fuera del Reino Unido, el Espacio Económico Europeo y Suiza.</target>
+      </segment>
+    </unit>
+    <unit id="b3ff62421664c025">
+      <segment state="translated">
+        <source>This can be outside the United Kingdom, the European Economic Area and Switzerland. It is protected by: {safeguards}</source>
+        <target>Esto puede ser fuera del Reino Unido, el Espacio Económico Europeo y Suiza. Se protege con: {safeguards}</target>
+      </segment>
+    </unit>
+    <unit id="8732f943a9c04ebc">
+      <segment state="translated">
+        <source>This notice explains what personal information {site} collects, why, for how long, and what you can do about it. It was last updated on {date}.</source>
+        <target>Este aviso explica qué datos personales recoge {site}, por qué, durante cuánto tiempo y qué puedes hacer. Se actualizó por última vez el {date}.</target>
+      </segment>
+    </unit>
+    <unit id="bf64e3746deb78f0">
+      <segment state="translated">
+        <source>This site has no Privacy Policy page. Make a page, then choose it in the privacy settings.</source>
+        <target>Este sitio no tiene una página de política de privacidad. Crea una página y elígela en los ajustes de privacidad.</target>
+      </segment>
+    </unit>
+    <unit id="ba337b263df49ffb">
+      <segment state="translated">
+        <source>This website sets no cookie while you only read it, and no advertising or tracking cookies. It sets these, each only when you do something that needs it:</source>
+        <target>Este sitio no usa ninguna cookie mientras solo lo lees, ni cookies de publicidad o de seguimiento. Usa estas, cada una solo cuando haces algo que la necesita:</target>
+      </segment>
+    </unit>
+    <unit id="b6d60727ef95ff4a">
+      <segment state="translated">
+        <source>Visitor statistics</source>
+        <target>Estadísticas de visitas</target>
+      </segment>
+    </unit>
+    <unit id="ccfa9dd039be3860">
+      <segment state="translated">
+        <source>What changed since it was last checked</source>
+        <target>Qué ha cambiado desde la última comprobación</target>
+      </segment>
+    </unit>
+    <unit id="3383f7a796a834b8">
+      <segment state="translated">
+        <source>What is collected when you visit</source>
+        <target>Qué se recoge cuando visitas el sitio</target>
+      </segment>
+    </unit>
+    <unit id="20a899329b8d5c0f">
+      <segment state="translated">
+        <source>What is kept</source>
+        <target>Qué se guarda</target>
+      </segment>
+    </unit>
+    <unit id="7d97ef4db20bd472">
+      <segment state="translated">
+        <source>What is kept if you have an account</source>
+        <target>Qué se guarda si tienes una cuenta</target>
+      </segment>
+    </unit>
+    <unit id="0c6e69932f9abfc3">
+      <segment state="translated">
+        <source>What they get</source>
+        <target>Qué reciben</target>
+      </segment>
+    </unit>
+    <unit id="5bf9d116abd0bd2f">
+      <segment state="translated">
+        <source>What this site keeps about people has changed since the policy was last checked. The page doesn’t change by itself.</source>
+        <target>Lo que este sitio guarda sobre las personas ha cambiado desde la última comprobación de la política. La página no cambia por sí sola.</target>
+      </segment>
+    </unit>
+    <unit id="d01eb249f0e1b185">
+      <segment state="translated">
+        <source>What this site keeps about people, why, for how long, and who else gets it, from the features that are on now. Add what you do outside this website yourself. This isn’t legal advice.</source>
+        <target>Qué guarda este sitio sobre las personas, por qué, durante cuánto tiempo y quién más lo recibe, según las funciones activas ahora. Añade tú lo que haces fuera de este sitio. Esto no es asesoramiento jurídico.</target>
+      </segment>
+    </unit>
+    <unit id="fc9ed3348dcd528a">
+      <segment state="translated">
+        <source>When someone is erased</source>
+        <target>Cuando se elimina a alguien</target>
+      </segment>
+    </unit>
+    <unit id="1daaa38f33cd860e">
+      <segment state="translated">
+        <source>Where</source>
+        <target>Dónde</target>
+      </segment>
+    </unit>
+    <unit id="4773aeb3dcf43c0b">
+      <segment state="translated">
+        <source>Where the site’s owner is. It says which supervisory authority people can complain to.</source>
+        <target>Dónde está el propietario del sitio. Determina ante qué autoridad de control se puede reclamar.</target>
+      </segment>
+    </unit>
+    <unit id="acc7979881a62e8d">
+      <segment state="translated">
+        <source>Who else gets it</source>
+        <target>Quién más lo recibe</target>
+      </segment>
+    </unit>
+    <unit id="78263442d81cefe7">
+      <segment state="translated">
+        <source>Who is responsible</source>
+        <target>Quién es responsable</target>
+      </segment>
+    </unit>
+    <unit id="9ae91f6ff1d8e453">
+      <segment state="translated">
+        <source>Who is responsible has been saved. Review the Privacy Policy to show it there.</source>
+        <target>Se ha guardado quién es responsable. Revisa la política de privacidad para mostrarlo ahí.</target>
+      </segment>
+    </unit>
+    <unit id="d3ae14a50bfe463f">
+      <segment state="translated">
+        <source>Why</source>
+        <target>Por qué</target>
+      </segment>
+    </unit>
+    <unit id="3d4d6a7f5e1a6a8e">
+      <segment state="translated">
+        <source>Yes, or it may be</source>
+        <target>Sí, o puede ser</target>
+      </segment>
+    </unit>
+    <unit id="b8f1a310f1f0b2b2">
+      <segment state="translated">
+        <source>You can ask to see your personal information, to have it corrected or deleted, to get a copy of it that you can take elsewhere, and to limit what is done with it. You can object to it being used, and you can withdraw what you agreed to at any time.</source>
+        <target>Puedes pedir ver tus datos personales, corregirlos o eliminarlos, recibir una copia que puedas llevarte a otro sitio y limitar lo que se hace con ellos. Puedes oponerte a que se usen y retirar lo que aceptaste en cualquier momento.</target>
+      </segment>
+    </unit>
+    <unit id="b7b920c456e3829f">
+      <segment state="translated">
+        <source>Your personal information isn’t sold. These companies get only what they need to do their part:</source>
+        <target>Tus datos personales no se venden. Estas empresas reciben solo lo que necesitan para hacer su parte:</target>
+      </segment>
+    </unit>
+    <unit id="08440e966836527e">
+      <segment state="translated">
+        <source>Your rights</source>
+        <target>Tus derechos</target>
+      </segment>
+    </unit>
+    <unit id="86fe84ba3f15b2a6">
+      <segment state="translated">
+        <source>a legal duty</source>
+        <target>una obligación legal</target>
+      </segment>
+    </unit>
+    <unit id="a542f5521852474e">
+      <segment state="translated">
+        <source>a task in the public interest</source>
+        <target>una misión de interés público</target>
+      </segment>
+    </unit>
+    <unit id="49cbc8cfa0932c53">
+      <segment state="translated">
+        <source>account details</source>
+        <target>datos de la cuenta</target>
+      </segment>
+    </unit>
+    <unit id="12423e0482f3e81c">
+      <segment state="translated">
+        <source>consent</source>
+        <target>consentimiento</target>
+      </segment>
+    </unit>
+    <unit id="7284e7b53001f5d1">
+      <segment state="translated">
+        <source>contact details</source>
+        <target>datos de contacto</target>
+      </segment>
+    </unit>
+    <unit id="4fce117a0fc54b54">
+      <segment state="translated">
+        <source>legitimate interests, such as the site’s security</source>
+        <target>intereses legítimos, como la seguridad del sitio</target>
+      </segment>
+    </unit>
+    <unit id="f5cccfb737512bed">
+      <segment state="translated">
+        <source>messages</source>
+        <target>mensajes</target>
+      </segment>
+    </unit>
+    <unit id="f6aa87d5b23f3731">
+      <segment state="translated">
+        <source>names and pictures</source>
+        <target>nombres e imágenes</target>
+      </segment>
+    </unit>
+    <unit id="de21cd55378130f8">
+      <segment state="translated">
+        <source>needed for what the person asked for, such as an account (contract)</source>
+        <target>necesario para lo que la persona pidió, como una cuenta (contrato)</target>
+      </segment>
+    </unit>
+    <unit id="00279f8735933f70">
+      <segment state="translated">
+        <source>protecting someone’s life</source>
+        <target>proteger la vida de alguien</target>
+      </segment>
+    </unit>
+    <unit id="613b1eaf6592ab26">
+      <segment state="translated">
+        <source>technical details</source>
+        <target>datos técnicos</target>
+      </segment>
+    </unit>
+    <unit id="2e80b1f61a8e5363">
+      <segment state="translated">
+        <source>things they wrote or uploaded</source>
+        <target>cosas que escribió o subió</target>
+      </segment>
+    </unit>
+    <unit id="af8f758829c2120c">
+      <segment state="translated">
+        <source>until you close the browser</source>
+        <target>hasta que cierres el navegador</target>
+      </segment>
+    </unit>
+    <unit id="4e2ef4e7ba65285d">
+      <segment state="translated">
+        <source>what they agreed to</source>
+        <target>lo que aceptó</target>
+      </segment>
+    </unit>
+    <unit id="3d5647e31b7c2d64">
+      <segment state="translated">
+        <source>what they did</source>
+        <target>lo que hizo</target>
+      </segment>
+    </unit>
+    <unit id="241bdde72d974c0d">
+      <segment state="translated">
+        <source>{basis} (suggested: you decide)</source>
+        <target>{basis} (sugerida: tú decides)</target>
+      </segment>
+    </unit>
+    <unit id="1ee2f3933b22f7ad">
+      <segment state="translated">
+        <source>{countries} and other countries</source>
+        <target>{countries} y otros países</target>
+      </segment>
+    </unit>
+    <unit id="89987e3b23c408d0">
+      <segment state="translated">
+        <source>{name} is the organisation responsible for your personal information on this website (the controller).</source>
+        <target>{name} es la organización responsable de tus datos personales en este sitio (el responsable del tratamiento).</target>
+      </segment>
+    </unit>
+    <unit id="981d4d5925fad857">
+      <segment state="translated">
+        <source>{name} runs this website and is responsible for your personal information on it (the controller).</source>
+        <target>{name} lleva este sitio y es responsable de tus datos personales en él (el responsable del tratamiento).</target>
+      </segment>
+    </unit>
+    <unit id="7e46463df0f46c55">
+      <segment state="translated">
+        <source>{what}</source>
+        <target>{what}</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

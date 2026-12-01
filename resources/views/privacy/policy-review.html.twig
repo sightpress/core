@@ -1,0 +1,49 @@
+{#
+    Settings → Privacy → Privacy Policy (GD-5): what changed, the text of now in each language, and what to do with it.
+    Context: `changes`, `page_path` (the page in the admin, or null when there is none), `may_propose`, `texts` (locale,
+    language, html), `action`, `settings_path`.
+#}
+{% extends '@admin/layout.html.twig' %}
+{% block title %}{{ t('Review the Privacy Policy') }}{% endblock %}
+{% block content %}
+<p><a href="{{ settings_path }}">{{ t('Back to the privacy settings') }}</a></p>
+<h1>{{ t('Review the Privacy Policy') }}</h1>
+<section class="admin-panel" aria-labelledby="policy-changes-title">
+    <h2 id="policy-changes-title">{{ t('What changed since it was last checked') }}</h2>
+    {%- if changes is empty %}
+    <p>{{ t('Nothing has changed.') }}</p>
+    {%- else %}
+    <ul>
+        {%- for change in changes %}
+        <li>{{ t(change) }}</li>
+        {%- endfor %}
+    </ul>
+    {%- endif %}
+    <p>{{ t('The page is yours and never changes by itself. It also doesn’t know what you do outside this website, such as mailing lists or paper forms: add that yourself. This isn’t legal advice.') }}</p>
+    {%- if page_path %}
+    <p><a href="{{ page_path }}">{{ t('Open the Privacy Policy page in the editor') }}</a></p>
+    {%- if may_propose %}
+    <form action="{{ action }}" method="post">
+        {{ csrf_fields() }}
+        <input type="hidden" name="op" value="propose">
+        <button type="submit" class="button">{{ t('Put the text below in the page’s history, to compare it') }}</button>
+    </form>
+    {%- endif %}
+    {%- else %}
+    <p>{{ t('This site has no Privacy Policy page. Make a page, then choose it in the privacy settings.') }}</p>
+    {%- endif %}
+    <form action="{{ action }}" method="post">
+        {{ csrf_fields() }}
+        <input type="hidden" name="op" value="accept">
+        <button type="submit" class="button button--secondary">{{ t('I have checked the page: it is right') }}</button>
+    </form>
+</section>
+{%- for text in texts %}
+<section class="admin-panel" aria-labelledby="policy-text-{{ loop.index }}">
+    <h2 id="policy-text-{{ loop.index }}">{{ t('The text from what this site keeps now: {language}', {'language': text.language}) }}</h2>
+    <div lang="{{ text.locale }}" dir="{{ text_direction(text.locale) }}">
+    {{ text.html|replace({'<h2>': '<h3>', '</h2>': '</h3>'})|raw }}
+    </div>
+</section>
+{%- endfor %}
+{% endblock %}

@@ -57,6 +57,15 @@ before, with the text version "before 0.6.0".
   (`system:check` says so).
 - After restoring a backup, run `bin/sightpress site:privacy:reapply-erasures <site>` for every site.
 
+### The Privacy Policy is made from what the site keeps
+
+Nothing changes on existing pages. Until someone checks it, the dashboard says that the Privacy Policy needs a review.
+
+- Set the country on *Settings → Privacy → Who is responsible* (it is first guessed from the time zone).
+- *Settings → Privacy → Review the Privacy Policy* shows the new text. Put it in the page's history, compare it and open it
+  in the editor, or say that the page is right.
+- `bin/sightpress site:privacy:report <site>` prints the record of processing.
+
 ### Vonage is no longer a text message provider
 
 Core ships Twilio only; a module can add another provider. A site, or the tenant's `sms.provider`, still set to `vonage`

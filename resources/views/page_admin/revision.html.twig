@@ -30,6 +30,9 @@
     {{ d.section(section, loop.index) }}
     {%- endfor %}
 </section>
+{%- if editor_path %}
+<p><a href="{{ editor_path }}">{{ t('Open this version in the editor') }}</a> {{ t('Nothing changes until you save it there.') }}</p>
+{%- endif %}
 {%- if may_restore %}
 <section class="admin-panel" aria-labelledby="restore-title">
     <h2 id="restore-title">{{ t('Restore this version') }}</h2>

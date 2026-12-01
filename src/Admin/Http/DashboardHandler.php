@@ -91,7 +91,11 @@ final readonly class DashboardHandler implements RequestHandlerInterface
                 continue;
             }
             try {
-                $shown[] = ['id' => $widget->id(), 'title' => $widget->title(), 'html' => $widget->render($context)];
+                $html = $widget->render($context);
+                // A widget with nothing to say isn't shown.
+                if ($html !== '') {
+                    $shown[] = ['id' => $widget->id(), 'title' => $widget->title(), 'html' => $html];
+                }
             } catch (Throwable $exception) {
                 $this->logger->error('Dashboard widget {widget} failed: {class}: {message}', ['widget' => $widget->id(), 'class' => $exception::class, 'message' => $exception->getMessage()]);
             }

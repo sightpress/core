@@ -12,6 +12,7 @@ use SightPress\Core\Page\Contract\PageTexts;
 use SightPress\Core\Page\Contract\TranslationDrafts;
 use SightPress\Core\Page\Contract\SearchablePages;
 use SightPress\Core\Page\Contract\PageIndex;
+use SightPress\Core\Page\Contract\ProposedText;
 use SightPress\Core\Page\Contract\StarterContent;
 use SightPress\Core\Page\Contract\MovedAddresses;
 use SightPress\Core\Page\Contract\PageLinks;
@@ -90,6 +91,7 @@ final class PageModule implements ModuleInterface
         $services->autowire(RedirectedAddresses::class, MovedAddresses::class, public: true);
         $services->autowire(PageEditor::class, public: true);
         $services->autowire(StarterContent::class, public: true);
+        $services->autowire(ProposedText::class, public: true);
         $services->autowire(PublishedPages::class, PublicPages::class, public: true);
         $services->autowire(PageOverviewQuery::class, PageOverview::class, public: true);
         $services->autowire(PublishChecker::class, public: true);

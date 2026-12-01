@@ -52,6 +52,51 @@ test('an admin chooses the Privacy Policy page by keyboard', async ({ page }) =>
   await expectNoViolations(page);
 });
 
+test('an admin reviews the policy by keyboard, and it changes only when they save it', async ({ page, request }) => {
+  await request.get(`${SITE}/_test/starter`);
+  await signIn(page, SITE, 'ada@example.org', '/admin/settings/privacy');
+  await page.getByLabel('Audit log').selectOption('36');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.goto(`${SITE}/admin`);
+  await expect(page.getByRole('heading', { name: 'The Privacy Policy needs a review' })).toBeVisible();
+  await expectNoViolations(page);
+  await page.getByRole('link', { name: 'Review the Privacy Policy' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Review the Privacy Policy');
+  await expect(page.getByText('Changed: The audit log')).toBeVisible();
+  await expectNoViolations(page);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expectNoViolations(page);
+  await page.emulateMedia({ colorScheme: 'light', forcedColors: 'active' });
+  await expectNoViolations(page);
+  await page.emulateMedia({ forcedColors: 'none' });
+  await page.setViewportSize({ width: 320, height: 640 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.setViewportSize({ width: 1280, height: 720 });
+
+  await page.getByRole('button', { name: 'Put the text below in the page’s history, to compare it' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('status')).toContainText('Visitors don’t see it');
+  await expectNoViolations(page);
+  await page.goto(`${SITE}/privacy`);
+  await expect(page.locator('main')).not.toContainText('36 months');
+});
+
+test('the record of processing has accessible tables and a CSV file', async ({ page }) => {
+  await signIn(page, SITE, 'ada@example.org', '/admin/settings/privacy/record');
+  await expect(page.getByRole('table', { name: 'What is kept' }).getByRole('rowheader', { name: 'Your account' })).toBeVisible();
+  await expectNoViolations(page);
+  await page.emulateMedia({ forcedColors: 'active' });
+  await expectNoViolations(page);
+  await page.emulateMedia({ forcedColors: 'none' });
+  await page.setViewportSize({ width: 320, height: 640 });
+  await expectNoViolations(page);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  const download = page.waitForEvent('download');
+  await page.getByRole('link', { name: 'Download the record as a CSV file' }).click();
+  expect((await download).suggestedFilename()).toMatch(/^record-of-processing-.*\.csv$/);
+});
+
 test('an editor can\'t open it', async ({ page }) => {
   await signIn(page, SITE, 'bea@example.org', '/admin/settings/privacy');
 

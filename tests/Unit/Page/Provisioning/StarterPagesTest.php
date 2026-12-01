@@ -18,7 +18,7 @@ use SightPress\Core\Tenant\OwnerType;
 use SightPress\Core\Tenant\Site;
 use SightPress\Core\Tests\Support\ArrayContainer;
 use SightPress\Core\Tests\Support\ContactFixture;
-use SightPress\Core\Tests\Support\PageAdminFixture;
+use SightPress\Core\Tests\Support\Privacy\StubPolicy;
 
 #[CoversClass(StarterPages::class)]
 #[CoversClass(StarterContent::class)]
@@ -26,6 +26,13 @@ use SightPress\Core\Tests\Support\PageAdminFixture;
 #[UsesNamespace('SightPress\Core')]
 final class StarterPagesTest extends TestCase
 {
+    private StubPolicy $policy;
+
+    protected function setUp(): void
+    {
+        $this->policy = new StubPolicy();
+    }
+
     public function testAnOrganizationGetsSixPublishedPagesWithHomeAsTheHomePage(): void
     {
         $fixture = new ContactFixture(['en-GB']);
@@ -51,21 +58,8 @@ final class StarterPagesTest extends TestCase
         self::assertSame(['type' => 'contact_form', 'version' => 1, 'data' => ['recipient' => 'grace@example.org', 'subject' => 'Message from the website of Demo']], $contact[1]);
         self::assertStringContainsString('This statement applies to https://demo.example. It was prepared on 14 November 2026.', self::html($pages[5], 'en-GB'));
         self::assertStringContainsString('<a href="/contact">Contact us</a>: send us a message.', self::html($pages[0], 'en-GB'));
-        self::assertStringNotContainsString('Visitor statistics', self::html($pages[3], 'en-GB'), 'analytics is off');
-    }
-
-    public function testThePrivacyNoticeExplainsTheVisitorStatisticsWhileAnalyticsIsOn(): void
-    {
-        foreach (['en-GB' => 'Visitor statistics', 'pt-PT' => 'Estatísticas de visitas', 'es' => 'Estadísticas de visitas'] as $locale => $heading) {
-            foreach ([OwnerType::Organization, OwnerType::Person] as $owner) {
-                $fixture = new ContactFixture([$locale]);
-                new StarterPages()($this->event($fixture, $owner, analytics: true));
-
-                $privacy = self::html($fixture->pages->repository()->children(null)[3], $locale);
-                self::assertStringContainsString('<h2>' . $heading . '</h2>', $privacy, $locale);
-                self::assertStringContainsString('Global Privacy Control', $privacy);
-            }
-        }
+        self::assertSame(1, $this->policy->written);
+        self::assertSame('<p>Policy in en-GB. <a href="/contact">Contact</a></p>', self::html($pages[3], 'en-GB'));
     }
 
     public function testAPersonGetsPagesInTheFirstPersonThatAreWrittenForThem(): void
@@ -105,7 +99,7 @@ final class StarterPagesTest extends TestCase
         self::assertSame(['Sobre nós', 'Quem é Demo e o que fazemos.'], [$pages[1]->translation('pt-PT')?->title(), $pages[1]->translation('pt-PT')?->description()]);
         self::assertStringContainsString('<a href="/pt-pt/sobre">Sobre nós</a>', self::html($pages[0], 'pt-PT'));
         self::assertStringContainsString('<a href="/es/privacidad">aviso de privacidad</a>', self::html($pages[2], 'es'));
-        self::assertStringContainsString('el 14 de noviembre de 2026', self::html($pages[3], 'es'));
+        self::assertSame('<p>Policy in es. <a href="/es/contacto">Contact</a></p>', self::html($pages[3], 'es'));
         self::assertSame('Mensaje del sitio web de Demo', $pages[2]->translation('es')?->blocks()[1]['data']['subject'] ?? null);
         self::assertStringContainsString('<a href="/cy/contact">Contact us</a>', self::html($pages[0], 'cy'), 'the English text, at the language’s own addresses');
     }
@@ -152,7 +146,7 @@ final class StarterPagesTest extends TestCase
         return is_string($data['html'] ?? null) ? $data['html'] : '';
     }
 
-    private function starter(ContactFixture $fixture, Site $site, bool $analytics = false): StarterContent
+    private function starter(ContactFixture $fixture, Site $site): StarterContent
     {
         return new StarterContent(
             $fixture->pages->editor(),
@@ -163,19 +157,19 @@ final class StarterPagesTest extends TestCase
             $fixture->auth->twig,
             $fixture->pages->clock,
             $site,
-            $analytics ? PageAdminFixture::modules('analytics') : PageAdminFixture::modules(),
+            $this->policy,
         );
     }
 
     /**
      * @param list<string>|null $locales the languages the site is made with (default: the fixture's)
      */
-    private function event(ContactFixture $fixture, OwnerType $owner, ?array $locales = null, bool $analytics = false): SiteProvisioning
+    private function event(ContactFixture $fixture, OwnerType $owner, ?array $locales = null): SiteProvisioning
     {
         $site = $fixture->pages->site;
         $locales ??= $site->locales;
         $site = new Site($site->id, $site->slug, $site->name, $site->status, $owner, $site->domains, $site->databaseDsn, $site->storage, $locales[0], $locales, $site->defaultTimezone, $site->createdAt);
 
-        return new SiteProvisioning($site, new ArrayContainer([StarterContent::class => $this->starter($fixture, $site, $analytics)]), new FirstAdmin('grace@example.org', 'Grace', 'Hopper'), 'https://demo.example/');
+        return new SiteProvisioning($site, new ArrayContainer([StarterContent::class => $this->starter($fixture, $site)]), new FirstAdmin('grace@example.org', 'Grace', 'Hopper'), 'https://demo.example/');
     }
 }

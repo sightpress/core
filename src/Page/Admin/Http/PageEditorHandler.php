@@ -24,6 +24,7 @@ use SightPress\Core\Page\Entity\Page;
 use SightPress\Core\Page\PageContent;
 use SightPress\Core\Page\PageEditor;
 use SightPress\Core\Page\PageException;
+use SightPress\Core\Page\Revision\RevisionHistory;
 use SightPress\Core\Rbac\Contract\Actor;
 use SightPress\Core\Rbac\Contract\Authorizer;
 use SightPress\Core\Rbac\Contract\PageAction;
@@ -51,6 +52,7 @@ final readonly class PageEditorHandler implements RequestHandlerInterface
         private Authorizer $authorizer,
         private ClockInterface $clock,
         private Site $site,
+        private RevisionHistory $history,
     ) {
     }
 
@@ -71,6 +73,11 @@ final readonly class PageEditorHandler implements RequestHandlerInterface
         if ($request->getMethod() !== 'POST') {
             $form = $this->screen->saved($locale, $page);
             $blocks = $page->translation($locale)?->blocks() ?? [];
+            $version = $this->version($request, $page, $locale);
+            if ($version !== null) {
+                $blocks = $version;
+                Flash::add(Session::fromRequest($request), 'The editor shows the older or proposed version you chose. Nothing changes until you save.');
+            }
             $inserted = AssistantInsert::take(Session::fromRequest($request), $request->getUri()->getPath());
             if ($inserted !== null && in_array($inserted['field'], PageEditorScreen::SUGGESTED_FIELDS, true)) {
                 $form = $form->withValues([$inserted['field'] => $inserted['text']]);
@@ -134,6 +141,20 @@ final readonly class PageEditorHandler implements RequestHandlerInterface
             $page->state() === PageState::Published ? 'Saved “{title}”. The changes are on the site now.' : 'Saved “{title}”.',
             ['title' => $content->title],
         ));
+    }
+
+    /**
+     * The blocks of the version asked for with `?version=`, to start from instead of the page's own.
+     *
+     * @return list<array{type: string, version: int, data: array<string, mixed>, styles?: array<string, string>}>|null
+     */
+    private function version(ServerRequestInterface $request, Page $page, string $locale): ?array
+    {
+        $number = $request->getQueryParams()['version'] ?? null;
+        $version = is_string($number) && preg_match('/^[1-9]\d{0,8}$/', $number) === 1 ? $this->history->version($page, $locale, (int) $number) : null;
+        $translation = $version === null ? null : RevisionHistory::translation($version->revision, $locale);
+
+        return $translation === null || !is_array($translation['blocks'] ?? null) ? null : $this->data->read($translation['blocks']);
     }
 
     /**

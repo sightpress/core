@@ -13,6 +13,8 @@ use SightPress\Core\Http\Session\Session;
 use SightPress\Core\Page\Contract\PageLink;
 use SightPress\Core\Page\Contract\PageLinks;
 use SightPress\Core\Privacy\Contract\PolicyPage;
+use SightPress\Core\Privacy\Contract\PrivacyText;
+use SightPress\Core\Privacy\Policy\Controllers;
 use SightPress\Core\Privacy\Contract\RetentionPolicy;
 use SightPress\Core\Privacy\Http\PrivacySettingsHandler;
 use SightPress\Core\Tenant\TenantConfig;
@@ -123,7 +125,7 @@ final class PrivacySettingsHandlerTest extends TestCase
         $auth = $this->fixture->auth;
         $retention = new RetentionPolicy($auth->database->settings(), TenantConfig::fromArray($tenant, '/tmp/project'), $this->events);
 
-        return new PrivacySettingsHandler($this->fixture->shell(), $auth->validator(), $retention, new PolicyPage($auth->database->settings(), $this->pages, $auth->site), $this->pages, $auth->database->settings(), $this->events, $auth->site)
+        return new PrivacySettingsHandler($this->fixture->shell(), $auth->validator(), $retention, new PolicyPage($auth->database->settings(), $this->pages, $auth->site), $this->pages, $auth->database->settings(), $this->events, $auth->site, new Controllers($auth->database->settings(), $auth->site, $this->events), new PrivacyText($auth->translations, $auth->site))
             ->handle($this->fixture->request($user ?? $this->admin, $method, PrivacySettingsHandler::PATH, $body, $this->session));
     }
 }

@@ -8,6 +8,22 @@
 {% block content %}
 <h1>{{ t('Privacy') }}</h1>
 {%- if failed %}{{ f.error_summary(failed) }}{% endif %}
+<ul>
+    <li><a href="{{ policy_path }}">{{ t('Review the Privacy Policy') }}</a></li>
+    <li><a href="{{ record_path }}">{{ t('Record of processing') }}</a></li>
+</ul>
+<section class="admin-panel" aria-labelledby="privacy-controller-title">
+    <h2 id="privacy-controller-title">{{ t('Who is responsible') }}</h2>
+    <p>{{ t('The owner’s name, email address, phone number and postal address are in the site settings.') }}</p>
+    {{ f.start(controller, action) }}
+        <input type="hidden" name="op" value="controller">
+        {{ f.field(controller, 'country') }}
+        {{ f.field(controller, 'dpo') }}
+        {{ f.field(controller, 'representative_uk') }}
+        {{ f.field(controller, 'representative_eu') }}
+        {{ f.submit(t('Save who is responsible')) }}
+    {{ f.end() }}
+</section>
 <section class="admin-panel" aria-labelledby="privacy-retention-title">
     <h2 id="privacy-retention-title">{{ t('How long personal data is kept') }}</h2>
     <p>{{ t('Choose how long the site keeps each kind of personal data. Records older than what you choose are deleted once a day. The suggested times are a starting point: you decide what your site needs, within the limits whoever runs your sites set. This isn’t legal advice.') }}</p>

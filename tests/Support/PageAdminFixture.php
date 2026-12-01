@@ -165,6 +165,7 @@ final class PageAdminFixture
             $this->authorizer(),
             $this->pages->clock,
             $this->pages->site,
+            new \SightPress\Core\Page\Revision\RevisionHistory($this->pages->repository()),
         );
     }
 

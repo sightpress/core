@@ -209,6 +209,11 @@ final readonly class AuditRecorder
             'people.domain_registration' => 'Registration with an organisation email address',
             'people.minimum_age' => 'Age people confirm when they sign up',
             'privacy.policy_page' => 'Privacy Policy page',
+            'privacy.policy_facts' => 'Privacy Policy checked',
+            'privacy.country' => 'Country of the site’s owner',
+            'privacy.dpo' => 'Data protection officer',
+            'privacy.representative_uk' => 'Representative in the UK',
+            'privacy.representative_eu' => 'Representative in the EU',
             'branding.logo' => 'Logo',
             'branding.icon' => 'Icon',
             'branding.share_image' => 'Share picture',
@@ -234,7 +239,7 @@ final readonly class AuditRecorder
             'privacy.retention.code_days' => 'How long 6-digit codes are kept',
             'privacy.retention.sms_days' => 'How long the record of text messages is kept',
             'privacy.retention.assistant_months' => 'How long the record of AI assistant use is kept',
-            default => $key,
+            default => str_starts_with($key, 'privacy.basis.') ? 'Lawful basis of ' . substr($key, strlen('privacy.basis.')) : $key,
         };
     }
 

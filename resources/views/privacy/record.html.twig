@@ -1,0 +1,53 @@
+{#
+    Settings → Privacy → Record of processing (GD-5): three tables (scrolling on their own on narrow screens), the CSV
+    file, and the lawful basis of each data set. Context: see ProcessingRecordHandler.
+#}
+{% extends '@admin/layout.html.twig' %}
+{% import 'form/macros.html.twig' as f %}
+{% import _self as r %}
+{% block title %}{{ t('Record of processing') }}{% endblock %}
+{% block content %}
+<p><a href="{{ settings_path }}">{{ t('Back to the privacy settings') }}</a></p>
+<h1>{{ t('Record of processing') }}</h1>
+<p>{{ t('What this site keeps about people, why, for how long, and who else gets it, from the features that are on now. Add what you do outside this website yourself. This isn’t legal advice.') }}</p>
+{{ f.error_summary(form) }}
+<p><a href="{{ csv_path }}" download>{{ t('Download the record as a CSV file') }}</a></p>
+<section class="admin-panel" aria-labelledby="record-controller-title">
+    <h2 id="record-controller-title">{{ t('Who is responsible') }}</h2>
+    <dl>
+        {%- for row in controller %}
+        <dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd>
+        {%- endfor %}
+    </dl>
+</section>
+{{ r.table('sets', t('What is kept'), set_headings, sets) }}
+{%- if processors is empty %}
+<p>{{ t('No other company gets personal data from this website, apart from the one that hosts it.') }}</p>
+{%- else %}
+{{ r.table('processors', t('Who else gets it'), processor_headings, processors) }}
+{%- endif %}
+<section class="admin-panel" aria-labelledby="record-bases-title">
+    <h2 id="record-bases-title">{{ t('Lawful bases') }}</h2>
+    <p>{{ t('The law needs a reason for keeping each kind of data. These are suggestions: you decide which one fits your site.') }}</p>
+    {{ f.start(form, action) }}
+        {%- for field in form.fields %}
+        {{ f.field(form, field.name) }}
+        {%- endfor %}
+        {{ f.submit(t('Save the lawful bases')) }}
+    {{ f.end() }}
+</section>
+{% endblock %}
+
+{% macro table(id, caption, headings, rows) %}
+<div class="table-wrap" role="region" aria-labelledby="record-{{ id }}-caption" tabindex="0">
+    <table>
+        <caption id="record-{{ id }}-caption">{{ caption }}</caption>
+        <thead><tr>{% for heading in headings %}<th scope="col">{{ heading }}</th>{% endfor %}</tr></thead>
+        <tbody>
+            {%- for row in rows %}
+            <tr>{% for cell in row %}{% if loop.first %}<th scope="row">{{ cell }}</th>{% else %}<td>{{ cell }}</td>{% endif %}{% endfor %}</tr>
+            {%- endfor %}
+        </tbody>
+    </table>
+</div>
+{% endmacro %}

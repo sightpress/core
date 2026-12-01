@@ -12817,5 +12817,701 @@
         <target>Your account is deactivated and you are signed out. It will be deleted in {days, plural, one {# day} other {# days}}. To keep it, sign in before then.</target>
       </segment>
     </unit>
+    <unit id="a21f382138507d04">
+      <segment>
+        <source>A name and an address. Only if the owner is outside the EU and offers something to people in it.</source>
+        <target>A name and an address. Only if the owner is outside the EU and offers something to people in it.</target>
+      </segment>
+    </unit>
+    <unit id="8e1918f40798adc7">
+      <segment>
+        <source>A name and an address. Only if the owner is outside the UK and offers something to people in it.</source>
+        <target>A name and an address. Only if the owner is outside the UK and offers something to people in it.</target>
+      </segment>
+    </unit>
+    <unit id="09cbc5a6fdd4930d">
+      <segment>
+        <source>Address: {address}.</source>
+        <target>Address: {address}.</target>
+      </segment>
+    </unit>
+    <unit id="eea65de9d92960b3">
+      <segment>
+        <source>Another country</source>
+        <target>Another country</target>
+      </segment>
+    </unit>
+    <unit id="73f3ce02609ffbab">
+      <segment>
+        <source>As suggested: {basis}</source>
+        <target>As suggested: {basis}</target>
+      </segment>
+    </unit>
+    <unit id="27ad21795a729291">
+      <segment>
+        <source>Back to the privacy settings</source>
+        <target>Back to the privacy settings</target>
+      </segment>
+    </unit>
+    <unit id="b92479ea421b240e">
+      <segment>
+        <source>Changed: {what}</source>
+        <target>Changed: {what}</target>
+      </segment>
+    </unit>
+    <unit id="09531de83e4ef429">
+      <segment>
+        <source>Contact me for anything else</source>
+        <target>Contact me for anything else</target>
+      </segment>
+    </unit>
+    <unit id="8cfde22375aef8f8">
+      <segment>
+        <source>Contact us for anything else</source>
+        <target>Contact us for anything else</target>
+      </segment>
+    </unit>
+    <unit id="141395eb35564fe5">
+      <segment>
+        <source>Cookies</source>
+        <target>Cookies</target>
+      </segment>
+    </unit>
+    <unit id="d06112390e54c04b">
+      <segment>
+        <source>Country: {country}.</source>
+        <target>Country: {country}.</target>
+      </segment>
+    </unit>
+    <unit id="90d16651a152b546">
+      <segment>
+        <source>Data protection officer</source>
+        <target>Data protection officer</target>
+      </segment>
+    </unit>
+    <unit id="a87fe178d0b76cbf">
+      <segment>
+        <source>Data protection officer: {who}</source>
+        <target>Data protection officer: {who}</target>
+      </segment>
+    </unit>
+    <unit id="b48ff39c2e0f5451">
+      <segment>
+        <source>Deleted</source>
+        <target>Deleted</target>
+      </segment>
+    </unit>
+    <unit id="3b5e8d07e9100c6d">
+      <segment>
+        <source>Download the record as a CSV file</source>
+        <target>Download the record as a CSV file</target>
+      </segment>
+    </unit>
+    <unit id="3d377ae910dce03a">
+      <segment>
+        <source>Feature</source>
+        <target>Feature</target>
+      </segment>
+    </unit>
+    <unit id="8ddab050d5e09f41">
+      <segment>
+        <source>How long</source>
+        <target>How long</target>
+      </segment>
+    </unit>
+    <unit id="83e4ae48b54741d2">
+      <segment>
+        <source>How that is protected</source>
+        <target>How that is protected</target>
+      </segment>
+    </unit>
+    <unit id="3df30f7a3c29a1a4">
+      <segment>
+        <source>How to complain</source>
+        <target>How to complain</target>
+      </segment>
+    </unit>
+    <unit id="4e1be212d78807b9">
+      <segment>
+        <source>How to reach them, for example a name and an email address. Only some organisations need one.</source>
+        <target>How to reach them, for example a name and an email address. Only some organisations need one.</target>
+      </segment>
+    </unit>
+    <unit id="cf899f30a1bc78cb">
+      <segment>
+        <source>I have checked the page: it is right</source>
+        <target>I have checked the page: it is right</target>
+      </segment>
+    </unit>
+    <unit id="bbc202fbf3ff74eb">
+      <segment>
+        <source>If you are not happy with how your personal information is handled, you can complain to the data protection authority of the country you live in.</source>
+        <target>If you are not happy with how your personal information is handled, you can complain to the data protection authority of the country you live in.</target>
+      </segment>
+    </unit>
+    <unit id="4ae8cdc8ddf9978e">
+      <segment>
+        <source>If you are not happy with how your personal information is handled, you can complain to the supervisory authority:</source>
+        <target>If you are not happy with how your personal information is handled, you can complain to the supervisory authority:</target>
+      </segment>
+    </unit>
+    <unit id="9a1da69412d7d064">
+      <segment>
+        <source>If you have an account, you can do most of this yourself in My account: see and download your data, change your details, withdraw your consent and delete your account.</source>
+        <target>If you have an account, you can do most of this yourself in My account: see and download your data, change your details, withdraw your consent and delete your account.</target>
+      </segment>
+    </unit>
+    <unit id="7729222bac475953">
+      <segment>
+        <source>In Germany you can also go to the authority of your federal state.</source>
+        <target>In Germany you can also go to the authority of your federal state.</target>
+      </segment>
+    </unit>
+    <unit id="f2305477de0c70db">
+      <segment>
+        <source>It is handled in: {countries}, and other countries.</source>
+        <target>It is handled in: {countries}, and other countries.</target>
+      </segment>
+    </unit>
+    <unit id="e5f8c99ed22df1cf">
+      <segment>
+        <source>It is handled in: {countries}.</source>
+        <target>It is handled in: {countries}.</target>
+      </segment>
+    </unit>
+    <unit id="16b826f2780e1ecb">
+      <segment>
+        <source>It is set only if you agree.</source>
+        <target>It is set only if you agree.</target>
+      </segment>
+    </unit>
+    <unit id="9aa710b5a9872582">
+      <segment>
+        <source>It is strictly necessary.</source>
+        <target>It is strictly necessary.</target>
+      </segment>
+    </unit>
+    <unit id="c81daf424a5bec03">
+      <segment>
+        <source>It lasts: {lifetime}.</source>
+        <target>It lasts: {lifetime}.</target>
+      </segment>
+    </unit>
+    <unit id="cb4f03471aec4db3">
+      <segment>
+        <source>Kinds of data</source>
+        <target>Kinds of data</target>
+      </segment>
+    </unit>
+    <unit id="f97e20ac02dbe68b">
+      <segment>
+        <source>Lawful bases</source>
+        <target>Lawful bases</target>
+      </segment>
+    </unit>
+    <unit id="988015bfb5ebea95">
+      <segment>
+        <source>Lawful basis</source>
+        <target>Lawful basis</target>
+      </segment>
+    </unit>
+    <unit id="a36e53baabebc169">
+      <segment>
+        <source>Legal basis: {basis}.</source>
+        <target>Legal basis: {basis}.</target>
+      </segment>
+    </unit>
+    <unit id="feb6cd04c9d5a982">
+      <segment>
+        <source>New: {what}</source>
+        <target>New: {what}</target>
+      </segment>
+    </unit>
+    <unit id="eff81da6e3e31b9d">
+      <segment>
+        <source>No longer there: {what}</source>
+        <target>No longer there: {what}</target>
+      </segment>
+    </unit>
+    <unit id="2fafe51480419779">
+      <segment>
+        <source>No other company gets personal data from this website, apart from the one that hosts it.</source>
+        <target>No other company gets personal data from this website, apart from the one that hosts it.</target>
+      </segment>
+    </unit>
+    <unit id="cf43bee1411c94db">
+      <segment>
+        <source>No other company gets your personal information from this website, apart from the one that hosts it.</source>
+        <target>No other company gets your personal information from this website, apart from the one that hosts it.</target>
+      </segment>
+    </unit>
+    <unit id="be71c56252603aec">
+      <segment>
+        <source>Not given</source>
+        <target>Not given</target>
+      </segment>
+    </unit>
+    <unit id="068109fd3f73fbbb">
+      <segment>
+        <source>Not stated</source>
+        <target>Not stated</target>
+      </segment>
+    </unit>
+    <unit id="f3a8de7787e55b5b">
+      <segment>
+        <source>Nothing changes until you save it there.</source>
+        <target>Nothing changes until you save it there.</target>
+      </segment>
+    </unit>
+    <unit id="044cce59a838b071">
+      <segment>
+        <source>Nothing has changed.</source>
+        <target>Nothing has changed.</target>
+      </segment>
+    </unit>
+    <unit id="981e1bdbb97678ca">
+      <segment>
+        <source>Open the Privacy Policy page in the editor</source>
+        <target>Open the Privacy Policy page in the editor</target>
+      </segment>
+    </unit>
+    <unit id="ba7c4ca58d3d5835">
+      <segment>
+        <source>Open this version in the editor</source>
+        <target>Open this version in the editor</target>
+      </segment>
+    </unit>
+    <unit id="1c8e6dadaac31f3f">
+      <segment>
+        <source>Outside the UK, the EEA and Switzerland</source>
+        <target>Outside the UK, the EEA and Switzerland</target>
+      </segment>
+    </unit>
+    <unit id="306f1bb20677a622">
+      <segment>
+        <source>Phone number</source>
+        <target>Phone number</target>
+      </segment>
+    </unit>
+    <unit id="a3283c235a43c461">
+      <segment>
+        <source>Phone number: {phone}.</source>
+        <target>Phone number: {phone}.</target>
+      </segment>
+    </unit>
+    <unit id="cb828c2953902146">
+      <segment>
+        <source>Privacy notice of {name}</source>
+        <target>Privacy notice of {name}</target>
+      </segment>
+    </unit>
+    <unit id="562aebb54fa6ce1e">
+      <segment>
+        <source>Put the text below in the page’s history, to compare it</source>
+        <target>Put the text below in the page’s history, to compare it</target>
+      </segment>
+    </unit>
+    <unit id="9795e4aa56a7ad9a">
+      <segment>
+        <source>Record of processing</source>
+        <target>Record of processing</target>
+      </segment>
+    </unit>
+    <unit id="9e3edae08181060b">
+      <segment>
+        <source>Representative in the EU</source>
+        <target>Representative in the EU</target>
+      </segment>
+    </unit>
+    <unit id="4461d4c505b9293a">
+      <segment>
+        <source>Representative in the European Union: {who}</source>
+        <target>Representative in the European Union: {who}</target>
+      </segment>
+    </unit>
+    <unit id="d498b80d93eb3f77">
+      <segment>
+        <source>Representative in the UK</source>
+        <target>Representative in the UK</target>
+      </segment>
+    </unit>
+    <unit id="788c43a8b8b9440b">
+      <segment>
+        <source>Representative in the United Kingdom: {who}</source>
+        <target>Representative in the United Kingdom: {who}</target>
+      </segment>
+    </unit>
+    <unit id="d2003712ffe558cb">
+      <segment>
+        <source>Review the Privacy Policy</source>
+        <target>Review the Privacy Policy</target>
+      </segment>
+    </unit>
+    <unit id="0cce4e7ce3e7bc3f">
+      <segment>
+        <source>Save the lawful bases</source>
+        <target>Save the lawful bases</target>
+      </segment>
+    </unit>
+    <unit id="97604b2e7e962578">
+      <segment>
+        <source>Save who is responsible</source>
+        <target>Save who is responsible</target>
+      </segment>
+    </unit>
+    <unit id="cd797aae8e52c1e2">
+      <segment>
+        <source>Stays</source>
+        <target>Stays</target>
+      </segment>
+    </unit>
+    <unit id="0a1a064a5b2483e2">
+      <segment>
+        <source>Stays without names or contact details</source>
+        <target>Stays without names or contact details</target>
+      </segment>
+    </unit>
+    <unit id="201781ce6b223300">
+      <segment>
+        <source>Supervisory authority</source>
+        <target>Supervisory authority</target>
+      </segment>
+    </unit>
+    <unit id="27446084cda0e9e6">
+      <segment>
+        <source>Thank you. You’ll be told when what the site keeps changes again.</source>
+        <target>Thank you. You’ll be told when what the site keeps changes again.</target>
+      </segment>
+    </unit>
+    <unit id="12116be9588b2904">
+      <segment>
+        <source>The Privacy Policy hasn’t been compared with what this site keeps yet.</source>
+        <target>The Privacy Policy hasn’t been compared with what this site keeps yet.</target>
+      </segment>
+    </unit>
+    <unit id="2e876f0c1d1e91dd">
+      <segment>
+        <source>The Privacy Policy needs a review</source>
+        <target>The Privacy Policy needs a review</target>
+      </segment>
+    </unit>
+    <unit id="8a4a3f20e4ba12e0">
+      <segment>
+        <source>The editor shows the older or proposed version you chose. Nothing changes until you save.</source>
+        <target>The editor shows the older or proposed version you chose. Nothing changes until you save.</target>
+      </segment>
+    </unit>
+    <unit id="6d410e2255e3933a">
+      <segment>
+        <source>The law needs a reason for keeping each kind of data. These are suggestions: you decide which one fits your site.</source>
+        <target>The law needs a reason for keeping each kind of data. These are suggestions: you decide which one fits your site.</target>
+      </segment>
+    </unit>
+    <unit id="a0c1331d0071aed1">
+      <segment>
+        <source>The lawful bases have been saved.</source>
+        <target>The lawful bases have been saved.</target>
+      </segment>
+    </unit>
+    <unit id="755a1925792d45f7">
+      <segment>
+        <source>The new text is version {version} of the page. Visitors don’t see it: compare it here, then open it in the editor to use it.</source>
+        <target>The new text is version {version} of the page. Visitors don’t see it: compare it here, then open it in the editor to use it.</target>
+      </segment>
+    </unit>
+    <unit id="5de34af7f72d56f8">
+      <segment>
+        <source>The owner’s name, email address, phone number and postal address are in the site settings.</source>
+        <target>The owner’s name, email address, phone number and postal address are in the site settings.</target>
+      </segment>
+    </unit>
+    <unit id="4bd84943b3ca892c">
+      <segment>
+        <source>The page is yours and never changes by itself. It also doesn’t know what you do outside this website, such as mailing lists or paper forms: add that yourself. This isn’t legal advice.</source>
+        <target>The page is yours and never changes by itself. It also doesn’t know what you do outside this website, such as mailing lists or paper forms: add that yourself. This isn’t legal advice.</target>
+      </segment>
+    </unit>
+    <unit id="ce6f402ca3f0c924">
+      <segment>
+        <source>The text from what this site keeps now: {language}</source>
+        <target>The text from what this site keeps now: {language}</target>
+      </segment>
+    </unit>
+    <unit id="961a3e2cfeef406d">
+      <segment>
+        <source>The web server keeps short-lived logs of requests, such as the address of the page and your internet address, to keep the website secure.</source>
+        <target>The web server keeps short-lived logs of requests, such as the address of the page and your internet address, to keep the website secure.</target>
+      </segment>
+    </unit>
+    <unit id="a1028bfb5ba8dc9e">
+      <segment>
+        <source>They don’t state in which countries it is handled.</source>
+        <target>They don’t state in which countries it is handled.</target>
+      </segment>
+    </unit>
+    <unit id="c7b6981ddd579f66">
+      <segment>
+        <source>This can be outside the United Kingdom, the European Economic Area and Switzerland.</source>
+        <target>This can be outside the United Kingdom, the European Economic Area and Switzerland.</target>
+      </segment>
+    </unit>
+    <unit id="b3ff62421664c025">
+      <segment>
+        <source>This can be outside the United Kingdom, the European Economic Area and Switzerland. It is protected by: {safeguards}</source>
+        <target>This can be outside the United Kingdom, the European Economic Area and Switzerland. It is protected by: {safeguards}</target>
+      </segment>
+    </unit>
+    <unit id="8732f943a9c04ebc">
+      <segment>
+        <source>This notice explains what personal information {site} collects, why, for how long, and what you can do about it. It was last updated on {date}.</source>
+        <target>This notice explains what personal information {site} collects, why, for how long, and what you can do about it. It was last updated on {date}.</target>
+      </segment>
+    </unit>
+    <unit id="bf64e3746deb78f0">
+      <segment>
+        <source>This site has no Privacy Policy page. Make a page, then choose it in the privacy settings.</source>
+        <target>This site has no Privacy Policy page. Make a page, then choose it in the privacy settings.</target>
+      </segment>
+    </unit>
+    <unit id="ba337b263df49ffb">
+      <segment>
+        <source>This website sets no cookie while you only read it, and no advertising or tracking cookies. It sets these, each only when you do something that needs it:</source>
+        <target>This website sets no cookie while you only read it, and no advertising or tracking cookies. It sets these, each only when you do something that needs it:</target>
+      </segment>
+    </unit>
+    <unit id="b6d60727ef95ff4a">
+      <segment>
+        <source>Visitor statistics</source>
+        <target>Visitor statistics</target>
+      </segment>
+    </unit>
+    <unit id="ccfa9dd039be3860">
+      <segment>
+        <source>What changed since it was last checked</source>
+        <target>What changed since it was last checked</target>
+      </segment>
+    </unit>
+    <unit id="3383f7a796a834b8">
+      <segment>
+        <source>What is collected when you visit</source>
+        <target>What is collected when you visit</target>
+      </segment>
+    </unit>
+    <unit id="20a899329b8d5c0f">
+      <segment>
+        <source>What is kept</source>
+        <target>What is kept</target>
+      </segment>
+    </unit>
+    <unit id="7d97ef4db20bd472">
+      <segment>
+        <source>What is kept if you have an account</source>
+        <target>What is kept if you have an account</target>
+      </segment>
+    </unit>
+    <unit id="0c6e69932f9abfc3">
+      <segment>
+        <source>What they get</source>
+        <target>What they get</target>
+      </segment>
+    </unit>
+    <unit id="5bf9d116abd0bd2f">
+      <segment>
+        <source>What this site keeps about people has changed since the policy was last checked. The page doesn’t change by itself.</source>
+        <target>What this site keeps about people has changed since the policy was last checked. The page doesn’t change by itself.</target>
+      </segment>
+    </unit>
+    <unit id="d01eb249f0e1b185">
+      <segment>
+        <source>What this site keeps about people, why, for how long, and who else gets it, from the features that are on now. Add what you do outside this website yourself. This isn’t legal advice.</source>
+        <target>What this site keeps about people, why, for how long, and who else gets it, from the features that are on now. Add what you do outside this website yourself. This isn’t legal advice.</target>
+      </segment>
+    </unit>
+    <unit id="fc9ed3348dcd528a">
+      <segment>
+        <source>When someone is erased</source>
+        <target>When someone is erased</target>
+      </segment>
+    </unit>
+    <unit id="1daaa38f33cd860e">
+      <segment>
+        <source>Where</source>
+        <target>Where</target>
+      </segment>
+    </unit>
+    <unit id="4773aeb3dcf43c0b">
+      <segment>
+        <source>Where the site’s owner is. It says which supervisory authority people can complain to.</source>
+        <target>Where the site’s owner is. It says which supervisory authority people can complain to.</target>
+      </segment>
+    </unit>
+    <unit id="acc7979881a62e8d">
+      <segment>
+        <source>Who else gets it</source>
+        <target>Who else gets it</target>
+      </segment>
+    </unit>
+    <unit id="78263442d81cefe7">
+      <segment>
+        <source>Who is responsible</source>
+        <target>Who is responsible</target>
+      </segment>
+    </unit>
+    <unit id="9ae91f6ff1d8e453">
+      <segment>
+        <source>Who is responsible has been saved. Review the Privacy Policy to show it there.</source>
+        <target>Who is responsible has been saved. Review the Privacy Policy to show it there.</target>
+      </segment>
+    </unit>
+    <unit id="d3ae14a50bfe463f">
+      <segment>
+        <source>Why</source>
+        <target>Why</target>
+      </segment>
+    </unit>
+    <unit id="3d4d6a7f5e1a6a8e">
+      <segment>
+        <source>Yes, or it may be</source>
+        <target>Yes, or it may be</target>
+      </segment>
+    </unit>
+    <unit id="b8f1a310f1f0b2b2">
+      <segment>
+        <source>You can ask to see your personal information, to have it corrected or deleted, to get a copy of it that you can take elsewhere, and to limit what is done with it. You can object to it being used, and you can withdraw what you agreed to at any time.</source>
+        <target>You can ask to see your personal information, to have it corrected or deleted, to get a copy of it that you can take elsewhere, and to limit what is done with it. You can object to it being used, and you can withdraw what you agreed to at any time.</target>
+      </segment>
+    </unit>
+    <unit id="b7b920c456e3829f">
+      <segment>
+        <source>Your personal information isn’t sold. These companies get only what they need to do their part:</source>
+        <target>Your personal information isn’t sold. These companies get only what they need to do their part:</target>
+      </segment>
+    </unit>
+    <unit id="08440e966836527e">
+      <segment>
+        <source>Your rights</source>
+        <target>Your rights</target>
+      </segment>
+    </unit>
+    <unit id="86fe84ba3f15b2a6">
+      <segment>
+        <source>a legal duty</source>
+        <target>a legal duty</target>
+      </segment>
+    </unit>
+    <unit id="a542f5521852474e">
+      <segment>
+        <source>a task in the public interest</source>
+        <target>a task in the public interest</target>
+      </segment>
+    </unit>
+    <unit id="49cbc8cfa0932c53">
+      <segment>
+        <source>account details</source>
+        <target>account details</target>
+      </segment>
+    </unit>
+    <unit id="12423e0482f3e81c">
+      <segment>
+        <source>consent</source>
+        <target>consent</target>
+      </segment>
+    </unit>
+    <unit id="7284e7b53001f5d1">
+      <segment>
+        <source>contact details</source>
+        <target>contact details</target>
+      </segment>
+    </unit>
+    <unit id="4fce117a0fc54b54">
+      <segment>
+        <source>legitimate interests, such as the site’s security</source>
+        <target>legitimate interests, such as the site’s security</target>
+      </segment>
+    </unit>
+    <unit id="f5cccfb737512bed">
+      <segment>
+        <source>messages</source>
+        <target>messages</target>
+      </segment>
+    </unit>
+    <unit id="f6aa87d5b23f3731">
+      <segment>
+        <source>names and pictures</source>
+        <target>names and pictures</target>
+      </segment>
+    </unit>
+    <unit id="de21cd55378130f8">
+      <segment>
+        <source>needed for what the person asked for, such as an account (contract)</source>
+        <target>needed for what the person asked for, such as an account (contract)</target>
+      </segment>
+    </unit>
+    <unit id="00279f8735933f70">
+      <segment>
+        <source>protecting someone’s life</source>
+        <target>protecting someone’s life</target>
+      </segment>
+    </unit>
+    <unit id="613b1eaf6592ab26">
+      <segment>
+        <source>technical details</source>
+        <target>technical details</target>
+      </segment>
+    </unit>
+    <unit id="2e80b1f61a8e5363">
+      <segment>
+        <source>things they wrote or uploaded</source>
+        <target>things they wrote or uploaded</target>
+      </segment>
+    </unit>
+    <unit id="af8f758829c2120c">
+      <segment>
+        <source>until you close the browser</source>
+        <target>until you close the browser</target>
+      </segment>
+    </unit>
+    <unit id="4e2ef4e7ba65285d">
+      <segment>
+        <source>what they agreed to</source>
+        <target>what they agreed to</target>
+      </segment>
+    </unit>
+    <unit id="3d5647e31b7c2d64">
+      <segment>
+        <source>what they did</source>
+        <target>what they did</target>
+      </segment>
+    </unit>
+    <unit id="241bdde72d974c0d">
+      <segment>
+        <source>{basis} (suggested: you decide)</source>
+        <target>{basis} (suggested: you decide)</target>
+      </segment>
+    </unit>
+    <unit id="1ee2f3933b22f7ad">
+      <segment>
+        <source>{countries} and other countries</source>
+        <target>{countries} and other countries</target>
+      </segment>
+    </unit>
+    <unit id="89987e3b23c408d0">
+      <segment>
+        <source>{name} is the organisation responsible for your personal information on this website (the controller).</source>
+        <target>{name} is the organisation responsible for your personal information on this website (the controller).</target>
+      </segment>
+    </unit>
+    <unit id="981d4d5925fad857">
+      <segment>
+        <source>{name} runs this website and is responsible for your personal information on it (the controller).</source>
+        <target>{name} runs this website and is responsible for your personal information on it (the controller).</target>
+      </segment>
+    </unit>
+    <unit id="7e46463df0f46c55">
+      <segment>
+        <source>{what}</source>
+        <target>{what}</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

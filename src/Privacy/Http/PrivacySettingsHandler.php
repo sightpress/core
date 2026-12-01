@@ -23,6 +23,11 @@ use SightPress\Core\Privacy\PrivacyModule;
 use SightPress\Core\Rbac\Contract\Actor;
 use SightPress\Core\Template\Message;
 use SightPress\Core\Tenant\TenantRetention;
+use Symfony\Component\Validator\Constraints\Length;
+use SightPress\Core\Privacy\Contract\PrivacyText;
+use SightPress\Core\Privacy\Policy\Controllers;
+use SightPress\Core\Privacy\Policy\PolicyText;
+use SightPress\Core\Privacy\Policy\SupervisoryAuthority;
 use Slim\Exception\HttpForbiddenException;
 
 /**
@@ -48,6 +53,8 @@ final readonly class PrivacySettingsHandler implements RequestHandlerInterface
         private SiteSettings $settings,
         private EventDispatcherInterface $events,
         private Site $site,
+        private Controllers $controllers,
+        private PrivacyText $text,
     ) {
     }
 
@@ -68,6 +75,9 @@ final readonly class PrivacySettingsHandler implements RequestHandlerInterface
             $body = $request->getParsedBody();
             if ($policy !== null && is_array($body) && ($body['op'] ?? null) === 'policy') {
                 return $this->savePolicy($request, $policy, $body, $form, $actor->userId);
+            }
+            if (is_array($body) && ($body['op'] ?? null) === 'controller') {
+                return $this->saveController($request, $body, $form, $policy, $actor->userId);
             }
             $form = $this->validator->submit($this->form(), is_array($body) ? $body : []);
             if ($form->isValid()) {
@@ -102,13 +112,61 @@ final readonly class PrivacySettingsHandler implements RequestHandlerInterface
         return $this->screens->redirect($request, self::PATH, $changed ? new Message('The Privacy Policy page has been saved. Forms that ask for personal data link to it.') : new Message('Nothing was changed.'));
     }
 
-    private function show(ServerRequestInterface $request, Form $form, ?Form $policy): ResponseInterface
+    /**
+     * @param array<mixed> $body
+     */
+    private function saveController(ServerRequestInterface $request, array $body, Form $retention, ?Form $policy, ?int $actorId): ResponseInterface
     {
-        $failed = ($form->submitted && !$form->isValid()) ? $form : ($policy !== null && $policy->submitted && !$policy->isValid() ? $policy : null);
+        $form = $this->validator->submit($this->controllerForm($request), $body);
+        if (!$form->isValid()) {
+            return $this->show($request, $retention, $policy, $form);
+        }
+        $changed = $this->controllers->change([
+            Controllers::COUNTRY => $form->text('country'),
+            Controllers::DPO => $form->text('dpo'),
+            Controllers::REPRESENTATIVE_UK => $form->text('representative_uk'),
+            Controllers::REPRESENTATIVE_EU => $form->text('representative_eu'),
+        ], $actorId);
+
+        return $this->screens->redirect($request, self::PATH, $changed === [] ? new Message('Nothing was changed.') : new Message('Who is responsible has been saved. Review the Privacy Policy to show it there.'));
+    }
+
+    private function controllerForm(ServerRequestInterface $request): Form
+    {
+        $locale = $this->text->locale($request);
+        $countries = [];
+        foreach (array_keys(SupervisoryAuthority::ALL) as $code) {
+            $countries[$code] = PolicyText::country($code, $locale);
+        }
+        asort($countries, SORT_LOCALE_STRING);
+        $countries[Controllers::ELSEWHERE] = new Message('Another country');
+        $controller = $this->controllers->current();
+        $length = static fn (): Length => new Length(max: 300, maxMessage: '{field} must be {{ limit }} characters or fewer');
+
+        return Form::create(
+            'controller',
+            new Field('country', 'Country', FieldType::Select, hint: 'Where the site’s owner is. It says which supervisory authority people can complain to.', choices: $countries),
+            new Field('dpo', 'Data protection officer', hint: 'How to reach them, for example a name and an email address. Only some organisations need one.', required: false, constraints: [$length()]),
+            new Field('representative_uk', 'Representative in the UK', hint: 'A name and an address. Only if the owner is outside the UK and offers something to people in it.', required: false, constraints: [$length()]),
+            new Field('representative_eu', 'Representative in the EU', hint: 'A name and an address. Only if the owner is outside the EU and offers something to people in it.', required: false, constraints: [$length()]),
+        )->withValues([
+            'country' => $controller->country ?? ($this->settings->get(Controllers::COUNTRY) === Controllers::ELSEWHERE ? Controllers::ELSEWHERE : ''),
+            'dpo' => $controller->dpo ?? '',
+            'representative_uk' => $controller->representativeUk ?? '',
+            'representative_eu' => $controller->representativeEu ?? '',
+        ]);
+    }
+
+    private function show(ServerRequestInterface $request, Form $form, ?Form $policy, ?Form $controller = null): ResponseInterface
+    {
+        $failed = array_find([$form, $policy, $controller], static fn (?Form $one): bool => $one !== null && $one->submitted && !$one->isValid());
 
         return $this->screens->render($request, '@privacy/settings.html.twig', [
             'form' => $form,
             'policy' => $policy,
+            'controller' => $controller ?? $this->controllerForm($request),
+            'policy_path' => PolicyHandler::PATH,
+            'record_path' => ProcessingRecordHandler::PATH,
             'failed' => $failed,
             'action' => self::PATH,
         ], $failed === null ? 200 : 422);

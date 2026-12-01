@@ -111,6 +111,7 @@ final readonly class PageRevisionHandler implements RequestHandlerInterface
             'sections' => array_map(self::section(...), $sections),
             'list_url' => PageRevisionsHandler::path($id, $locale, $this->site->defaultLocale),
             'action' => $self,
+            'editor_path' => $mayEdit ? PageAdmin::editPath($id) . '?' . http_build_query(($locale === $this->site->defaultLocale ? [] : ['locale' => $locale]) + ['version' => $version->revision->number()]) : null,
             'may_restore' => $mayEdit && $translation?->isPublished() !== true,
             'restore_blocked' => $mayEdit && $translation?->isPublished() === true,
         ]);

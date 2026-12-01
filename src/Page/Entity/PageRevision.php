@@ -31,6 +31,7 @@ final class PageRevision
 
     /**
      * @param ?int $savedBy user id, or null for the system (for example the console)
+     * @param array<string, mixed>|null $snapshot a text that is only proposed, or null for the page as it is
      */
     public function __construct(
         #[ORM\ManyToOne(targetEntity: Page::class)]
@@ -43,11 +44,12 @@ final class PageRevision
         private ?int $savedBy,
         #[ORM\Column(name: 'created_at', type: Types::DATETIME_IMMUTABLE)]
         private DateTimeImmutable $createdAt,
+        ?array $snapshot = null,
     ) {
         if ($number < 1) {
             throw new PageException('Revisions are numbered from 1.');
         }
-        $this->snapshot = $page->snapshot();
+        $this->snapshot = $snapshot ?? $page->snapshot();
     }
 
     public function id(): ?int

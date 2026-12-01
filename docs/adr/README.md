@@ -102,6 +102,7 @@ An ADR records one decision: the context, the decision and its consequences. It 
 | [0082](0082-no-third-parties-no-cookies.md) | No third parties and no cookies for visitors who only read | Proposed |
 | [0083](0083-consent-records-and-notices.md) | Consent records, privacy notices on forms and the age confirmation | Proposed |
 | [0084](0084-erasing-accounts.md) | Erasing accounts: the waiting time, the tombstone and the erasure log | Proposed |
+| [0085](0085-generated-privacy-policy.md) | The generated Privacy Policy, its review and the record of processing | Proposed |
 | [0086](0086-short-text-blocks.md) | Quote, list, callout, accordion, FAQ, divider and space blocks | Proposed |
 | [0087](0087-hero-buttons-contact-and-social-links.md) | Hero, buttons in a row, contact details and social links | Proposed |
 | [0088](0088-code-block.md) | The code block | Proposed |

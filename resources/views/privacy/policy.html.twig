@@ -1,0 +1,57 @@
+{#
+    The text of the Privacy Policy (GD-5), kept as rich text: headings from h2, paragraphs, lists and links only. Context:
+    see PolicyText::html().
+#}
+<p>{{ t('This notice explains what personal information {site} collects, why, for how long, and what you can do about it. It was last updated on {date}.', {'site': site_name, 'date': date}) }}</p>
+<h2>{{ t('Who is responsible') }}</h2>
+<p>{{ controller.person ? t('{name} runs this website and is responsible for your personal information on it (the controller).', {'name': controller.name}) : t('{name} is the organisation responsible for your personal information on this website (the controller).', {'name': controller.name}) }}{% if controller.address %} {{ t('Address: {address}.', {'address': controller.address}) }}{% endif %}{% if country %} {{ t('Country: {country}.', {'country': country}) }}{% endif %}</p>
+<p>{% if controller.email %}{{ t('Email address:') }} <a href="mailto:{{ controller.email }}">{{ controller.email }}</a>. {% endif %}{% if controller.phone %}{{ t('Phone number: {phone}.', {'phone': controller.phone}) }} {% endif %}<a href="{{ contact }}">{{ controller.person ? t('Contact me') : t('Contact us') }}</a>.</p>
+{%- if controller.dpo %}
+<p>{{ t('Data protection officer: {who}', {'who': controller.dpo}) }}</p>
+{%- endif %}
+{%- if controller.representativeUk %}
+<p>{{ t('Representative in the United Kingdom: {who}', {'who': controller.representativeUk}) }}</p>
+{%- endif %}
+{%- if controller.representativeEu %}
+<p>{{ t('Representative in the European Union: {who}', {'who': controller.representativeEu}) }}</p>
+{%- endif %}
+<h2>{{ t('What is collected when you visit') }}</h2>
+<ul>
+    <li>{{ t('The web server keeps short-lived logs of requests, such as the address of the page and your internet address, to keep the website secure.') }}</li>
+    {%- for text in not_stored %}
+    <li>{{ t(text) }}</li>
+    {%- endfor %}
+</ul>
+<h2>{{ t('What is kept if you have an account') }}</h2>
+<ul>
+    {%- for set in sets %}
+    <li><strong>{{ set.label }}.</strong> {{ set.purpose }} {{ t(set.retention) }} {{ t('Legal basis: {basis}.', {'basis': t(set.basis)}) }}{% if set.notes %} {{ set.notes }}{% endif %}</li>
+    {%- endfor %}
+</ul>
+<h2>{{ t('Who else gets it') }}</h2>
+{%- if processors is empty %}
+<p>{{ t('No other company gets your personal information from this website, apart from the one that hosts it.') }}</p>
+{%- else %}
+<p>{{ t('Your personal information isn’t sold. These companies get only what they need to do their part:') }}</p>
+<ul>
+    {%- for processor in processors %}
+    <li><strong>{{ processor.name }}.</strong> {{ processor.sent }} {% if processor.countries and processor.elsewhere %}{{ t('It is handled in: {countries}, and other countries.', {'countries': processor.countries}) }}{% elseif processor.countries %}{{ t('It is handled in: {countries}.', {'countries': processor.countries}) }}{% else %}{{ t('They don’t state in which countries it is handled.') }}{% endif %}{% if processor.transfer %} {{ processor.safeguards ? t('This can be outside the United Kingdom, the European Economic Area and Switzerland. It is protected by: {safeguards}', {'safeguards': processor.safeguards}) : t('This can be outside the United Kingdom, the European Economic Area and Switzerland.') }}{% endif %}{% if processor.url %} <a href="{{ processor.url }}">{{ t('Privacy notice of {name}', {'name': processor.name}) }}</a>.{% endif %}</li>
+    {%- endfor %}
+</ul>
+{%- endif %}
+<h2>{{ t('Cookies') }}</h2>
+<p>{{ t('This website sets no cookie while you only read it, and no advertising or tracking cookies. It sets these, each only when you do something that needs it:') }}</p>
+<ul>
+    {%- for cookie in cookies %}
+    <li><strong>{{ cookie.names|join(', ') }}.</strong> {{ cookie.purpose }} {{ t('It lasts: {lifetime}.', {'lifetime': cookie.lifetime}) }} {{ cookie.necessary ? t('It is strictly necessary.') : t('It is set only if you agree.') }}</li>
+    {%- endfor %}
+</ul>
+<h2>{{ t('Your rights') }}</h2>
+<p>{{ t('You can ask to see your personal information, to have it corrected or deleted, to get a copy of it that you can take elsewhere, and to limit what is done with it. You can object to it being used, and you can withdraw what you agreed to at any time.') }}</p>
+<p>{{ t('If you have an account, you can do most of this yourself in My account: see and download your data, change your details, withdraw your consent and delete your account.') }} <a href="{{ contact }}">{{ controller.person ? t('Contact me for anything else') : t('Contact us for anything else') }}</a>.</p>
+<h2>{{ t('How to complain') }}</h2>
+{%- if authority %}
+<p>{{ t('If you are not happy with how your personal information is handled, you can complain to the supervisory authority:') }} <a href="{{ authority[1] }}">{{ authority[0] }}</a>.{% if german %} {{ t('In Germany you can also go to the authority of your federal state.') }}{% endif %}</p>
+{%- else %}
+<p>{{ t('If you are not happy with how your personal information is handled, you can complain to the data protection authority of the country you live in.') }}</p>
+{%- endif %}

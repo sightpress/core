@@ -17,7 +17,6 @@ use SightPress\Core\Template\Message;
 use SightPress\Core\Template\Translations;
 use SightPress\Core\Tenant\LocaleFallback;
 use SightPress\Core\Tenant\OwnerType;
-use SightPress\Core\Tenant\EnabledModules;
 use SightPress\Core\Tenant\Site;
 use Twig\Environment;
 
@@ -30,7 +29,8 @@ use Twig\Environment;
  *
  * A language without templates of its own uses the closest one there is, otherwise British English, and says so. The
  * pages are remembered in the site setting {@see SETTING}, so a language added later can get them too, as drafts
- * ({@see writeIn()}).
+ * ({@see writeIn()}). The Privacy page has no template: its text is made from what the site really keeps
+ * ({@see StarterPolicy}, GD-5).
  */
 final readonly class StarterContent
 {
@@ -59,7 +59,7 @@ final readonly class StarterContent
         private Environment $twig,
         private ClockInterface $clock,
         private Site $site,
-        private EnabledModules $modules,
+        private StarterPolicy $policy,
     ) {
     }
 
@@ -87,6 +87,7 @@ final readonly class StarterContent
         $this->pages->flush();
         $this->addresses->setHome($created['home']);
         $this->remember($created);
+        $this->policy->written();
 
         $titles = array_map(static fn (Page $page): string => (string) $page->translation($default)?->title(), array_values($created));
         $fallbacks = $this->fallback($default) === null ? [] : [$default];
@@ -145,6 +146,14 @@ final readonly class StarterContent
         return $templates === $locale ? null : $templates;
     }
 
+    /**
+     * The address of a starter page in a language.
+     */
+    public function addressOf(string $slug, string $locale): string
+    {
+        return $this->links($locale)[$slug] ?? '';
+    }
+
     private function content(string $slug, string $locale): PageContent
     {
         $stored = $this->stored();
@@ -161,14 +170,12 @@ final readonly class StarterContent
             default => [new Message('Accessibility statement'), new Message('How accessible this website is, and how to report a problem.')],
         };
         $templates = $this->templates($locale);
-        $html = $this->twig->render(self::TEMPLATES . ($person ? 'person' : 'organization') . '/' . $templates . '/' . $slug . '.html.twig', [
+        $html = $slug === 'privacy' ? $this->policy->html($locale, $this->addressOf('contact', $locale)) : $this->twig->render(self::TEMPLATES . ($person ? 'person' : 'organization') . '/' . $templates . '/' . $slug . '.html.twig', [
             'site_name' => $this->site->name,
             'owner_name' => $owner,
             'site_url' => is_string($stored['url'] ?? null) ? $stored['url'] : '',
             'date' => (string) new IntlDateFormatter(str_replace('-', '_', $locale), IntlDateFormatter::LONG, IntlDateFormatter::NONE, $this->site->defaultTimezone)->format($this->clock->now()),
             'links' => $this->links($locale),
-            'analytics' => $this->modules->has('analytics'),
-            'text_messages' => $this->modules->has('sms'),
         ]);
         $blocks = [['type' => 'rich_text', 'version' => 1, 'data' => ['html' => $html]]];
         if ($slug === 'contact') {
