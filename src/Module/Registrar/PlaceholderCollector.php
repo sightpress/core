@@ -11,10 +11,12 @@ use SightPress\Module\Placeholder\PlaceholderResolver;
 use SightPress\Module\Registrar\PlaceholderRegistrar;
 
 /**
- * Collects a module's placeholders into the {@see ModuleRegistry}, tied to the module (ADR-0078). BL-6 renders them.
+ * Collects a module's placeholders into the {@see ModuleRegistry}, tied to the module (ADR-0078).
  */
 final readonly class PlaceholderCollector implements PlaceholderRegistrar
 {
+    private const array RESERVED = ['site', 'page', 'user'];
+
     /**
      * @param non-empty-string $module
      */
@@ -34,6 +36,10 @@ final readonly class PlaceholderCollector implements PlaceholderRegistrar
                 $placeholder->resolver,
                 PlaceholderResolver::class,
             ));
+        }
+
+        if (in_array(explode('.', $placeholder->name)[0], self::RESERVED, true)) {
+            throw new ModuleException(sprintf('Module "%s" registers placeholder "%s", but names that start with "site.", "page." and "user." are core\'s.', $this->module, $placeholder->name));
         }
 
         $this->registry->addPlaceholder($this->module, $placeholder);

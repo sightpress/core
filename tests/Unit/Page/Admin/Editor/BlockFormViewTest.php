@@ -27,7 +27,22 @@ final class BlockFormViewTest extends TestCase
     protected function setUp(): void
     {
         $fixture = new BlockFixture([new GalleryBlock(), new EveryFieldBlockType()]);
-        $this->view = new BlockFormView($fixture->types, new MediaChoices(new MediaRepository($fixture->database->entityManager), new MediaTypes()));
+        $this->view = new BlockFormView($fixture->types, new MediaChoices(new MediaRepository($fixture->database->entityManager), new MediaTypes()), $fixture->details());
+    }
+
+    public function testTheTextsThatCanHoldDetailsSaySo(): void
+    {
+        $list = $this->view->build('en-GB', [
+            ['type' => 'hero', 'version' => 1, 'data' => ['buttons' => [['text' => 'A', 'url' => '/']]]],
+            ['type' => 'gallery', 'version' => 1, 'data' => ['images' => [['media' => 1]]]],
+        ])->list;
+        [$hero, $gallery] = self::items(self::get($list, 'blocks'));
+        $flags = array_column(self::items(self::get($hero, 'controls')), 'details', 'label');
+
+        self::assertSame([true, true, false], [$flags['Heading'], $flags['Lead'], $flags['Layout']]);
+        $buttons = array_values(array_filter(self::items(self::get($hero, 'controls')), static fn (mixed $control): bool => is_array($control) && isset($control['items'])))[0] ?? null;
+        self::assertTrue(self::get($buttons, 'items', 0, 'controls', 1, 'details'));
+        self::assertArrayNotHasKey('details', (array) self::get($gallery, 'controls', 0));
     }
 
     public function testShowsEachBlockAsAFieldsetWithAControlPerField(): void

@@ -55,6 +55,8 @@ final class PageWorkflowTest extends TestCase
             new ThemePageColours(new ThemeLoader()->load(TemplatePaths::defaultTheme())),
             $this->fixture->site,
             $blocks->texts($this->fixture->site),
+            $blocks->details(),
+            $this->fixture->database->settings(),
         );
         $this->workflow = new PageWorkflow($this->fixture->repository(), new VoterAuthorizer([new PageVoter()]), $this->fixture->clock, $this->fixture, $checks);
     }

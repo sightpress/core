@@ -101,6 +101,8 @@ final class PageAdminFixture
             new ThemePageColours(new ThemeLoader()->load(TemplatePaths::defaultTheme())),
             $this->pages->site,
             $this->blocks->texts($this->pages->site),
+            $this->blocks->details(),
+            $this->pages->database->settings(),
         );
     }
 
@@ -115,7 +117,7 @@ final class PageAdminFixture
             $this->workflow(),
             $this->checks(),
             $this->authorizer(),
-            new BlockFormView($this->blocks->types, $choices),
+            new BlockFormView($this->blocks->types, $choices, $this->blocks->details()),
             $this->blocks->types,
             $this->blocks->validator(),
             $this->blocks->renderer(),
@@ -126,6 +128,7 @@ final class PageAdminFixture
             $this->pages->database->settings(),
             self::modules(...$this->modules),
             NoAssistant::access(),
+            $this->blocks->details(),
         );
     }
 

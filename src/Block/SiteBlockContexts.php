@@ -6,6 +6,7 @@ namespace SightPress\Core\Block;
 
 use SightPress\Core\Template\Message;
 use SightPress\Core\Block\Contract\BlockContexts;
+use SightPress\Core\Block\Contract\PlaceholderPage;
 use Psr\Http\Message\ServerRequestInterface;
 use SightPress\Core\Media\Contract\MediaFormats;
 use SightPress\Core\Media\Contract\MediaLibrary;
@@ -28,7 +29,7 @@ final readonly class SiteBlockContexts implements BlockContexts
     ) {
     }
 
-    public function create(string $locale, string $baseUrl, ?ServerRequestInterface $request = null): BlockContext
+    public function create(string $locale, string $baseUrl, ?ServerRequestInterface $request = null, PlaceholderPage $page = new PlaceholderPage('')): BlockContext
     {
         if (!in_array($locale, $this->site->locales, true)) {
             throw new BlockException(new Message('The site isn\'t written in "{locale}".', ['locale' => $locale]));
@@ -43,6 +44,7 @@ final readonly class SiteBlockContexts implements BlockContexts
             $this->renderer,
             $this->formats,
             $request,
+            $page,
         );
     }
 }

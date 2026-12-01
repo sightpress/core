@@ -28,6 +28,7 @@ use SightPress\Core\Module\ModuleSelection;
 #[CoversClass(BlockModule::class)]
 #[UsesNamespace('SightPress\Core\Block\Social')]
 #[UsesNamespace('SightPress\Core\Block\Code')]
+#[UsesNamespace('SightPress\Core\Block\Placeholder')]
 #[UsesNamespace('SightPress\Core\Module')]
 #[UsesNamespace('SightPress\Core\Site')]
 #[UsesNamespace('SightPress\Core\User')]
@@ -58,7 +59,7 @@ final class BlockModuleTest extends TestCase
 
         self::assertSame('block', $module->manifest()->id);
         self::assertTrue($module->manifest()->required);
-        self::assertSame(['site', 'media', 'theme'], array_map(static fn ($r) => $r->moduleId, $module->manifest()->requires));
+        self::assertSame(['site', 'media', 'theme', 'user'], array_map(static fn ($r) => $r->moduleId, $module->manifest()->requires));
         $types = array_values(array_filter($registry->blockTypes(), static fn ($registered): bool => $registered->module === 'block'));
         self::assertCount(23, $types);
         self::assertSame(HeadingBlock::class, $types[0]->item);

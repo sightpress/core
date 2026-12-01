@@ -6,6 +6,11 @@ namespace SightPress\Core\Page\Admin\Editor;
 
 use SightPress\Core\Template\LanguageName;
 use SightPress\Core\Template\Message;
+use SightPress\Core\Template\Viewer;
+use SightPress\Core\Block\Contract\PlaceholderPage;
+use SightPress\Core\Block\Contract\TextDetails;
+use Symfony\Component\Validator\Constraints\Callback;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use SightPress\Core\Admin\Contract\AdminScreens;
@@ -90,6 +95,7 @@ final readonly class PageEditorScreen
         private SiteSettings $settings,
         private EnabledModules $modules,
         private AssistantAccess $assistant,
+        private TextDetails $details,
     ) {
     }
 
@@ -100,6 +106,12 @@ final readonly class PageEditorScreen
     public function form(string $locale, Page $page, ?int $socialImage = null): Form
     {
         $length = self::length(...);
+        $details = new Callback(function (mixed $value, ExecutionContextInterface $context): void {
+            $unknown = is_string($value) ? $this->details->unknownIn($value) : null;
+            if ($unknown !== null) {
+                $context->buildViolation('{{ detail }} isn’t a detail that can be used here. Choose one with “Insert detail”, or write it in another way.')->setParameter('{{ detail }}', $unknown)->addViolation();
+            }
+        });
         $parent = $page->parent()?->translation($locale);
 
         $images = self::prefixed($this->media->for(BlockSchema::FORMAT_IMAGE, $socialImage));
@@ -113,8 +125,8 @@ final readonly class PageEditorScreen
                 self::MEMBERS => 'Members only: people with an account on the site, once they sign in',
             ]),
             new Field('summary', 'Summary', FieldType::Textarea, hint: 'One or two sentences about the page. Shown in lists of pages and read by AI search engines.', required: false, constraints: [$length(PageContent::SUMMARY_MAX_LENGTH)]),
-            new Field('seo_title', 'Title in search results', hint: 'Only when it should differ from the title. Leave it empty to use the title.', required: false, constraints: [$length(PageContent::SEO_TITLE_MAX_LENGTH)]),
-            new Field('description', 'Description for search engines', FieldType::Textarea, hint: new Message('One or two sentences. Search engines show about {max} characters.', ['max' => (string) PublishChecker::DESCRIPTION_MAX]), required: false, constraints: [$length(PageContent::DESCRIPTION_MAX_LENGTH)]),
+            new Field('seo_title', 'Title in search results', hint: 'Only when it should differ from the title. Leave it empty to use the title.', required: false, constraints: [$length(PageContent::SEO_TITLE_MAX_LENGTH), $details]),
+            new Field('description', 'Description for search engines', FieldType::Textarea, hint: new Message('One or two sentences. Search engines show about {max} characters.', ['max' => (string) PublishChecker::DESCRIPTION_MAX]), required: false, constraints: [$length(PageContent::DESCRIPTION_MAX_LENGTH), $details]),
         ];
         if ($images !== []) {
             $fields[] = new Field('social_image', 'Picture shown when the page is shared', FieldType::Select, hint: 'Leave it empty to use the site’s share image.', required: false, choices: $images);
@@ -197,6 +209,7 @@ final readonly class PageEditorScreen
             'transitions' => array_map(static fn (PageTransition $transition): array => ['value' => $transition->value, 'label' => Message::of($transition->label()), 'backwards' => $transition->isBackwards(), 'danger' => $transition === PageTransition::Trash], $this->workflow->available($page, $actor)),
             'url' => $translation === null ? null : $this->addresses->url($translation),
             'search' => $this->searchPreview($form, $page, $locale, $baseUrl),
+            'details' => $editable ? $this->details->choices(Viewer::fromRequest($request, new Viewer($this->site->defaultLocale, $this->site->defaultTimezone))->locale, new PlaceholderPage($translation?->title() ?? '', $translation?->updatedAt())) : [],
             'description_length' => mb_strlen($form->text('description')),
             'description_max' => PublishChecker::DESCRIPTION_MAX,
             'report' => $refused ?? ($translation === null ? null : $this->checks->check($page, $translation->isDraft() ? $locale : null)),
@@ -334,9 +347,10 @@ final readonly class PageEditorScreen
      */
     private function searchPreview(Form $form, Page $page, string $locale, string $baseUrl): array
     {
-        $title = $form->text('seo_title') !== '' ? $form->text('seo_title') : $form->text('title');
         $translation = $page->translation($locale);
-        $description = $form->text('description') !== '' ? $form->text('description') : $form->text('summary');
+        $about = new PlaceholderPage($form->text('title'), $translation?->updatedAt());
+        $title = $form->text('seo_title') !== '' ? $this->details->fill($form->text('seo_title'), $locale, $about) : $form->text('title');
+        $description = $form->text('description') !== '' ? $this->details->fill($form->text('description'), $locale, $about) : $form->text('summary');
 
         return [
             'title' => $title === '' ? 'Untitled page' : $title . ' - ' . $this->site->name,

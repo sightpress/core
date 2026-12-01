@@ -173,6 +173,7 @@
         <h2 id="blocks-title">{{ t('Content') }}</h2>
         <p>{{ t('The page is made of blocks, shown one after another. Each block below is a group of fields with buttons to move or remove it.') }}</p>
         {{ e.block_list(blocks, focus) }}
+        {{ e.details(details, form) }}
     </section>
     <div class="page-editor__save">
         <button type="submit" name="op" value="save">{{ t('Save page') }}</button>
@@ -291,7 +292,7 @@
 </section>
 {%- endif %}
 {% endblock %}
-{% block scripts %}{{ parent() }}<script src="{{ asset('js/page-admin.js') }}" defer></script>{% if assistant %}<script src="{{ asset('js/assistant.js') }}" defer></script>{% endif %}{% endblock %}
+{% block scripts %}{{ parent() }}<script src="{{ asset('js/page-admin.js') }}" defer></script><script src="{{ asset('js/details.js') }}" defer></script>{% if assistant %}<script src="{{ asset('js/assistant.js') }}" defer></script>{% endif %}{% endblock %}
 
 {% macro block_list(list, focus) %}
     {%- import _self as e %}
@@ -349,6 +350,22 @@
     </fieldset>
 {% endmacro %}
 
+{#
+    The details editors can put in text, as a list anyone can read. js/details.js makes "Insert detail" buttons of it,
+    and shows under each field what the details in it say now.
+#}
+{% macro details(details, form) %}
+    <details class="block-editor__details" data-details data-details-shared="{{ form.fieldId('seo_title') }} {{ form.fieldId('description') }}" data-details-button="{{ t('Insert detail') }}" data-details-inserted="{{ t('Inserted:') }}" data-details-personal="{{ t('Each reader sees their own, on pages for members only.') }}" data-details-empty="{{ t('Not set: shows nothing without a fallback.') }}">
+        <summary>{{ t('Details you can put in the text') }}</summary>
+        <p>{{ t('Write one of these in a text or a link, and it shows the value the site has when the page is read. To show something else when there is no value, add it in quotation marks, for example {example}.', {example: '{{ site.phone | "call us" }}'}) }}</p>
+        <ul>
+            {%- for detail in details %}
+            <li data-detail="{{ detail.name }}" data-detail-label="{{ detail.label }}" data-detail-value="{{ detail.value }}"{% if detail.personal %} data-detail-personal{% endif %}><code>{{ '{{ ' ~ detail.name ~ ' }}' }}</code> {{ detail.label }}. {{ detail.description }}</li>
+            {%- endfor %}
+        </ul>
+    </details>
+{% endmacro %}
+
 {% macro moves(node, focus) %}
     {%- if node.moves is not empty %}
     <div class="block-editor__actions">
@@ -398,7 +415,7 @@
     {%- else %}
     {%- set error = c.errors|first %}
     {%- set described = [c.hint ? c.id ~ '-hint' : null, error ? c.id ~ '-error' : null]|filter(v => v)|join(' ') %}
-    {%- set common %} name="{{ c.name }}"{% if described %} aria-describedby="{{ described }}"{% endif %}{% if error %} aria-invalid="true"{% endif %}{% endset %}
+    {%- set common %} name="{{ c.name }}"{% if described %} aria-describedby="{{ described }}"{% endif %}{% if error %} aria-invalid="true"{% endif %}{% if c.details|default(false) %} data-details-field{% endif %}{% endset %}
     {%- set label %}{{ t(c.label) }}{% if not c.required and c.kind != 'checkbox' %} {{ t('(optional)') }}{% endif %}{% endset %}
     {%- set notes %}
         {%- if c.hint %}<p class="field-hint" id="{{ c.id }}-hint">{{ t(c.hint) }}</p>{% endif %}

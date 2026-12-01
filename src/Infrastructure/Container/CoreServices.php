@@ -35,6 +35,7 @@ use SightPress\Core\Access\PermissionCatalogue;
 use SightPress\Core\Content\BlockIconCatalogue;
 use SightPress\Core\Content\BlockTypeCatalogue;
 use SightPress\Core\Content\CodeLanguageCatalogue;
+use SightPress\Core\Content\PlaceholderCatalogue;
 use SightPress\Core\Infrastructure\Settings\SettingCatalogue;
 use SightPress\Core\Module\CoreModules;
 use SightPress\Core\Module\ModuleCatalogue;
@@ -158,6 +159,7 @@ final class CoreServices
             BlockTypeCatalogue::class => factory(
                 static fn (ContainerInterface $container): BlockTypeCatalogue => BlockTypeCatalogue::fromRegistry($modules, $container),
             ),
+            PlaceholderCatalogue::class => factory(static fn (ContainerInterface $container): PlaceholderCatalogue => PlaceholderCatalogue::fromRegistry($modules, $container)),
             CodeLanguageCatalogue::class => factory(static fn (ContainerInterface $container): CodeLanguageCatalogue => CodeLanguageCatalogue::fromRegistry($modules, $container)),
             BlockIconCatalogue::class => factory(static fn (): BlockIconCatalogue => BlockIconCatalogue::fromRegistry($modules)),
             // Outgoing requests never wait long, and go only to the hosts a service the tenant or the site uses

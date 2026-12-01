@@ -455,6 +455,10 @@ final class ModuleRegistryTest extends TestCase
             static fn (ModuleRegistrar $r) => $r->placeholders()->add(new Placeholder('acme.venue', new Message('Venue'), new Message('Venue.'), PlaceholderType::Text, false, stdClass::class)), // @phpstan-ignore argument.type (deliberately invalid)
             'Module "acme" registers placeholder "acme.venue" with resolver stdClass, which is not a class that implements SightPress\Module\Placeholder\PlaceholderResolver.',
         ];
+        yield 'placeholder with one of core\'s names' => [
+            static fn (ModuleRegistrar $r) => $r->placeholders()->add(new Placeholder('site.venue', new Message('Venue'), new Message('Venue.'), PlaceholderType::Text, false, ExamplePlaceholderResolver::class)),
+            'Module "acme" registers placeholder "site.venue", but names that start with "site.", "page." and "user." are core\'s.',
+        ];
         yield 'code highlighter is not a highlighter' => [
             static fn (ModuleRegistrar $r) => $r->blockTypes()->addCodeLanguage(new CodeLanguage('yaml', 'YAML', [], stdClass::class)), // @phpstan-ignore argument.type (deliberately invalid)
             'Module "acme" registers code language "yaml" with highlighter stdClass, which is not a class that implements SightPress\Module\Block\CodeHighlighter.',

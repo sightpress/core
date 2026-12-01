@@ -6,6 +6,8 @@ namespace SightPress\Core\Page;
 
 use Doctrine\ORM\EntityManagerInterface;
 use SightPress\Core\Block\Contract\MediaTexts;
+use SightPress\Core\Block\Contract\PlaceholderPage;
+use SightPress\Core\Block\Contract\TextDetails;
 use SightPress\Core\Page\Contract\IndexedPage;
 use SightPress\Core\Page\Contract\PageIndex;
 use SightPress\Core\Page\Entity\PageTranslation;
@@ -26,6 +28,7 @@ final readonly class PageIndexQuery implements PageIndex
         private Site $site,
         private MediaTexts $texts,
         private SiteSettings $settings,
+        private TextDetails $details,
     ) {
     }
 
@@ -78,14 +81,17 @@ final readonly class PageIndexQuery implements PageIndex
     {
         $page = $translation->page();
 
+        $about = new PlaceholderPage($translation->title(), $translation->updatedAt());
+        $fill = fn (?string $text): ?string => $text === null ? null : $this->details->fill($text, $translation->locale(), $about);
+
         return new IndexedPage(
             (int) $page->id(),
             $translation->locale(),
             $this->addresses->url($translation),
             $translation->title(),
-            $translation->seoTitle(),
+            $fill($translation->seoTitle()),
             $translation->summary(),
-            $translation->description(),
+            $fill($translation->description()),
             SiteVisibility::isOpenToEveryone($page->isPublic(), $this->settings),
             $translation->isNoindex(),
             $translation->canonicalUrl(),

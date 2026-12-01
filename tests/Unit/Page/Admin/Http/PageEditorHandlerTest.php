@@ -295,6 +295,10 @@ final class PageEditorHandlerTest extends TestCase
         self::assertStringContainsString('<li><a href="#en-gb-blocks-0-data-text">Heading text: Fill in this field.</a></li>', $html);
         self::assertStringContainsString('The page has not been saved.', $html);
 
+        $personal = $this->post($this->editor, $this->body(['seo_title' => 'Hi {{ user.first_name }}']));
+        self::assertSame(422, $personal->getStatusCode());
+        self::assertStringContainsString('{{ user.first_name }} isn’t a detail that can be used here.', (string) $personal->getBody());
+
         $slug = $this->post($this->editor, $this->body(['slug' => 'Not A Slug']));
         self::assertSame(422, $slug->getStatusCode());
         self::assertStringContainsString('<a href="#en-gb-slug">The address &quot;Not A Slug&quot; can only use', (string) $slug->getBody());

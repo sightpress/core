@@ -13,6 +13,8 @@ use SightPress\Core\Block\Contract\BlockContexts;
 use SightPress\Core\Block\Contract\BlockRenderer;
 use SightPress\Core\Block\Contract\MediaTexts;
 use SightPress\Core\Block\Contract\PageTitle;
+use SightPress\Core\Block\Contract\PlaceholderPage;
+use SightPress\Core\Block\Contract\TextDetails;
 use SightPress\Core\Http\AcceptNegotiator;
 use SightPress\Core\Http\Contract\AnsweredResource;
 use SightPress\Core\Http\Security\MembersOnlyMiddleware;
@@ -80,6 +82,7 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
         private MediaTexts $texts,
         private PageRedirects $redirects,
         private SiteSettings $settings,
+        private TextDetails $details,
     ) {
     }
 
@@ -146,8 +149,16 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
         $request = $request->withAttribute(Viewer::class, new Viewer($translation->locale() === '' ? $this->site->defaultLocale : $translation->locale(), $timezone));
         // Read before rendering: showing what a form's last submission left forgets it, and may empty the session.
         $personal = $actor->isSignedIn() || Session::fromRequest($request)->all() !== [];
-        $context = $this->contexts->create($translation->locale(), $baseUrl, $request);
-        $content = $this->renderer->html($blocks, $context);
+        $about = new PlaceholderPage($translation->title(), $translation->updatedAt());
+        $open = SiteVisibility::isOpenToEveryone($page->isPublic(), $this->settings);
+        // Personal details are only filled in for someone signed in on a page for members only. Nobody else, no cache
+        // and no module may get that page: listeners get the content without them.
+        $holdsPersonal = !$open && $this->details->personalIn($blocks);
+        $forReader = $holdsPersonal && $actor->isSignedIn() ? new PlaceholderPage($about->title, $about->updatedAt, $actor->userId) : $about;
+        $content = $this->renderer->html($blocks, $this->contexts->create($translation->locale(), $baseUrl, $request, $forReader));
+        // Without the request: a form shows what its last submission left only once.
+        $shared = $forReader === $about ? $content : $this->renderer->html($blocks, $this->contexts->create($translation->locale(), $baseUrl, null, $about));
+        $fill = fn (?string $text): ?string => $text === null ? null : $this->details->fill($text, $translation->locale(), $about);
         $rendering = new PublicPageRendering(
             $request,
             (int) $page->id(),
@@ -156,17 +167,17 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
             $baseUrl,
             $translation->title(),
             $translation->summary(),
-            $translation->description(),
+            $fill($translation->description()),
             array_values(array_diff(array_map(intval(...), array_filter(explode('/', $page->treePath()), static fn (string $id): bool => $id !== '')), [$page->id()])),
             $this->addresses->isHome($page),
-            SiteVisibility::isOpenToEveryone($page->isPublic(), $this->settings),
+            $open,
             $translation->updatedAt(),
             $translation->socialImage(),
-            $translation->seoTitle(),
+            $fill($translation->seoTitle()),
             $translation->isNoindex(),
             $translation->canonicalUrl(),
             $blocks,
-            $content,
+            $shared,
         );
         $this->events->dispatch($rendering);
         $titled = PageTitle::inContent($blocks);
@@ -194,7 +205,7 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
         $tokens = $request->getAttribute(CsrfTokens::class);
         $personal = $personal || ($tokens instanceof CsrfTokens && $tokens->used());
 
-        return $this->respond($request, $body, 'text/html; charset=utf-8', $translation->locale(), $rendering->canonicalUrl(), $rendering->robots(), $personal);
+        return $this->respond($request, $body, 'text/html; charset=utf-8', $translation->locale(), $rendering->canonicalUrl(), $rendering->robots(), $personal, $holdsPersonal);
     }
 
     /**
@@ -384,7 +395,7 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
         return $this->respond($request, $body, 'text/markdown; charset=utf-8', $translation->locale(), $canonical, $robots, $actor->isSignedIn());
     }
 
-    private function respond(ServerRequestInterface $request, string $body, string $type, string $locale, string $canonical, ?string $robots, bool $personal): ResponseInterface
+    private function respond(ServerRequestInterface $request, string $body, string $type, string $locale, string $canonical, ?string $robots, bool $personal, bool $neverStore = false): ResponseInterface
     {
         $etag = '"' . hash('xxh128', $type . $body) . '"';
         $response = $this->responses->createResponse()
@@ -393,10 +404,13 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
             ->withHeader('Link', sprintf('<%s>; rel="canonical"', $canonical))
             ->withHeader('ETag', $etag)
             ->withHeader('Cache-Control', $personal ? 'private, no-cache' : 'public, max-age=' . self::MAX_AGE);
+        if ($neverStore) {
+            $response = $response->withHeader('Cache-Control', 'private, no-store')->withoutHeader('ETag');
+        }
         if ($robots !== null) {
             $response = $response->withHeader('X-Robots-Tag', $robots);
         }
-        if (in_array($etag, array_map(trim(...), explode(',', $request->getHeaderLine('If-None-Match'))), true)) {
+        if (!$neverStore && in_array($etag, array_map(trim(...), explode(',', $request->getHeaderLine('If-None-Match'))), true)) {
             return $response->withStatus(304);
         }
         $response->getBody()->write($body);

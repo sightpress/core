@@ -11,6 +11,10 @@ use SightPress\Core\Block\Contract\BlockValidator;
 use SightPress\Core\Block\Contract\InvalidBlocks;
 use SightPress\Core\Block\Contract\MediaTexts;
 use SightPress\Core\Block\Contract\PageTitle;
+use SightPress\Core\Block\Contract\PlaceholderPage;
+use SightPress\Core\Block\Contract\TextDetails;
+use SightPress\Core\Site\Contract\SiteSettings;
+use SightPress\Core\Site\Contract\SiteVisibility;
 use SightPress\Core\Media\Contract\MediaFile;
 use SightPress\Core\Media\Contract\MediaLibrary;
 use SightPress\Core\Page\Contract\PublishIssue;
@@ -48,6 +52,8 @@ final readonly class PublishChecker
         private PageColours $colours,
         private Site $site,
         private MediaTexts $texts,
+        private TextDetails $details,
+        private SiteSettings $settings,
     ) {
     }
 
@@ -125,12 +131,17 @@ final readonly class PublishChecker
             }
         }
 
-        $context = $this->contexts->create($locale, 'https://' . ($this->site->domains[0] ?? 'localhost'));
+        $page = new PlaceholderPage($translation->title(), $translation->updatedAt());
+        $public = SiteVisibility::isOpenToEveryone($translation->page()->isPublic(), $this->settings);
+        $context = $this->contexts->create($locale, 'https://' . ($this->site->domains[0] ?? 'localhost'), null, $page);
         $modes = $this->colours->pageColours();
         $heading = 1;
         foreach ($validated->blocks as $index => $block) {
             foreach (HtmlChecks::check($this->renderer->html([$block], $context), $heading, $modes, $index === 0 && PageTitle::of($block)) as $found) {
                 $issues[] = new PublishIssue($locale, $found['severity'], PublishIssue::ACCESSIBILITY, $found['rule'], $found['message'], '/blocks/' . $index, $found['wcag']);
+            }
+            foreach ($this->details->gaps($block, $locale, $page, $public) as $gap) {
+                $issues[] = $this->warning($locale, 'blocks.detail_empty', $gap['message'], '/blocks/' . $index . '/data' . $gap['pointer']);
             }
         }
 

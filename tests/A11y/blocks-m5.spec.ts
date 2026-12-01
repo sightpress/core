@@ -1,4 +1,4 @@
-// The M5 blocks (BL-3, BL-4, BL-5). On the demo site (the `blocks5` copy): quotes, lists, callouts, accordions, questions
+// The M5 blocks (BL-3, BL-4, BL-5, BL-6). On the demo site (the `blocks5` copy): quotes, lists, callouts, accordions, questions
 // and answers, dividers and spaces have no axe violations in light, dark, forced-colors and more-contrast mode, reflow
 // at 320 px, and open by keyboard, also without JavaScript. In the page editor (the `blocktypes` copy of the admin
 // site): every new type is added and moved by keyboard, with each change announced and no violations.
@@ -158,6 +158,63 @@ test('code in the editor keeps its spaces, and Tab leaves the field', async ({ p
   await expect(page.getByRole('textbox', { name: 'Code', exact: true })).toHaveValue('\n\t$a = 1;  \n');
   expect(await field.evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/monospace/);
   await expectNoViolations(page);
+});
+
+test('a detail is inserted by keyboard, its value is shown, and the page fills it in', async ({ page, request }) => {
+  test.setTimeout(120_000);
+  await request.get(`${EDITOR}/_test/reset`);
+  await signIn(page, EDITOR, 'bea@example.org', '/admin/pages');
+  await page.getByRole('link', { name: 'Volunteer with us' }).click();
+  await page.getByLabel('Type of block to add', { exact: true }).selectOption({ label: 'Heading' });
+  await page.getByRole('button', { name: 'Add block' }).last().click();
+  await page.waitForLoadState('load');
+  const field = page.getByRole('textbox', { name: 'Heading text' });
+  await field.fill('Help  today');
+  await field.evaluate((el: HTMLInputElement) => el.setSelectionRange(5, 5));
+  await field.focus();
+  await page.keyboard.press('Tab');
+  const button = page.getByRole('button', { name: /^Insert detail ?: Heading text/ });
+  await expect(button).toBeFocused();
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await page.keyboard.press('ArrowDown');
+  const menu = page.getByRole('menu', { name: /^Insert detail ?: Heading text/ });
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
+  await expect(menu.getByRole('menuitem').first()).toBeFocused();
+  await expectNoViolations(page);
+  await page.keyboard.press('End');
+  await expect(menu.getByRole('menuitem', { name: 'Name of the reader', exact: true })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(button).toBeFocused();
+  await expect(menu).toHaveCount(0);
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Home');
+  await expect(menu.getByRole('menuitem', { name: 'Name of the site: Riverside Library' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(field).toBeFocused();
+  await expect(field).toHaveValue('Help {{ site.name }} today');
+  await expect(page.getByText('Inserted: Name of the site')).toBeAttached();
+  await expect(page.getByRole('listitem').filter({ hasText: /^Name of the site: Riverside Library$/ })).toBeVisible();
+  await page.keyboard.type('!');
+  await expect(field).toHaveValue('Help {{ site.name }}! today');
+  await page.setViewportSize({ width: 320, height: 640 });
+  await button.click();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await expectNoViolations(page);
+  await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 1280, height: 800 });
+
+  // An unknown name is refused, with the reason; texts for search engines offer nothing personal.
+  await page.getByRole('textbox', { name: 'Heading text' }).fill('{{ site.fax }}');
+  await page.getByRole('button', { name: 'Save page' }).first().click();
+  await expect(page.locator('.field-error').filter({ hasText: '{{ site.fax }} isn’t a known detail.' }).first()).toBeVisible();
+  await page.getByRole('button', { name: /^Insert detail ?: Title in search results/ }).click();
+  await expect(page.getByRole('menuitem', { name: /reader/ })).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await page.getByRole('textbox', { name: 'Heading text' }).fill('Help {{ site.name }}');
+  await page.getByRole('button', { name: 'Save page' }).first().click();
+  await page.waitForLoadState('load');
+  await expect(page.getByRole('textbox', { name: 'Heading text' })).toHaveValue('Help {{ site.name }}');
 });
 
 test('contact details and social links follow the site settings, in every colour mode', async ({ page }) => {

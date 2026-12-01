@@ -173,6 +173,14 @@ final class PublishCheckerTest extends TestCase
         self::assertSame(['pt-PT'], Text::of(array_values(array_unique(array_map(static fn (PublishIssue $issue): string => $issue->locale, $this->checker()->check($page, 'pt-PT')->issues)))));
     }
 
+    public function testWarnsAboutDetailsThatShowNothing(): void
+    {
+        $page = $this->pages->editor()->create('en-GB', new PageContent('Home', null, 'S', 'D', [['type' => 'heading', 'version' => 1, 'data' => ['text' => 'Call {{ site.phone }}', 'level' => 2]]]));
+        $report = $this->checker()->check($page);
+
+        self::assertSame([['blocks.detail_empty', '/blocks/0/data/text', false]], array_map(static fn (PublishIssue $issue): array => [$issue->rule, $issue->pointer, $issue->isError()], $report->issues));
+    }
+
     public function testIssuesLinkToTheirFieldInTheEditor(): void
     {
         $issue = new PublishIssue('pt-BR', A11ySeverity::Warning, PublishIssue::SEO, 'seo.description_missing', 'Add one.', '/description');
@@ -201,6 +209,8 @@ final class PublishCheckerTest extends TestCase
             new ThemePageColours(new ThemeLoader()->load(TemplatePaths::defaultTheme())),
             $site,
             $this->blocks->texts($site),
+            $this->blocks->details(),
+            $this->pages->database->settings(),
         );
     }
 }

@@ -11095,6 +11095,180 @@
         <target>Lenguaje de programación</target>
       </segment>
     </unit>
+    <unit id="aa3756d64e0df000">
+      <segment state="translated">
+        <source>Address of the site</source>
+        <target>Dirección del sitio</target>
+      </segment>
+    </unit>
+    <unit id="3c0db28347e39a4b">
+      <segment state="translated">
+        <source>Details you can put in the text</source>
+        <target>Datos que puedes poner en el texto</target>
+      </segment>
+    </unit>
+    <unit id="fdbb6a39450bd2b7">
+      <segment state="translated">
+        <source>Each reader sees their own, on pages for members only.</source>
+        <target>Cada lector ve el suyo, en las páginas solo para miembros.</target>
+      </segment>
+    </unit>
+    <unit id="d83d077c3c3be148">
+      <segment state="translated">
+        <source>First name of the reader</source>
+        <target>Nombre de pila del lector</target>
+      </segment>
+    </unit>
+    <unit id="ab819218616e5721">
+      <segment state="translated">
+        <source>Insert detail</source>
+        <target>Insertar dato</target>
+      </segment>
+    </unit>
+    <unit id="b474fcdfcceab851">
+      <segment state="translated">
+        <source>Inserted:</source>
+        <target>Insertado:</target>
+      </segment>
+    </unit>
+    <unit id="3c0465c2151f5512">
+      <segment state="translated">
+        <source>Name of the reader</source>
+        <target>Nombre del lector</target>
+      </segment>
+    </unit>
+    <unit id="b105d731d64ea3bd">
+      <segment state="translated">
+        <source>Name of the site</source>
+        <target>Nombre del sitio</target>
+      </segment>
+    </unit>
+    <unit id="d7ed55732f536110">
+      <segment state="translated">
+        <source>Not set: shows nothing without a fallback.</source>
+        <target>Sin definir: no muestra nada sin un texto alternativo.</target>
+      </segment>
+    </unit>
+    <unit id="26960779d067433f">
+      <segment state="translated">
+        <source>The contact email address, from the site settings.</source>
+        <target>La dirección de correo electrónico de contacto, de los ajustes del sitio.</target>
+      </segment>
+    </unit>
+    <unit id="6cb3b52f9dc67bec">
+      <segment state="translated">
+        <source>The contact phone number, from the site settings.</source>
+        <target>El número de teléfono de contacto, de los ajustes del sitio.</target>
+      </segment>
+    </unit>
+    <unit id="eac846c344086b49">
+      <segment state="translated">
+        <source>The day the page last changed.</source>
+        <target>El día en que la página cambió por última vez.</target>
+      </segment>
+    </unit>
+    <unit id="d354192e48637736">
+      <segment state="translated">
+        <source>The first name of the person reading. Only on pages for members only.</source>
+        <target>El nombre de pila de la persona que lee. Solo en páginas solo para miembros.</target>
+      </segment>
+    </unit>
+    <unit id="72d38253873ac1f9">
+      <segment state="translated">
+        <source>The full legal name of who runs the site, from the site settings.</source>
+        <target>El nombre legal completo de quien gestiona el sitio, de los ajustes del sitio.</target>
+      </segment>
+    </unit>
+    <unit id="25def80abcff7e5f">
+      <segment state="translated">
+        <source>The name the person reading shows to others. Only on pages for members only.</source>
+        <target>El nombre que la persona que lee muestra a los demás. Solo en páginas solo para miembros.</target>
+      </segment>
+    </unit>
+    <unit id="7ae43283daa9fafa">
+      <segment state="translated">
+        <source>The postal address, from the site settings.</source>
+        <target>La dirección postal, de los ajustes del sitio.</target>
+      </segment>
+    </unit>
+    <unit id="a93a6284e2628fc0">
+      <segment state="translated">
+        <source>The short description of the site, from the site settings.</source>
+        <target>La descripción breve del sitio, de los ajustes del sitio.</target>
+      </segment>
+    </unit>
+    <unit id="45c68f99ec35e183">
+      <segment state="translated">
+        <source>The site’s name, from the site settings.</source>
+        <target>El nombre del sitio, de los ajustes del sitio.</target>
+      </segment>
+    </unit>
+    <unit id="07a8f736da6cf85b">
+      <segment state="translated">
+        <source>The title of the page the text is on.</source>
+        <target>El título de la página en la que está el texto.</target>
+      </segment>
+    </unit>
+    <unit id="b1d3bb87b49122b3">
+      <segment state="translated">
+        <source>The web address of the site’s home page.</source>
+        <target>La dirección web de la página de inicio del sitio.</target>
+      </segment>
+    </unit>
+    <unit id="6cee022f359bede7">
+      <segment state="translated">
+        <source>The year it is when the page is read, for example for a copyright notice.</source>
+        <target>El año en que se lee la página, por ejemplo para un aviso de derechos de autor.</target>
+      </segment>
+    </unit>
+    <unit id="98597183c8c66328">
+      <segment state="translated">
+        <source>This year</source>
+        <target>Este año</target>
+      </segment>
+    </unit>
+    <unit id="424767cf97f29858">
+      <segment state="translated">
+        <source>Title of this page</source>
+        <target>Título de esta página</target>
+      </segment>
+    </unit>
+    <unit id="9060e3202d583e58">
+      <segment state="translated">
+        <source>When this page changed</source>
+        <target>Cuándo cambió esta página</target>
+      </segment>
+    </unit>
+    <unit id="eb05f8017eee996b">
+      <segment state="translated">
+        <source>Write one of these in a text or a link, and it shows the value the site has when the page is read. To show something else when there is no value, add it in quotation marks, for example {example}.</source>
+        <target>Escribe uno de estos en un texto o en un enlace, y muestra el valor que tiene el sitio cuando se lee la página. Para mostrar otra cosa cuando no hay valor, añádela entre comillas, por ejemplo {example}.</target>
+      </segment>
+    </unit>
+    <unit id="0337bd6a9e8eb46c">
+      <segment state="translated">
+        <source>{detail} isn’t a known detail. Choose one with “Insert detail”, or write it in another way.</source>
+        <target>{detail} no es un dato conocido. Elige uno con «Insertar dato» o escríbelo de otra forma.</target>
+      </segment>
+    </unit>
+    <unit id="dd26901adb2427c2">
+      <segment state="translated">
+        <source>{{ detail }} isn’t a detail that can be used here. Choose one with “Insert detail”, or write it in another way.</source>
+        <target>{{ detail }} no es un dato que se pueda usar aquí. Elige uno con «Insertar dato» o escríbelo de otra forma.</target>
+      </segment>
+    </unit>
+    <unit id="6c1bdcad31715c85">
+      <segment state="translated">
+        <source>“{label}” is only shown on pages for members only, so here the text will show nothing. Add a fallback, such as {example}.</source>
+        <target>«{label}» solo se muestra en páginas solo para miembros, así que aquí el texto no mostrará nada. Añade un texto alternativo, como {example}.</target>
+      </segment>
+    </unit>
+    <unit id="5bfff0ea97922414">
+      <segment state="translated">
+        <source>“{label}” isn’t set, so the text will show nothing.</source>
+        <target>«{label}» no está definido, así que el texto no mostrará nada.</target>
+      </segment>
+    </unit>
     <unit id="270d256e5679de11">
       <segment state="translated">
         <source>Remembers which programming language you picked in a code example, so other examples show it too. It stays in your browser.</source>

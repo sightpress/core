@@ -63,6 +63,7 @@ use SightPress\Core\Infrastructure\Seo\SeoExtensions;
 use SightPress\Core\Content\BlockIconCatalogue;
 use SightPress\Core\Content\BlockTypeCatalogue;
 use SightPress\Core\Content\CodeLanguageCatalogue;
+use SightPress\Core\Content\PlaceholderCatalogue;
 use Psr\Log\LoggerInterface;
 use SightPress\Core\Module\SiteModuleStore;
 use SightPress\Core\Navigation\AdminNavigation;
@@ -359,6 +360,7 @@ final class SiteContainerFactory
                 Services::get($container, ModuleRegistry::class),
                 $container,
             )),
+            PlaceholderCatalogue::class => factory(static fn (ContainerInterface $container): PlaceholderCatalogue => PlaceholderCatalogue::fromRegistry(Services::get($container, ModuleRegistry::class), $container)),
             CodeLanguageCatalogue::class => factory(static fn (ContainerInterface $container): CodeLanguageCatalogue => CodeLanguageCatalogue::fromRegistry(
                 Services::get($container, ModuleRegistry::class),
                 $container,

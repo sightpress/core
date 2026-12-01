@@ -8,6 +8,9 @@ use SightPress\Core\Block\Contract\BlockContexts;
 use SightPress\Core\Block\Contract\MediaTexts;
 use SightPress\Core\Block\Contract\BlockRenderer;
 use SightPress\Core\Block\Contract\BlockValidator;
+use SightPress\Core\Block\Contract\TextDetails;
+use SightPress\Core\Block\Placeholder\CoreDetails;
+use SightPress\Core\Block\Placeholder\Placeholders;
 use SightPress\Core\Block\RichText\RichTextSanitizer;
 use SightPress\Core\Block\Contract\BlockFinder;
 use SightPress\Core\Block\Type\AccordionBlock;
@@ -61,7 +64,7 @@ final class BlockModule implements ModuleInterface
         return new ModuleManifest(
             self::ID,
             '0.1.0',
-            [new ModuleRequirement('site', '^0.1'), new ModuleRequirement('media', '^0.1'), new ModuleRequirement('theme', '^0.1')],
+            [new ModuleRequirement('site', '^0.1'), new ModuleRequirement('media', '^0.1'), new ModuleRequirement('theme', '^0.1'), new ModuleRequirement('user', '^0.1')],
             required: true,
         );
     }
@@ -103,6 +106,9 @@ final class BlockModule implements ModuleInterface
         $services->autowire(CodeBlock::class);
         $services->autowire(TempestHighlighter::class);
         $services->autowire(RichTextSanitizer::class);
+        $services->autowire(CoreDetails::class);
+        $services->autowire(Placeholders::class);
+        $services->autowire(Placeholders::class, TextDetails::class, public: true);
         $services->autowire(DefaultBlockRenderer::class);
         $services->autowire(DefaultBlockValidator::class, BlockValidator::class, public: true);
         $services->autowire(DefaultBlockRenderer::class, BlockRenderer::class, public: true);

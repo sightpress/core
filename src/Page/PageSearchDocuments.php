@@ -8,6 +8,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use SightPress\Core\Block\Contract\BlockContexts;
 use SightPress\Core\Block\Contract\BlockRenderer;
 use SightPress\Core\Block\Contract\MediaTexts;
+use SightPress\Core\Block\Contract\PlaceholderPage;
 use SightPress\Core\Page\Contract\SearchablePages;
 use SightPress\Core\Page\Entity\Page;
 use SightPress\Core\Page\Entity\PageTranslation;
@@ -145,7 +146,7 @@ final readonly class PageSearchDocuments implements SearchDocumentProvider, Sear
         $page = $translation->page();
         $locale = $translation->locale();
         $blocks = $this->texts->fill($translation->blocks(), $locale);
-        $markdown = $this->renderer->markdown($blocks, $this->contexts->create($locale, 'https://' . ($this->site->domains[0] ?? 'localhost')));
+        $markdown = $this->renderer->markdown($blocks, $this->contexts->create($locale, 'https://' . ($this->site->domains[0] ?? 'localhost'), null, new PlaceholderPage($translation->title(), $translation->updatedAt())));
         $breadcrumb = [];
         foreach (self::ancestorIds($translation) as $id) {
             if (isset($titles[$id])) {

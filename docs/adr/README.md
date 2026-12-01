@@ -105,5 +105,6 @@ An ADR records one decision: the context, the decision and its consequences. It 
 | [0086](0086-short-text-blocks.md) | Quote, list, callout, accordion, FAQ, divider and space blocks | Proposed |
 | [0087](0087-hero-buttons-contact-and-social-links.md) | Hero, buttons in a row, contact details and social links | Proposed |
 | [0088](0088-code-block.md) | The code block | Proposed |
+| [0089](0089-placeholders-in-text.md) | Placeholders in text | Proposed |
 
 When an ADR's status changes, update it here too.

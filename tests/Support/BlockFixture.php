@@ -9,6 +9,13 @@ use DateTimeImmutable;
 use SightPress\Core\Block\DefaultBlockRenderer;
 use SightPress\Core\Block\DefaultBlockValidator;
 use SightPress\Core\Block\RichText\RichTextSanitizer;
+use Psr\Log\NullLogger;
+use SightPress\Core\Block\Placeholder\CoreDetails;
+use SightPress\Core\Block\Placeholder\Placeholders;
+use SightPress\Core\Content\PlaceholderCatalogue;
+use SightPress\Core\Template\Translations;
+use SightPress\Core\User\UserRepository;
+use Symfony\Component\Translation\Translator;
 use SightPress\Core\Block\SiteBlockContext;
 use SightPress\Core\Block\SiteBlockContexts;
 use SightPress\Core\Block\Type\CallToActionBlock;
@@ -70,12 +77,26 @@ final class BlockFixture
 
     public function validator(): DefaultBlockValidator
     {
-        return new DefaultBlockValidator($this->types, Validation::createValidator(), new RichTextSanitizer(), $this->media());
+        return new DefaultBlockValidator($this->types, Validation::createValidator(), new RichTextSanitizer(), $this->media(), $this->details());
+    }
+
+    public function details(?PlaceholderCatalogue $modules = null): Placeholders
+    {
+        $site = PageFixture::site(['en-GB', 'pt-BR']);
+
+        return new Placeholders(
+            new CoreDetails($site, $this->database->settings(), new UserRepository($this->database->entityManager), new FixedClock()),
+            $modules ?? new PlaceholderCatalogue(),
+            $this->types,
+            new Translations(new Translator('en-GB')),
+            $site,
+            new NullLogger(),
+        );
     }
 
     public function renderer(): DefaultBlockRenderer
     {
-        return new DefaultBlockRenderer($this->types);
+        return new DefaultBlockRenderer($this->types, $this->details());
     }
 
     public function contexts(?Site $site = null): SiteBlockContexts

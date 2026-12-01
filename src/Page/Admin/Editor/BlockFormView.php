@@ -6,6 +6,7 @@ namespace SightPress\Core\Page\Admin\Editor;
 
 use SightPress\Core\Block\Contract\BlockStyleChoices;
 use SightPress\Core\Block\Contract\BlockStyleLabels;
+use SightPress\Core\Block\Contract\TextDetails;
 use SightPress\Core\Template\Message;
 use SightPress\Core\Content\BlockTypeCatalogue;
 use SightPress\Core\Page\PageContent;
@@ -25,6 +26,7 @@ final readonly class BlockFormView
     public function __construct(
         private BlockTypeCatalogue $types,
         private MediaChoices $media,
+        private TextDetails $details,
     ) {
     }
 
@@ -122,12 +124,42 @@ final readonly class BlockFormView
             'legend' => new Message('Block {index} of {value}: {label}', ['index' => $index + 1, 'value' => (string) $count, 'label' => $label]),
             'short' => new Message('block {index}, {label}', ['index' => $index + 1, 'label' => $label]),
             'moves' => self::moves($index, $count, true),
-            'controls' => $type === null ? [] : $this->controls($locale, $pointer . '/data', $type->schema(), $data, $previews),
+            'controls' => $type === null ? [] : $this->withDetails($name, $this->controls($locale, $pointer . '/data', $type->schema(), $data, $previews)),
             'styles' => $this->styles($locale, $pointer, $name, $block['styles'] ?? null),
             'kept' => $type === null ? json_encode((object) $data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null,
             'preview' => $previews[$pointer] ?? null,
             'errors' => [],
         ];
+    }
+
+    /**
+     * The text fields of a block that can hold details say so, also those of its items, so the editor gets an
+     * "Insert detail" button for them.
+     *
+     * @param list<array<string, mixed>> $controls
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function withDetails(string $type, array $controls): array
+    {
+        if (!$this->details->offeredIn($type)) {
+            return $controls;
+        }
+        foreach ($controls as $index => $control) {
+            $controls[$index]['details'] = in_array($control['kind'], [ControlKind::Text->value, ControlKind::Textarea->value, ControlKind::Html->value], true);
+            /** @var list<array<string, mixed>> $items */
+            $items = is_array($control['items'] ?? null) ? $control['items'] : [];
+            foreach ($items as $at => $item) {
+                /** @var list<array<string, mixed>> $inside */
+                $inside = $item['controls'];
+                $items[$at]['controls'] = $this->withDetails($type, $inside);
+            }
+            if ($items !== []) {
+                $controls[$index]['items'] = $items;
+            }
+        }
+
+        return $controls;
     }
 
     /**

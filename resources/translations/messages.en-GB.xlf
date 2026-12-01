@@ -11095,6 +11095,180 @@
         <target>Programming language</target>
       </segment>
     </unit>
+    <unit id="aa3756d64e0df000">
+      <segment>
+        <source>Address of the site</source>
+        <target>Address of the site</target>
+      </segment>
+    </unit>
+    <unit id="3c0db28347e39a4b">
+      <segment>
+        <source>Details you can put in the text</source>
+        <target>Details you can put in the text</target>
+      </segment>
+    </unit>
+    <unit id="fdbb6a39450bd2b7">
+      <segment>
+        <source>Each reader sees their own, on pages for members only.</source>
+        <target>Each reader sees their own, on pages for members only.</target>
+      </segment>
+    </unit>
+    <unit id="d83d077c3c3be148">
+      <segment>
+        <source>First name of the reader</source>
+        <target>First name of the reader</target>
+      </segment>
+    </unit>
+    <unit id="ab819218616e5721">
+      <segment>
+        <source>Insert detail</source>
+        <target>Insert detail</target>
+      </segment>
+    </unit>
+    <unit id="b474fcdfcceab851">
+      <segment>
+        <source>Inserted:</source>
+        <target>Inserted:</target>
+      </segment>
+    </unit>
+    <unit id="3c0465c2151f5512">
+      <segment>
+        <source>Name of the reader</source>
+        <target>Name of the reader</target>
+      </segment>
+    </unit>
+    <unit id="b105d731d64ea3bd">
+      <segment>
+        <source>Name of the site</source>
+        <target>Name of the site</target>
+      </segment>
+    </unit>
+    <unit id="d7ed55732f536110">
+      <segment>
+        <source>Not set: shows nothing without a fallback.</source>
+        <target>Not set: shows nothing without a fallback.</target>
+      </segment>
+    </unit>
+    <unit id="26960779d067433f">
+      <segment>
+        <source>The contact email address, from the site settings.</source>
+        <target>The contact email address, from the site settings.</target>
+      </segment>
+    </unit>
+    <unit id="6cb3b52f9dc67bec">
+      <segment>
+        <source>The contact phone number, from the site settings.</source>
+        <target>The contact phone number, from the site settings.</target>
+      </segment>
+    </unit>
+    <unit id="eac846c344086b49">
+      <segment>
+        <source>The day the page last changed.</source>
+        <target>The day the page last changed.</target>
+      </segment>
+    </unit>
+    <unit id="d354192e48637736">
+      <segment>
+        <source>The first name of the person reading. Only on pages for members only.</source>
+        <target>The first name of the person reading. Only on pages for members only.</target>
+      </segment>
+    </unit>
+    <unit id="72d38253873ac1f9">
+      <segment>
+        <source>The full legal name of who runs the site, from the site settings.</source>
+        <target>The full legal name of who runs the site, from the site settings.</target>
+      </segment>
+    </unit>
+    <unit id="25def80abcff7e5f">
+      <segment>
+        <source>The name the person reading shows to others. Only on pages for members only.</source>
+        <target>The name the person reading shows to others. Only on pages for members only.</target>
+      </segment>
+    </unit>
+    <unit id="7ae43283daa9fafa">
+      <segment>
+        <source>The postal address, from the site settings.</source>
+        <target>The postal address, from the site settings.</target>
+      </segment>
+    </unit>
+    <unit id="a93a6284e2628fc0">
+      <segment>
+        <source>The short description of the site, from the site settings.</source>
+        <target>The short description of the site, from the site settings.</target>
+      </segment>
+    </unit>
+    <unit id="45c68f99ec35e183">
+      <segment>
+        <source>The site’s name, from the site settings.</source>
+        <target>The site’s name, from the site settings.</target>
+      </segment>
+    </unit>
+    <unit id="07a8f736da6cf85b">
+      <segment>
+        <source>The title of the page the text is on.</source>
+        <target>The title of the page the text is on.</target>
+      </segment>
+    </unit>
+    <unit id="b1d3bb87b49122b3">
+      <segment>
+        <source>The web address of the site’s home page.</source>
+        <target>The web address of the site’s home page.</target>
+      </segment>
+    </unit>
+    <unit id="6cee022f359bede7">
+      <segment>
+        <source>The year it is when the page is read, for example for a copyright notice.</source>
+        <target>The year it is when the page is read, for example for a copyright notice.</target>
+      </segment>
+    </unit>
+    <unit id="98597183c8c66328">
+      <segment>
+        <source>This year</source>
+        <target>This year</target>
+      </segment>
+    </unit>
+    <unit id="424767cf97f29858">
+      <segment>
+        <source>Title of this page</source>
+        <target>Title of this page</target>
+      </segment>
+    </unit>
+    <unit id="9060e3202d583e58">
+      <segment>
+        <source>When this page changed</source>
+        <target>When this page changed</target>
+      </segment>
+    </unit>
+    <unit id="eb05f8017eee996b">
+      <segment>
+        <source>Write one of these in a text or a link, and it shows the value the site has when the page is read. To show something else when there is no value, add it in quotation marks, for example {example}.</source>
+        <target>Write one of these in a text or a link, and it shows the value the site has when the page is read. To show something else when there is no value, add it in quotation marks, for example {example}.</target>
+      </segment>
+    </unit>
+    <unit id="0337bd6a9e8eb46c">
+      <segment>
+        <source>{detail} isn’t a known detail. Choose one with “Insert detail”, or write it in another way.</source>
+        <target>{detail} isn’t a known detail. Choose one with “Insert detail”, or write it in another way.</target>
+      </segment>
+    </unit>
+    <unit id="dd26901adb2427c2">
+      <segment>
+        <source>{{ detail }} isn’t a detail that can be used here. Choose one with “Insert detail”, or write it in another way.</source>
+        <target>{{ detail }} isn’t a detail that can be used here. Choose one with “Insert detail”, or write it in another way.</target>
+      </segment>
+    </unit>
+    <unit id="6c1bdcad31715c85">
+      <segment>
+        <source>“{label}” is only shown on pages for members only, so here the text will show nothing. Add a fallback, such as {example}.</source>
+        <target>“{label}” is only shown on pages for members only, so here the text will show nothing. Add a fallback, such as {example}.</target>
+      </segment>
+    </unit>
+    <unit id="5bfff0ea97922414">
+      <segment>
+        <source>“{label}” isn’t set, so the text will show nothing.</source>
+        <target>“{label}” isn’t set, so the text will show nothing.</target>
+      </segment>
+    </unit>
     <unit id="270d256e5679de11">
       <segment>
         <source>Remembers which programming language you picked in a code example, so other examples show it too. It stays in your browser.</source>

@@ -6,6 +6,7 @@ namespace SightPress\Core\Seo;
 
 use SightPress\Core\Block\Contract\BlockContexts;
 use SightPress\Core\Block\Contract\BlockRenderer;
+use SightPress\Core\Block\Contract\PlaceholderPage;
 use SightPress\Core\Page\Contract\MarkdownAddress;
 use SightPress\Core\Page\Contract\PageLinks;
 use SightPress\Core\Page\Contract\PublicPageRendering;
@@ -131,7 +132,7 @@ final readonly class SeoHead
                 ),
             ];
         }
-        $context = $this->contexts->create($event->locale, $base);
+        $context = $this->contexts->create($event->locale, $base, null, new PlaceholderPage($event->title, $event->updatedAt));
         foreach ($this->renderer->structuredData($event->blocks, $context) as $node) {
             $graph[] = $node;
         }

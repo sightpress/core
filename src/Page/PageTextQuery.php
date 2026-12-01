@@ -7,6 +7,7 @@ namespace SightPress\Core\Page;
 use SightPress\Core\Block\Contract\BlockContexts;
 use SightPress\Core\Block\Contract\BlockRenderer;
 use SightPress\Core\Block\Contract\MediaTexts;
+use SightPress\Core\Block\Contract\PlaceholderPage;
 use SightPress\Core\Page\Contract\PageText;
 use SightPress\Core\Page\Contract\PageTexts;
 use SightPress\Core\Rbac\Contract\Actor;
@@ -41,7 +42,7 @@ final readonly class PageTextQuery implements PageTexts
             return null;
         }
         $blocks = $this->texts->fill($translation->blocks(), $locale);
-        $markdown = $this->renderer->markdown($blocks, $this->contexts->create($locale, 'https://' . ($this->site->domains[0] ?? 'localhost')));
+        $markdown = $this->renderer->markdown($blocks, $this->contexts->create($locale, 'https://' . ($this->site->domains[0] ?? 'localhost'), null, new PlaceholderPage($translation->title(), $translation->updatedAt())));
 
         return new PageText($pageId, $locale, $translation->title(), $translation->summary() ?? '', trim($markdown));
     }

@@ -17,6 +17,8 @@ interface BlockContexts
      * @param string                      $baseUrl scheme and host of the site, for example `https://example.org`
      * @param ServerRequestInterface|null $request the visitor's request when the page is rendered for one (blocks
      *                                             with forms need it); null for Markdown, feeds and checks
+     * @param PlaceholderPage             $page    what `page.*` placeholders give, and who is reading, when personal
+     *                                             ones may be filled in
      */
-    public function create(string $locale, string $baseUrl, ?ServerRequestInterface $request = null): BlockContext;
+    public function create(string $locale, string $baseUrl, ?ServerRequestInterface $request = null, PlaceholderPage $page = new PlaceholderPage('')): BlockContext;
 }

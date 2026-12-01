@@ -16,6 +16,7 @@ use SightPress\Core\User\Contract\AccountPhones;
 use SightPress\Core\User\Contract\Account;
 use SightPress\Core\Template\ViewerPreferences;
 use SightPress\Core\User\Contract\AccountDirectory;
+use SightPress\Core\User\Contract\AccountNames;
 use SightPress\Core\User\Contract\AccountPreferences;
 use SightPress\Core\User\Contract\Accounts;
 use SightPress\Core\User\Entity\User;
@@ -23,7 +24,7 @@ use SightPress\Core\User\Entity\User;
 /**
  * The site's users, in the site's own database.
  */
-final readonly class UserRepository implements Accounts, AccountDirectory, AccountPreferences, AccountPhones
+final readonly class UserRepository implements Accounts, AccountDirectory, AccountPreferences, AccountPhones, AccountNames
 {
     public function __construct(
         private EntityManagerInterface $entityManager,
@@ -251,6 +252,13 @@ final readonly class UserRepository implements Accounts, AccountDirectory, Accou
     public function count(): int
     {
         return $this->entityManager->getRepository(User::class)->count();
+    }
+
+    public function namesOf(int $userId): ?array
+    {
+        $user = $this->find($userId);
+
+        return $user === null || $user->isFormerUser() ? null : ['first' => $user->firstName(), 'display' => $user->effectiveName()];
     }
 
     public function preferencesOf(int $userId): ?ViewerPreferences

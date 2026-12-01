@@ -9,6 +9,7 @@ use DateTimeZone;
 use SightPress\Core\Block\Contract\BlockContexts;
 use SightPress\Core\Block\Contract\BlockRenderer;
 use SightPress\Core\Block\Contract\PageTitle;
+use SightPress\Core\Block\Contract\PlaceholderPage;
 use SightPress\Core\Page\Contract\MarkdownPages;
 
 /**
@@ -31,7 +32,7 @@ final readonly class PageMarkdown implements MarkdownPages
         if (!$titled && $summary !== null && trim($summary) !== '') {
             $parts[] = '> ' . self::line($summary);
         }
-        $body = trim($this->renderer->markdown($blocks, $this->contexts->create($locale, rtrim($baseUrl, '/'))));
+        $body = trim($this->renderer->markdown($blocks, $this->contexts->create($locale, rtrim($baseUrl, '/'), null, new PlaceholderPage($title, $updatedAt))));
         if ($body !== '') {
             $parts[] = $body;
         }

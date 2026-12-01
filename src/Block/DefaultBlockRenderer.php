@@ -6,6 +6,8 @@ namespace SightPress\Core\Block;
 
 use SightPress\Core\Block\Contract\BlockRenderer;
 use SightPress\Core\Block\Contract\BlockStyleChoices;
+use SightPress\Core\Block\Contract\PlaceholderPage;
+use SightPress\Core\Block\Placeholder\Placeholders;
 use SightPress\Core\Block\Schema\SchemaWalker;
 use SightPress\Core\Content\BlockTypeCatalogue;
 use SightPress\Module\Block\BlockContext;
@@ -20,7 +22,7 @@ use SightPress\Module\Block\BlockType;
  */
 final readonly class DefaultBlockRenderer implements BlockRenderer
 {
-    public function __construct(private BlockTypeCatalogue $types)
+    public function __construct(private BlockTypeCatalogue $types, private Placeholders $placeholders)
     {
     }
 
@@ -108,6 +110,7 @@ final readonly class DefaultBlockRenderer implements BlockRenderer
             $type = $this->types->get($block['type']);
             $data = $type === null ? null : BlockUpgrader::upgrade($type, $block['version'], $block['data']);
             if ($type !== null && $data !== null) {
+                $data = $this->placeholders->resolve($type, $data, $context->locale(), $context instanceof SiteBlockContext ? $context->page() : new PlaceholderPage(''));
                 $prepared[] = [$type, $data, BlockUpgrader::styles($this->types->stylesOf($type->name()), $block['styles'] ?? null)];
             }
         }

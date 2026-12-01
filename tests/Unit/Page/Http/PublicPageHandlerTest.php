@@ -373,6 +373,62 @@ final class PublicPageHandlerTest extends TestCase
         self::assertStringContainsString('<h2 class="block-hero__heading">Read by the river</h2>', $html);
     }
 
+    public function testPersonalDetailsOnlyReachTheReaderOfAMembersOnlyPage(): void
+    {
+        $pages = $this->fixture->pages;
+        $ada = $this->fixture->auth->user('ada@example.org', 'editor');
+        $max = $this->fixture->auth->user('max@example.org', null);
+        $blocks = [
+            ['type' => 'heading', 'version' => 1, 'data' => ['text' => 'Hello {{ user.first_name | "friend" }}', 'level' => 2]],
+            ['type' => 'rich_text', 'version' => 1, 'data' => ['html' => '<p>Welcome to {{ site.name }}.</p>']],
+        ];
+        $pages->published('Welcome');
+        $public = $pages->published('Open', $blocks);
+        $members = $pages->published('Club', $blocks);
+        $members->setPublic(false, $pages->clock->now());
+        $pages->repository()->flush();
+
+        foreach ([null, new Actor($ada->id(), ['page.view'])] as $reader) {
+            $open = $this->get('https://demo.example/open', [], $reader);
+            self::assertStringContainsString('Hello friend', (string) $open->getBody(), 'a page for everyone shows the fallback');
+            self::assertStringNotContainsString('Ada', (string) $open->getBody());
+            self::assertStringNotContainsString('no-store', $open->getHeaderLine('Cache-Control'));
+        }
+        $club = $this->get('https://demo.example/club', [], new Actor($ada->id(), []));
+        self::assertStringContainsString('Hello Ada', (string) $club->getBody());
+        self::assertStringContainsString('Welcome to Demo.', (string) $club->getBody());
+        self::assertSame('private, no-store', $club->getHeaderLine('Cache-Control'));
+        self::assertSame('', $club->getHeaderLine('ETag'));
+        $event = end($pages->events);
+        self::assertInstanceOf(\SightPress\Core\Page\Contract\PublicPageRendering::class, $event);
+        self::assertStringContainsString('Hello friend', $event->contentHtml, 'modules get the page without them');
+        self::assertStringNotContainsString('Hello Ada', (string) $this->get('https://demo.example/club', [], new Actor((int) $max->id() + 50, []))->getBody());
+
+        $markdown = $this->get('https://demo.example/club.md', [], new Actor($ada->id(), []));
+        self::assertStringContainsString('## Hello friend', (string) $markdown->getBody());
+        self::assertSame(302, $this->get('https://demo.example/club')->getStatusCode());
+        $documents = [...$pages->searchDocuments()->documents('en-GB')];
+        self::assertStringContainsString('Hello friend', (string) json_encode($documents));
+        self::assertStringNotContainsString('Ada', (string) json_encode($documents));
+    }
+
+    public function testDetailsOfTheSiteAreFilledInEverywhereAndFollowIt(): void
+    {
+        $pages = $this->fixture->pages;
+        $pages->published('Welcome');
+        $page = $pages->published('About');
+        $pages->editor()->save($page, 'en-GB', new PageContent('About', 'about', null, 'All about {{ site.name }}.', [['type' => 'heading', 'version' => 1, 'data' => ['text' => 'This is {{ site.name }}: {{ page.title }}', 'level' => 2]]], null, '{{ site.name }} and us'));
+
+        foreach (['Demo', 'New <name>'] as $name) {
+            $pages->database->settings()->set('site.name', $name);
+            $html = (string) $this->get('https://demo.example/about')->getBody();
+            self::assertStringContainsString('This is ' . htmlspecialchars($name) . ': About</h2>', $html);
+            $event = end($pages->events);
+            self::assertInstanceOf(\SightPress\Core\Page\Contract\PublicPageRendering::class, $event);
+            self::assertSame(['All about ' . $name . '.', $name . ' and us'], [$event->description, $event->seoTitle]);
+        }
+    }
+
     public function testOldAddressesLeadToTheNewOnesAndDeletedOrTrashedPagesAreGone(): void
     {
         $pages = $this->fixture->pages;
@@ -446,6 +502,7 @@ final class PublicPageHandlerTest extends TestCase
             $this->fixture->blocks->texts($pages->site),
             $pages->redirects(),
             $pages->database->settings(),
+            $this->fixture->blocks->details(),
         );
     }
 }

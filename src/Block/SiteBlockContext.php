@@ -7,6 +7,7 @@ namespace SightPress\Core\Block;
 use NumberFormatter;
 use Psr\Http\Message\ServerRequestInterface;
 use SightPress\Core\Block\Contract\HttpBlockContext;
+use SightPress\Core\Block\Contract\PlaceholderPage;
 use SightPress\Core\Media\Contract\MediaFile;
 use SightPress\Core\Media\Contract\MediaFormats;
 use SightPress\Core\Media\Contract\MediaKind;
@@ -38,7 +39,16 @@ final class SiteBlockContext implements HttpBlockContext
         private readonly DefaultBlockRenderer $renderer,
         private readonly MediaFormats $formats,
         private readonly ?ServerRequestInterface $request = null,
+        private readonly PlaceholderPage $page = new PlaceholderPage(''),
     ) {
+    }
+
+    /**
+     * The page placeholders are filled in for, and who is reading it, when that may be shown.
+     */
+    public function page(): PlaceholderPage
+    {
+        return $this->page;
     }
 
     public function request(): ?ServerRequestInterface

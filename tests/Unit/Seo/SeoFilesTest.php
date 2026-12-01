@@ -309,7 +309,7 @@ final class SeoFilesTest extends TestCase
 
     private function index(): PageIndexQuery
     {
-        return new PageIndexQuery($this->pages->database->entityManager, $this->pages->addresses(), $this->pages->site, new BlockFixture([], $this->pages->database)->texts($this->pages->site), $this->pages->database->settings());
+        return new PageIndexQuery($this->pages->database->entityManager, $this->pages->addresses(), $this->pages->site, new BlockFixture([], $this->pages->database)->texts($this->pages->site), $this->pages->database->settings(), new BlockFixture([], $this->pages->database)->details());
     }
 
     private function policy(string $environment): RobotsPolicy

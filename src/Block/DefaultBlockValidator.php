@@ -12,6 +12,8 @@ use SightPress\Core\Block\Contract\BlockViolation;
 use SightPress\Core\Block\Contract\InvalidBlocks;
 use SightPress\Core\Block\Contract\PageTitle;
 use SightPress\Core\Block\Contract\ValidatedBlocks;
+use SightPress\Core\Block\Placeholder\Placeholders;
+use SightPress\Core\Block\Placeholder\RichTextPlaceholders;
 use SightPress\Core\Block\RichText\RichTextSanitizer;
 use SightPress\Core\Block\Schema\SchemaConstraints;
 use SightPress\Core\Block\Schema\SchemaWalker;
@@ -42,6 +44,7 @@ final readonly class DefaultBlockValidator implements BlockValidator
         private ValidatorInterface $validator,
         private RichTextSanitizer $sanitizer,
         private MediaLibrary $media,
+        private Placeholders $placeholders,
     ) {
     }
 
@@ -142,7 +145,7 @@ final readonly class DefaultBlockValidator implements BlockValidator
             return null;
         }
         $schema = $type->schema();
-        $found = $this->validator->validate($data, SchemaConstraints::for($schema, $type->name()));
+        $found = $this->validator->validate($this->placeholders->standIn($type, $data), SchemaConstraints::for($schema, $type->name()));
         if (count($found) > 0) {
             foreach ($found as $violation) {
                 $violations[] = new BlockViolation($pointer . '/data' . self::pointer($violation->getPropertyPath()), (string) $violation->getMessage());
@@ -151,9 +154,13 @@ final readonly class DefaultBlockValidator implements BlockValidator
             return null;
         }
 
+        $problems = $this->placeholders->problems($type, $data);
+        foreach ($problems as $path => $problem) {
+            $violations[] = new BlockViolation($pointer . '/data' . $path, $problem);
+        }
         /** @var array<string, mixed> $data */
         $data = SchemaWalker::walk($schema, $data, fn (array $schema, mixed $value): mixed => ($schema['contentMediaType'] ?? null) === SchemaConstraints::HTML && is_string($value)
-            ? $this->sanitizer->sanitize($value)
+            ? ($this->placeholders->offeredIn($type->name()) ? RichTextPlaceholders::clean($value, $this->sanitizer->sanitize(...)) : $this->sanitizer->sanitize($value))
             : $value);
         foreach (SchemaWalker::mediaReferences($schema, $data) as $reference) {
             $media[] = ['id' => $reference['id'], 'pointer' => $pointer . '/data' . $reference['path'], 'format' => $reference['format']];
