@@ -42,12 +42,17 @@ final readonly class RedirectsHandler implements RequestHandlerInterface
     ) {
     }
 
-    public static function form(): Form
+    /**
+     * @param bool $multilingual whether the site has more than one language: only then do the hints mention them
+     */
+    public static function form(bool $multilingual = true): Form
     {
         return Form::create(
             'add-redirect',
-            new Field('from', 'Old address', hint: 'The address that should lead somewhere else, starting with a slash: for example /old-news, or /pt-pt/noticias for a page in Portuguese. No page may use it.', requiredMessage: 'Enter the old address'),
-            new Field('to', 'New address', hint: 'Where it should lead, in the same language: for example /news.', requiredMessage: 'Enter the new address'),
+            new Field('from', 'Old address', hint: $multilingual
+                ? 'The address that should lead somewhere else, starting with a slash: for example /old-news, or /pt-pt/noticias for a page in Portuguese. No page may use it.'
+                : 'The address that should lead somewhere else, starting with a slash: for example /old-news. No page may use it.', requiredMessage: 'Enter the old address'),
+            new Field('to', 'New address', hint: $multilingual ? 'Where it should lead, in the same language: for example /news.' : 'Where it should lead: for example /news.', requiredMessage: 'Enter the new address'),
         );
     }
 
@@ -57,7 +62,7 @@ final readonly class RedirectsHandler implements RequestHandlerInterface
         if (!$actor->has(self::PERMISSION)) {
             throw new HttpForbiddenException($request);
         }
-        $form = self::form();
+        $form = self::form($this->site->isMultilingual());
         $from = $request->getQueryParams()['from'] ?? null;
         if (is_string($from) && $from !== '') {
             // From "Add a redirect" on the Analytics screen's pages not found.
@@ -101,7 +106,7 @@ final readonly class RedirectsHandler implements RequestHandlerInterface
                 'language' => new LanguageName($redirect->locale()),
                 'changed' => $redirect->updatedAt(),
             ], $this->redirects->all()),
-            'languages' => count($this->site->locales) > 1,
+            'languages' => $this->site->isMultilingual(),
             'form' => $form,
             'action' => self::PATH,
         ], $form->submitted && !$form->isValid() ? 422 : 200);

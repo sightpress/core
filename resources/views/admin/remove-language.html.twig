@@ -1,15 +1,19 @@
 {#
     Confirms removing a language (/admin/settings/languages/remove?locale=…): what happens to its pages and to the
     people who chose it, then "Remove" and "Keep it".
-    Context: `locale`, `name`, `main`, `prefix`, `action`, `cancel`.
+    Context: `locale`, `name`, `main`, `prefix`, `translated` (how many pages have a translation in it), `last`
+    (true when one language is left after it), `action`, `cancel`.
 #}
 {% extends '@admin/layout.html.twig' %}
 {% block title %}{{ t('Remove {language}?', {language: name}) }}{% endblock %}
 {% block content %}
 <h1>{{ t('Remove {language}?', {language: name}) }}</h1>
 <ul>
-    <li>{{ t('Visitors can no longer reach the pages in {language}: addresses starting with {prefix} answer “not found”.', {language: name, prefix: prefix}) }}</li>
+    <li>{{ t('{count, plural, =0 {No page is translated into {language}.} one {# page is translated into {language}. Its address, starting with {prefix}, then leads to the same page in {main}.} other {# pages are translated into {language}. Their addresses, starting with {prefix}, then lead to the same pages in {main}.}}', {count: translated, language: name, prefix: prefix, main: main}) }}</li>
     <li>{{ t('The translations are kept. Add {language} again to bring them back as they were.', {language: name}) }}</li>
+    {%- if last %}
+    <li>{{ t('{main} is then the only language of the site, so it shows nothing about languages: no list of languages on its pages, and no translations in the admin panel.', {main: main}) }}</li>
+    {%- endif %}
     <li>{{ t('People who chose {language} for their emails and the admin panel get {main} instead.', {language: name, main: main}) }}</li>
 </ul>
 <form action="{{ action }}" method="post">

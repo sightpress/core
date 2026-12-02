@@ -84,7 +84,7 @@ final readonly class AccountPages
             ),
         ];
         $locales = array_values(array_unique([...$this->site->locales, ...$this->translations->locales()]));
-        if (count($locales) > 1) {
+        if (count($this->translations->locales()) > 1) {
             $choices = ['default' => new Message('Site default ({language})', ['language' => LocaleCode::ownName($this->site->defaultLocale)])];
             $choices = [...$choices, ...LanguageChoices::of($locales)];
             $fields[] = new Field('locale', 'Language', FieldType::Select, hint: 'The language of your emails and of the admin panel, where it has been translated.', required: false, choices: $choices, localeChoices: true);

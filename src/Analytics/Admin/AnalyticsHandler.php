@@ -98,7 +98,7 @@ final readonly class AnalyticsHandler implements RequestHandlerInterface
             'chart' => $chart,
             'pages' => $this->pages($report, $range, $format),
             'sources' => $this->rows(array_map(static fn (array $row): array => ['label' => AnalyticsLabels::source($row['type'], $row['source']), 'values' => [$row['visitors']]], $report->sources($range, self::TOP)), $format),
-            'languages' => count($this->site->locales) > 1
+            'languages' => $this->site->isMultilingual()
                 ? $this->rows(array_map(static fn (array $row): array => ['label' => new LanguageName($row['locale']), 'lang' => $row['locale'], 'values' => [$row['visitors'], $row['views']]], $report->languages($range)), $format)
                 : null,
             'devices' => $this->charts->bar(

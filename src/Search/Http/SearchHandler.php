@@ -210,7 +210,7 @@ final readonly class SearchHandler implements RequestHandlerInterface
      */
     private function languages(string $current, string $text): array
     {
-        if (count($this->site->locales) < 2) {
+        if (!$this->site->isMultilingual()) {
             return [];
         }
         $languages = [];

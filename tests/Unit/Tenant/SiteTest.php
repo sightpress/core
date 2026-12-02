@@ -35,6 +35,8 @@ final class SiteTest extends TestCase
         self::assertSame(['en-GB', 'cy'], $site->locales);
         self::assertSame('2026-11-14T09:30:00+00:00', $site->createdAt->format(DATE_ATOM));
         self::assertTrue($site->isEnabled());
+        self::assertTrue($site->isMultilingual());
+        self::assertFalse($this->site(['locales' => ['en-GB']])->isMultilingual());
         self::assertFalse($this->site(['status' => SiteStatus::Disabled])->isEnabled());
         self::assertSame('local', $site->storage->adapter);
         self::assertNull($site->storage->path);

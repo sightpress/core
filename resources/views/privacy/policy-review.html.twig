@@ -40,7 +40,7 @@
 </section>
 {%- for text in texts %}
 <section class="admin-panel" aria-labelledby="policy-text-{{ loop.index }}">
-    <h2 id="policy-text-{{ loop.index }}">{{ t('The text from what this site keeps now: {language}', {'language': text.language}) }}</h2>
+    <h2 id="policy-text-{{ loop.index }}">{{ texts|length > 1 ? t('The text from what this site keeps now: {language}', {'language': text.language}) : t('The text from what this site keeps now') }}</h2>
     <div lang="{{ text.locale }}" dir="{{ text_direction(text.locale) }}">
     {{ text.html|replace({'<h2>': '<h3>', '</h2>': '</h3>'})|raw }}
     </div>

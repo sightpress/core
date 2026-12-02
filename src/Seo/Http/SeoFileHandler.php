@@ -43,7 +43,7 @@ final readonly class SeoFileHandler implements RequestHandlerInterface
         $base = $uri->getScheme() . '://' . $uri->withHost($this->site->domains[0] ?? $uri->getHost())->getAuthority();
         $path = $uri->getPath();
         $locale = preg_match('#^/sitemap-([a-z0-9-]+)\.xml$#', $path, $match) === 1 ? $match[1] : null;
-        $localeSitemap = $locale === null || count($this->site->locales) < 2 ? null : $this->files->localeSitemap($base, $locale);
+        $localeSitemap = $locale === null || !$this->site->isMultilingual() ? null : $this->files->localeSitemap($base, $locale);
         if ($locale !== null && $localeSitemap === null) {
             throw new HttpNotFoundException($request);
         }

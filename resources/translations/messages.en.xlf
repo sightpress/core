@@ -7405,12 +7405,6 @@
         <target>Visitors</target>
       </segment>
     </unit>
-    <unit id="74fb9787fceed2bb">
-      <segment>
-        <source>Visitors can no longer reach the pages in {language}: addresses starting with {prefix} answer “not found”.</source>
-        <target>Visitors can no longer reach the pages in {language}: addresses starting with {prefix} answer “not found”.</target>
-      </segment>
-    </unit>
     <unit id="0bdad74b6411096a">
       <segment>
         <source>Visitors can read this translation now, and restoring never publishes. Take the page back to draft, or make this translation a draft again, then restore the older version.</source>
@@ -13511,6 +13505,54 @@
       <segment>
         <source>{what}</source>
         <target>{what}</target>
+      </segment>
+    </unit>
+    <unit id="b89bb24db4bca8ec">
+      <segment>
+        <source>A WebVTT file (.vtt).</source>
+        <target>A WebVTT file (.vtt).</target>
+      </segment>
+    </unit>
+    <unit id="b9305acbfae74b4f">
+      <segment>
+        <source>Captions file</source>
+        <target>Captions file</target>
+      </segment>
+    </unit>
+    <unit id="1db39e6d849bf50f">
+      <segment>
+        <source>No captions yet.</source>
+        <target>No captions yet.</target>
+      </segment>
+    </unit>
+    <unit id="3cdf6259d4d477d1">
+      <segment>
+        <source>The text from what this site keeps now</source>
+        <target>The text from what this site keeps now</target>
+      </segment>
+    </unit>
+    <unit id="530e132f8ec1fc19">
+      <segment>
+        <source>{count, plural, =0 {No page is translated into {language}.} one {# page is translated into {language}. Its address, starting with {prefix}, then leads to the same page in {main}.} other {# pages are translated into {language}. Their addresses, starting with {prefix}, then lead to the same pages in {main}.}}</source>
+        <target>{count, plural, =0 {No page is translated into {language}.} one {# page is translated into {language}. Its address, starting with {prefix}, then leads to the same page in {main}.} other {# pages are translated into {language}. Their addresses, starting with {prefix}, then lead to the same pages in {main}.}}</target>
+      </segment>
+    </unit>
+    <unit id="1b65b8916cd52657">
+      <segment>
+        <source>{main} is then the only language of the site, so it shows nothing about languages: no list of languages on its pages, and no translations in the admin panel.</source>
+        <target>{main} is then the only language of the site, so it shows nothing about languages: no list of languages on its pages, and no translations in the admin panel.</target>
+      </segment>
+    </unit>
+    <unit id="1b76ac86aa883614">
+      <segment>
+        <source>The address that should lead somewhere else, starting with a slash: for example /old-news. No page may use it.</source>
+        <target>The address that should lead somewhere else, starting with a slash: for example /old-news. No page may use it.</target>
+      </segment>
+    </unit>
+    <unit id="2af2f4f38dffadc4">
+      <segment>
+        <source>Where it should lead: for example /news.</source>
+        <target>Where it should lead: for example /news.</target>
       </segment>
     </unit>
   </file>

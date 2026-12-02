@@ -106,7 +106,7 @@ final readonly class PageRevisionHandler implements RequestHandlerInterface
             'by' => $savedBy === null ? null : ($names[$savedBy] ?? null),
             'by_note' => PageRevisionsHandler::byNote($savedBy, $names),
             'state' => $version->state === null ? null : PageAdmin::stateLabel($version->state),
-            'language' => count($this->site->locales) > 1 ? new LanguageName($locale) : null,
+            'language' => $this->site->isMultilingual() ? new LanguageName($locale) : null,
             'unchanged' => RevisionDiff::isUnchanged($sections),
             'sections' => array_map(self::section(...), $sections),
             'list_url' => PageRevisionsHandler::path($id, $locale, $this->site->defaultLocale),

@@ -52,8 +52,8 @@ final readonly class PageRevisionsHandler implements RequestHandlerInterface
 
         return $this->screens->render($request, '@page_admin/revisions.html.twig', [
             'title' => self::title($page, $locale, $this->site),
-            'language' => count($this->site->locales) > 1 ? new LanguageName($locale) : null,
-            'languages' => count($this->site->locales) > 1 ? array_map(fn (string $code): array => [
+            'language' => $this->site->isMultilingual() ? new LanguageName($locale) : null,
+            'languages' => $this->site->isMultilingual() ? array_map(fn (string $code): array => [
                 'name' => new LanguageName($code),
                 'url' => self::path($id, $code, $this->site->defaultLocale),
                 'current' => $code === $locale,

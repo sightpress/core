@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Tenant;
 
+use SightPress\Core\Site\Contract\SiteLanguageList;
+use SightPress\Module\Site\SiteLanguages as ModuleSiteLanguages;
 use SightPress\Core\Template\Format\CurrencyFormats;
 use SightPress\Core\Template\Format\SiteLocaleFormats;
 use SightPress\Module\Locale\LocaleFormats;
@@ -120,6 +122,7 @@ final class SiteContainerFactory
         ConsentManager::class,
         LocaleFormats::class,
         MoneyFormatter::class,
+        ModuleSiteLanguages::class,
     ];
 
 
@@ -213,6 +216,8 @@ final class SiteContainerFactory
             // Dates, numbers and money for modules (ADR-0080): the format locale of whoever is being shown something.
             LocaleFormats::class => autowire(SiteLocaleFormats::class),
             MoneyFormatter::class => autowire(CurrencyFormats::class),
+            // Whether the site has more than one language (D55), for modules that show language controls.
+            ModuleSiteLanguages::class => factory(static fn (ContainerInterface $container): ModuleSiteLanguages => new SiteLanguageList(Services::get($container, Site::class))),
             MediaLimits::class => factory(static fn (): MediaLimits => $config->mediaLimits->forSite($site)),
             // Shared upload services, not a module's: every module's upload form uses them, whichever modules are on.
             UploadLimits::class => factory(static fn (ContainerInterface $container): UploadLimits => new UploadAllowance(

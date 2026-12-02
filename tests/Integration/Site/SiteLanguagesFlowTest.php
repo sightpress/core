@@ -21,7 +21,7 @@ use SightPress\Core\User\UserRepository;
 
 /**
  * Site languages through the whole kernel (I-1, I-2): an admin adds Spanish, translates a page into it from English
- * (a draft: visitors are sent to the English page), publishes the translation, removes Spanish (its page answers 404 and leaves the sitemap,
+ * (a draft: visitors are sent to the English page), publishes the translation, removes Spanish (its address leads to the English page and leaves the sitemap,
  * the person who chose Spanish gets English) and adds it again, which brings the translation back.
  */
 #[CoversNothing]
@@ -87,8 +87,12 @@ final class SiteLanguagesFlowTest extends TestCase
         $users->save($bea);
         $confirm = (string) $ada->request('GET', '/admin/settings/languages/remove?locale=es')->getBody();
         self::assertStringContainsString('Remove Spanish?', $confirm);
+        self::assertStringContainsString('1 page is translated into Spanish.', html_entity_decode($confirm, ENT_QUOTES | ENT_HTML5));
+        self::assertStringContainsString('is then the only language of the site', $confirm);
         self::assertSame(303, $ada->submit('/admin/settings/languages/remove?locale=es', ['locale' => 'es'], '/admin/settings/languages/remove')->getStatusCode());
-        self::assertSame(404, $visitor->request('GET', '/es/about')->getStatusCode());
+        $kept = $visitor->request('GET', '/es/about');
+        self::assertSame([301, 'https://example.org/about'], [$kept->getStatusCode(), $kept->getHeaderLine('Location')], 'the translation is kept, so its address leads to the page');
+        self::assertSame(404, $visitor->request('GET', '/es/nothing-here')->getStatusCode());
         self::assertStringNotContainsString('sitemap-es.xml', (string) $visitor->request('GET', '/sitemap.xml')->getBody());
         self::assertSame(404, $visitor->request('GET', '/sitemap-es.xml')->getStatusCode());
         self::assertStringNotContainsString('hreflang="es"', (string) $visitor->request('GET', '/about')->getBody());

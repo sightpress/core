@@ -65,6 +65,7 @@ final class PageOverviewQueryTest extends TestCase
         self::assertContains(['en-GB', 'About us'], $titles);
         self::assertContains(['pt-PT', 'Contactos'], $titles);
         self::assertNotNull($portuguese->id());
+        self::assertSame([2, 1, 0], [$this->overview->translatedInto('pt-PT'), $this->overview->translatedInto('en-GB'), $this->overview->translatedInto('fr')]);
     }
 
     public function testListsTheLatestSavesWithWhoMadeThem(): void

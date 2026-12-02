@@ -116,7 +116,11 @@ final readonly class PageListHandler implements RequestHandlerInterface
             'mine' => $actor->is($author),
             'open' => $this->authorizer->can($actor, PageAction::View->value, $page),
             'home' => $this->addresses->isHome($page),
-            'machine' => array_values(array_map(static fn (PageTranslation $translation): LanguageName => new LanguageName($translation->locale()), array_filter($page->translations(), static fn (PageTranslation $translation): bool => $translation->isMachineDrafted()))),
+            // Only in the site's languages, and not at all with one: a removed language's translations stay hidden.
+            'machine' => $this->site->isMultilingual() ? array_values(array_map(static fn (PageTranslation $translation): LanguageName => new LanguageName($translation->locale()), array_filter(
+                $page->translations(),
+                fn (PageTranslation $translation): bool => $translation->isMachineDrafted() && in_array($translation->locale(), $this->site->locales, true),
+            ))) : [],
         ];
     }
 

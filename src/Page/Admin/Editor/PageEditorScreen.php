@@ -196,7 +196,7 @@ final readonly class PageEditorScreen
             'page' => $page,
             'page_title' => $title,
             'locale' => $locale,
-            'locales' => count($this->site->locales) > 1 ? $this->site->locales : [],
+            'locales' => $this->site->isMultilingual() ? $this->site->locales : [],
             'state' => PageAdmin::stateLabel($page->state()),
             'editable' => $editable,
             'form' => $form,
@@ -307,7 +307,7 @@ final readonly class PageEditorScreen
      */
     private function translations(Page $page, string $current): array
     {
-        if (count($this->site->locales) < 2) {
+        if (!$this->site->isMultilingual()) {
             return [];
         }
         $locales = array_values(array_unique([$this->site->defaultLocale, ...$this->site->locales]));

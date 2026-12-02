@@ -7405,12 +7405,6 @@
         <target>Visitantes</target>
       </segment>
     </unit>
-    <unit id="74fb9787fceed2bb">
-      <segment state="final">
-        <source>Visitors can no longer reach the pages in {language}: addresses starting with {prefix} answer “not found”.</source>
-        <target>Os visitantes deixam de conseguir abrir as páginas em {language}: os endereços que começam por {prefix} respondem “não encontrado”.</target>
-      </segment>
-    </unit>
     <unit id="0bdad74b6411096a">
       <segment state="final">
         <source>Visitors can read this translation now, and restoring never publishes. Take the page back to draft, or make this translation a draft again, then restore the older version.</source>
@@ -13511,6 +13505,54 @@
       <segment state="translated">
         <source>{what}</source>
         <target>{what}</target>
+      </segment>
+    </unit>
+    <unit id="b89bb24db4bca8ec">
+      <segment state="translated">
+        <source>A WebVTT file (.vtt).</source>
+        <target>Um ficheiro WebVTT (.vtt).</target>
+      </segment>
+    </unit>
+    <unit id="b9305acbfae74b4f">
+      <segment state="translated">
+        <source>Captions file</source>
+        <target>Ficheiro de legendas</target>
+      </segment>
+    </unit>
+    <unit id="1db39e6d849bf50f">
+      <segment state="translated">
+        <source>No captions yet.</source>
+        <target>Ainda não há legendas.</target>
+      </segment>
+    </unit>
+    <unit id="3cdf6259d4d477d1">
+      <segment state="translated">
+        <source>The text from what this site keeps now</source>
+        <target>O texto a partir do que este site guarda agora</target>
+      </segment>
+    </unit>
+    <unit id="530e132f8ec1fc19">
+      <segment state="translated">
+        <source>{count, plural, =0 {No page is translated into {language}.} one {# page is translated into {language}. Its address, starting with {prefix}, then leads to the same page in {main}.} other {# pages are translated into {language}. Their addresses, starting with {prefix}, then lead to the same pages in {main}.}}</source>
+        <target>{count, plural, =0 {Nenhuma página está traduzida para {language}.} one {# página está traduzida para {language}. O seu endereço, que começa por {prefix}, passa a levar à mesma página em {main}.} other {# páginas estão traduzidas para {language}. Os seus endereços, que começam por {prefix}, passam a levar às mesmas páginas em {main}.}}</target>
+      </segment>
+    </unit>
+    <unit id="1b65b8916cd52657">
+      <segment state="translated">
+        <source>{main} is then the only language of the site, so it shows nothing about languages: no list of languages on its pages, and no translations in the admin panel.</source>
+        <target>{main} passa a ser o único idioma do site, por isso o site não mostra nada sobre idiomas: nem a lista de idiomas nas páginas, nem as traduções na administração.</target>
+      </segment>
+    </unit>
+    <unit id="1b76ac86aa883614">
+      <segment state="translated">
+        <source>The address that should lead somewhere else, starting with a slash: for example /old-news. No page may use it.</source>
+        <target>O endereço que deve levar a outro lado, a começar por uma barra: por exemplo /noticias-antigas. Nenhuma página o pode estar a usar.</target>
+      </segment>
+    </unit>
+    <unit id="2af2f4f38dffadc4">
+      <segment state="translated">
+        <source>Where it should lead: for example /news.</source>
+        <target>Para onde deve levar: por exemplo /noticias.</target>
       </segment>
     </unit>
   </file>

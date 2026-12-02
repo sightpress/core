@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Tests\Unit\Admin\Http;
 
+use SightPress\Core\Page\PageOverviewQuery;
 use SightPress\Core\Tests\Support\Text;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\UsesNamespace;
@@ -118,7 +119,8 @@ final class LanguagesHandlerTest extends TestCase
         $html = (string) $this->remove('GET', '/admin/settings/languages/remove?locale=pt-PT')->getBody();
 
         self::assertStringContainsString('<h1>Remove European Portuguese?</h1>', $html);
-        self::assertStringContainsString('addresses starting with /pt-pt/ answer “not found”', $html);
+        self::assertStringContainsString('No page is translated into European Portuguese.', $html);
+        self::assertStringContainsString('British English is then the only language of the site, so it shows nothing about languages', $html);
         self::assertStringContainsString('get British English instead', $html);
         self::assertStringContainsString('<input type="hidden" name="locale" value="pt-PT">', $html);
 
@@ -126,6 +128,19 @@ final class LanguagesHandlerTest extends TestCase
         self::assertSame([303, '/admin/settings/languages'], Text::of([$response->getStatusCode(), $response->getHeaderLine('Location')]));
         self::assertSame('en-GB', Text::of($this->fixture->auth->database->settings()->get(SiteProfile::LOCALES)));
         self::assertEquals(new LocaleRemoved('pt-PT', (int) $this->admin->id()), $this->events->events[1]);
+    }
+
+    public function testTheConfirmationSaysHowManyPagesAreTranslated(): void
+    {
+        $pages = new PageFixture($this->fixture->auth->database);
+        $about = $pages->published('About');
+        $pages->translated($about, 'pt-PT', new \SightPress\Core\Page\PageContent('Sobre'));
+        $team = $pages->published('Team');
+        $pages->translated($team, 'pt-PT', new \SightPress\Core\Page\PageContent('Equipa'));
+
+        $html = html_entity_decode((string) $this->remove('GET', '/admin/settings/languages/remove?locale=pt-PT')->getBody(), ENT_QUOTES | ENT_HTML5);
+
+        self::assertStringContainsString('2 pages are translated into European Portuguese. Their addresses, starting with /pt-pt/, then lead to the same pages in British English.', $html);
     }
 
     public function testTheMainLanguageAndLanguagesTheSiteHasntGotCantBeRemoved(): void
@@ -192,7 +207,7 @@ final class LanguagesHandlerTest extends TestCase
      */
     private function remove(string $method, string $path, array $body = [], ?User $user = null): ResponseInterface
     {
-        return new RemoveLanguageHandler($this->fixture->shell(), $this->languagesService())
+        return new RemoveLanguageHandler($this->fixture->shell(), $this->languagesService(), new PageOverviewQuery($this->fixture->auth->database->entityManager, PageFixture::site(['en-GB', 'pt-PT'])))
             ->handle($this->fixture->request($user ?? $this->admin, $method, $path, $body, $this->session));
     }
 }

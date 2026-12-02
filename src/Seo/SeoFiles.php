@@ -69,7 +69,7 @@ final class SeoFiles
      */
     public function sitemap(string $baseUrl): string
     {
-        if (count($this->site->locales) < 2) {
+        if (!$this->site->isMultilingual()) {
             return $this->cached('sitemap', $baseUrl, fn (string $base): string => $this->buildSitemap($base, null));
         }
 

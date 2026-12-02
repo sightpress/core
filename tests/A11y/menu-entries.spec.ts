@@ -22,15 +22,15 @@ test('an editor changes a menu entry by keyboard and hears the result', async ({
   await page.getByRole('link', { name: 'Change Catalogue' }).focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveTitle('Change the menu entry “Catalogue” - Admin - Riverside Library');
-  await expect(page.getByLabel('Text in British English')).toHaveValue('Catalogue');
+  await expect(page.getByLabel('Text', { exact: true })).toHaveValue('Catalogue');
   await expectNoViolations(page);
 
-  await page.getByLabel('Text in British English').fill('');
+  await page.getByLabel('Text', { exact: true }).fill('');
   await page.getByRole('button', { name: 'Save the entry' }).press('Enter');
   await expect(page.getByRole('region', { name: 'There is a problem' })).toBeFocused();
   await expectNoViolations(page);
 
-  await page.getByLabel('Text in British English').fill('Library catalogue');
+  await page.getByLabel('Text', { exact: true }).fill('Library catalogue');
   await page.getByLabel('Only show this entry to members who are signed in (optional)').focus();
   await page.keyboard.press('Space');
   await page.getByRole('button', { name: 'Save the entry' }).press('Enter');

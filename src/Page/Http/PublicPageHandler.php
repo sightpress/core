@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Page\Http;
 
+use InvalidArgumentException;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -122,6 +123,12 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
             $fallback = $this->fallback($locale, $localPath, $translation, $actor);
             if ($fallback === null && $translation?->page()->state() === PageState::Trash) {
                 throw new HttpGoneException($request);
+            }
+            $kept = $fallback === null && $translation === null ? $this->removedLanguage($pagePath, $actor) : null;
+            if ($kept !== null) {
+                $url = $this->addresses->url($kept);
+
+                return $this->moved($uri->withPath($markdownPath ? MarkdownAddress::of($url, $this->addresses->isHome($kept->page())) : $url)->__toString());
             }
             if ($fallback === null) {
                 throw new HttpNotFoundException($request);
@@ -279,6 +286,30 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
     }
 
     /**
+     * The page to send someone to from an address in a language the site no longer has (gap 17): while the page's
+     * translation in that language is still stored, the page in the closest of the site's languages (the default one
+     * at the latest), so links and search results keep working. Null when nothing was stored there: then it is 404.
+     */
+    private function removedLanguage(string $path, Actor $actor): ?PageTranslation
+    {
+        $segments = explode('/', trim($path, '/'), 2);
+        try {
+            $locale = LocaleCode::normalise($segments[0]);
+        } catch (InvalidArgumentException) {
+            return null;
+        }
+        $stored = in_array($locale, $this->site->locales, true) ? null : $this->addresses->findIn($locale, $segments[1] ?? '');
+        foreach ($stored === null ? [] : LocaleFallback::chain($locale, $this->site->locales, $this->site->defaultLocale) as $other) {
+            $translation = $stored?->page()->translation($other);
+            if ($translation !== null && $this->visible($translation, $actor)) {
+                return $translation;
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * A temporary redirect (302) to the page in another language: never canonical, so it says the language it leads
      * to and every real translation of the page in `Link` headers, with `x-default`.
      */
@@ -315,7 +346,7 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
      */
     private function negotiate(ServerRequestInterface $request, Actor $actor): ?ResponseInterface
     {
-        if (count($this->site->locales) < 2 || $this->fromThisSite($request)) {
+        if (!$this->site->isMultilingual() || $this->fromThisSite($request)) {
             return null;
         }
         $preferences = $request->getAttribute(ViewerPreferences::class);
@@ -400,7 +431,7 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
         $etag = '"' . hash('xxh128', $type . $body) . '"';
         $response = $this->responses->createResponse()
             ->withHeader('Content-Language', $locale)
-            ->withHeader('Vary', $request->getUri()->getPath() === '/' && count($this->site->locales) > 1 ? 'Accept, Accept-Language' : 'Accept')
+            ->withHeader('Vary', $request->getUri()->getPath() === '/' && $this->site->isMultilingual() ? 'Accept, Accept-Language' : 'Accept')
             ->withHeader('Link', sprintf('<%s>; rel="canonical"', $canonical))
             ->withHeader('ETag', $etag)
             ->withHeader('Cache-Control', $personal ? 'private, no-cache' : 'public, max-age=' . self::MAX_AGE);

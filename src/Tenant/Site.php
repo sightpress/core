@@ -100,6 +100,15 @@ final readonly class Site
     }
 
     /**
+     * Whether the site is written in more than one language (D55). A site with one shows nothing about languages:
+     * no switcher, no `hreflang`, no translation screens, no language columns. The one check every screen uses.
+     */
+    public function isMultilingual(): bool
+    {
+        return count($this->locales) > 1;
+    }
+
+    /**
      * The same site with other file storage settings.
      */
     public function withStorage(SiteStorage $storage): self

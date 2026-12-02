@@ -109,5 +109,6 @@ An ADR records one decision: the context, the decision and its consequences. It 
 | [0089](0089-placeholders-in-text.md) | Placeholders in text | Proposed |
 | [0090](0090-language-and-region-catalogues.md) | Language and region catalogues | Proposed |
 | [0091](0091-format-locale-and-money.md) | The format locale and money formats | Proposed |
+| [0092](0092-single-language-sites.md) | Sites with one language show nothing about languages | Proposed |
 
 When an ADR's status changes, update it here too.

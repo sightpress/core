@@ -1,6 +1,7 @@
 // Site languages and translations (I-1) on the admin test site: an admin adds a language from the settings by
 // keyboard (the list of languages is a native select), hears that it was added, removes it after a confirmation page
-// that says what happens, and starts a translation of a page from the editor's "Translations" table. No axe
+// that says what happens (how many pages are translated, and that one language then shows nothing about languages),
+// and starts a translation of a page from the editor's "Translations" table, which a one-language site hasn't. No axe
 // violations in light and dark mode; reflow at 320px.
 import { expect, test } from '@playwright/test';
 import { ADMIN_SITES, expectNoViolations, signIn } from './support/admin-site';
@@ -33,6 +34,8 @@ test('an admin adds and removes a language by keyboard', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page).toHaveTitle('Remove Spanish? - Admin - Riverside Library');
   await expect(page.getByText('The translations are kept. Add Spanish again to bring them back as they were.')).toBeVisible();
+  await expect(page.getByText('No page is translated into Spanish.')).toBeVisible();
+  await expect(page.getByText(/British English is then the only language of the site/)).toBeVisible();
   await expectNoViolations(page);
   await page.getByRole('button', { name: 'Remove Spanish' }).focus();
   await page.keyboard.press('Enter');
@@ -94,6 +97,15 @@ test('a language added later gets the starter pages as drafts, by keyboard', asy
   await expect(page.getByRole('status')).toContainText('There are no starter pages in Welsh yet, so they are in British English');
   await expect(page.getByRole('button', { name: 'Create the starter pages in Welsh' })).toHaveCount(0);
   expect((await request.get(`${SITE}/cy/about`, { maxRedirects: 0 })).status(), 'drafts are not public').toBe(302);
+});
+
+test('a site with one language shows no translations in the page editor (I-10)', async ({ page }) => {
+  await signIn(page, SITE, 'ada@example.org', '/admin/pages');
+  await page.getByRole('link', { name: 'Opening hours' }).first().click();
+  await page.waitForLoadState('load');
+  await expect(page.getByRole('heading', { name: 'Translations' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Start the .* translation/ })).toHaveCount(0);
+  await expectNoViolations(page);
 });
 
 test('the languages screens reflow at 320px', async ({ page }) => {

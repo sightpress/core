@@ -62,7 +62,7 @@ final readonly class MediaItemHandler implements RequestHandlerInterface
     {
         $fields = [];
         $values = [];
-        $many = count($this->site->locales) > 1;
+        $many = $this->site->isMultilingual();
         foreach (array_values($this->site->locales) as $index => $locale) {
             $language = new LanguageName($locale);
             if ($media->kind() === MediaKind::Image) {

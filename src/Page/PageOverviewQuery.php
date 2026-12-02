@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Page;
 
+use SightPress\Core\Page\Entity\PageTranslation;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
 use SightPress\Core\Page\Contract\PageChange;
@@ -40,6 +41,17 @@ final readonly class PageOverviewQuery implements PageOverview
         return $this->summaries($this->newest($limit)
             ->where('p.state = :state')
             ->setParameter('state', PageState::InReview));
+    }
+
+    public function translatedInto(string $locale): int
+    {
+        return (int) $this->entityManager->createQueryBuilder()
+            ->select('COUNT(t.id)')
+            ->from(PageTranslation::class, 't')
+            ->where('t.locale = :locale')
+            ->setParameter('locale', $locale)
+            ->getQuery()
+            ->getSingleScalarResult();
     }
 
     public function recentChanges(int $limit): array

@@ -65,7 +65,7 @@ final readonly class SeoHead
         // The same set of languages as the sitemap: only real translations search engines may list, each pointing at
         // all the others and at itself, with x-default for the default language.
         $alternates = [];
-        if ($indexable && count($this->site->locales) > 1) {
+        if ($indexable && $this->site->isMultilingual()) {
             foreach ($this->site->locales as $locale) {
                 $link = $locale === $event->locale ? null : ($this->pages->find([$event->pageId], $locale)[$event->pageId] ?? null);
                 if ($locale === $event->locale) {

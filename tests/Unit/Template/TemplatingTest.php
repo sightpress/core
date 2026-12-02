@@ -45,6 +45,7 @@ use Twig\Error\RuntimeError;
 #[UsesClass(DateFormatter::class)]
 #[UsesClass(Translations::class)]
 #[UsesClass(Viewer::class)]
+#[UsesClass(\SightPress\Core\Template\ThemeSite::class)]
 #[UsesClass(\SightPress\Core\Template\Format\IntlLocaleFormats::class)]
 #[UsesClass(\SightPress\Core\Template\Format\CurrencyFormats::class)]
 #[UsesClass(TextDirection::class)]
@@ -180,6 +181,13 @@ final class TemplatingTest extends TestCase
             '27. November 2026', '27.11.26', '15:05', '27. November 2026 um 15:05', "1{$swiss}234.5", "1{$swiss}234.50", '25%', '2.5 MB',
             "12,50\u{00A0}€", 'November', 'Nov.', 'Montag', 'S', '1', 'For example 27/11/2026.', '',
         ]), html_entity_decode($html, ENT_QUOTES | ENT_HTML5), 'the example is in the admin language: the catalogues have only en-GB here');
+    }
+
+    public function testThemesSeeWhetherTheSiteHasMoreThanOneLanguage(): void
+    {
+        $this->directory->write('core/languages.twig', '{{ site.multilingual ? "many" : "one" }}');
+
+        self::assertSame('one', $this->renderer()->render($this->request, 'languages.twig'), 'no site here');
     }
 
     public function testUnknownStylesAndNamesFailClearly(): void

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Admin\Http;
 
+use SightPress\Core\Page\Contract\PageOverview;
 use SightPress\Core\Template\LanguageName;
 use SightPress\Core\Template\Message;
 use Psr\Http\Message\ResponseInterface;
@@ -29,6 +30,7 @@ final readonly class RemoveLanguageHandler implements RequestHandlerInterface
     public function __construct(
         private AdminScreens $screens,
         private SiteLanguages $languages,
+        private PageOverview $pages,
     ) {
     }
 
@@ -59,6 +61,8 @@ final readonly class RemoveLanguageHandler implements RequestHandlerInterface
             'name' => new LanguageName($locale),
             'main' => new LanguageName($this->languages->defaultLocale()),
             'prefix' => '/' . strtolower($locale) . '/',
+            'translated' => $this->pages->translatedInto($locale),
+            'last' => count($this->languages->locales()) === 2,
             'action' => self::PATH,
             'cancel' => LanguagesHandler::PATH,
         ]);

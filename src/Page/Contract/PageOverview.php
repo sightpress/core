@@ -36,4 +36,10 @@ interface PageOverview
      * @return list<PageChange>
      */
     public function recentChanges(int $limit): array;
+
+    /**
+     * How many pages have a translation in a language, published or not, kept even after the site stopped being
+     * written in it (D55): what removing the language would hide.
+     */
+    public function translatedInto(string $locale): int;
 }

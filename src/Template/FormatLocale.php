@@ -49,7 +49,7 @@ final readonly class FormatLocale
      */
     public static function ofPage(Site $site, ?string $pageLocale): string
     {
-        return $pageLocale !== null && $pageLocale !== '' && count($site->locales) > 1 && in_array($pageLocale, $site->locales, true)
+        return $pageLocale !== null && $pageLocale !== '' && $site->isMultilingual() && in_array($pageLocale, $site->locales, true)
             ? $pageLocale
             : $site->defaultLocale;
     }

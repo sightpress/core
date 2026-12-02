@@ -26,6 +26,7 @@ use SplFileInfo;
  *   includes core's `<head>` partial (themes can't drop meta, canonical links or JSON-LD) — the search form is one
  *   of the required templates;
  * - nothing is loaded from another server ({@see ThemeRemoteAssets});
+ * - on a site with one language, no language switcher is shown ({@see ThemeLanguageSwitcher}, D55);
  * - the package ships no screenshot or preview output (`screenshot.*`, `build/`, `theme-preview/`): screenshots are
  *   always made from the preview page (D52). Files the package leaves out (`export-ignore` in `.gitattributes`)
  *   don't count.
@@ -43,6 +44,7 @@ final readonly class ThemeChecker
         private ThemeLoader $loader = new ThemeLoader(),
         private ThemeValidator $validator = new ThemeValidator(),
         private ThemeRemoteAssets $remote = new ThemeRemoteAssets(),
+        private ThemeLanguageSwitcher $switcher = new ThemeLanguageSwitcher(),
     ) {
     }
 
@@ -72,7 +74,7 @@ final readonly class ThemeChecker
         foreach ($validation->issues as $issue) {
             $problems[] = $issue->message;
         }
-        array_push($problems, ...self::templates($directory, $manifest), ...self::previewOutput($directory), ...$this->remote->problems($loaded));
+        array_push($problems, ...self::templates($directory, $manifest), ...self::previewOutput($directory), ...$this->remote->problems($loaded), ...$this->switcher->problems($directory));
 
         return new ThemeCheck($manifest->name ?? $loaded->label, $problems, $validation->checks);
     }

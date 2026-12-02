@@ -280,6 +280,30 @@ final class PublicPageHandlerTest extends TestCase
         unset($team);
     }
 
+    public function testAddressesInALanguageTheSiteNoLongerHasLeadToTheSamePageWhileItsTranslationIsKept(): void
+    {
+        $home = $this->fixture->pages->published('Welcome');
+        $this->fixture->pages->translated($home, 'pt-PT', new PageContent('Bem-vindo'));
+        $about = $this->fixture->pages->published('About us');
+        $this->fixture->pages->translated($about, 'pt-PT', new PageContent('Sobre nós', 'sobre'));
+        $draft = $this->fixture->pages->editor()->create('en-GB', new PageContent('Draft', 'draft'));
+        $this->fixture->pages->translated($draft, 'pt-PT', new PageContent('Rascunho', 'rascunho'));
+        $oneLanguage = new \SightPress\Core\Tests\Support\PageFixture($this->fixture->auth->database, [], ['en-GB']);
+        $get = fn (string $path): ResponseInterface => $this->handler(pages: $oneLanguage)->handle($this->fixture->auth->request('GET', 'https://demo.example' . $path));
+
+        self::assertSame([301, 'https://demo.example/about-us'], [$get('/pt-pt/sobre')->getStatusCode(), $get('/pt-pt/sobre')->getHeaderLine('Location')]);
+        self::assertSame('https://demo.example/about-us.md', $get('/pt-pt/sobre.md')->getHeaderLine('Location'));
+        self::assertSame('https://demo.example/', $get('/pt-pt')->getHeaderLine('Location'), 'the home page too');
+        foreach (['/pt-pt/nada', '/pt-pt/rascunho', '/xx-yy/sobre', '/about-us/sobre'] as $path) {
+            try {
+                $get($path);
+                self::fail($path . ' should not be found');
+            } catch (\Slim\Exception\HttpNotFoundException) {
+                $this->addToAssertionCount(1);
+            }
+        }
+    }
+
     public function testTheLanguagePartIsWrittenInLowerCaseAndNotAtAllForTheDefault(): void
     {
         $this->fixture->pages->published('Welcome');
@@ -482,9 +506,9 @@ final class PublicPageHandlerTest extends TestCase
         return $this->handler()->handle($request);
     }
 
-    private function handler(?\Psr\EventDispatcher\EventDispatcherInterface $events = null, string $config = 'production'): PublicPageHandler
+    private function handler(?\Psr\EventDispatcher\EventDispatcherInterface $events = null, string $config = 'production', ?\SightPress\Core\Tests\Support\PageFixture $pages = null): PublicPageHandler
     {
-        $pages = $this->fixture->pages;
+        $pages ??= $this->fixture->pages;
 
         return new PublicPageHandler(
             $pages->addresses(),

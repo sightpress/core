@@ -64,7 +64,7 @@ final readonly class MenuItemHandler implements RequestHandlerInterface
             $main = $locale === $this->site->defaultLocale;
             $fields[] = new Field(
                 self::fieldName($locale, $this->site->defaultLocale),
-                new Message('Text in {language}', ['language' => new LanguageName($locale)]),
+                $this->site->isMultilingual() ? new Message('Text in {language}', ['language' => new LanguageName($locale)]) : new Message('Text'),
                 hint: match (true) {
                     $page => 'Leave it empty to show the page’s title in this language.',
                     $main => 'Say where the link goes, for example “Opening hours”.',

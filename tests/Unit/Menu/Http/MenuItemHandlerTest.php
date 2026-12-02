@@ -126,17 +126,27 @@ final class MenuItemHandlerTest extends TestCase
         self::assertStringContainsString('<h1>Change the menu entry “The entry”</h1>', (string) $this->handle($item, 'GET')->getBody());
     }
 
+    public function testWithOneLanguageTheTextIsJustTheText(): void
+    {
+        $item = $this->menus->add(MenuName::Main, (int) $this->pages->published('About')->id());
+
+        $html = (string) $this->handle($item, 'GET', site: PageFixture::site(['en-GB']))->getBody();
+
+        self::assertStringContainsString('<label for="menu-item-label">Text (optional)</label>', $html);
+        self::assertStringNotContainsString('Text in', $html);
+    }
+
     /**
      * @param array<string, string> $body
      */
-    private function handle(?MenuItem $item, string $method, array $body = [], ?User $user = null): ResponseInterface
+    private function handle(?MenuItem $item, string $method, array $body = [], ?User $user = null, ?\SightPress\Core\Tenant\Site $site = null): ResponseInterface
     {
         $handler = new MenuItemHandler(
             $this->fixture->shell(),
             $this->menus,
             new PageLinkQuery($this->fixture->auth->database->entityManager, $this->pages->addresses(), $this->fixture->auth->database->settings()),
             $this->fixture->auth->validator(),
-            $this->pages->site,
+            $site ?? $this->pages->site,
         );
         $request = $this->fixture->request($user ?? $this->editor, $method, '/admin/menus/' . ($item?->id() ?? 'x'), $body, $this->session);
 

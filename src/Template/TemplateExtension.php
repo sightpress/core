@@ -22,6 +22,7 @@ use SightPress\Core\Rbac\Contract\Actor;
 use SightPress\Core\Tenant\SiteContext;
 use SightPress\Core\User\Entity\User;
 use Twig\Extension\AbstractExtension;
+use Twig\Extension\GlobalsInterface;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 
@@ -50,8 +51,10 @@ use Twig\TwigFunction;
  * - `month_name(month, width, standAlone)` and `weekday_name(isoDay, width, standAlone)`: widths are `wide`,
  *   `abbreviated` and `narrow`; `first_day_of_week()`: 1 for Monday … 7 for Sunday;
  * - `date_example(withTime)`: a parameter for `t()` that shows a date field's expected form ({@see DateExample}).
+ *
+ * And one global, `site`: `site.multilingual` says whether the site has more than one language ({@see ThemeSite}).
  */
-final class TemplateExtension extends AbstractExtension
+final class TemplateExtension extends AbstractExtension implements GlobalsInterface
 {
     public function __construct(
         private readonly CurrentRequest $request,
@@ -62,6 +65,14 @@ final class TemplateExtension extends AbstractExtension
         private readonly ?ModuleRegistry $modules = null,
         private readonly MoneyFormatter $money = new CurrencyFormats(),
     ) {
+    }
+
+    /**
+     * @return array{site: ThemeSite}
+     */
+    public function getGlobals(): array
+    {
+        return ['site' => new ThemeSite($this->request)];
     }
 
     public function getFunctions(): array

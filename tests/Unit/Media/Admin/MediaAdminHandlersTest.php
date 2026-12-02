@@ -397,7 +397,7 @@ final class MediaAdminHandlersTest extends TestCase
         $video = $this->stored(new MediaFormat('video/mp4', MediaKind::Video, 'mp4', 'MP4'), 'tour.mp4');
         $screen = (string) $this->item($this->ada, $video)->getBody();
         self::assertStringContainsString('<h2 id="media-captions-title" tabindex="-1">Captions</h2>', $screen);
-        self::assertStringContainsString('No captions in this language yet.', $screen);
+        self::assertStringContainsString('No captions yet.', $screen, 'one language: nothing about languages');
 
         $refused = $this->captions($this->ada, $video, ['language' => '0'], "WEBVTT\n\n00:05.000 --> 00:01.000\nHello\n");
         self::assertSame(MediaAdmin::path($video), $refused->getHeaderLine('Location'), 'no fragment: it would take focus from the error summary');

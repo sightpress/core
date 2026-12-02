@@ -709,12 +709,6 @@
         <target>Versionen von «{title}» auf {language}</target>
       </segment>
     </unit>
-    <unit id="74fb9787fceed2bb">
-      <segment state="translated">
-        <source>Visitors can no longer reach the pages in {language}: addresses starting with {prefix} answer “not found”.</source>
-        <target>Besucher erreichen die Seiten auf {language} nicht mehr: Adressen, die mit {prefix} beginnen, antworten «nicht gefunden».</target>
-      </segment>
-    </unit>
     <unit id="5d6b2c9ef1ef2a01">
       <segment state="translated">
         <source>We email them a 6-digit invitation code, never a link. They type it on this site’s sign-in page, under “Accept an invitation”. The code works for 7 days and only once.</source>
