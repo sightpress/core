@@ -127,6 +127,14 @@ final class StarterPagesTest extends TestCase
         self::assertSame('en-GB', $starter->fallback('cy'));
     }
 
+    public function testTheStarterPagesOfALanguageNobodyHasReviewedAreNotUsed(): void
+    {
+        $fixture = new ContactFixture(['en-GB', 'fr', 'de-DE', 'it-IT']);
+        $starter = $this->starter($fixture, $fixture->pages->site);
+
+        self::assertSame(['en-GB', 'en-GB', 'en-GB'], [$starter->fallback('fr'), $starter->fallback('de-DE'), $starter->fallback('it-IT')]);
+    }
+
     public function testASiteWithoutStarterPagesHasNothingToWrite(): void
     {
         $fixture = new ContactFixture(['en-GB', 'pt-PT']);

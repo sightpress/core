@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SightPress\Core\Privacy\Policy;
 
 use DateTimeZone;
+use SightPress\Core\Tenant\LocaleFallback;
 
 /**
  * The data protection authority people can complain to, by the country the owner is in: the UK's, Switzerland's and
@@ -47,12 +48,27 @@ final class SupervisoryAuthority
         'NO' => ['Datatilsynet', 'https://www.datatilsynet.no/'],
     ];
 
+    /** The names of the ones that have an official name in more than one language: country => language => name. */
+    private const array NAMES = [
+        'CH' => [
+            'de' => 'Eidgenössischer Datenschutz- und Öffentlichkeitsbeauftragter (EDÖB)',
+            'fr' => 'Préposé fédéral à la protection des données et à la transparence (PFPDT)',
+            'it' => 'Incaricato federale della protezione dei dati e della trasparenza (IFPDT)',
+        ],
+        'BE' => ['fr' => 'Autorité de protection des données (APD)', 'de' => 'Datenschutzbehörde (DSB)'],
+        'LI' => ['de' => 'Datenschutzstelle Fürstentum Liechtenstein'],
+    ];
+
     /**
+     * @param string $locale the language of the text it is named in
+     *
      * @return array{string, string}|null its name and address
      */
-    public static function of(?string $country): ?array
+    public static function of(?string $country, string $locale = 'en-GB'): ?array
     {
-        return self::ALL[$country ?? ''] ?? null;
+        $authority = self::ALL[$country ?? ''] ?? null;
+
+        return $authority === null ? null : [self::NAMES[$country ?? ''][LocaleFallback::language($locale)] ?? $authority[0], $authority[1]];
     }
 
     /**

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en-GB" trgLang="it">
+  <file id="acme_events">
+    <unit id="events"><segment state="translated"><source>Events</source><target>Eventi</target></segment></unit>
+    <unit id="added"><segment state="translated"><source>Added “{title}”.</source><target>«{title}» aggiunto.</target></segment></unit>
+    <unit id="starts"><segment state="translated"><source>Starts at</source><target>Inizia alle</target></segment></unit>
+    <unit id="not-found"><segment state="translated"><source>Event not found</source><target>Evento non trovato</target></segment></unit>
+    <unit id="none"><segment state="translated"><source>No events yet.</source><target>Ancora nessun evento.</target></segment></unit>
+    <unit id="showing"><segment state="translated"><source>Showing up to {count} events per page.</source><target>Fino a {count} eventi per pagina.</target></segment></unit>
+  </file>
+</xliff>

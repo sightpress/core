@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en-GB" trgLang="de-AT">
+  <file id="messages">
+    <unit id="bff8bb82dc963fb1">
+      <segment state="translated">
+        <source>"{timezone}" is not a time zone. Use an IANA time zone such as "Europe/London".</source>
+        <target>„{timezone}“ ist keine Zeitzone. Verwenden Sie eine IANA-Zeitzone wie „Europe/Vienna“.</target>
+      </segment>
+    </unit>
+    <unit id="29171dd79e243fe5">
+      <segment state="translated">
+        <source>A language tag such as en-GB. Leave it empty for the page's language.</source>
+        <target>Ein Sprachcode wie de-AT. Lassen Sie das Feld leer für die Sprache der Seite.</target>
+      </segment>
+    </unit>
+    <unit id="ea66a754cf1cc732">
+      <segment state="translated">
+        <source>With the country code, for example +44 20 7946 0000. Leave it empty to keep it private.</source>
+        <target>Mit Ländervorwahl, zum Beispiel +43 1 234 56 78. Lassen Sie das Feld leer, damit sie privat bleibt.</target>
+      </segment>
+    </unit>
+    <unit id="84f43fde984101fa">
+      <segment state="translated">
+        <source>A phone number must be in E.164 form, for example +447700900123.</source>
+        <target>Eine Telefonnummer muss das Format E.164 haben, zum Beispiel +436641234567.</target>
+      </segment>
+    </unit>
+    <unit id="0fca31f7da2cfb58">
+      <segment state="translated">
+        <source>Enter a mobile number, like 07700 900123, or with the country code, like +44 7700 900123</source>
+        <target>Geben Sie eine Handynummer ein, wie 0664 1234567, oder mit Ländervorwahl, wie +43 664 1234567</target>
+      </segment>
+    </unit>
+    <unit id="16480e93b2730d1e">
+      <segment state="translated">
+        <source>For example 07700 900123. We send a 6-digit code to it by text message to check it is yours.</source>
+        <target>Zum Beispiel 0664 1234567. Wir senden ihr per SMS einen 6-stelligen Code, um zu prüfen, ob sie Ihnen gehört.</target>
+      </segment>
+    </unit>
+    <unit id="5c28c3f802c75a66">
+      <segment state="translated">
+        <source>For example 07700 900123, or with the country code. The test message counts towards the budget.</source>
+        <target>Zum Beispiel 0664 1234567 oder mit Ländervorwahl. Die Testnachricht zählt zum Budget.</target>
+      </segment>
+    </unit>
+    <unit id="9c05878f62d320cd">
+      <segment state="translated">
+        <source>Names the video, for example "This page in British Sign Language".</source>
+        <target>Benennt das Video, zum Beispiel „Diese Seite in Österreichischer Gebärdensprache“.</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

@@ -30,6 +30,9 @@ final class TextAnalyzerTest extends TestCase
         yield 'Spanish: ñ is typed as n too' => ['es', 'Las bibliotecas públicas de España', 'bibliotecas→bibliotec públicas→public España→espan'];
         yield 'French: elision, accents' => ['fr', 'Les élèves étudient l’histoire d’Europe', 'élèves→elev étudient→etudient l’histoire→histoir d’Europe→europ'];
         yield 'German: ß and umlauts' => ['de-DE', 'Die Straße und die Häuser', 'Straße→strass Häuser→haus'];
+        yield 'German: a compound word stays one word' => ['de-CH', 'Öffnungszeiten der Stadtbibliothek', 'Öffnungszeiten→offnungszeit Stadtbibliothek→stadtbibliothek'];
+        yield 'Italian: elision, accents, joined articles' => ['it', 'Le biblioteche dell’università e l’accessibilità degli edifici', 'biblioteche→bibliotec dell’università→univers l’accessibilità→accessibil edifici→edif'];
+        yield 'Italian: typed without accents finds the same' => ['it-CH', 'accessibilita universita', 'accessibilita→accessibil universita→univers'];
         yield 'Hebrew: points and direction marks removed' => ['he', "שָׁלוֹם\u{200F} עוֹלָם", "שָׁלוֹם\u{200F}→שלום עוֹלָם→עולם"];
         yield 'Arabic: short vowels and tatweel removed' => ['ar', 'مَكْتَبَة الْمَدِينَة كـتـاب', 'مَكْتَبَة→مكتبة الْمَدِينَة→المدينة كـتـاب→كتاب'];
         yield 'Full-width letters become plain ones' => ['en', 'ＳｉｇｈｔＰｒｅｓｓ', 'SightPress→sightpress'];

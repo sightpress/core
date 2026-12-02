@@ -1,4 +1,4 @@
-// The admin panel in its regions (I-6), drafts included, as a reviewer sees them: the language select groups the regions
+// The admin panel in its languages and regions (I-6, I-7), drafts included, as a reviewer sees them: the language select groups the regions
 // under their language and gives each its own `lang`, it works by keyboard, and no screen is wider than 320 px or has
 // axe violations in the region's wording.
 import { expect, test } from '@playwright/test';
@@ -6,7 +6,7 @@ import { ADMIN_SITES, expectNoViolations, signIn } from './support/admin-site';
 
 const SITE = ADMIN_SITES.regions;
 
-const REGIONS = ['pt-BR', 'es-AR'];
+const REGIONS = ['pt-BR', 'es-AR', 'de-DE', 'fr-CA', 'it-IT'];
 
 const SCREENS = [
   '/admin', '/admin/pages', '/admin/pages/new', '/admin/media', '/admin/menus', '/admin/users', '/admin/users/invite', '/admin/roles',

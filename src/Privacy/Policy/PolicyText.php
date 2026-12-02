@@ -45,7 +45,7 @@ final readonly class PolicyText implements StarterPolicy
             'site_name' => $this->site->name,
             'controller' => $controller,
             'country' => $controller->country === null ? null : self::country($controller->country, $locale),
-            'authority' => SupervisoryAuthority::of($controller->country),
+            'authority' => SupervisoryAuthority::of($controller->country, $locale),
             'german' => $controller->country === 'DE',
             'date' => (string) new IntlDateFormatter(str_replace('-', '_', $locale), IntlDateFormatter::LONG, IntlDateFormatter::NONE, $this->site->defaultTimezone)->format($this->clock->now()),
             'contact' => $contact,

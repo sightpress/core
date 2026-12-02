@@ -29,7 +29,9 @@ ships in British English (the source), European Portuguese and Spanish.
   translations:check` in a module or theme: language files are complete, region files hold only differences, values,
   plurals and tags match, `trgLang` matches the name. `--report` gives the reviewed share of each file.
 - Write ’ rather than ' in translations: `l'{name}` would be read as a quotation.
-- Drafted regions (I-6): `en-US`, `en-CA`, `en-AU`, `en-NZ`, `en-IE`, `pt-BR`, `es-419`, `es-MX`, `es-AR`, `es-US`.
+- Drafted regions (I-6): `en-US`, `en-CA`, `en-AU`, `en-NZ`, `en-IE`, `pt-BR`, `es-419`, `es-MX`, `es-AR`, `es-US`. Drafted languages (I-7):
+  French (`fr-FR`, `fr-BE`, `fr-CH`, `fr-CA`), German (`de-DE`, `de-AT`, `de-CH`), Italian (`it-IT`, `it-CH`), with starter
+  pages and a glossary each (`resources/translations/glossary/`). Starter pages of a language follow `offered.php` too.
 - Language selects group the regions under their language once a language has more than one; every option has its
   `lang`, so a screen reader reads it in its own voice.
 - `resources/translations/offered.php` lists the regions people can choose. The others ship as drafts; set

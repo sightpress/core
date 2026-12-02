@@ -42,12 +42,15 @@ final readonly class StarterContent
     public const array SLUGS = ['home', 'about', 'contact', 'privacy', 'terms', 'accessibility'];
 
     /** The languages the starter pages are written in, British English first. */
-    public const array LOCALES = ['en-GB', 'pt-PT', 'es'];
+    public const array LOCALES = ['en-GB', 'pt-PT', 'es', 'fr', 'de', 'it'];
 
     /** The pages' addresses in the languages that have templates; others use these English ones. */
     private const array ADDRESSES = [
         'pt-PT' => ['home' => 'inicio', 'about' => 'sobre', 'contact' => 'contacto', 'privacy' => 'privacidade', 'terms' => 'termos', 'accessibility' => 'acessibilidade'],
         'es' => ['home' => 'inicio', 'about' => 'sobre', 'contact' => 'contacto', 'privacy' => 'privacidad', 'terms' => 'condiciones', 'accessibility' => 'accesibilidad'],
+        'fr' => ['home' => 'accueil', 'about' => 'a-propos', 'contact' => 'contact', 'privacy' => 'confidentialite', 'terms' => 'conditions', 'accessibility' => 'accessibilite'],
+        'de' => ['home' => 'startseite', 'about' => 'ueber-uns', 'contact' => 'kontakt', 'privacy' => 'datenschutz', 'terms' => 'nutzungsbedingungen', 'accessibility' => 'barrierefreiheit'],
+        'it' => ['home' => 'inizio', 'about' => 'chi-siamo', 'contact' => 'contatti', 'privacy' => 'privacy', 'terms' => 'condizioni', 'accessibility' => 'accessibilita'],
     ];
 
     public function __construct(
@@ -214,11 +217,15 @@ final readonly class StarterContent
     }
 
     /**
-     * The templates a language uses: its own, the closest language's, or British English.
+     * The templates a language uses: its own, the closest language's, or British English. Those of a language whose
+     * interface texts are still drafts aren't used: the titles, which come from there, would be in another language.
      */
     private function templates(string $locale): string
     {
-        return LocaleFallback::chain($locale, self::LOCALES, self::LOCALES[0])[0];
+        $offered = array_map(LocaleFallback::language(...), $this->translations->locales());
+        $locales = array_values(array_filter(self::LOCALES, static fn (string $own): bool => in_array(LocaleFallback::language($own), $offered, true)));
+
+        return LocaleFallback::chain($locale, $locales, self::LOCALES[0])[0];
     }
 
     /**

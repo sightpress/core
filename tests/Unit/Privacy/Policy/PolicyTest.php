@@ -293,6 +293,10 @@ final class PolicyTest extends TestCase
         self::assertSame([true, true, false, false, false], array_map(SupervisoryAuthority::isTransfer(...), ['US', 'ZZ', 'GB', 'DE', 'CH']));
         self::assertSame(['PT', 'GB', null, null], array_map(SupervisoryAuthority::guess(...), ['Europe/Lisbon', 'Europe/London', 'UTC', 'America/New_York']));
         self::assertNull(SupervisoryAuthority::of(null));
+        foreach (['fr-CH' => 'PFPDT', 'de-CH' => 'EDÖB', 'it' => 'IFPDT', 'en-GB' => 'FDPIC'] as $locale => $name) {
+            self::assertStringContainsString($name, SupervisoryAuthority::of('CH', $locale)[0] ?? '');
+        }
+        self::assertSame('Autorité de protection des données (APD)', SupervisoryAuthority::of('BE', 'fr-BE')[0] ?? null);
     }
 
     public function testThirdPartiesThatStateNoCountryAreSaidSo(): void

@@ -1,0 +1,269 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en-GB" trgLang="fr-BE">
+  <file id="messages">
+    <unit id="bff8bb82dc963fb1">
+      <segment state="translated">
+        <source>"{timezone}" is not a time zone. Use an IANA time zone such as "Europe/London".</source>
+        <target>« {timezone} » n’est pas un fuseau horaire. Utilisez un fuseau horaire IANA comme « Europe/Brussels ».</target>
+      </segment>
+    </unit>
+    <unit id="29171dd79e243fe5">
+      <segment state="translated">
+        <source>A language tag such as en-GB. Leave it empty for the page's language.</source>
+        <target>Un code de langue comme fr-BE. Laissez ce champ vide pour la langue de la page.</target>
+      </segment>
+    </unit>
+    <unit id="ea66a754cf1cc732">
+      <segment state="translated">
+        <source>With the country code, for example +44 20 7946 0000. Leave it empty to keep it private.</source>
+        <target>Avec l’indicatif du pays, par exemple +32 2 123 45 67. Laissez vide pour qu’il reste privé.</target>
+      </segment>
+    </unit>
+    <unit id="d3193f68506439c8">
+      <segment state="translated">
+        <source>Text messages can’t be sent to this number. Check it, or use another mobile number.</source>
+        <target>Impossible d’envoyer des SMS à ce numéro. Vérifiez-le ou utilisez un autre numéro de GSM.</target>
+      </segment>
+    </unit>
+    <unit id="dd2afb3ce9a805cf">
+      <segment state="translated">
+        <source>This isn’t a mobile number, so it can’t get text messages. Use a mobile number.</source>
+        <target>Ce n’est pas un numéro de GSM : il ne peut donc pas recevoir de SMS. Utilisez un numéro de GSM.</target>
+      </segment>
+    </unit>
+    <unit id="84f43fde984101fa">
+      <segment state="translated">
+        <source>A phone number must be in E.164 form, for example +447700900123.</source>
+        <target>Un numéro de téléphone doit être au format E.164, par exemple +32470123456.</target>
+      </segment>
+    </unit>
+    <unit id="0d6c19077352e7d7">
+      <segment state="translated">
+        <source>Add a mobile number</source>
+        <target>Ajouter un numéro de GSM</target>
+      </segment>
+    </unit>
+    <unit id="2437591f77d77707">
+      <segment state="translated">
+        <source>Add your mobile number</source>
+        <target>Ajoutez votre numéro de GSM</target>
+      </segment>
+    </unit>
+    <unit id="aadce5ee2650bce4">
+      <segment state="translated">
+        <source>Add your mobile number first, then choose the text messages you want.</source>
+        <target>Ajoutez d’abord votre numéro de GSM, puis choisissez les SMS que vous voulez recevoir.</target>
+      </segment>
+    </unit>
+    <unit id="f212bb06f2d0b74b">
+      <segment state="translated">
+        <source>Confirm your mobile number</source>
+        <target>Confirmez votre numéro de GSM</target>
+      </segment>
+    </unit>
+    <unit id="0fca31f7da2cfb58">
+      <segment state="translated">
+        <source>Enter a mobile number, like 07700 900123, or with the country code, like +44 7700 900123</source>
+        <target>Saisissez un numéro de GSM, comme 0470 12 34 56, ou avec l’indicatif du pays, comme +32 470 12 34 56</target>
+      </segment>
+    </unit>
+    <unit id="3d3e0b4c3786383c">
+      <segment state="translated">
+        <source>Enter your mobile number</source>
+        <target>Saisissez votre numéro de GSM</target>
+      </segment>
+    </unit>
+    <unit id="16480e93b2730d1e">
+      <segment state="translated">
+        <source>For example 07700 900123. We send a 6-digit code to it by text message to check it is yours.</source>
+        <target>Par exemple 0470 12 34 56. Nous lui envoyons un code à 6 chiffres par SMS pour vérifier qu’il est bien à vous.</target>
+      </segment>
+    </unit>
+    <unit id="187e80ba4d8a22bb">
+      <segment state="translated">
+        <source>Mobile number</source>
+        <target>Numéro de GSM</target>
+      </segment>
+    </unit>
+    <unit id="939a13f3a05eee33">
+      <segment state="translated">
+        <source>Mobile number and text messages</source>
+        <target>Numéro de GSM et SMS</target>
+      </segment>
+    </unit>
+    <unit id="a14070de1b22a860">
+      <segment state="translated">
+        <source>Mobile number:</source>
+        <target>Numéro de GSM :</target>
+      </segment>
+    </unit>
+    <unit id="d7e8e1074d405f1c">
+      <segment state="translated">
+        <source>That is already your mobile number.</source>
+        <target>C’est déjà votre numéro de GSM.</target>
+      </segment>
+    </unit>
+    <unit id="60553e7618f3e137">
+      <segment state="translated">
+        <source>This site can send you text messages, if you want them. A mobile number also lets you sign in with it instead of your email address.</source>
+        <target>Ce site peut vous envoyer des SMS, si vous le souhaitez. Un numéro de GSM vous permet aussi de vous connecter avec lui au lieu de votre adresse e-mail.</target>
+      </segment>
+    </unit>
+    <unit id="200c89e15c2784a7">
+      <segment state="translated">
+        <source>You haven’t added a mobile number.</source>
+        <target>Vous n’avez pas ajouté de numéro de GSM.</target>
+      </segment>
+    </unit>
+    <unit id="f53a87b6a601d7d4">
+      <segment state="translated">
+        <source>Your mobile number</source>
+        <target>Votre numéro de GSM</target>
+      </segment>
+    </unit>
+    <unit id="dc9e00669b8a5d1e">
+      <segment state="translated">
+        <source>Your mobile number is now {phone}.</source>
+        <target>Votre numéro de GSM est désormais le {phone}.</target>
+      </segment>
+    </unit>
+    <unit id="af38ed86f5d5b2d7">
+      <segment state="translated">
+        <source>Your mobile number is removed. You get no more text messages from this site.</source>
+        <target>Votre numéro de GSM est retiré. Vous ne recevrez plus de SMS de ce site.</target>
+      </segment>
+    </unit>
+    <unit id="f9affc8784546ade">
+      <segment state="translated">
+        <source>Your mobile number is {phone}.</source>
+        <target>Votre numéro de GSM est le {phone}.</target>
+      </segment>
+    </unit>
+    <unit id="5c28c3f802c75a66">
+      <segment state="translated">
+        <source>For example 07700 900123, or with the country code. The test message counts towards the budget.</source>
+        <target>Par exemple 0470 12 34 56, ou avec l’indicatif du pays. Le message de test compte dans le budget.</target>
+      </segment>
+    </unit>
+    <unit id="d71bbd85bc383410">
+      <segment state="translated">
+        <source>Email address or mobile number</source>
+        <target>Adresse e-mail ou numéro de GSM</target>
+      </segment>
+    </unit>
+    <unit id="4ea5e8ceaa84fb5e">
+      <segment state="translated">
+        <source>Enter a correct email address or mobile number, and password.</source>
+        <target>Saisissez une adresse e-mail ou un numéro de GSM et un mot de passe corrects.</target>
+      </segment>
+    </unit>
+    <unit id="55d635a5bb1b3916">
+      <segment state="translated">
+        <source>Enter the email address or the confirmed mobile number you sign in with. We will send you a 6-digit code to type on the next page: by text to a number, by email to an address.</source>
+        <target>Saisissez l’adresse e-mail ou le numéro de GSM confirmé avec lequel vous vous connectez. Nous vous enverrons un code à 6 chiffres à saisir sur la page suivante : par SMS à un numéro, par e-mail à une adresse.</target>
+      </segment>
+    </unit>
+    <unit id="7d7f90f5fc555470">
+      <segment state="translated">
+        <source>Enter your email address or mobile number</source>
+        <target>Saisissez votre adresse e-mail ou votre numéro de GSM</target>
+      </segment>
+    </unit>
+    <unit id="623578e78c5daefd">
+      <segment state="translated">
+        <source>Mobile numbers can start with + and the country code.</source>
+        <target>Les numéros de GSM peuvent commencer par + et l’indicatif du pays.</target>
+      </segment>
+    </unit>
+    <unit id="1dabed4f6fae709f">
+      <segment state="translated">
+        <source>The address or confirmed number you sign in with. Mobile numbers can start with + and the country code.</source>
+        <target>L’adresse ou le numéro confirmé avec lequel vous vous connectez. Les numéros de GSM peuvent commencer par + et l’indicatif du pays.</target>
+      </segment>
+    </unit>
+    <unit id="f8e89d0d77a65070">
+      <segment state="translated">
+        <source>The password of your account on {site} was just changed, after a code we sent to your mobile number.</source>
+        <target>Le mot de passe de votre compte sur {site} vient d’être changé, après un code envoyé à votre numéro de GSM.</target>
+      </segment>
+    </unit>
+    <unit id="9c05878f62d320cd">
+      <segment state="translated">
+        <source>Names the video, for example "This page in British Sign Language".</source>
+        <target>Nomme la vidéo, par exemple « Cette page en langue des signes de Belgique francophone ».</target>
+      </segment>
+    </unit>
+    <unit id="50f340d761aca5fb">
+      <segment state="translated">
+        <source>Add your own mobile number first, on My account: you need it to confirm changes once this is on.</source>
+        <target>Ajoutez d’abord votre propre numéro de GSM, dans Mon compte : vous en aurez besoin pour confirmer les modifications une fois cette option activée.</target>
+      </segment>
+    </unit>
+    <unit id="e9c667a0b5a57e3e">
+      <segment state="translated">
+        <source>Everyone who makes such changes needs a confirmed mobile number. There is no way round it by email. Someone who lost their phone asks a person who manages people to remove their number, and then adds the new one.</source>
+        <target>Toute personne qui fait de telles modifications doit avoir un numéro de GSM confirmé. L’e-mail ne permet pas de s’en passer. Une personne qui a perdu son téléphone demande à quelqu’un qui gère les personnes de retirer son numéro, puis ajoute le nouveau.</target>
+      </segment>
+    </unit>
+    <unit id="7d325bd14049d38b">
+      <segment state="translated">
+        <source>First add your mobile number. We send the code to it, and no other way.</source>
+        <target>Ajoutez d’abord votre numéro de GSM. Nous y envoyons le code, et nulle part ailleurs.</target>
+      </segment>
+    </unit>
+    <unit id="d03d69e5946dc07f">
+      <segment state="translated">
+        <source>Remove mobile number</source>
+        <target>Retirer le numéro de GSM</target>
+      </segment>
+    </unit>
+    <unit id="a08d0bba7e9de1d9">
+      <segment state="translated">
+        <source>Remove the mobile number of {name}</source>
+        <target>Retirer le numéro de GSM de {name}</target>
+      </segment>
+    </unit>
+    <unit id="002296d0132d762d">
+      <segment state="translated">
+        <source>The mobile number of {effective_name} is removed. They can add a new one on My account.</source>
+        <target>Le numéro de GSM de {effective_name} est retiré. Cette personne peut en ajouter un nouveau dans Mon compte.</target>
+      </segment>
+    </unit>
+    <unit id="4d371e46e31613a8">
+      <segment state="translated">
+        <source>Two-step confirmation is on. Important changes now need a code sent to your mobile number.</source>
+        <target>La confirmation en deux étapes est activée. Les modifications importantes nécessitent désormais un code envoyé à votre numéro de GSM.</target>
+      </segment>
+    </unit>
+    <unit id="ed0c86e372afa6c8">
+      <segment state="translated">
+        <source>We will send a 6-digit code to your mobile number {phone}. It works for {duration}, and only once.</source>
+        <target>Nous enverrons un code à 6 chiffres à votre numéro de GSM {phone}. Il est valable {duration}, et une seule fois.</target>
+      </segment>
+    </unit>
+    <unit id="2d63ef5e9df81393">
+      <segment state="translated">
+        <source>With two-step confirmation, a password alone can’t make important changes: changing a password, email address or mobile number, inviting an admin or editor, changing roles, turning features on or off, changing keys, who can read the site and who may sign up. Each time, the person types a 6-digit code we send to their mobile number, which then counts for 10 minutes.</source>
+        <target>Avec la confirmation en deux étapes, un mot de passe seul ne suffit pas pour les modifications importantes : changer un mot de passe, une adresse e-mail ou un numéro de GSM, inviter un administrateur ou un éditeur, changer des rôles, activer ou désactiver des fonctionnalités, changer des clés, qui peut lire le site et qui peut s’inscrire. À chaque fois, la personne saisit un code à 6 chiffres envoyé à son GSM, qui vaut ensuite pendant 10 minutes.</target>
+      </segment>
+    </unit>
+    <unit id="e2276089d1eadff8">
+      <segment state="translated">
+        <source>{effective_name} has no mobile number.</source>
+        <target>{effective_name} n’a pas de numéro de GSM.</target>
+      </segment>
+    </unit>
+    <unit id="a795ab7a94a128de">
+      <segment state="translated">
+        <source>Mobile numbers and the text of the messages the site sends (sign-in codes and the notifications people chose), to deliver them and to check that a number is a real mobile number.</source>
+        <target>Les numéros de GSM et le texte des messages envoyés par le site (codes de connexion et notifications choisies par les personnes), pour les remettre et vérifier qu’un numéro est bien celui d’un GSM.</target>
+      </segment>
+    </unit>
+    <unit id="ef839e3b4b081bce">
+      <segment state="translated">
+        <source>The site sends the notifications you chose to your mobile number by text message. Codes you ask for don’t need this.</source>
+        <target>Le site envoie par SMS à votre numéro de GSM les notifications que vous avez choisies. Les codes que vous demandez n’en dépendent pas.</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

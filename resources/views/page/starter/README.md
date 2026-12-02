@@ -1,5 +1,5 @@
 Starter pages written for every new site by `Page\Contract\StarterContent` (C-6.4, I-4), one folder per owner type
-(`person`, `organization`) and, inside it, one per language (`en-GB`, `pt-PT`, `es`). A language without a folder uses
+(`person`, `organization`) and, inside it, one per language (`en-GB`, `pt-PT`, `es`, `fr`, `de`, `it`). A language without a folder uses
 the closest one (`pt-BR` uses `pt-PT`), otherwise `en-GB`, and `site:create` warns about it. Each template renders the
 HTML of the page's rich text block, so it may only use what the rich text allow-list keeps (paragraphs, h2–h6, lists,
 links, emphasis); the page title is the page's `<h1>`, so headings start at `<h2>`. Variables: `site_name`,
