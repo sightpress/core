@@ -5,28 +5,38 @@ declare(strict_types=1);
 namespace SightPress\Core\Template;
 
 use DateTimeInterface;
-use IntlDateFormatter;
 use InvalidArgumentException;
+use SightPress\Core\Template\Format\IntlLocaleFormats;
+use SightPress\Module\Locale\FormatStyle;
 
 /**
- * Shows a UTC date in the viewer's time zone and language (`intl`), for example "14 Nov 2026, 17:05:00" in en-GB.
- * An unknown locale falls back to ICU's root formats; an unknown time zone is an error.
+ * Dates and numbers for whoever is looking, in their format locale ({@see FormatLocale}) and time zone: "14 Nov
+ * 2026, 17:05:00" in en-GB. Dates are stored in UTC and converted only here. An unknown locale falls back to ICU's
+ * root formats; an unknown time zone is an error.
  */
 final readonly class DateFormatter
 {
-    private const array STYLES = [
-        'short' => IntlDateFormatter::SHORT,
-        'medium' => IntlDateFormatter::MEDIUM,
-        'long' => IntlDateFormatter::LONG,
-        'full' => IntlDateFormatter::FULL,
-    ];
+    private FormatLocale $locales;
+
+    public function __construct(?FormatLocale $locales = null)
+    {
+        $this->locales = $locales ?? new FormatLocale();
+    }
 
     /**
-     * @param string $style short, medium, long or full
+     * Every format for a viewer, already in their format locale and time zone.
+     */
+    public function formats(Viewer $viewer): IntlLocaleFormats
+    {
+        return new IntlLocaleFormats($this->locales->of($viewer), $viewer->timezone);
+    }
+
+    /**
+     * @param string $style short, medium, long or full, for both the date and the time
      */
     public function dateTime(?DateTimeInterface $value, Viewer $viewer, string $style = 'medium'): string
     {
-        return $this->format($value, $viewer, $this->style($style), $this->style($style));
+        return $value === null ? '' : $this->formats($viewer)->dateTime($value, self::style($style), self::style($style));
     }
 
     /**
@@ -34,30 +44,23 @@ final readonly class DateFormatter
      */
     public function date(?DateTimeInterface $value, Viewer $viewer, string $style = 'long'): string
     {
-        return $this->format($value, $viewer, $this->style($style), IntlDateFormatter::NONE);
+        return $value === null ? '' : $this->formats($viewer)->date($value, self::style($style));
     }
 
-    private function format(?DateTimeInterface $value, Viewer $viewer, int $dateType, int $timeType): string
+    /**
+     * @param string $style short, medium, long or full
+     */
+    public function time(?DateTimeInterface $value, Viewer $viewer, string $style = 'short'): string
     {
-        if ($value === null) {
-            return '';
-        }
-
-        $formatter = new IntlDateFormatter(
-            str_replace('-', '_', $viewer->locale),
-            $dateType,
-            $timeType,
-            $viewer->timezone,
-            IntlDateFormatter::GREGORIAN,
-        );
-        $text = $formatter->format($value);
-
-        return is_string($text) ? $text : '';
+        return $value === null ? '' : $this->formats($viewer)->time($value, self::style($style));
     }
 
-    private function style(string $style): int
+    /**
+     * @throws InvalidArgumentException for any other style
+     */
+    public static function style(string $style): FormatStyle
     {
-        return self::STYLES[$style] ?? throw new InvalidArgumentException(sprintf(
+        return FormatStyle::tryFrom($style) ?? throw new InvalidArgumentException(sprintf(
             'Date style "%s" is not valid: use short, medium, long or full.',
             $style,
         ));

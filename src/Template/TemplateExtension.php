@@ -5,6 +5,12 @@ declare(strict_types=1);
 namespace SightPress\Core\Template;
 
 use DateTimeInterface;
+use InvalidArgumentException;
+use SightPress\Core\Template\Format\CurrencyFormats;
+use SightPress\Core\Template\Format\IntlLocaleFormats;
+use SightPress\Module\Locale\NameWidth;
+use SightPress\Module\Money\Money;
+use SightPress\Module\Money\MoneyFormatter;
 use SightPress\Core\Http\Csrf\CsrfTokens;
 use SightPress\Core\Http\CurrentRequest;
 use SightPress\Core\Http\Security\CspNonce;
@@ -34,6 +40,16 @@ use Twig\TwigFunction;
  * - `module_enabled(id)`: whether a module is on for the site being shown (ADR-0034);
  * - `name|person_name`: a person's name; *Former user* for someone whose account was deleted, in the viewer's language;
  * - `value|user_datetime(style)` and `value|user_date(style)`: a UTC date in the viewer's time zone and language.
+ *
+ * Dates, numbers and money in the format locale (D54, {@see FormatLocale}), for core's templates and themes:
+ *
+ * - `value|format_date(style)`, `value|format_time(style)`, `value|format_datetime(dateStyle, timeStyle)`: a date in
+ *   the viewer's time zone; styles are `full`, `long`, `medium` and `short`;
+ * - `value|format_number(fractionDigits)`, `ratio|format_percent(fractionDigits)`, `bytes|format_file_size`;
+ * - `money|format_money`: a {@see \SightPress\Module\Money\Money} in its own currency's format, never the locale's;
+ * - `month_name(month, width, standAlone)` and `weekday_name(isoDay, width, standAlone)`: widths are `wide`,
+ *   `abbreviated` and `narrow`; `first_day_of_week()`: 1 for Monday … 7 for Sunday;
+ * - `date_example(withTime)`: a parameter for `t()` that shows a date field's expected form ({@see DateExample}).
  */
 final class TemplateExtension extends AbstractExtension
 {
@@ -44,6 +60,7 @@ final class TemplateExtension extends AbstractExtension
         private readonly DateFormatter $dates,
         private readonly Viewer $defaultViewer,
         private readonly ?ModuleRegistry $modules = null,
+        private readonly MoneyFormatter $money = new CurrencyFormats(),
     ) {
     }
 
@@ -60,6 +77,10 @@ final class TemplateExtension extends AbstractExtension
             new TwigFunction('current_path', $this->currentPath(...)),
             new TwigFunction('privacy_policy_url', $this->privacyPolicyUrl(...)),
             new TwigFunction('module_enabled', $this->moduleEnabled(...)),
+            new TwigFunction('month_name', $this->monthName(...)),
+            new TwigFunction('weekday_name', $this->weekdayName(...)),
+            new TwigFunction('date_example', static fn (bool $withTime = false): DateExample => new DateExample($withTime)),
+            new TwigFunction('first_day_of_week', fn (): int => $this->formats()->firstDayOfWeek()),
         ];
     }
 
@@ -69,6 +90,13 @@ final class TemplateExtension extends AbstractExtension
             new TwigFilter('user_datetime', $this->userDateTime(...)),
             new TwigFilter('person_name', $this->personName(...)),
             new TwigFilter('user_date', $this->userDate(...)),
+            new TwigFilter('format_date', $this->formatDate(...)),
+            new TwigFilter('format_time', $this->formatTime(...)),
+            new TwigFilter('format_datetime', $this->formatDateTime(...)),
+            new TwigFilter('format_number', $this->formatNumber(...)),
+            new TwigFilter('format_percent', $this->formatPercent(...)),
+            new TwigFilter('format_file_size', $this->formatFileSize(...)),
+            new TwigFilter('format_money', $this->formatMoney(...)),
         ];
     }
 
@@ -162,6 +190,79 @@ final class TemplateExtension extends AbstractExtension
     public function userDate(?DateTimeInterface $value, string $style = 'long'): string
     {
         return $this->dates->date($value, $this->viewer(), $style);
+    }
+
+    public function formatDate(?DateTimeInterface $value, string $style = 'long'): string
+    {
+        return $value === null ? '' : $this->formats()->date($value, DateFormatter::style($style));
+    }
+
+    public function formatTime(?DateTimeInterface $value, string $style = 'short'): string
+    {
+        return $value === null ? '' : $this->formats()->time($value, DateFormatter::style($style));
+    }
+
+    public function formatDateTime(?DateTimeInterface $value, string $dateStyle = 'medium', string $timeStyle = 'short'): string
+    {
+        return $value === null ? '' : $this->formats()->dateTime($value, DateFormatter::style($dateStyle), DateFormatter::style($timeStyle));
+    }
+
+    public function formatNumber(int|float|null $value, ?int $fractionDigits = null): string
+    {
+        return $value === null ? '' : $this->formats()->number($value, $fractionDigits);
+    }
+
+    public function formatPercent(int|float|null $ratio, int $fractionDigits = 0): string
+    {
+        return $ratio === null ? '' : $this->formats()->percent((float) $ratio, $fractionDigits);
+    }
+
+    public function formatFileSize(?int $bytes): string
+    {
+        return $bytes === null ? '' : $this->formats()->fileSize($bytes);
+    }
+
+    public function formatMoney(?Money $money): string
+    {
+        return $money === null ? '' : $this->money->format($money);
+    }
+
+    /**
+     * @param string $width wide, abbreviated or narrow
+     */
+    public function monthName(int $month, string $width = 'wide', bool $standAlone = true): string
+    {
+        if ($month < 1 || $month > 12) {
+            throw new InvalidArgumentException(sprintf('Month %d is not valid: use 1 for January … 12 for December.', $month));
+        }
+
+        $width = self::width($width);
+
+        return $this->formats()->monthName($month, $width, $standAlone);
+    }
+
+    /**
+     * @param string $width wide, abbreviated or narrow
+     */
+    public function weekdayName(int $isoDay, string $width = 'wide', bool $standAlone = true): string
+    {
+        if ($isoDay < 1 || $isoDay > 7) {
+            throw new InvalidArgumentException(sprintf('Weekday %d is not valid: use 1 for Monday … 7 for Sunday.', $isoDay));
+        }
+
+        $width = self::width($width);
+
+        return $this->formats()->weekdayName($isoDay, $width, $standAlone);
+    }
+
+    private static function width(string $width): NameWidth
+    {
+        return NameWidth::tryFrom($width) ?? throw new InvalidArgumentException(sprintf('Name width "%s" is not valid: use wide, abbreviated or narrow.', $width));
+    }
+
+    private function formats(): IntlLocaleFormats
+    {
+        return $this->dates->formats($this->viewer());
     }
 
     private function viewer(): Viewer

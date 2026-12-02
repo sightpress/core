@@ -139,10 +139,10 @@
         <target>Se ha omitido una fecha porque no es un día, como 2026-11-17.</target>
       </segment>
     </unit>
-    <unit id="b4fc1d0646a6062b">
+    <unit id="60faf5f174f8bcad">
       <segment state="final">
-        <source>A day in the site’s time zone, for example 2026-11-01.</source>
-        <target>Un día en la zona horaria del sitio, por ejemplo 2026-11-01.</target>
+        <source>A day in the site’s time zone, for example {example}.</source>
+        <target>Un día en la zona horaria del sitio, por ejemplo {example}.</target>
       </segment>
     </unit>
     <unit id="a8bdfe8f1fcd9e59">
@@ -5881,10 +5881,10 @@
         <target>La página no se ha guardado.</target>
       </segment>
     </unit>
-    <unit id="c7838b00264080b3">
+    <unit id="295c03b0363853d9">
       <segment state="final">
-        <source>The page has to be approved: it is published at this time, or as soon as it is approved after it. For example 2026-12-01 09:00.</source>
-        <target>La página tiene que estar aprobada: se publica a esta hora, o en cuanto se apruebe después de ella. Por ejemplo 2026-12-01 09:00.</target>
+        <source>The page has to be approved: it is published at this time, or as soon as it is approved after it. For example {example}.</source>
+        <target>La página tiene que estar aprobada: se publica a esta hora, o en cuanto se apruebe después de ella. Por ejemplo {example}.</target>
       </segment>
     </unit>
     <unit id="e8d631db7222ce03">

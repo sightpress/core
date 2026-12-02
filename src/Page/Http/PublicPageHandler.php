@@ -146,7 +146,7 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
         // The site's own words (menus, buttons, forms, the language switcher) are in the page's language.
         $own = $request->getAttribute(ViewerPreferences::class);
         $timezone = $own instanceof ViewerPreferences && $own->timezone !== null && $own->timezone !== '' ? $own->timezone : $this->site->defaultTimezone;
-        $request = $request->withAttribute(Viewer::class, new Viewer($translation->locale() === '' ? $this->site->defaultLocale : $translation->locale(), $timezone));
+        $request = $request->withAttribute(Viewer::class, Viewer::forPage($translation->locale() === '' ? $this->site->defaultLocale : $translation->locale(), $timezone));
         // Read before rendering: showing what a form's last submission left forgets it, and may empty the session.
         $personal = $actor->isSignedIn() || Session::fromRequest($request)->all() !== [];
         $about = new PlaceholderPage($translation->title(), $translation->updatedAt());

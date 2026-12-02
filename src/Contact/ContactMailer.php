@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SightPress\Core\Contact;
 
 use SightPress\Core\Template\Viewer;
+use SightPress\Core\Template\FormatLocale;
 use SightPress\Core\Template\Translations;
 use SightPress\Core\Template\Message;
 use Psr\Http\Message\ServerRequestInterface;
@@ -34,8 +35,8 @@ final readonly class ContactMailer
      */
     public function send(ServerRequestInterface $request, PublicPage $page, array $data, string $name, string $email, string $message): void
     {
-        // Sent to the people who run the site: in the site's language.
-        $viewer = Viewer::recipient(null, $this->site);
+        // Sent from a public page, so in the page's language (D54: the site's default on a one-language site).
+        $viewer = Viewer::forPage(FormatLocale::ofPage($this->site, $page->locale), $this->site->defaultTimezone);
         $request = $request->withAttribute(Viewer::class, $viewer);
         $subject = is_string($data['subject'] ?? null) && trim($data['subject']) !== ''
             ? trim($data['subject'])

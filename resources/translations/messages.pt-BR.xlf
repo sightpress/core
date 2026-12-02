@@ -2335,10 +2335,10 @@
         <target>A página não foi salva.</target>
       </segment>
     </unit>
-    <unit id="c7838b00264080b3">
+    <unit id="295c03b0363853d9">
       <segment state="translated">
-        <source>The page has to be approved: it is published at this time, or as soon as it is approved after it. For example 2026-12-01 09:00.</source>
-        <target>A página precisa estar aprovada: é publicada a esta hora, ou logo que for aprovada depois dela. Por exemplo 2026-12-01 09:00.</target>
+        <source>The page has to be approved: it is published at this time, or as soon as it is approved after it. For example {example}.</source>
+        <target>A página precisa estar aprovada: é publicada a esta hora, ou logo que for aprovada depois dela. Por exemplo {example}.</target>
       </segment>
     </unit>
     <unit id="bdca58a62a129392">

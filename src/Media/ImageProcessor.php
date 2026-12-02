@@ -48,7 +48,7 @@ final readonly class ImageProcessor
             throw new MediaException(new Message('This picture is {width} × {height} pixels and needs about {memory} MB of memory. Run the import again with --memory-limit={memory}M.', ['width' => (string) $size[0], 'height' => (string) $size[1], 'memory' => (string) $memory]));
         }
         if ($importPixels === null && $size[0] * $size[1] > $this->limits->imagePixels) {
-            throw new MediaException(new Message('This picture is {size} × {size2} pixels, which is more than {_000_000} million pixels. Make it smaller and upload it again.', ['size' => (string) $size[0], 'size2' => (string) $size[1], '_000_000' => number_format($this->limits->imagePixels / 1_000_000, 0, '.', ',')]));
+            throw new MediaException(new Message('This picture is {size} × {size2} pixels, which is more than {_000_000} million pixels. Make it smaller and upload it again.', ['size' => (string) $size[0], 'size2' => (string) $size[1], '_000_000' => (int) round($this->limits->imagePixels / 1_000_000)]));
         }
 
         $target = match ($format->extension) {

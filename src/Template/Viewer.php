@@ -17,11 +17,25 @@ final readonly class Viewer
     /**
      * @param non-empty-string $locale   for example `en-GB`
      * @param non-empty-string $timezone IANA time zone, for example `Europe/London`
+     * @param bool             $page     whether this is a public page's locale, which dates and numbers then follow
+     *                                   as it is ({@see FormatLocale}), rather than a person's admin language
      */
     public function __construct(
         public string $locale,
         public string $timezone,
+        public bool $page = false,
     ) {
+    }
+
+    /**
+     * Whoever reads a public page in this locale: dates and numbers follow the page, the same for every visitor.
+     *
+     * @param non-empty-string $locale
+     * @param non-empty-string $timezone
+     */
+    public static function forPage(string $locale, string $timezone): self
+    {
+        return new self($locale, $timezone, true);
     }
 
     /**

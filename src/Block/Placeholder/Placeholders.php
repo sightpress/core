@@ -6,7 +6,6 @@ namespace SightPress\Core\Block\Placeholder;
 
 use Closure;
 use DateTimeImmutable;
-use NumberFormatter;
 use Psr\Log\LoggerInterface;
 use SightPress\Core\Block\Contract\PlaceholderPage;
 use SightPress\Core\Block\Contract\TextDetails;
@@ -16,6 +15,7 @@ use SightPress\Core\Block\Schema\SchemaWalker;
 use SightPress\Core\Content\BlockTypeCatalogue;
 use SightPress\Core\Content\PlaceholderCatalogue;
 use SightPress\Core\Template\DateFormatter;
+use SightPress\Core\Template\Format\IntlLocaleFormats;
 use SightPress\Core\Template\Message;
 use SightPress\Core\Template\Translations;
 use SightPress\Core\Template\Viewer;
@@ -302,14 +302,12 @@ final class Placeholders implements TextDetails
     private function format(string|int|float|DateTimeImmutable|null $value, PlaceholderType $type, string $locale): ?string
     {
         if ($value instanceof DateTimeImmutable) {
-            $viewer = new Viewer($locale === '' ? $this->site->defaultLocale : $locale, $this->site->defaultTimezone);
+            $viewer = Viewer::forPage($locale === '' ? $this->site->defaultLocale : $locale, $this->site->defaultTimezone);
 
             return $type === PlaceholderType::DateTime ? new DateFormatter()->dateTime($value, $viewer) : new DateFormatter()->date($value, $viewer);
         }
         if (is_int($value) || is_float($value)) {
-            $text = new NumberFormatter($locale, NumberFormatter::DECIMAL)->format($value);
-
-            return is_string($text) ? $text : (string) $value;
+            return new IntlLocaleFormats($locale === '' ? $this->site->defaultLocale : $locale, $this->site->defaultTimezone)->number($value);
         }
 
         return $value === null ? null : trim($value);

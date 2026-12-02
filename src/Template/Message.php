@@ -20,7 +20,7 @@ final readonly class Message implements Stringable
 {
     /**
      * @param non-empty-string                          $text       en-GB, the catalogue key
-     * @param array<string, string|int|float|self|LanguageName|null> $parameters a value that is itself a Message is
+     * @param array<string, string|int|float|self|LanguageName|DateExample|null> $parameters a value that is itself a Message is
      *                                                                         translated too
      * @param bool                                      $lowerFirst whether its first letter is lower-cased once it is
      *                                                              translated, to go inside a sentence ("Enter title")
@@ -102,9 +102,10 @@ final readonly class Message implements Stringable
     {
         return [
             'text' => $this->text,
-            'parameters' => array_map(static fn (string|int|float|self|LanguageName|null $value): mixed => match (true) {
+            'parameters' => array_map(static fn (string|int|float|self|LanguageName|DateExample|null $value): mixed => match (true) {
                 $value instanceof self => $value->export(),
                 $value instanceof LanguageName => ['language' => $value->locale],
+                $value instanceof DateExample => ['date_example' => $value->withTime],
                 default => $value,
             }, $this->parameters),
             'lower' => $this->lowerFirst,
@@ -127,6 +128,7 @@ final readonly class Message implements Stringable
             if (is_string($name)) {
                 $parameters[$name] = match (true) {
                     is_array($parameter) && is_string($parameter['language'] ?? null) => new LanguageName($parameter['language']),
+                    is_array($parameter) && is_bool($parameter['date_example'] ?? null) => new DateExample($parameter['date_example']),
                     is_array($parameter) => self::import($parameter),
                     is_string($parameter), is_int($parameter), is_float($parameter) => $parameter,
                     default => null,
@@ -142,7 +144,7 @@ final readonly class Message implements Stringable
      */
     public function __toString(): string
     {
-        $parameters = array_map(static fn (string|int|float|self|LanguageName|null $value): string|int|float|null => $value instanceof self || $value instanceof LanguageName ? (string) $value : $value, $this->parameters);
+        $parameters = array_map(static fn (string|int|float|self|LanguageName|DateExample|null $value): string|int|float|null => $value instanceof self || $value instanceof LanguageName || $value instanceof DateExample ? (string) $value : $value, $this->parameters);
         $text = self::format($this->text, $parameters, 'en-GB');
 
         return $this->lowerFirst ? mb_lcfirst($text) : $text;

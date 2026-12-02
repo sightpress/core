@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Privacy\Policy;
 
-use IntlDateFormatter;
+use SightPress\Core\Template\Format\IntlLocaleFormats;
 use Locale;
 use Psr\Clock\ClockInterface;
 use Psr\Http\Message\ServerRequestFactoryInterface;
@@ -39,7 +39,7 @@ final readonly class PolicyText implements StarterPolicy
         $controller = $this->facts->controller();
         $language = $locale === '' ? $this->site->defaultLocale : $locale;
         $request = $this->requests->createServerRequest('GET', 'https://' . ($this->site->domains[0] ?? 'localhost') . '/')
-            ->withAttribute(Viewer::class, new Viewer($language, $this->site->defaultTimezone));
+            ->withAttribute(Viewer::class, Viewer::forPage($language, $this->site->defaultTimezone));
 
         return trim($this->templates->render($request, '@privacy/policy.html.twig', [
             'site_name' => $this->site->name,
@@ -47,7 +47,7 @@ final readonly class PolicyText implements StarterPolicy
             'country' => $controller->country === null ? null : self::country($controller->country, $locale),
             'authority' => SupervisoryAuthority::of($controller->country, $locale),
             'german' => $controller->country === 'DE',
-            'date' => (string) new IntlDateFormatter(str_replace('-', '_', $locale), IntlDateFormatter::LONG, IntlDateFormatter::NONE, $this->site->defaultTimezone)->format($this->clock->now()),
+            'date' => new IntlLocaleFormats($language, $this->site->defaultTimezone)->date($this->clock->now()),
             'contact' => $contact,
             'sets' => array_values(array_map(fn (PersonalDataSet $set): array => [
                 'label' => $this->text->translate($set->label, $locale),

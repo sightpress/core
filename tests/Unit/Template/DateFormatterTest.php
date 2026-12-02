@@ -38,6 +38,18 @@ final class DateFormatterTest extends TestCase
         self::assertSame('2 Jul 2026, 00:30:00', $dates->dateTime($this->utc, new Viewer('en-GB', 'Europe/London')));
         self::assertSame('02/07/2026', $dates->date($this->utc, new Viewer('en-GB', 'Europe/London'), 'short'));
         self::assertSame('', $dates->dateTime(null, new Viewer('en-GB', 'UTC')));
+        self::assertSame('00:30', $dates->time($this->utc, new Viewer('en-GB', 'Europe/London')));
+        self::assertSame(['', ''], [$dates->time(null, new Viewer('en-GB', 'UTC')), $dates->date(null, new Viewer('en-GB', 'UTC'))]);
+    }
+
+    public function testAPersonsDatesAreInTheAdminLanguageTheyGet(): void
+    {
+        $dates = new DateFormatter(new \SightPress\Core\Template\FormatLocale(\SightPress\Core\Template\Translations::fromDirectories([])));
+
+        // Only en-GB is offered here: someone who chose pt-BR reads the admin, and its dates, in British English.
+        self::assertSame('2 July 2026', $dates->date($this->utc, new Viewer('pt-BR', 'Europe/Lisbon')));
+        self::assertSame('2 de julho de 2026', $dates->date($this->utc, Viewer::forPage('pt-BR', 'Europe/Lisbon')));
+        self::assertSame('pt-BR', $dates->formats(Viewer::forPage('pt-BR', 'UTC'))->locale());
     }
 
     public function testUtcIsShownInEachViewersOwnTimeZoneAcrossADaylightSavingChange(): void

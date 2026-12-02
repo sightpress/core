@@ -142,6 +142,7 @@ final class Translations
             $values[(string) $name] = match (true) {
                 $value instanceof Message => $this->translate($value, [], $locale, $domain),
                 $value instanceof LanguageName => $value->in($this->catalogueLocale($locale)),
+                $value instanceof DateExample => $value->in($this->catalogueLocale($locale)),
                 is_string($value), is_int($value), is_float($value), $value === null => $value,
                 $value instanceof \Stringable => (string) $value,
                 is_bool($value) => $value ? 1 : 0,

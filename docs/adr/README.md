@@ -108,5 +108,6 @@ An ADR records one decision: the context, the decision and its consequences. It 
 | [0088](0088-code-block.md) | The code block | Proposed |
 | [0089](0089-placeholders-in-text.md) | Placeholders in text | Proposed |
 | [0090](0090-language-and-region-catalogues.md) | Language and region catalogues | Proposed |
+| [0091](0091-format-locale-and-money.md) | The format locale and money formats | Proposed |
 
 When an ADR's status changes, update it here too.

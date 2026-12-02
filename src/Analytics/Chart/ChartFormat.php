@@ -6,9 +6,7 @@ namespace SightPress\Core\Analytics\Chart;
 
 use DateTimeImmutable;
 use DateTimeZone;
-use IntlDateFormatter;
-use IntlDatePatternGenerator;
-use NumberFormatter;
+use SightPress\Core\Template\Format\IntlLocaleFormats;
 
 /**
  * Numbers and days written the way a locale writes them: `1,349` / `1 349`, `12%` / `12 %`, "Tuesday 4 November" /
@@ -16,16 +14,16 @@ use NumberFormatter;
  */
 final readonly class ChartFormat
 {
+    private IntlLocaleFormats $formats;
+
     public function __construct(public string $locale)
     {
+        $this->formats = new IntlLocaleFormats($locale, 'UTC');
     }
 
     public function number(int|float $value): string
     {
-        $formatter = new NumberFormatter($this->icu(), NumberFormatter::DECIMAL);
-        $formatter->setAttribute(NumberFormatter::MAX_FRACTION_DIGITS, 2);
-
-        return (string) $formatter->format($value);
+        return $this->formats->number(is_float($value) ? round($value, 2) : $value);
     }
 
     /**
@@ -33,10 +31,7 @@ final readonly class ChartFormat
      */
     public function percent(float $change): string
     {
-        $formatter = new NumberFormatter($this->icu(), NumberFormatter::PERCENT);
-        $formatter->setAttribute(NumberFormatter::MAX_FRACTION_DIGITS, 1);
-
-        return (string) $formatter->format(abs($change) / 100);
+        return $this->formats->percent(abs($change) / 100, 1);
     }
 
     /**
@@ -65,14 +60,6 @@ final readonly class ChartFormat
 
     private function format(string $day, string $skeleton): string
     {
-        $pattern = new IntlDatePatternGenerator($this->icu())->getBestPattern($skeleton);
-        $formatter = new IntlDateFormatter($this->icu(), IntlDateFormatter::NONE, IntlDateFormatter::NONE, 'UTC', null, is_string($pattern) ? $pattern : null);
-
-        return (string) $formatter->format(new DateTimeImmutable($day, new DateTimeZone('UTC')));
-    }
-
-    private function icu(): string
-    {
-        return str_replace('-', '_', $this->locale);
+        return $this->formats->skeleton(new DateTimeImmutable($day, new DateTimeZone('UTC')), $skeleton);
     }
 }

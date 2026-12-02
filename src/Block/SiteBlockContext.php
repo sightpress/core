@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Block;
 
-use NumberFormatter;
+use SightPress\Core\Template\Format\IntlLocaleFormats;
 use Psr\Http\Message\ServerRequestInterface;
 use SightPress\Core\Block\Contract\HttpBlockContext;
 use SightPress\Core\Block\Contract\PlaceholderPage;
@@ -123,18 +123,7 @@ final class SiteBlockContext implements HttpBlockContext
     public function fileDetails(MediaFile $file): string
     {
         $label = $this->formats->label($file->mimeType()) ?? strtoupper(pathinfo($file->fileName(), PATHINFO_EXTENSION));
-        [$value, $unit] = [(float) $file->size(), 'B'];
-        foreach (['KB', 'MB', 'GB'] as $next) {
-            if ($value < 1024) {
-                break;
-            }
-            $value /= 1024;
-            $unit = $next;
-        }
-        $number = new NumberFormatter($this->locale, NumberFormatter::DECIMAL);
-        $number->setAttribute(NumberFormatter::MAX_FRACTION_DIGITS, $unit !== 'B' && $value < 10 ? 1 : 0);
-
-        return $label . ', ' . $number->format($value) . ' ' . $unit;
+        return $label . ', ' . new IntlLocaleFormats($this->locale, 'UTC')->fileSize($file->size());
     }
 
     /**

@@ -9,6 +9,7 @@ use SightPress\Core\Analytics\Report\DateRange;
 use SightPress\Core\Http\Form\Field;
 use SightPress\Core\Http\Form\FieldType;
 use SightPress\Core\Http\Form\Form;
+use SightPress\Core\Template\DateExample;
 use SightPress\Core\Template\Message;
 
 /**
@@ -68,7 +69,7 @@ final readonly class AnalyticsRange
 
     public static function form(): Form
     {
-        $hint = new Message('A day in the site’s time zone, for example 2026-11-01.');
+        $hint = new Message('A day in the site’s time zone, for example {example}.', ['example' => new DateExample()]);
 
         return Form::create(
             'analytics-range',

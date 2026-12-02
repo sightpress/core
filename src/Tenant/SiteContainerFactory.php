@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Tenant;
 
+use SightPress\Core\Template\Format\CurrencyFormats;
+use SightPress\Core\Template\Format\SiteLocaleFormats;
+use SightPress\Module\Locale\LocaleFormats;
+use SightPress\Module\Money\MoneyFormatter;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception as DbalException;
 use Doctrine\DBAL\DriverManager;
@@ -114,6 +118,8 @@ final class SiteContainerFactory
         HttpClientInterface::class,
         PrivacyExtensions::class,
         ConsentManager::class,
+        LocaleFormats::class,
+        MoneyFormatter::class,
     ];
 
 
@@ -204,6 +210,9 @@ final class SiteContainerFactory
             Screens::class => autowire(ModuleScreens::class),
             SettingValues::class => autowire(SiteSettingValues::class),
             AuditTrail::class => autowire(ModuleAuditTrail::class),
+            // Dates, numbers and money for modules (ADR-0080): the format locale of whoever is being shown something.
+            LocaleFormats::class => autowire(SiteLocaleFormats::class),
+            MoneyFormatter::class => autowire(CurrencyFormats::class),
             MediaLimits::class => factory(static fn (): MediaLimits => $config->mediaLimits->forSite($site)),
             // Shared upload services, not a module's: every module's upload form uses them, whichever modules are on.
             UploadLimits::class => factory(static fn (ContainerInterface $container): UploadLimits => new UploadAllowance(

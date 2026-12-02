@@ -31,6 +31,7 @@ use SightPress\Core\Template\Viewer;
 use SightPress\Core\Tests\Support\FakeModule;
 use SightPress\Core\Tests\Support\TemporaryDirectory;
 use SightPress\Module\ModuleRegistrar;
+use SightPress\Module\Money\Money;
 use Twig\Error\RuntimeError;
 
 #[CoversClass(TwigFactory::class)]
@@ -44,6 +45,8 @@ use Twig\Error\RuntimeError;
 #[UsesClass(DateFormatter::class)]
 #[UsesClass(Translations::class)]
 #[UsesClass(Viewer::class)]
+#[UsesClass(\SightPress\Core\Template\Format\IntlLocaleFormats::class)]
+#[UsesClass(\SightPress\Core\Template\Format\CurrencyFormats::class)]
 #[UsesClass(TextDirection::class)]
 #[UsesClass(\SightPress\Core\Infrastructure\Container\Services::class)]
 #[UsesNamespace('SightPress\Core\Module')]
@@ -153,6 +156,55 @@ final class TemplatingTest extends TestCase
 
         self::assertStringContainsString('no publish', $html);
         self::assertStringContainsString('1 July 2026 / 01/07/2026, 23:30', $html, 'site default time zone is UTC here');
+    }
+
+    public function testThemesFormatDatesNumbersAndMoneyInTheFormatLocale(): void
+    {
+        $this->directory->write('core/formats.twig', implode('|', [
+            '{{ when|format_date }}', '{{ when|format_date("short") }}', '{{ when|format_time }}', '{{ when|format_datetime("long", "short") }}',
+            '{{ 1234.5|format_number }}', '{{ 1234.5|format_number(2) }}', '{{ 0.25|format_percent }}', '{{ 2621440|format_file_size }}',
+            '{{ price|format_money }}', '{{ month_name(11) }}', '{{ month_name(11, "abbreviated", false) }}', '{{ weekday_name(1) }}',
+            '{{ weekday_name(7, "narrow") }}', '{{ first_day_of_week() }}', '{{ t("For example {example}.", {example: date_example()}) }}',
+            '{{ none|format_date }}{{ none|format_time }}{{ none|format_datetime }}{{ none|format_number }}{{ none|format_percent }}{{ none|format_file_size }}{{ none|format_money }}',
+        ]));
+        $request = $this->request->withAttribute(Viewer::class, Viewer::forPage('de-CH', 'Europe/Zurich'));
+
+        $html = $this->renderer()->render($request, 'formats.twig', [
+            'when' => new DateTimeImmutable('2026-11-27 14:05:00 UTC'),
+            'price' => new Money(1250, 'EUR'),
+            'none' => null,
+        ]);
+
+        $swiss = \SightPress\Core\Tests\Unit\Template\Format\IntlLocaleFormatsTest::swiss();
+        self::assertSame(implode('|', [
+            '27. November 2026', '27.11.26', '15:05', '27. November 2026 um 15:05', "1{$swiss}234.5", "1{$swiss}234.50", '25%', '2.5 MB',
+            "12,50\u{00A0}€", 'November', 'Nov.', 'Montag', 'S', '1', 'For example 27/11/2026.', '',
+        ]), html_entity_decode($html, ENT_QUOTES | ENT_HTML5), 'the example is in the admin language: the catalogues have only en-GB here');
+    }
+
+    public function testUnknownStylesAndNamesFailClearly(): void
+    {
+        $extension = new TemplateExtension(new CurrentRequest(), new AssetUrls('/assets/', '1'), Translations::fromDirectories([]), new DateFormatter(), new Viewer('en-GB', 'UTC'));
+        $failures = [];
+        foreach ([
+            static fn () => $extension->monthName(13),
+            static fn () => $extension->weekdayName(0),
+            static fn () => $extension->weekdayName(1, 'tiny'),
+            static fn () => $extension->monthName(1, 'tiny'),
+        ] as $call) {
+            try {
+                $call();
+            } catch (\InvalidArgumentException $exception) {
+                $failures[] = $exception->getMessage();
+            }
+        }
+
+        self::assertSame([
+            'Month 13 is not valid: use 1 for January … 12 for December.',
+            'Weekday 0 is not valid: use 1 for Monday … 7 for Sunday.',
+            'Name width "tiny" is not valid: use wide, abbreviated or narrow.',
+            'Name width "tiny" is not valid: use wide, abbreviated or narrow.',
+        ], $failures);
     }
 
     public function testResponsesAreHtml(): void

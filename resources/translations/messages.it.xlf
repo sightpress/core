@@ -139,10 +139,10 @@
         <target>Una data è stata tralasciata perché non è un giorno come 2026-11-17.</target>
       </segment>
     </unit>
-    <unit id="b4fc1d0646a6062b">
+    <unit id="60faf5f174f8bcad">
       <segment state="translated">
-        <source>A day in the site’s time zone, for example 2026-11-01.</source>
-        <target>Un giorno nel fuso orario del sito, per esempio 2026-11-01.</target>
+        <source>A day in the site’s time zone, for example {example}.</source>
+        <target>Un giorno nel fuso orario del sito, per esempio {example}.</target>
       </segment>
     </unit>
     <unit id="a8bdfe8f1fcd9e59">
@@ -5881,10 +5881,10 @@
         <target>La pagina non è stata salvata.</target>
       </segment>
     </unit>
-    <unit id="c7838b00264080b3">
+    <unit id="295c03b0363853d9">
       <segment state="translated">
-        <source>The page has to be approved: it is published at this time, or as soon as it is approved after it. For example 2026-12-01 09:00.</source>
-        <target>La pagina deve essere approvata: viene pubblicata a quest’ora, o appena approvata se lo è più tardi. Per esempio 2026-12-01 09:00.</target>
+        <source>The page has to be approved: it is published at this time, or as soon as it is approved after it. For example {example}.</source>
+        <target>La pagina deve essere approvata: viene pubblicata a quest’ora, o appena approvata se lo è più tardi. Per esempio {example}.</target>
       </segment>
     </unit>
     <unit id="e8d631db7222ce03">

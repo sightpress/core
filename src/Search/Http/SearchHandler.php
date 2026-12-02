@@ -88,7 +88,7 @@ final readonly class SearchHandler implements RequestHandlerInterface
         // The site's own words (menus, buttons, the language switcher) are in the language searched.
         $own = $request->getAttribute(ViewerPreferences::class);
         $timezone = $own instanceof ViewerPreferences && $own->timezone !== null && $own->timezone !== '' ? $own->timezone : $this->site->defaultTimezone;
-        $request = $request->withAttribute(Viewer::class, new Viewer($locale, $timezone));
+        $request = $request->withAttribute(Viewer::class, Viewer::forPage($locale, $timezone));
         $title = $this->translations->translate(self::title($query->text ?? '', $results, $retryAfter !== null), [], $locale);
         $base = $uri->getScheme() . '://' . $uri->getAuthority();
         $screen = new PublicScreenRendering($request, $locale, $action, $base, $title);

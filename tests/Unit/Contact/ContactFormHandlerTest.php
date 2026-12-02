@@ -11,7 +11,9 @@ use SightPress\Core\Contact\ContactForm;
 use SightPress\Core\Contact\ContactMailer;
 use SightPress\Core\Contact\Http\ContactFormHandler;
 use SightPress\Core\Http\Session\Session;
+use SightPress\Core\Page\Contract\PublicPage;
 use SightPress\Core\Page\PageContent;
+use SightPress\Core\Tests\Support\PageFixture;
 use SightPress\Core\Tests\Support\ContactFixture;
 use Slim\Exception\HttpNotFoundException;
 use Symfony\Component\Mime\Address;
@@ -63,6 +65,19 @@ final class ContactFormHandlerTest extends TestCase
 
         self::assertSame('Message from the contact form on Demo', $fixture->auth->sent[0]->getSubject());
         self::assertStringContainsString('(https://demo.example:8443/talk-to-us)', (string) $fixture->auth->sent[0]->getTextBody());
+    }
+
+    public function testTheEmailIsInTheLanguageOfThePageItWasSentFrom(): void
+    {
+        $mailer = new ContactMailer($this->fixture->auth, $this->fixture->auth->templates, PageFixture::site(['en-GB', 'pt-PT']), $this->fixture->auth->translations);
+        $request = $this->fixture->post([]);
+
+        $mailer->send($request, new PublicPage(1, 'pt-PT', '/pt-pt/contacto', 'Contacto', []), ['recipient' => 'office@example.org'], 'Ada', 'ada@example.org', 'Olá');
+        new ContactMailer($this->fixture->auth, $this->fixture->auth->templates, PageFixture::site(['en-GB']), $this->fixture->auth->translations)
+            ->send($request, new PublicPage(1, 'pt-PT', '/contact', 'Contact', []), ['recipient' => 'office@example.org'], 'Ada', 'ada@example.org', 'Hi');
+
+        self::assertSame('Mensagem do formulário de contacto de Demo', $this->fixture->auth->sent[0]->getSubject());
+        self::assertSame('Message from the contact form on Demo', $this->fixture->auth->sent[1]->getSubject(), 'one language: the site’s');
     }
 
     public function testSendsTheFormBackWithErrors(): void

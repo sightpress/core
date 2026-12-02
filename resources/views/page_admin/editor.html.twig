@@ -228,7 +228,7 @@
         {%- if not schedule.published %}
         <div class="field">
             <label for="schedule-publish">{{ t('Publish at') }} {{ t('(optional)') }}</label>
-            <p class="field-hint" id="schedule-publish-hint">{{ t('The page has to be approved: it is published at this time, or as soon as it is approved after it. For example 2026-12-01 09:00.') }}</p>
+            <p class="field-hint" id="schedule-publish-hint">{{ t('The page has to be approved: it is published at this time, or as soon as it is approved after it. For example {example}.', {example: date_example(true)}) }}</p>
             <input type="datetime-local" id="schedule-publish" name="publish_at" value="{{ schedule.publish_value }}" aria-describedby="schedule-hint schedule-publish-hint">
         </div>
         {%- endif %}

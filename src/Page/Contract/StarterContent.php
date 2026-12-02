@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Page\Contract;
 
-use IntlDateFormatter;
+use SightPress\Core\Template\Format\IntlLocaleFormats;
 use Psr\Clock\ClockInterface;
 use SightPress\Core\Page\Entity\Page;
 use SightPress\Core\Page\PageAddresses;
@@ -177,7 +177,7 @@ final readonly class StarterContent
             'site_name' => $this->site->name,
             'owner_name' => $owner,
             'site_url' => is_string($stored['url'] ?? null) ? $stored['url'] : '',
-            'date' => (string) new IntlDateFormatter(str_replace('-', '_', $locale), IntlDateFormatter::LONG, IntlDateFormatter::NONE, $this->site->defaultTimezone)->format($this->clock->now()),
+            'date' => new IntlLocaleFormats($locale, $this->site->defaultTimezone)->date($this->clock->now()),
             'links' => $this->links($locale),
         ]);
         $blocks = [['type' => 'rich_text', 'version' => 1, 'data' => ['html' => $html]]];

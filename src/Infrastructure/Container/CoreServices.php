@@ -56,6 +56,10 @@ use SightPress\Core\Template\TemplatePaths;
 use SightPress\Core\Theme\ThemeRegistry;
 use SightPress\Core\Template\CatalogueFolders;
 use SightPress\Core\Template\Translations;
+use SightPress\Core\Template\DateFormatter;
+use SightPress\Core\Template\FormatLocale;
+use SightPress\Core\Template\Format\CurrencyFormats;
+use SightPress\Module\Money\MoneyFormatter;
 use SightPress\Core\Template\TwigFactory;
 use SightPress\Core\Template\Viewer;
 use SightPress\Core\Tenant\TenantConfig;
@@ -108,6 +112,10 @@ final class CoreServices
                 $config->adminLocale,
                 $config->draftLanguages,
             )),
+            // Dates and numbers in the format locale (D54): a person's admin language is the region they get text in.
+            FormatLocale::class => factory(static fn (ContainerInterface $container): FormatLocale => new FormatLocale(Services::get($container, Translations::class))),
+            MoneyFormatter::class => autowire(CurrencyFormats::class),
+            DateFormatter::class => factory(static fn (ContainerInterface $container): DateFormatter => new DateFormatter(Services::get($container, FormatLocale::class))),
             TemplateExtension::class => autowire()
                 ->constructorParameter('defaultViewer', new Viewer($config->adminLocale, $config->defaultTimezone))
                 ->constructorParameter('modules', $modules),
