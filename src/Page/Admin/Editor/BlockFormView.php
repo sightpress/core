@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Page\Admin\Editor;
 
+use SightPress\Core\Block\Contract\BlockSchema;
 use SightPress\Core\Block\Contract\BlockStyleChoices;
 use SightPress\Core\Block\Contract\BlockStyleLabels;
 use SightPress\Core\Block\Contract\TextDetails;
@@ -250,6 +251,8 @@ final readonly class BlockFormView
             'value' => is_scalar($value) && !is_bool($value) ? (string) $value : '',
             'checked' => $value === true,
             'maxlength' => is_int($maxLength) ? $maxLength : null,
+            // Inline rich text (a table cell) is a line or two, not a whole text.
+            'inline' => $kind === ControlKind::Html && ($schema['format'] ?? null) === BlockSchema::FORMAT_INLINE,
             'choices' => match ($kind) {
                 ControlKind::Select => self::selectChoices($schema),
                 ControlKind::Media => $this->media->for(is_string($schema['format'] ?? null) ? $schema['format'] : '', is_int($value) ? $value : null),

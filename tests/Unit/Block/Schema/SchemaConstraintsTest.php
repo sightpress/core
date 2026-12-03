@@ -38,6 +38,7 @@ final class SchemaConstraintsTest extends TestCase
             'media' => ['type' => 'integer', 'format' => 'media'],
             'picture' => ['type' => 'integer', 'format' => 'media-image'],
             'html' => ['type' => 'string', 'contentMediaType' => 'text/html'],
+            'cell' => ['type' => 'string', 'contentMediaType' => 'text/html', 'format' => 'inline', 'maxLength' => 10],
         ],
     ];
 
@@ -47,7 +48,7 @@ final class SchemaConstraintsTest extends TestCase
     public static function data(): iterable
     {
         $valid = ['text' => 'Hi', 'count' => 2];
-        yield 'valid' => [$valid + ['code' => 'a/b', 'ratio' => 1.5, 'flag' => true, 'maybe' => null, 'style' => 'a', 'tags' => ['x'], 'group' => ['x' => 1], 'url' => 'https://example.org', 'email' => 'a@example.org', 'media' => 3, 'html' => '<p>x</p>'], []];
+        yield 'valid' => [$valid + ['code' => 'a/b', 'ratio' => 1.5, 'flag' => true, 'maybe' => null, 'style' => 'a', 'tags' => ['x'], 'group' => ['x' => 1], 'url' => 'https://example.org', 'email' => 'a@example.org', 'media' => 3, 'html' => '<p>x</p>', 'cell' => '<em>x</em>'], []];
         yield 'missing' => [['text' => 'Hi'], ['[count]' => 'Fill in this field.']];
         yield 'extra' => [$valid + ['other' => 1], ['[other]' => 'This field isn\'t allowed here.']];
         yield 'empty text' => [['text' => '', 'count' => 2], ['[text]' => 'Fill in this field.']];
@@ -69,6 +70,7 @@ final class SchemaConstraintsTest extends TestCase
         yield 'email' => [$valid + ['email' => 'nope'], ['[email]' => 'Enter an email address such as name@example.org.']];
         yield 'media' => [$valid + ['media' => 0], ['[media]' => 'Choose a file from the media library.']];
         yield 'picture' => [$valid + ['picture' => -1], ['[picture]' => 'Choose a file from the media library.']];
+        yield 'inline' => [$valid + ['cell' => '<p>A long cell</p>'], ['[cell]' => 'Use 10 characters or fewer.']];
     }
 
     /**
@@ -124,6 +126,7 @@ final class SchemaConstraintsTest extends TestCase
         yield 'type list' => [['type' => []], 'a "type" that isn\'t a list'];
         yield 'format' => [['format' => 'uri'], 'the format "uri"'];
         yield 'media kind' => [['format' => 'media-font'], 'the format "media-font"'];
+        yield 'inline without html' => [['type' => 'string', 'format' => 'inline'], 'the format "inline" without "contentMediaType": "text/html" at "/"'];
         yield 'media type' => [['contentMediaType' => 'text/markdown'], '"contentMediaType" other than "text/html"'];
         yield 'pattern' => [['pattern' => '('], 'a "pattern" that isn\'t a valid regular expression'];
         yield 'pattern type' => [['pattern' => 5], 'a "pattern" that isn\'t a valid regular expression'];

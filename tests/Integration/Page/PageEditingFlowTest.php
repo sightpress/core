@@ -95,6 +95,37 @@ final class PageEditingFlowTest extends TestCase
         self::assertStringNotContainsString('<script>alert', $public);
     }
 
+    public function testAFormCutOffByTheServerNeverOverwritesThePage(): void
+    {
+        $bea = $this->signedIn('bea@example.org');
+        $edit = $bea->submit('/admin/pages/new', ['title' => 'Opening hours', 'parent' => 'top', 'layout' => 'default'])->getHeaderLine('Location');
+        $fields = ['title' => 'Opening hours', 'slug' => 'hours', 'layout' => 'default', 'visibility' => 'public', 'summary' => '', 'description' => ''];
+        $blocks = [['type' => 'rich_text', 'version' => '1', 'data' => ['html' => '<p>From 9 to 5.</p>']]];
+        self::assertSame(303, $bea->submit($edit, $fields + ['op' => 'save', 'blocks' => $blocks])->getStatusCode());
+        $pages = Services::get($this->site->container(), PageRepository::class);
+        $id = (int) substr($edit, strlen('/admin/pages/'));
+        $before = $pages->find($id)?->translation('en-GB')?->content();
+        $revisions = count($pages->revisions($pages->find($id) ?? throw new \LogicException('No page')));
+
+        // PHP keeps the first max_input_vars fields and drops the rest: the last field, and some blocks, are missing.
+        $page = (string) $bea->request('GET', $edit)->getBody();
+        self::assertStringContainsString('<input type="hidden" name="form_end" value="1">', $page);
+        preg_match_all('/<input type="hidden" name="(csrf_[a-z]+)" value="([^"]+)">/', $page, $csrf, PREG_SET_ORDER);
+        $cut = $fields + ['op' => 'save', 'title' => 'Hours', 'blocks' => []];
+        foreach (array_slice($csrf, 0, 2) as [, $name, $value]) {
+            $cut[$name] = html_entity_decode($value);
+        }
+        $refused = $bea->request('POST', $edit, $cut);
+
+        self::assertSame(422, $refused->getStatusCode());
+        self::assertStringContainsString('Nothing was saved: the server received only part of the page', (string) $refused->getBody());
+        self::assertCount($revisions, $pages->revisions($pages->find($id) ?? throw new \LogicException('No page')));
+        $after = $pages->find($id)?->translation('en-GB')?->content();
+        self::assertSame([$before?->title, $before?->blocks], [$after?->title, $after?->blocks]);
+        self::assertSame('Opening hours', $after?->title);
+        self::assertSame('<p>From 9 to 5.</p>', $after?->blocks[0]['data']['html'] ?? null);
+    }
+
     private function signedIn(string $email): Browser
     {
         $browser = new Browser($this->site->kernel, 'https://example.org');

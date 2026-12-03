@@ -5641,5 +5641,11 @@
         <target>O endereço que deve levar a outro lugar, começando com uma barra: por exemplo /noticias-antigas. Nenhuma página pode estar usando esse endereço.</target>
       </segment>
     </unit>
+    <unit id="365f12fcdbbd13b0">
+      <segment state="translated">
+        <source>Nothing was saved: the server received only part of the page, because it takes at most {vars} fields from a form (the server setting max_input_vars) and this page has more. The editor shows the page as it was last saved, so your latest changes are lost. Ask whoever runs the server to raise max_input_vars to at least {needed}.</source>
+        <target>Nada foi salvo: o servidor recebeu só parte da página, porque aceita no máximo {vars} campos de um formulário (a configuração do servidor max_input_vars) e esta página tem mais. O editor mostra a página como foi salva da última vez, então suas alterações mais recentes foram perdidas. Peça a quem administra o servidor que aumente max_input_vars para pelo menos {needed}.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

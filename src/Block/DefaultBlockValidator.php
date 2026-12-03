@@ -24,7 +24,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 /**
  * Checks blocks in this order, per block: shape and known type; upgrade to the current version; the type's schema
- * (with the Symfony validator); rich text sanitised; blocks inside (columns) the same way; its looks (`styles`) against
+ * (with the Symfony validator) and, for a {@see ShapedBlockType}, what its schema can't say; rich text sanitised (inline rich text with the inline allow-list); blocks inside (columns) the same way; its looks (`styles`) against
  * what the type offers on this site, keeping only the choices that aren't the default; then every file used must
  * be in the media library and of the kind the field asks for. All problems are collected, so the editor sees them at once.
  */
@@ -154,14 +154,30 @@ final readonly class DefaultBlockValidator implements BlockValidator
             return null;
         }
 
+        if ($type instanceof ShapedBlockType) {
+            $problems = $type->shapeProblems($data);
+            foreach ($problems as $path => $problem) {
+                $violations[] = new BlockViolation($pointer . '/data' . $path, $problem);
+            }
+            if ($problems !== []) {
+                return null;
+            }
+        }
+
         $problems = $this->placeholders->problems($type, $data);
         foreach ($problems as $path => $problem) {
             $violations[] = new BlockViolation($pointer . '/data' . $path, $problem);
         }
+        $placeholders = $this->placeholders->offeredIn($type->name());
         /** @var array<string, mixed> $data */
-        $data = SchemaWalker::walk($schema, $data, fn (array $schema, mixed $value): mixed => ($schema['contentMediaType'] ?? null) === SchemaConstraints::HTML && is_string($value)
-            ? ($this->placeholders->offeredIn($type->name()) ? RichTextPlaceholders::clean($value, $this->sanitizer->sanitize(...)) : $this->sanitizer->sanitize($value))
-            : $value);
+        $data = SchemaWalker::walk($schema, $data, function (array $schema, mixed $value) use ($placeholders): mixed {
+            if (($schema['contentMediaType'] ?? null) !== SchemaConstraints::HTML || !is_string($value)) {
+                return $value;
+            }
+            $clean = ($schema['format'] ?? null) === SchemaConstraints::FORMAT_INLINE ? $this->sanitizer->sanitizeInline(...) : $this->sanitizer->sanitize(...);
+
+            return $placeholders ? RichTextPlaceholders::clean($value, $clean) : $clean($value);
+        });
         foreach (SchemaWalker::mediaReferences($schema, $data) as $reference) {
             $media[] = ['id' => $reference['id'], 'pointer' => $pointer . '/data' . $reference['path'], 'format' => $reference['format']];
         }

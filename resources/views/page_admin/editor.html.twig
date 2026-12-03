@@ -178,6 +178,8 @@
     <div class="page-editor__save">
         <button type="submit" name="op" value="save">{{ t('Save page') }}</button>
     </div>
+    {#- Always the last field: a form cut off by the server (max_input_vars) arrives without it and is refused. #}
+    <input type="hidden" name="form_end" value="1">
 {{ f.end() }}
 {%- if assistant %}
 {% include '@assistant/panel.html.twig' %}
@@ -432,7 +434,7 @@
         <label for="{{ c.id }}">{{ label }}</label>
         {{ notes }}
         {%- if c.kind == 'textarea' or c.kind == 'html' %}
-        <textarea id="{{ c.id }}" rows="{{ c.kind == 'html' ? 10 : 5 }}"{% if c.kind == 'html' %} spellcheck="true"{% endif %}{{ common }}>{{ c.value }}</textarea>
+        <textarea id="{{ c.id }}" rows="{{ c.kind == 'html' ? (c.inline|default(false) ? 3 : 10) : 5 }}"{% if c.kind == 'html' %} spellcheck="true"{% endif %}{{ common }}>{{ c.value }}</textarea>
         {%- elseif c.kind == 'code' %}
         {#- HTML leaves out a line break right after <textarea>, so one is always there. #}
         <textarea id="{{ c.id }}" class="code-field" rows="12" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" translate="no"{{ common }}>{{ "\n" }}{{ c.value }}</textarea>

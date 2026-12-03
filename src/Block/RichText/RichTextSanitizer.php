@@ -13,18 +13,27 @@ use Symfony\Component\HtmlSanitizer\HtmlSanitizerConfig;
  * colours ({@see StyleSanitizer}). Scripts, event handlers, iframes, forms, images (use an image block) and any
  * other element or attribute are removed; layout wrappers such as `div` and an `h1` (the page title is the only one)
  * are taken away but their text is kept. Links may use `https`, `http`, `mailto`, `tel` or a path on the site.
+ *
+ * Inline rich text (a table cell, ADR-0093) keeps only the elements that sit inside a line: paragraphs, lists,
+ * headings, quotes and table parts are taken away with their text kept, and where one started or ended a line break
+ * takes its place, so two paragraphs don't run into one word (and a space where a pasted table cell ended).
  */
 final readonly class RichTextSanitizer
 {
     public const int MAX_LENGTH = 100_000;
 
-    private const array ELEMENTS = [
-        'p' => [], 'br' => [], 'strong' => [], 'em' => [], 'b' => [], 'i' => [], 's' => [], 'sub' => [], 'sup' => [],
+    /** Elements that stay inside a line, with their attributes. */
+    private const array INLINE = [
+        'br' => [], 'strong' => [], 'em' => [], 'b' => [], 'i' => [], 's' => [], 'sub' => [], 'sup' => [],
         'mark' => ['style'], 'span' => ['style'], 'small' => [], 'q' => ['cite'], 'cite' => [], 'abbr' => ['title'],
-        'code' => [], 'pre' => [], 'kbd' => [], 'blockquote' => ['cite'], 'hr' => [],
+        'code' => [], 'kbd' => [], 'a' => ['href', 'hreflang'],
+    ];
+
+    /** Elements that make blocks of text. */
+    private const array BLOCKS = [
+        'p' => [], 'pre' => [], 'blockquote' => ['cite'], 'hr' => [],
         'ul' => [], 'ol' => ['start', 'reversed'], 'li' => [], 'dl' => [], 'dt' => [], 'dd' => [],
         'h2' => [], 'h3' => [], 'h4' => [], 'h5' => [], 'h6' => [],
-        'a' => ['href', 'hreflang'],
     ];
 
     /** Not allowed, but their text is kept (pasted from other editors). */
@@ -33,7 +42,21 @@ final readonly class RichTextSanitizer
         'center', 'address', 'big', 'tt', 'label',
     ];
 
+    /** Also unwrapped in inline rich text: a table pasted into a cell keeps its words. */
+    private const array TABLE_PARTS = ['table', 'caption', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td', 'colgroup', 'col'];
+
+    /** Where one of these starts or ends, inline rich text gets a line break. */
+    private const string LINE_BREAKS = '~</?(?:p|pre|blockquote|ul|ol|dl|li|dt|dd|h[1-6]|div|section|article|header|footer|aside|main|figure|figcaption|address|center)\b[^>]*>|<hr\b[^>]*>~i';
+
+    /**
+     * Where a table cell or caption ends, a space, so pasted cells don't run into one word (a line break would be
+     * moved out of the table by the HTML parser).
+     */
+    private const string CELL_ENDS = '~</(?:t[dh]|caption)\s*>~i';
+
     private HtmlSanitizer $sanitizer;
+
+    private HtmlSanitizer $inline;
 
     public function __construct()
     {
@@ -42,17 +65,40 @@ final readonly class RichTextSanitizer
             ->allowRelativeLinks()
             ->withAttributeSanitizer(new StyleSanitizer())
             ->withMaxInputLength(self::MAX_LENGTH);
-        foreach (self::ELEMENTS as $element => $attributes) {
+        $inline = $config;
+        foreach (self::INLINE as $element => $attributes) {
             $config = $config->allowElement($element, [...$attributes, 'lang', 'dir']);
+            $inline = $inline->allowElement($element, [...$attributes, 'lang', 'dir']);
+        }
+        foreach (self::BLOCKS as $element => $attributes) {
+            $config = $config->allowElement($element, [...$attributes, 'lang', 'dir']);
+            $inline = $element === 'hr' ? $inline : $inline->blockElement($element);
         }
         foreach (self::UNWRAPPED as $element) {
             $config = $config->blockElement($element);
+            $inline = $inline->blockElement($element);
+        }
+        foreach (self::TABLE_PARTS as $element) {
+            $inline = $inline->blockElement($element);
         }
         $this->sanitizer = new HtmlSanitizer($config);
+        $this->inline = new HtmlSanitizer($inline);
     }
 
     public function sanitize(string $html): string
     {
         return trim($this->sanitizer->sanitize($html));
+    }
+
+    /**
+     * Inline rich text: only what stays inside a line (`format: inline`).
+     */
+    public function sanitizeInline(string $html): string
+    {
+        $marked = (string) preg_replace([self::LINE_BREAKS, self::CELL_ENDS], ['$0<br>', '$0 '], $html);
+        $clean = $this->inline->sanitize($marked);
+        $clean = (string) preg_replace('~(?:\s*<br\s*/?>)+~', '<br>', $clean);
+
+        return trim((string) preg_replace('~^(?:\s*<br>)+|(?:<br>\s*)+$~', '', $clean));
     }
 }

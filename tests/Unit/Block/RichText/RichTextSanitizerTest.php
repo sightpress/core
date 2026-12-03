@@ -39,6 +39,31 @@ final class RichTextSanitizerTest extends TestCase
         self::assertSame($expected, new RichTextSanitizer()->sanitize($html));
     }
 
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function inline(): iterable
+    {
+        yield 'inline kept' => ['<strong>9</strong>–<em>5</em>, <a href="/hours" hreflang="pt">horário</a> <abbr title="Monday">Mon</abbr> <code>x</code><br><span lang="fr" style="color: #000">oui</span>', '<strong>9</strong>–<em>5</em>, <a href="/hours" hreflang="pt">horário</a> <abbr title="Monday">Mon</abbr> <code>x</code><br><span lang="fr" style="color: #000">oui</span>'];
+        yield 'script' => ['Open<script>alert(1)</script>', 'Open'];
+        yield 'handler and scheme' => ['<a href="javascript:x()" onclick="y()">Here</a>', '<a>Here</a>'];
+        yield 'paragraphs' => ['<p>One</p><p>Two <strong>b</strong></p>', 'One<br>Two <strong>b</strong>'];
+        yield 'list' => ['<ul><li>One</li><li>Two</li></ul>', 'One<br>Two'];
+        yield 'headings and quotes' => ['<h2>Title</h2><blockquote cite="https://x">Said</blockquote><pre>a</pre>', 'Title<br>Said<br>a'];
+        yield 'rule' => ['Above<hr>Below', 'Above<br>Below'];
+        yield 'picture' => ['<img src="a.jpg" alt="A">Text<figure><img src="b.jpg"><figcaption>Note</figcaption></figure>', 'Text<br>Note'];
+        yield 'table parts' => ['<td>Monday</td><td lang="pt">segunda</td>', 'Monday segunda'];
+        yield 'a whole table' => ['<table><caption>Hours</caption><tr><th>Day</th><td>9</td></tr></table>', 'Hours Day 9'];
+        yield 'line breaks' => ['<br>One<br><br/> <br>Two<br>', 'One<br>Two'];
+        yield 'empty' => ['<p> </p>', ''];
+    }
+
+    #[DataProvider('inline')]
+    public function testInlineRichTextKeepsOnlyWhatSitsInALine(string $html, string $expected): void
+    {
+        self::assertSame($expected, new RichTextSanitizer()->sanitizeInline($html));
+    }
+
     public function testStyleSanitizerAppliesToStyleOnAnyElement(): void
     {
         $sanitizer = new StyleSanitizer();

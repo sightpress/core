@@ -16,6 +16,7 @@ use SightPress\Core\Http\Form\Form;
 use SightPress\Core\Http\Form\FormValidator;
 use SightPress\Core\Http\Session\Flash;
 use SightPress\Core\Http\Session\Session;
+use SightPress\Core\Http\Upload\ServerLimitsCheck;
 use SightPress\Core\Page\Admin\Editor\BlockData;
 use SightPress\Core\Page\Admin\Editor\BlockOperation;
 use SightPress\Core\Page\Admin\Editor\PageEditorScreen;
@@ -93,6 +94,9 @@ final readonly class PageEditorHandler implements RequestHandlerInterface
 
         $body = $request->getParsedBody();
         $body = is_array($body) ? $body : [];
+        if (($body[PageEditorScreen::FORM_END] ?? null) !== '1') {
+            return $this->cutOff($request, $page, $locale);
+        }
         $blocks = $this->data->read($body['blocks'] ?? []);
         $op = is_string($body['op'] ?? null) ? $body['op'] : 'save';
         if ($op !== 'save') {
@@ -141,6 +145,27 @@ final readonly class PageEditorHandler implements RequestHandlerInterface
             $page->state() === PageState::Published ? 'Saved “{title}”. The changes are on the site now.' : 'Saved “{title}”.',
             ['title' => $content->title],
         ));
+    }
+
+    /**
+     * A form that arrived without its last field: the server kept only part of it. Nothing is changed, not even by
+     * the buttons that add or move blocks (they would show a page with blocks missing, which a save would keep), and
+     * the editor shows the stored page again with the reason.
+     */
+    private function cutOff(ServerRequestInterface $request, Page $page, string $locale): ResponseInterface
+    {
+        return $this->screen->render(
+            $request,
+            $page,
+            $locale,
+            $this->screen->saved($locale, $page),
+            $page->translation($locale)?->blocks() ?? [],
+            ['/blocks' => new Message(
+                'Nothing was saved: the server received only part of the page, because it takes at most {vars} fields from a form (the server setting max_input_vars) and this page has more. The editor shows the page as it was last saved, so your latest changes are lost. Ask whoever runs the server to raise max_input_vars to at least {needed}.',
+                ['vars' => (string) (int) ini_get('max_input_vars'), 'needed' => (string) ServerLimitsCheck::RECOMMENDED_INPUT_VARS],
+            )],
+            status: 422,
+        );
     }
 
     /**

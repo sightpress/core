@@ -13555,5 +13555,77 @@
         <target>Where it should lead: for example /news.</target>
       </segment>
     </unit>
+    <unit id="4152841bb86519c0">
+      <segment>
+        <source>At the end of the line</source>
+        <target>At the end of the line</target>
+      </segment>
+    </unit>
+    <unit id="75fa386342e8b702">
+      <segment>
+        <source>Cell</source>
+        <target>Cell</target>
+      </segment>
+    </unit>
+    <unit id="6e0aea0573b97d40">
+      <segment>
+        <source>Cells</source>
+        <target>Cells</target>
+      </segment>
+    </unit>
+    <unit id="beea061fa9986db1">
+      <segment>
+        <source>Column heading</source>
+        <target>Column heading</target>
+      </segment>
+    </unit>
+    <unit id="c57e8eb426c81ba5">
+      <segment>
+        <source>Line up the text</source>
+        <target>Line up the text</target>
+      </segment>
+    </unit>
+    <unit id="365f12fcdbbd13b0">
+      <segment>
+        <source>Nothing was saved: the server received only part of the page, because it takes at most {vars} fields from a form (the server setting max_input_vars) and this page has more. The editor shows the page as it was last saved, so your latest changes are lost. Ask whoever runs the server to raise max_input_vars to at least {needed}.</source>
+        <target>Nothing was saved: the server received only part of the page, because it takes at most {vars} fields from a form (the server setting max_input_vars) and this page has more. The editor shows the page as it was last saved, so your latest changes are lost. Ask whoever runs the server to raise max_input_vars to at least {needed}.</target>
+      </segment>
+    </unit>
+    <unit id="95110d74c4c00912">
+      <segment>
+        <source>Row</source>
+        <target>Row</target>
+      </segment>
+    </unit>
+    <unit id="1b88825f135af249">
+      <segment>
+        <source>Row {row} needs {count, plural, one {1 cell} other {# cells}}, one for each column, but it has {cells}.</source>
+        <target>Row {row} needs {count, plural, one {1 cell} other {# cells}}, one for each column, but it has {cells}.</target>
+      </segment>
+    </unit>
+    <unit id="101f2ff3de22441f">
+      <segment>
+        <source>Rows</source>
+        <target>Rows</target>
+      </segment>
+    </unit>
+    <unit id="c91a1f43f9461082">
+      <segment>
+        <source>Table caption</source>
+        <target>Table caption</target>
+      </segment>
+    </unit>
+    <unit id="fb8d811d935ca8d2">
+      <segment>
+        <source>The first cell of each row is the row’s heading</source>
+        <target>The first cell of each row is the row’s heading</target>
+      </segment>
+    </unit>
+    <unit id="70951e8586ebdea8">
+      <segment>
+        <source>The table’s name, shown above it. Screen readers read it first.</source>
+        <target>The table’s name, shown above it. Screen readers read it first.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

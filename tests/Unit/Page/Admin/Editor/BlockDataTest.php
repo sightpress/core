@@ -13,6 +13,7 @@ use SightPress\Core\Block\Type\HeadingBlock;
 use SightPress\Core\Page\Admin\Editor\BlockData;
 use SightPress\Core\Tests\Support\BlockFixture;
 use SightPress\Core\Tests\Support\EveryFieldBlockType;
+use SightPress\Core\Tests\Support\GridBlockType;
 
 #[CoversClass(BlockData::class)]
 #[UsesNamespace('SightPress\Core')]
@@ -97,5 +98,24 @@ final class BlockDataTest extends TestCase
     {
         self::assertSame(['a' => ['type' => 'string']], BlockData::properties(['properties' => ['a' => ['type' => 'string'], 0 => [], 'b' => 'x']]));
         self::assertSame([], BlockData::properties([]));
+    }
+
+    public function testAnEmptyCellKeepsItsPlace(): void
+    {
+        $data = new BlockData(new BlockFixture([new GridBlockType()])->types);
+
+        $blocks = $data->read([['type' => 'acme.grid', 'data' => [
+            'caption' => 'Opening hours',
+            'columns' => [['heading' => 'Day'], ['heading' => 'Opens', 'align' => 'end']],
+            'rows' => [
+                ['cells' => [['html' => ''], ['html' => "09:00\r\nto 12:00"]]],
+                ['cells' => [['html' => 'Sunday'], ['html' => '   ']]],
+            ],
+        ]]]);
+
+        self::assertSame([
+            ['cells' => [[], ['html' => "09:00\nto 12:00"]]],
+            ['cells' => [['html' => 'Sunday'], []]],
+        ], $blocks[0]['data']['rows']);
     }
 }

@@ -30,7 +30,7 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
  * aren't listed), `enum`, `minLength`, `maxLength`, `pattern`, `minimum`, `maximum`, `items`, `minItems`,
  * `maxItems`, `format` (`link`, `email`, `code` (text without control characters), and `media` for the id of any file in the media library or `media-image`,
  * `media-video`, `media-audio`, `media-document`, `media-captions` (a WebVTT file) for one kind of file) and `contentMediaType: text/html` (rich
- * text, sanitised on save). `title`, `description`, `default`, `examples`, `$comment` and
+ * text, sanitised on save; with `format: inline` only inline elements are kept, ADR-0093). `title`, `description`, `default`, `examples`, `$comment` and
  * `enumLabels` (what the editor calls each value of `enum`, by value) are notes and ignored.
  * Any other keyword is a mistake in the block type and throws, so a rule is never skipped silently.
  */
@@ -48,6 +48,7 @@ final class SchemaConstraints
     public const array MEDIA_FORMATS = BlockSchema::MEDIA_FORMATS;
     public const string FORMAT_CODE = BlockSchema::FORMAT_CODE;
     public const string FORMAT_EMAIL = BlockSchema::FORMAT_EMAIL;
+    public const string FORMAT_INLINE = BlockSchema::FORMAT_INLINE;
     public const string HTML = BlockSchema::HTML;
 
     private const array NOTES = ['title', 'description', 'default', 'examples', '$comment', 'enumLabels'];
@@ -138,7 +139,7 @@ final class SchemaConstraints
             );
         }
         if (isset($schema['format'])) {
-            $constraints = [...$constraints, ...self::format($schema['format'], $blockType, $at)];
+            $constraints = [...$constraints, ...self::format($schema['format'], ($schema['contentMediaType'] ?? null) === self::HTML, $blockType, $at)];
         }
         if (isset($schema['contentMediaType']) && $schema['contentMediaType'] !== self::HTML) {
             throw self::unsupported($blockType, $at, sprintf('"contentMediaType" other than "%s"', self::HTML));
@@ -190,9 +191,14 @@ final class SchemaConstraints
     /**
      * @return list<Constraint>
      */
-    private static function format(mixed $format, string $blockType, string $at): array
+    private static function format(mixed $format, bool $html, string $blockType, string $at): array
     {
+        if ($format === self::FORMAT_INLINE && !$html) {
+            throw self::unsupported($blockType, $at, sprintf('the format "%s" without "contentMediaType": "%s"', self::FORMAT_INLINE, self::HTML));
+        }
+
         return match ($format) {
+            self::FORMAT_INLINE => [],
             self::FORMAT_LINK => [new Callback(static function (mixed $value, ExecutionContextInterface $context): void {
                 if (is_string($value) && !self::isLink($value)) {
                     $context->buildViolation('Enter a web address starting with https://, an address on this site starting with /, or a mailto: or tel: link.')->addViolation();

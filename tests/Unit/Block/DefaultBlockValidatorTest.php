@@ -15,6 +15,7 @@ use SightPress\Core\Block\Contract\ValidatedBlocks;
 use SightPress\Core\Block\DefaultBlockValidator;
 use SightPress\Core\Media\Contract\MediaKind;
 use SightPress\Core\Tests\Support\BlockFixture;
+use SightPress\Core\Tests\Support\GridBlockType;
 use SightPress\Core\Tests\Support\MediaKindsBlockType;
 use SightPress\Core\Tests\Support\VersionedBlockType;
 
@@ -161,5 +162,50 @@ final class DefaultBlockValidatorTest extends TestCase
         $this->expectExceptionMessage('/0/data/video: Choose a video. /0/data/audio: Choose an audio file. /0/data/document: Choose a document, such as a PDF. /0/data/captions: Choose a captions file in WebVTT format (.vtt).');
 
         $validator->validate([['type' => 'acme.media_kinds', 'version' => 1, 'data' => ['video' => $picture, 'audio' => $picture, 'document' => $picture, 'captions' => $pdf]]]);
+    }
+
+    public function testCleansInlineRichTextAndKeepsEmptyCellsInTheirPlace(): void
+    {
+        $validator = new BlockFixture([new GridBlockType()], $this->fixture->database)->validator();
+
+        $result = $validator->validate([['type' => 'acme.grid', 'version' => 1, 'data' => [
+            'caption' => 'Opening hours',
+            'columns' => [['heading' => 'Day'], ['heading' => 'Opens', 'align' => 'end']],
+            'rows' => [
+                ['cells' => [['html' => '<p>Monday</p><script>x()</script>'], []]],
+                ['cells' => [[], ['html' => '<ul><li><strong>Closed</strong></li></ul><img src="x.jpg"><td>all day</td>']]],
+            ],
+        ]]]);
+
+        self::assertSame([
+            ['cells' => [['html' => 'Monday'], []]],
+            ['cells' => [[], ['html' => '<strong>Closed</strong><br>all day']]],
+        ], Text::of($result->blocks[0]['data']['rows']));
+    }
+
+    public function testRefusesATableWhoseRowsDontMatchItsColumns(): void
+    {
+        $validator = new BlockFixture([new GridBlockType()], $this->fixture->database)->validator();
+
+        try {
+            $validator->validate([
+                ['type' => 'acme.grid', 'version' => 1, 'data' => [
+                    'columns' => [['heading' => 'Day'], ['heading' => 'Opens']],
+                    'rows' => [['cells' => [[], []]], ['cells' => [['html' => 'x']]], ['cells' => [[], [], []]]],
+                ]],
+                ['type' => 'acme.grid', 'version' => 1, 'data' => ['columns' => [], 'rows' => []]],
+            ]);
+            self::fail('Expected the tables to be refused.');
+        } catch (InvalidBlocks $exception) {
+            self::assertSame(
+                [
+                    ['/0/data/rows/1/cells', 'Row 2 needs 2 cells, one for each column, but it has 1.'],
+                    ['/0/data/rows/2/cells', 'Row 3 needs 2 cells, one for each column, but it has 3.'],
+                    ['/1/data/columns', 'Add at least 1.'],
+                    ['/1/data/rows', 'Add at least 1.'],
+                ],
+                Text::of(array_map(static fn (BlockViolation $violation): array => [$violation->pointer, $violation->message], $exception->violations)),
+            );
+        }
     }
 }

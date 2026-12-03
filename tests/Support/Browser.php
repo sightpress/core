@@ -75,6 +75,10 @@ final class Browser
         foreach (array_slice($hidden, 0, 2) as [, $name, $value]) {
             $fields[$name] = html_entity_decode($value);
         }
+        // The page editor's last field, which a browser always sends with the rest of the form.
+        if (str_contains($page, '<input type="hidden" name="form_end" value="1">')) {
+            $fields += ['form_end' => '1'];
+        }
 
         return $this->request('POST', $action ?? $path, $fields, $headers, $files);
     }

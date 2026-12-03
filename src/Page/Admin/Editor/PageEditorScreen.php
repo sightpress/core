@@ -72,6 +72,12 @@ final readonly class PageEditorScreen
     public const string EVERYONE = 'public';
     public const string MEMBERS = 'members';
 
+    /**
+     * The page form's last field. PHP keeps only the first `max_input_vars` fields of a form and drops the rest
+     * without a word, so a form that arrives without it was cut off and is refused (ADR-0093).
+     */
+    public const string FORM_END = 'form_end';
+
     /** The checkbox shown while the site's search module is on (SR-1). */
     public const string EXCLUDE_FROM_SEARCH = 'exclude_from_site_search';
 

@@ -13555,5 +13555,77 @@
         <target>Wohin sie führen soll: zum Beispiel /nachrichten.</target>
       </segment>
     </unit>
+    <unit id="4152841bb86519c0">
+      <segment state="translated">
+        <source>At the end of the line</source>
+        <target>Am Zeilenende</target>
+      </segment>
+    </unit>
+    <unit id="75fa386342e8b702">
+      <segment state="translated">
+        <source>Cell</source>
+        <target>Zelle</target>
+      </segment>
+    </unit>
+    <unit id="6e0aea0573b97d40">
+      <segment state="translated">
+        <source>Cells</source>
+        <target>Zellen</target>
+      </segment>
+    </unit>
+    <unit id="beea061fa9986db1">
+      <segment state="translated">
+        <source>Column heading</source>
+        <target>Spaltenüberschrift</target>
+      </segment>
+    </unit>
+    <unit id="c57e8eb426c81ba5">
+      <segment state="translated">
+        <source>Line up the text</source>
+        <target>Text ausrichten</target>
+      </segment>
+    </unit>
+    <unit id="365f12fcdbbd13b0">
+      <segment state="translated">
+        <source>Nothing was saved: the server received only part of the page, because it takes at most {vars} fields from a form (the server setting max_input_vars) and this page has more. The editor shows the page as it was last saved, so your latest changes are lost. Ask whoever runs the server to raise max_input_vars to at least {needed}.</source>
+        <target>Es wurde nichts gespeichert: Der Server hat nur einen Teil der Seite erhalten, weil er höchstens {vars} Felder eines Formulars annimmt (die Servereinstellung max_input_vars) und diese Seite mehr hat. Der Editor zeigt die Seite so, wie sie zuletzt gespeichert wurde, Ihre letzten Änderungen sind also verloren. Bitten Sie die Person, die den Server betreut, max_input_vars auf mindestens {needed} zu erhöhen.</target>
+      </segment>
+    </unit>
+    <unit id="95110d74c4c00912">
+      <segment state="translated">
+        <source>Row</source>
+        <target>Zeile</target>
+      </segment>
+    </unit>
+    <unit id="1b88825f135af249">
+      <segment state="translated">
+        <source>Row {row} needs {count, plural, one {1 cell} other {# cells}}, one for each column, but it has {cells}.</source>
+        <target>Zeile {row} braucht {count, plural, one {1 Zelle} other {# Zellen}}, eine pro Spalte, hat aber {cells}.</target>
+      </segment>
+    </unit>
+    <unit id="101f2ff3de22441f">
+      <segment state="translated">
+        <source>Rows</source>
+        <target>Zeilen</target>
+      </segment>
+    </unit>
+    <unit id="c91a1f43f9461082">
+      <segment state="translated">
+        <source>Table caption</source>
+        <target>Tabellentitel</target>
+      </segment>
+    </unit>
+    <unit id="fb8d811d935ca8d2">
+      <segment state="translated">
+        <source>The first cell of each row is the row’s heading</source>
+        <target>Die erste Zelle jeder Zeile ist die Zeilenüberschrift</target>
+      </segment>
+    </unit>
+    <unit id="70951e8586ebdea8">
+      <segment state="translated">
+        <source>The table’s name, shown above it. Screen readers read it first.</source>
+        <target>Der Name der Tabelle, über ihr angezeigt. Screenreader lesen ihn zuerst vor.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

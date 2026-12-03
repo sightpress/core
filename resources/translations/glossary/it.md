@@ -16,7 +16,10 @@ letters of the GSM-7 alphabet, so they stay one part: no ’, « », ê or no-br
 | block | blocco |
 | branding | identità visiva |
 | caption (of a picture) | didascalia |
+| caption (of a table) | titolo della tabella |
 | captions (of a video; WCAG: captions) | sottotitoli |
+| cell, row, column (of a table) | cella, riga, colonna |
+| column heading, row heading | intestazione della colonna, intestazione della riga |
 | contrast | contrasto |
 | dark mode | modalità scura |
 | dashboard | bacheca |

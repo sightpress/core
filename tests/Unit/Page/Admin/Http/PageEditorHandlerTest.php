@@ -252,7 +252,7 @@ final class PageEditorHandlerTest extends TestCase
         self::assertSame(['Saved “Live now”. The changes are on the site now.'], Text::of(array_map(strval(...), Flash::take($this->fixture->session))));
 
         $this->fixture->pages->site->locales === ['en-GB', 'pt-PT'] || self::fail('The fixture site is written in two languages.');
-        $translated = $this->fixture->handle($this->fixture->editorHandler(), $this->editor, 'POST', '/admin/pages/x?locale=pt-PT', $this->body(['title' => 'Horário']), (int) $this->page->id());
+        $translated = $this->fixture->handle($this->fixture->editorHandler(), $this->editor, 'POST', '/admin/pages/x?locale=pt-PT', $this->body(['title' => 'Horário']) + [PageEditorScreen::FORM_END => '1'], (int) $this->page->id());
         self::assertSame('/admin/pages/' . $this->page->id() . '?locale=pt-PT', Text::of($translated->getHeaderLine('Location')));
         self::assertSame('Horário', Text::of($this->page->translation('pt-PT')?->title()));
     }
@@ -278,8 +278,37 @@ final class PageEditorHandlerTest extends TestCase
         $this->post($this->editor, $this->body(['exclude_from_site_search' => '']));
         self::assertTrue($this->page->translation('en-GB')?->isExcludedFromSiteSearch());
 
-        $this->fixture->handle($this->fixture->editorHandler(), $this->editor, 'POST', '/admin/pages/x?locale=pt-PT', $this->body(['title' => 'Horário']), (int) $this->page->id());
+        $this->fixture->handle($this->fixture->editorHandler(), $this->editor, 'POST', '/admin/pages/x?locale=pt-PT', $this->body(['title' => 'Horário']) + [PageEditorScreen::FORM_END => '1'], (int) $this->page->id());
         self::assertFalse($this->page->translation('pt-PT')?->isExcludedFromSiteSearch(), 'a new translation starts in search');
+    }
+
+    public function testRefusesAFormThatWasCutOffAndKeepsTheStoredPage(): void
+    {
+        $before = $this->page->translation('en-GB')?->blocks();
+        $revisions = count($this->fixture->pages->repository()->revisions($this->page));
+        $body = $this->body(['title' => 'A changed title']);
+
+        foreach (['save', 'add:/blocks'] as $op) {
+            $response = $this->fixture->handle($this->fixture->editorHandler(), $this->editor, 'POST', '/admin/pages/x', ['op' => $op] + $body, (int) $this->page->id());
+
+            self::assertSame(422, $response->getStatusCode(), $op);
+            $html = (string) $response->getBody();
+            self::assertStringContainsString('Nothing was saved: the server received only part of the page, because it takes at most ' . (int) ini_get('max_input_vars') . ' fields from a form', $html);
+            self::assertStringContainsString('raise max_input_vars to at least 5000.', $html);
+            self::assertStringContainsString('class="error-summary"', $html);
+            self::assertStringNotContainsString('A changed title', $html, 'the editor shows the page as it was saved');
+        }
+        self::assertSame('Opening hours', Text::of($this->page->translation('en-GB')?->title()));
+        self::assertSame($before, $this->page->translation('en-GB')?->blocks());
+        self::assertCount($revisions, $this->fixture->pages->repository()->revisions($this->page));
+    }
+
+    public function testTheLastFieldOfTheFormIsTheEndMarker(): void
+    {
+        $html = $this->get($this->editor);
+        self::assertSame(1, preg_match('~<form id="[^"]+" action="/admin/pages/' . $this->page->id() . '" method="post"[^>]*>.*?</form>~s', $html, $form));
+        preg_match_all('~<(?:input|textarea|select|button)\b[^>]*\bname="([^"]+)"~', $form[0], $names);
+        self::assertSame(PageEditorScreen::FORM_END, end($names[1]));
     }
 
     public function testExplainsWhyThePageCantBeSaved(): void
@@ -389,6 +418,6 @@ final class PageEditorHandlerTest extends TestCase
      */
     private function post(User $user, array $body): ResponseInterface
     {
-        return $this->fixture->handle($this->fixture->editorHandler(), $user, 'POST', '/admin/pages/x', $body, (int) $this->page->id());
+        return $this->fixture->handle($this->fixture->editorHandler(), $user, 'POST', '/admin/pages/x', $body + [PageEditorScreen::FORM_END => '1'], (int) $this->page->id());
     }
 }

@@ -16,6 +16,7 @@ use SightPress\Core\Page\Admin\Editor\EditorBlocks;
 use SightPress\Core\Page\Admin\Editor\MediaChoices;
 use SightPress\Core\Tests\Support\BlockFixture;
 use SightPress\Core\Tests\Support\EveryFieldBlockType;
+use SightPress\Core\Tests\Support\GridBlockType;
 
 #[CoversClass(BlockFormView::class)]
 #[CoversClass(EditorBlocks::class)]
@@ -192,5 +193,20 @@ final class BlockFormViewTest extends TestCase
         self::assertIsArray($list);
 
         return array_values($list);
+    }
+
+    public function testInlineRichTextGetsASmallTextArea(): void
+    {
+        $fixture = new BlockFixture([new GridBlockType()]);
+        $view = new BlockFormView($fixture->types, new MediaChoices(new MediaRepository($fixture->database->entityManager), new MediaTypes()), $fixture->details());
+        $list = $view->build('en-GB', [
+            ['type' => 'acme.grid', 'version' => 1, 'data' => ['columns' => [['heading' => 'Day']], 'rows' => [['cells' => [['html' => '<em>Monday</em>']]]]]],
+            ['type' => 'rich_text', 'version' => 1, 'data' => ['html' => '<p>Text</p>']],
+        ])->list;
+        [$grid, $text] = self::items(self::get($list, 'blocks'));
+        $cell = self::get($grid, 'controls', 3, 'items', 0, 'controls', 0, 'items', 0, 'controls', 0);
+
+        self::assertSame(['html', true, '<em>Monday</em>', '/blocks/0/data/rows/0/cells/0/html'], Text::of([self::get($cell, 'kind'), self::get($cell, 'inline'), self::get($cell, 'value'), self::get($cell, 'pointer')]));
+        self::assertFalse(self::get($text, 'controls', 0, 'inline'));
     }
 }
