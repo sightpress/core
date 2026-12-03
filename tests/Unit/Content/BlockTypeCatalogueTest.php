@@ -37,7 +37,7 @@ final class BlockTypeCatalogueTest extends TestCase
 
         $catalogue = BlockTypeCatalogue::fromRegistry($registry, self::container());
 
-        self::assertSame(['accordion', 'audio', 'button_group', 'call_to_action', 'callout', 'code', 'columns', 'contact_details', 'contact_form', 'divider', 'embed', 'faq', 'file_download', 'gallery', 'heading', 'hero', 'image', 'list', 'page_list', 'quote', 'rich_text', 'sign_language_video', 'social_links', 'spacer', 'video'], array_keys($catalogue->all()));
+        self::assertSame(['accordion', 'audio', 'button_group', 'call_to_action', 'callout', 'code', 'columns', 'contact_details', 'contact_form', 'divider', 'embed', 'faq', 'file_download', 'gallery', 'heading', 'hero', 'image', 'list', 'page_list', 'quote', 'rich_text', 'sign_language_video', 'social_links', 'spacer', 'table', 'video'], array_keys($catalogue->all()));
         self::assertInstanceOf(HeadingBlock::class, $catalogue->get('heading'));
         self::assertNull($catalogue->get('missing'));
         self::assertSame('block', $catalogue->moduleOf('heading'));

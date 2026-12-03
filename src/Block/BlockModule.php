@@ -21,6 +21,7 @@ use SightPress\Core\Block\Type\FaqBlock;
 use SightPress\Core\Block\Type\ListBlock;
 use SightPress\Core\Block\Type\QuoteBlock;
 use SightPress\Core\Block\Type\SpacerBlock;
+use SightPress\Core\Block\Type\TableBlock;
 use SightPress\Core\Block\Type\ButtonGroupBlock;
 use SightPress\Core\Block\Type\CallToActionBlock;
 use SightPress\Core\Block\Type\ContactDetailsBlock;
@@ -76,7 +77,7 @@ final class BlockModule implements ModuleInterface
             GalleryBlock::class, VideoBlock::class, AudioBlock::class, FileDownloadBlock::class, EmbedBlock::class,
             SignLanguageVideoBlock::class, QuoteBlock::class, ListBlock::class, CalloutBlock::class, AccordionBlock::class,
             FaqBlock::class, DividerBlock::class, SpacerBlock::class, HeroBlock::class, ButtonGroupBlock::class,
-            ContactDetailsBlock::class, SocialLinksBlock::class, CodeBlock::class,
+            ContactDetailsBlock::class, SocialLinksBlock::class, CodeBlock::class, TableBlock::class,
         ] as $type) {
             $registrar->blockTypes()->add($type);
         }

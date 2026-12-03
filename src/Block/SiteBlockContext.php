@@ -25,6 +25,9 @@ final class SiteBlockContext implements HttpBlockContext
     /** @var array<int, MediaFile|null> */
     private array $files = [];
 
+    /** @var array<string, int> how many ids each prefix has given out */
+    private array $ids = [];
+
     /**
      * @param non-empty-string $locale
      * @param string           $baseUrl      scheme and host, without a trailing slash
@@ -157,6 +160,17 @@ final class SiteBlockContext implements HttpBlockContext
     public function renderMarkdown(array $blocks): string
     {
         return $this->renderer->markdown($blocks, $this);
+    }
+
+    /**
+     * An id no other block of the page has, for example `table-1` then `table-2`, also for blocks inside columns
+     * (they are rendered with the same context).
+     */
+    public function uniqueId(string $prefix): string
+    {
+        $this->ids[$prefix] = ($this->ids[$prefix] ?? 0) + 1;
+
+        return $prefix . '-' . $this->ids[$prefix];
     }
 
     /**

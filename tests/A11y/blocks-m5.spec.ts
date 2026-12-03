@@ -1,5 +1,5 @@
-// The M5 blocks (BL-3, BL-4, BL-5, BL-6). On the demo site (the `blocks5` copy): quotes, lists, callouts, accordions, questions
-// and answers, dividers and spaces have no axe violations in light, dark, forced-colors and more-contrast mode, reflow
+// The M5 blocks (BL-3, BL-4, BL-5, BL-6, BL-7). On the demo site (the `blocks5` copy): quotes, lists, callouts, accordions, questions
+// and answers, dividers, spaces and tables have no axe violations in light, dark, forced-colors and more-contrast mode, reflow
 // at 320 px, and open by keyboard, also without JavaScript. In the page editor (the `blocktypes` copy of the admin
 // site): every new type is added and moved by keyboard, with each change announced and no violations.
 import { expect, test, type Page } from '@playwright/test';
@@ -139,6 +139,54 @@ test('without JavaScript every version of the code is on the page after its name
   }
   await expect(code.getByRole('button')).toHaveCount(0);
   await context.close();
+});
+
+test('tables are real tables in a region named by their caption, which scrolls instead of the page', async ({ page, request }) => {
+  await page.goto(`${SITE}/every-block`);
+  const hours = page.getByRole('table', { name: 'Opening hours' });
+  await expect(page.getByRole('region', { name: 'Opening hours' })).toContainText('Monday to Friday');
+  await expect(hours.getByRole('columnheader')).toHaveText(['Day', 'Opens', 'Closes']);
+  await expect(hours.getByRole('rowheader')).toHaveText(['Monday to Friday', 'Saturday', 'Sunday']);
+  expect(await hours.locator('td, th').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('table-cell');
+
+  // Two tables and a table in a column: every caption has its own id, and names its region.
+  const ids = await page.locator('.block-table caption').evaluateAll((captions) => captions.map((caption) => caption.id));
+  expect(ids).toHaveLength(3);
+  expect(new Set(ids).size).toBe(3);
+  for (const id of ids) {
+    await expect(page.locator(`.block-table[aria-labelledby="${id}"]`)).toHaveCount(1);
+  }
+
+  // At 320 px (400 % zoom) the wide table scrolls inside its region, which the keyboard reaches; the page doesn't.
+  await page.setViewportSize({ width: 320, height: 640 });
+  const rooms = page.getByRole('region', { name: 'Rooms and what is in them' });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expect(await rooms.evaluate((region) => region.scrollWidth > region.clientWidth)).toBe(true);
+  await page.getByRole('link', { name: 'Book the reading room' }).focus();
+  await page.keyboard.press('Shift+Tab');
+  await expect(rooms).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => rooms.evaluate((region) => Math.abs(region.scrollLeft))).toBeGreaterThan(0);
+  await expectNoViolations(page);
+
+  // Alignment is logical: in a right-to-left page, the end of a line is on the left.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const sides = () => hours.getByRole('cell', { name: '18:00' }).evaluate((cell) => {
+    const range = document.createRange();
+    range.selectNodeContents(cell);
+    const text = range.getBoundingClientRect();
+    const box = cell.getBoundingClientRect();
+    return { left: text.left - box.left, right: box.right - text.right };
+  });
+  const ltr = await sides();
+  expect(ltr.right).toBeLessThan(ltr.left);
+  await page.evaluate(() => document.documentElement.setAttribute('dir', 'rtl'));
+  const rtl = await sides();
+  expect(rtl.left).toBeLessThan(rtl.right);
+
+  const markdown = await (await request.get(`${SITE}/every-block.md`)).text();
+  expect(markdown).toContain('Opening hours\n\n| Day | Opens | Closes |\n| --- | ---: | ---: |\n| Monday to Friday | 10:00 | 18:00 |');
+  expect(markdown).toContain('| Sunday | **Closed** |  |');
 });
 
 test('code in the editor keeps its spaces, and Tab leaves the field', async ({ page, request }) => {

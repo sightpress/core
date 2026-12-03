@@ -280,3 +280,19 @@
 :where(.block-code__tab[aria-selected="true"]) { font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; border-block-end-width: 4px; }
 :where(.block-code__actions) { display: flex; flex-wrap: wrap; gap: var(--space-2, 0.5rem); align-items: center; margin: var(--space-1, 0.25rem) 0 var(--space-3, 1rem); }
 [data-code-copy][hidden], [data-code] [data-code-label][hidden] { display: none !important; }
+
+/* Tables (BL-7). A real table at every width: a wide one scrolls inside its own region (named by the caption, reached
+   by the keyboard), never the page. Table parts keep their display, so they keep their roles. Every cell has a border,
+   so stripes are never the only sign of where a row ends. Alignment is logical, so right-to-left needs nothing else. */
+:where(.block-table) { max-inline-size: 100%; margin: 0 0 var(--space-4, 1.5rem); overflow-x: auto; }
+:where(.block-table:focus-visible) { outline: var(--focus-width, 3px) solid var(--color-focus); outline-offset: var(--focus-offset, 2px); }
+:where(.block-table table) { inline-size: 100%; border-collapse: collapse; color: inherit; }
+:where(.block-table caption) { margin: 0 0 var(--space-2, 0.5rem); font-weight: 700; text-align: start; }
+:where(.block-table th, .block-table td) { padding: var(--space-2, 0.5rem) var(--space-3, 1rem); border: 1px solid var(--color-border, currentColor); text-align: start; vertical-align: top; }
+:where(.block-table th) { font-weight: 700; }
+:where(.block-table thead th) { border-block-end-width: 3px; }
+/* A column's alignment is the editor's choice (numbers line up at the end), so it wins over a theme's `th, td`. */
+.block-table .block-table__cell--center { text-align: center; }
+.block-table .block-table__cell--end { text-align: end; }
+:where(.block--variant-striped) :where(.block-table tbody tr:nth-child(even)) { background: var(--color-muted, var(--color-surface, transparent)); color: var(--color-text, inherit); }
+:where(.block--variant-compact) :where(.block-table th, .block-table td) { padding: var(--space-1, 0.25rem) var(--space-2, 0.5rem); }

@@ -44,4 +44,12 @@ final class RichTextLinksRuleTest extends TestCase
 
         self::assertSame('Some links have no text. Give every link text that says where it goes.', Text::of($issues[0]->message));
     }
+
+    public function testOtherRulesCheckLinksUnderTheirOwnName(): void
+    {
+        $issues = RichTextLinksRule::issuesIn('<a href="/a"></a> <a href="/b">more</a>', '/rows/0/cells/1/html', 'table');
+
+        self::assertSame([['table.link_empty', '/rows/0/cells/1/html'], ['table.link_vague', '/rows/0/cells/1/html']], array_map(static fn ($issue): array => [$issue->rule, $issue->field], $issues));
+        self::assertSame([], RichTextLinksRule::issuesIn('Monday', '/x'));
+    }
 }

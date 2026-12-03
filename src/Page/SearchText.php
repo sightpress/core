@@ -6,7 +6,7 @@ namespace SightPress\Core\Page;
 
 /**
  * Plain text from the Markdown of a page's blocks, for site search: link and image text kept (alt text, download
- * names), addresses and Markdown marks left out, white space made single spaces.
+ * names), addresses, Markdown marks and a table cell's line breaks (`<br>`) left out, white space made single spaces.
  */
 final class SearchText
 {
@@ -21,7 +21,7 @@ final class SearchText
         // The words the media player puts around a recording's title and transcript are not the page's own.
         $text = (string) preg_replace(['/(\[|\*\*)(?:Video|Audio): /', '/^Transcript:$/m'], ['$1', ''], $text);
         $text = (string) preg_replace('/!?\[([^\]]*)\]\([^)]*\)/u', '$1', $text);
-        $text = (string) preg_replace('/<(?:https?|mailto):[^>\s]*>/iu', ' ', $text);
+        $text = (string) preg_replace(['/<(?:https?|mailto):[^>\s]*>/iu', '/<br>/i'], ' ', $text);
         $text = (string) preg_replace('/^[ \t]*(?:(?:#{1,6}|>|[-*+](?:[ \t]+\[[ x]\])?|\d+[.)])[ \t]+)+/mu', '', $text);
         $text = (string) preg_replace('/^[ \t]*\|?(?:[ \t]*:?-{3,}:?[ \t]*\|?)+[ \t]*$/mu', ' ', $text);
         $text = str_replace(['**', '__', '`', '|'], ['', '', '', ' '], $text);

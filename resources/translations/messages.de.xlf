@@ -13627,5 +13627,53 @@
         <target>Der Name der Tabelle, über ihr angezeigt. Screenreader lesen ihn zuerst vor.</target>
       </segment>
     </unit>
+    <unit id="16d1c9050a0b32e8">
+      <segment state="translated">
+        <source>Table</source>
+        <target>Tabelle</target>
+      </segment>
+    </unit>
+    <unit id="5f21c1a1b06dc408">
+      <segment state="translated">
+        <source>Striped</source>
+        <target>Gestreift</target>
+      </segment>
+    </unit>
+    <unit id="99452646e34b6970">
+      <segment state="translated">
+        <source>Compact</source>
+        <target>Kompakt</target>
+      </segment>
+    </unit>
+    <unit id="6e1f7cd05d275ed6">
+      <segment state="translated">
+        <source>Give the table a caption: it is the table’s name, which screen readers read first.</source>
+        <target>Geben Sie der Tabelle einen Titel: Er ist ihr Name, und Screenreader lesen ihn zuerst vor.</target>
+      </segment>
+    </unit>
+    <unit id="2e84dbc2d77f26d1">
+      <segment state="translated">
+        <source>A column has no heading. Give every column a heading, so each cell can be understood on its own.</source>
+        <target>Eine Spalte hat keine Überschrift. Geben Sie jeder Spalte eine Überschrift, damit jede Zelle für sich verständlich ist.</target>
+      </segment>
+    </unit>
+    <unit id="efa631160eb6cf4e">
+      <segment state="translated">
+        <source>Two columns have the same heading. Give each column its own, so readers can tell them apart.</source>
+        <target>Zwei Spalten haben dieselbe Überschrift. Geben Sie jeder Spalte ihre eigene, damit man sie unterscheiden kann.</target>
+      </segment>
+    </unit>
+    <unit id="33ecc87ae3c4ec6e">
+      <segment state="translated">
+        <source>This table has one column. A list is easier to read.</source>
+        <target>Diese Tabelle hat nur eine Spalte. Eine Liste ist leichter zu lesen.</target>
+      </segment>
+    </unit>
+    <unit id="9d5bf26898860448">
+      <segment state="translated">
+        <source>A row has no heading. With row headings on, the first cell of each row is its heading: give it text, or turn row headings off.</source>
+        <target>Eine Zeile hat keine Überschrift. Mit Zeilenüberschriften ist die erste Zelle jeder Zeile ihre Überschrift: Schreiben Sie einen Text hinein oder schalten Sie die Zeilenüberschriften aus.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

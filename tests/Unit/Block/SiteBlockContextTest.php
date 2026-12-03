@@ -43,6 +43,14 @@ final class SiteBlockContextTest extends TestCase
         self::assertSame('#top', $other->linkUrl('#top'));
     }
 
+    public function testGivesIdsNoOtherBlockOfThePageHas(): void
+    {
+        $context = new BlockFixture()->context();
+
+        self::assertSame(['table-1', 'table-2', 'tabs-1', 'table-3'], [$context->uniqueId('table'), $context->uniqueId('table'), $context->uniqueId('tabs'), $context->uniqueId('table')]);
+        self::assertSame('table-1', new BlockFixture()->context()->uniqueId('table'));
+    }
+
     public function testACaptionsFileIsAddressedOnThePagesOwnOrigin(): void
     {
         $fixture = new BlockFixture();

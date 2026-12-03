@@ -11,7 +11,8 @@ use SightPress\Module\Block\A11yRule;
 use SightPress\Module\Block\A11ySeverity;
 
 /**
- * Every link in rich text has text (WCAG 2.4.4, 4.1.2), and that text says where it goes.
+ * Every link in rich text has text (WCAG 2.4.4, 4.1.2), and that text says where it goes. Other rules check links
+ * with {@see issuesIn()} under their own name, such as a table's cells (`table.link_empty`).
  */
 final readonly class RichTextLinksRule implements A11yRule
 {
@@ -26,20 +27,25 @@ final readonly class RichTextLinksRule implements A11yRule
     public function check(array $data): array
     {
         if ($this->list === null) {
-            return self::issues(Html::text($data, $this->field), '/' . $this->field);
+            return self::issuesIn(Html::text($data, $this->field), '/' . $this->field);
         }
         $issues = [];
         foreach (Html::items($data, $this->list) as $index => $item) {
-            $issues = [...$issues, ...self::issues(Html::text($item, $this->field), '/' . $this->list . '/' . $index . '/' . $this->field)];
+            $issues = [...$issues, ...self::issuesIn(Html::text($item, $this->field), '/' . $this->list . '/' . $index . '/' . $this->field)];
         }
 
         return $issues;
     }
 
     /**
+     * The links of one piece of rich text without text (an error) or with text that doesn't say where they go (a
+     * warning), reported as `<rule>.link_empty` and `<rule>.link_vague`.
+     *
+     * @param string $rule the name the issues are reported under, such as `rich_text` or `table`
+     *
      * @return list<A11yIssue>
      */
-    private static function issues(string $html, string $pointer): array
+    public static function issuesIn(string $html, string $pointer, string $rule = 'rich_text'): array
     {
         if (!str_contains($html, '<a')) {
             return [];
@@ -58,10 +64,10 @@ final readonly class RichTextLinksRule implements A11yRule
 
         $issues = [];
         if ($empty > 0) {
-            $issues[] = new A11yIssue('rich_text.link_empty', $empty === 1 ? 'A link has no text. Give every link text that says where it goes.' : 'Some links have no text. Give every link text that says where it goes.', A11ySeverity::Error, $pointer, ['2.4.4', '4.1.2']);
+            $issues[] = new A11yIssue($rule . '.link_empty', $empty === 1 ? 'A link has no text. Give every link text that says where it goes.' : 'Some links have no text. Give every link text that says where it goes.', A11ySeverity::Error, $pointer, ['2.4.4', '4.1.2']);
         }
         if ($vague !== []) {
-            $issues[] = new A11yIssue('rich_text.link_vague', 'Some links don’t say where they go, such as “click here” or “read more”. Say where each link goes.', A11ySeverity::Warning, $pointer, ['2.4.4']);
+            $issues[] = new A11yIssue($rule . '.link_vague', 'Some links don’t say where they go, such as “click here” or “read more”. Say where each link goes.', A11ySeverity::Warning, $pointer, ['2.4.4']);
         }
 
         return $issues;

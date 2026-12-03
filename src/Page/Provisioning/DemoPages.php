@@ -40,7 +40,7 @@ final readonly class DemoPages
             'Every kind of block',
             'every-block',
             'A demo page with one block of every kind, to try the site out.',
-            'A demo page that shows every kind of block: text, quotes, lists, callouts, questions, pictures, a gallery, a video with captions, a recording with its transcript, a file, a contact form, a list of pages, a map and a sign language video.',
+            'A demo page that shows every kind of block: text, quotes, lists, callouts, questions, pictures, a gallery, a video with captions, a recording with its transcript, a file, a table, a contact form, a list of pages, a map and a sign language video.',
             [
                 $heading('Text'),
                 $text('<p>A paragraph with <strong>strong</strong> and <em>emphasised</em> words, and <a href="/">a link to the home page</a>.</p><ul><li>A list</li><li>with two items</li></ul>'),
@@ -85,10 +85,20 @@ final readonly class DemoPages
                     ['language' => 'shell-session', 'label' => 'Terminal', 'code' => "$ bin/sightpress site:list\ndemo  enabled\n$ bin/sightpress schedule:run", 'filename' => 'Terminal'],
                     ['language' => 'php', 'code' => '$sites = $repository->all();'],
                 ]]],
+                $heading('Tables'),
+                ['type' => 'table', 'version' => 1, 'data' => ['caption' => 'Opening hours', 'row_headings' => true, 'columns' => [['heading' => 'Day'], ['heading' => 'Opens', 'align' => 'end'], ['heading' => 'Closes', 'align' => 'end']], 'rows' => [
+                    ['cells' => [['html' => 'Monday to Friday'], ['html' => '10:00'], ['html' => '18:00']]],
+                    ['cells' => [['html' => 'Saturday'], ['html' => '10:00'], ['html' => '16:00']]],
+                    ['cells' => [['html' => 'Sunday'], ['html' => '<strong>Closed</strong>'], []]],
+                ]], 'styles' => ['variant' => 'striped']],
+                ['type' => 'table', 'version' => 1, 'data' => ['caption' => 'Rooms and what is in them', 'columns' => [['heading' => 'Room'], ['heading' => 'Floor', 'align' => 'center'], ['heading' => 'Seats', 'align' => 'end'], ['heading' => 'Step-free'], ['heading' => 'Hearing loop'], ['heading' => 'Screen'], ['heading' => 'Book it']], 'rows' => [
+                    ['cells' => [['html' => 'Reading room'], ['html' => 'Ground'], ['html' => '40'], ['html' => 'Yes'], ['html' => 'Yes'], ['html' => 'No'], ['html' => '<a href="/contact">Book the reading room</a>']]],
+                    ['cells' => [['html' => 'Study room'], ['html' => 'First'], ['html' => '8'], ['html' => 'Yes, by the lift'], ['html' => 'No'], ['html' => 'Yes'], ['html' => '<a href="/contact">Book the study room</a>']]],
+                ]], 'styles' => ['variant' => 'compact']],
                 $heading('Two columns'),
                 ['type' => 'columns', 'version' => 1, 'data' => ['columns' => [
                     ['blocks' => [$text('<p>The first column.</p>')]],
-                    ['blocks' => [$text('<p>The second column.</p>')]],
+                    ['blocks' => [$text('<p>The second column.</p>'), ['type' => 'table', 'version' => 1, 'data' => ['caption' => 'Prices', 'columns' => [['heading' => 'Ticket'], ['heading' => 'Price', 'align' => 'end']], 'rows' => [['cells' => [['html' => 'Adult'], ['html' => '£4']]], ['cells' => [['html' => 'Child'], ['html' => 'Free']]]]]]]],
                 ]]],
                 $heading('A gallery'),
                 ['type' => 'gallery', 'version' => 1, 'data' => ['images' => [

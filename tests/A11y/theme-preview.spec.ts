@@ -13,10 +13,9 @@ import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const WCAG_22_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-// The sections of theme-interface's page, without those that only hold blocks core doesn't have yet.
-const NOT_YET = ['table'];
-const PAGE = JSON.parse(readFileSync('vendor/sightpress/theme-interface/resources/preview/page.json', 'utf8')) as { sections: { heading: string; blocks: { type: string }[] }[] };
-const SECTIONS = PAGE.sections.filter((section) => section.blocks.some((block) => !NOT_YET.includes(block.type))).map((section) => section.heading);
+// The sections of theme-interface's page: core has every block type it shows.
+const PAGE = JSON.parse(readFileSync('vendor/sightpress/theme-interface/resources/preview/page.json', 'utf8')) as { sections: { heading: string }[] };
+const SECTIONS = PAGE.sections.map((section) => section.heading);
 let folder = process.env.SIGHTPRESS_THEME_PREVIEW ?? '';
 
 test.beforeAll(() => {
