@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-namespace SightPress\Core\Block\Table;
+namespace SightPress\Core\Block\Contract;
 
-use SightPress\Core\Block\Contract\BlockSchema;
 use SightPress\Core\Template\Message;
 
 /**
@@ -108,6 +107,26 @@ final class TableShape
                 ],
             ],
         ];
+    }
+
+    /**
+     * Whether a block schema is the table's, for the editors that show a table as a grid.
+     *
+     * @param array<array-key, mixed> $schema
+     */
+    public static function is(array $schema): bool
+    {
+        return $schema === self::schema();
+    }
+
+    /**
+     * A new table: 2 columns and 2 rows, all empty.
+     *
+     * @return array{columns: list<array<string, mixed>>, rows: list<array{cells: list<array<string, mixed>>}>}
+     */
+    public static function blank(): array
+    {
+        return ['columns' => [[], []], 'rows' => [['cells' => [[], []]], ['cells' => [[], []]]]];
     }
 
     /**

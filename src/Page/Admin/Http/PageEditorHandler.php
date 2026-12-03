@@ -206,7 +206,7 @@ final readonly class PageEditorHandler implements RequestHandlerInterface
         }
         Flash::add(Session::fromRequest($request), $result->message);
 
-        return $this->screen->render($request, $page, $locale, $form, $result->blocks, focus: $result->focus);
+        return $this->screen->render($request, $page, $locale, $form, $result->blocks, focus: $result->focus, confirm: $result->confirm);
     }
 
     /**

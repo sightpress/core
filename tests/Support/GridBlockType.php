@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace SightPress\Core\Tests\Support;
 
 use SightPress\Core\Block\ShapedBlockType;
-use SightPress\Core\Block\Table\TableShape;
+use SightPress\Core\Block\Contract\TableShape;
 use SightPress\Module\Block\BlockContext;
 
 /**

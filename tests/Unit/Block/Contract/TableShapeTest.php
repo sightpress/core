@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace SightPress\Core\Tests\Unit\Block\Table;
+namespace SightPress\Core\Tests\Unit\Block\Contract;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\UsesNamespace;
 use PHPUnit\Framework\TestCase;
 use SightPress\Core\Block\Schema\SchemaConstraints;
-use SightPress\Core\Block\Table\TableShape;
+use SightPress\Core\Block\Contract\TableShape;
 use SightPress\Core\Tests\Support\Text;
 use Symfony\Component\Validator\ConstraintViolationInterface;
 use Symfony\Component\Validator\Validation;
@@ -133,5 +133,13 @@ final class TableShapeTest extends TestCase
         self::assertSame([], TableShape::grid([]));
         self::assertSame([[]], TableShape::grid(['rows' => [['cells' => [['html' => 'x']]]]]), 'no columns, no cells');
         self::assertSame([[null]], TableShape::grid(['columns' => [[]], 'rows' => [['cells' => ['x']]]]));
+    }
+
+    public function testKnowsItsSchemaAndStartsATableWithTwoColumnsAndTwoRows(): void
+    {
+        self::assertTrue(TableShape::is(TableShape::schema()));
+        self::assertFalse(TableShape::is(['type' => 'object', 'properties' => []]));
+        self::assertSame(['columns' => [[], []], 'rows' => [['cells' => [[], []]], ['cells' => [[], []]]]], TableShape::blank());
+        self::assertSame([], TableShape::problems(TableShape::blank()));
     }
 }

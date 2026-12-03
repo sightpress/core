@@ -126,6 +126,55 @@ final class PageEditingFlowTest extends TestCase
         self::assertSame('<p>From 9 to 5.</p>', $after?->blocks[0]['data']['html'] ?? null);
     }
 
+    public function testAFullTableSavesOpensAndChangesRowsAndColumnsWithoutJavaScript(): void
+    {
+        $bea = $this->signedIn('bea@example.org');
+        $edit = $bea->submit('/admin/pages/new', ['title' => 'Timetable', 'parent' => 'top', 'layout' => 'default'])->getHeaderLine('Location');
+        $fields = ['title' => 'Timetable', 'slug' => 'timetable', 'layout' => 'default', 'visibility' => 'public', 'summary' => '', 'description' => '', 'form_end' => '1'];
+        $columns = array_map(static fn (int $c): array => ['heading' => 'Stop ' . ($c + 1)], range(0, 11));
+        $rows = array_map(static fn (int $r): array => ['cells' => array_map(static fn (int $c): array => ['html' => ($r + 1) . '.' . ($c + 1)], range(0, 11))], range(0, 99));
+        $table = ['type' => 'table', 'version' => '1', 'data' => ['caption' => 'Bus times', 'columns' => $columns, 'rows' => $rows]];
+
+        self::assertSame(303, $bea->submit($edit, $fields + ['op' => 'save', 'blocks' => [$table]])->getStatusCode());
+        $page = (string) $bea->request('GET', $edit)->getBody();
+        self::assertSame(1200, preg_match_all('/<textarea id="en-gb-blocks-0-data-rows-\d+-cells-\d+-html"/', $page));
+        self::assertStringContainsString('<label class="visually-hidden" for="en-gb-blocks-0-data-rows-99-cells-11-html">Row 100, Stop 12</label>', $page);
+        self::assertStringContainsString('12 columns and 100 rows', $page);
+        self::assertStringNotContainsString('value="row-add:', $page, 'a full table can\'t grow');
+
+        // The buttons post the whole form, like without JavaScript, and nothing is saved until "Save page".
+        $small = ['type' => 'table', 'version' => '1', 'data' => ['caption' => 'Hours', 'columns' => [['heading' => 'Day'], ['heading' => 'Opens']], 'rows' => [['cells' => [['html' => 'Monday'], ['html' => '9']]], ['cells' => [['html' => ''], ['html' => '']]]]]];
+        $added = (string) $bea->request('POST', $edit, $this->withCsrf($bea, $edit, $fields + ['op' => 'column-add:/blocks/0/data/columns', 'blocks' => [$small]]))->getBody();
+        self::assertStringContainsString('Added column 3 of 3. Save the page to keep this change.', $added);
+        self::assertStringContainsString('id="en-gb-blocks-0-data-columns-2-heading"', $added);
+        self::assertStringContainsString('autofocus', $added);
+        $asked = (string) $bea->request('POST', $edit, $this->withCsrf($bea, $edit, $fields + ['op' => 'row-remove:/blocks/0/data/rows/0', 'blocks' => [$small]]))->getBody();
+        self::assertStringContainsString('There is text in row 1: “Monday, 9”. Remove it?', $asked);
+        self::assertStringContainsString('value="row-remove-confirmed:/blocks/0/data/rows/0"', $asked);
+        $removed = (string) $bea->request('POST', $edit, $this->withCsrf($bea, $edit, $fields + ['op' => 'row-remove-confirmed:/blocks/0/data/rows/0', 'blocks' => [$small]]))->getBody();
+        self::assertStringContainsString('Removed row 1. The table has 1 row now.', $removed);
+        self::assertStringNotContainsString('Monday', $removed);
+        $pages = Services::get($this->site->container(), PageRepository::class);
+        $stored = $pages->find((int) substr($edit, strlen('/admin/pages/')))?->translation('en-GB')?->blocks()[0]['data']['rows'] ?? null;
+        self::assertIsArray($stored);
+        self::assertCount(100, $stored);
+    }
+
+    /**
+     * @param array<string, mixed> $fields
+     *
+     * @return array<string, mixed>
+     */
+    private function withCsrf(Browser $browser, string $path, array $fields): array
+    {
+        preg_match_all('/<input type="hidden" name="(csrf_[a-z]+)" value="([^"]+)">/', (string) $browser->request('GET', $path)->getBody(), $csrf, PREG_SET_ORDER);
+        foreach (array_slice($csrf, 0, 2) as [, $name, $value]) {
+            $fields[$name] = html_entity_decode($value);
+        }
+
+        return $fields;
+    }
+
     private function signedIn(string $email): Browser
     {
         $browser = new Browser($this->site->kernel, 'https://example.org');

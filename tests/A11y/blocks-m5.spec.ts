@@ -10,7 +10,7 @@ const SITE = 'http://127.0.0.1:8049';
 const EDITOR = ADMIN_SITES.blocktypes;
 const WCAG_22_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 /** The label of each type in the editor, and how many items a new block of it starts with. */
-const TYPES = ['Quote', 'List', 'Callout', 'Accordion', 'Questions and answers', 'Divider', 'Space', 'Hero', 'Buttons in a row', 'Contact details', 'Links to social networks', 'Code'];
+const TYPES = ['Quote', 'List', 'Callout', 'Accordion', 'Questions and answers', 'Divider', 'Space', 'Hero', 'Buttons in a row', 'Contact details', 'Links to social networks', 'Code', 'Table'];
 
 test.describe.configure({ mode: 'serial' });
 
@@ -187,6 +187,100 @@ test('tables are real tables in a region named by their caption, which scrolls i
   const markdown = await (await request.get(`${SITE}/every-block.md`)).text();
   expect(markdown).toContain('Opening hours\n\n| Day | Opens | Closes |\n| --- | ---: | ---: |\n| Monday to Friday | 10:00 | 18:00 |');
   expect(markdown).toContain('| Sunday | **Closed** |  |');
+});
+
+/** Adds a table to "Volunteer with us" in the editor and returns the page, with the grid's 2 × 2 cells empty. */
+async function newTable(page: Page, request: import('@playwright/test').APIRequestContext): Promise<void> {
+  await request.get(`${EDITOR}/_test/reset`);
+  await signIn(page, EDITOR, 'bea@example.org', '/admin/pages');
+  await page.getByRole('link', { name: 'Volunteer with us' }).click();
+  await page.getByLabel('Type of block to add', { exact: true }).selectOption({ label: 'Table' });
+  await page.getByRole('button', { name: 'Add block' }).last().focus();
+  await page.keyboard.press('Enter');
+  await page.waitForLoadState('load');
+  await expect(page.getByRole('textbox', { name: /^Row \d+, / })).toHaveCount(4);
+}
+
+test('a table is built by keyboard in the editor: rows and columns are added, moved and removed, and every change is said', async ({ page, request }) => {
+  test.setTimeout(180_000);
+  await newTable(page, request);
+  const status = page.getByRole('status');
+  await expect(page.getByRole('table', { name: /Cells \(2 columns and 2 rows\)/ })).toBeVisible();
+  await page.getByRole('textbox', { name: 'Table caption' }).fill('Opening hours');
+  await page.getByRole('textbox', { name: 'Heading of column 1' }).fill('Day');
+  await page.getByRole('textbox', { name: 'Heading of column 2' }).fill('Opens');
+  await page.getByRole('textbox', { name: 'Row 1, column 1' }).fill('Monday');
+  await page.getByRole('textbox', { name: 'Row 1, column 2' }).fill('09:00');
+
+  await page.getByRole('button', { name: 'Add a row' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(status).toHaveText('Added row 3 of 3. Save the page to keep this change.');
+  // The labels follow the headings once the form has been sent.
+  await expect(page.getByRole('textbox', { name: 'Row 3, Day' })).toBeFocused();
+  await page.keyboard.type('Sunday');
+
+  await page.getByRole('button', { name: 'Move up: row 3' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(status).toHaveText('Moved row 3 up. It is now row 2 of 3. Save the page to keep this change.');
+  await expect(page.getByRole('button', { name: 'Move up: row 2' })).toBeFocused();
+  await expect(page.getByRole('textbox', { name: 'Row 2, Day' })).toHaveValue('Sunday');
+
+  await page.getByRole('button', { name: 'Add a column' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(status).toHaveText('Added column 3 of 3. Save the page to keep this change.');
+  await expect(page.getByRole('group', { name: 'Column 3 of 3' })).toBeFocused();
+  await page.getByRole('button', { name: 'Move right: column Day' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(status).toHaveText('Moved column Day right. It is now column 2 of 3. Save the page to keep this change.');
+  await expect(page.getByRole('button', { name: 'Move right: column Day' })).toBeFocused();
+  await expect(page.getByRole('textbox', { name: 'Row 1, Day' })).toHaveValue('Monday');
+
+  // Removing text asks first; keeping it goes back to the button.
+  await page.getByRole('button', { name: 'Remove: row 1' }).focus();
+  await page.keyboard.press('Enter');
+  const question = page.getByRole('group', { name: 'There is text in row 1: “09:00, Monday”. Remove it?' });
+  await expect(question).toBeFocused();
+  await expectNoViolations(page);
+  await question.getByRole('button', { name: 'Keep row 1' }).click();
+  await expect(status).toHaveText('Kept row 1. Save the page to keep this change.');
+  await expect(page.getByRole('button', { name: 'Remove: row 1' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: 'Remove row 1' }).click();
+  await expect(status).toHaveText('Removed row 1. The table has 2 rows now. Save the page to keep this change.');
+  await page.getByRole('button', { name: 'Remove: column 3' }).click();
+  await expect(status).toHaveText('Removed column 3. The table has 2 columns now. Save the page to keep this change.');
+
+  await expectNoViolationsInAnyMode(page);
+  await page.setViewportSize({ width: 320, height: 640 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await expectNoViolations(page);
+  await page.setViewportSize({ width: 1280, height: 800 });
+
+  await page.getByRole('button', { name: 'Save page' }).first().click();
+  await page.waitForLoadState('load');
+  await expect(page.getByRole('textbox', { name: 'Row 1, Day' })).toHaveValue('Sunday');
+  await expect(page.getByRole('table', { name: /Cells \(2 columns and 2 rows\)/ })).toBeVisible();
+});
+
+test('without JavaScript the table buttons work the same, and nothing is kept until the page is saved', async ({ browser, request }) => {
+  test.setTimeout(120_000);
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await newTable(page, request);
+  const status = page.getByRole('status');
+  await page.getByRole('textbox', { name: 'Heading of column 1' }).fill('Day');
+  await page.getByRole('textbox', { name: 'Row 2, column 1' }).fill('Friday');
+  await page.getByRole('button', { name: 'Move up: row 2' }).click();
+  await expect(status).toHaveText('Moved row 2 up. It is now row 1 of 2. Save the page to keep this change.');
+  await expect(page.getByRole('textbox', { name: 'Row 1, Day' })).toHaveValue('Friday');
+  await page.getByRole('button', { name: 'Move left: column 2' }).click();
+  await expect(page.getByRole('textbox', { name: 'Row 1, Day' })).toHaveValue('Friday');
+  await expect(page.getByRole('textbox', { name: 'Heading of column 2' })).toHaveValue('Day');
+  await page.getByRole('button', { name: 'Remove: column Day' }).click();
+  await page.getByRole('button', { name: 'Remove column Day' }).click();
+  await expect(status).toHaveText('Removed column Day. The table has 1 column now. Save the page to keep this change.');
+  await expect(page.getByRole('textbox', { name: /^Row \d+, / })).toHaveCount(2);
+  await context.close();
 });
 
 test('code in the editor keeps its spaces, and Tab leaves the field', async ({ page, request }) => {

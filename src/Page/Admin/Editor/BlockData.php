@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SightPress\Core\Page\Admin\Editor;
 
 use SightPress\Core\Block\Contract\BlockStyleChoices;
+use SightPress\Core\Block\Contract\TableShape;
 use SightPress\Core\Content\BlockTypeCatalogue;
 use SightPress\Module\Block\BlockType;
 
@@ -54,14 +55,14 @@ final readonly class BlockData
 
     /**
      * A new, empty block of the type: lists that need items (the two columns of a columns block, the first
-     * picture of a gallery) get empty ones.
+     * picture of a gallery) get empty ones, and a table 2 columns and 2 rows.
      *
      * @return array{type: string, version: int, data: array<string, mixed>, styles?: array<string, string>}
      */
     public static function blank(BlockType $type): array
     {
         /** @var array<string, mixed> $data */
-        $data = self::skeleton($type->schema()) ?? [];
+        $data = TableShape::is($type->schema()) ? TableShape::blank() : self::skeleton($type->schema()) ?? [];
 
         return ['type' => $type->name(), 'version' => $type->version(), 'data' => $data];
     }

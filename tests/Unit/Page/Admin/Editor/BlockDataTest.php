@@ -87,6 +87,7 @@ final class BlockDataTest extends TestCase
         self::assertSame(['type' => 'heading', 'version' => 1, 'data' => []], BlockData::blank(new HeadingBlock()));
         self::assertSame(['type' => 'columns', 'version' => 1, 'data' => ['columns' => [[], []]]], BlockData::blank(new ColumnsBlock()));
         self::assertSame(['type' => 'gallery', 'version' => 1, 'data' => ['images' => [[]]]], BlockData::blank(new GalleryBlock()));
+        self::assertSame(['type' => 'acme.grid', 'version' => 1, 'data' => ['columns' => [[], []], 'rows' => [['cells' => [[], []]], ['cells' => [[], []]]]]], BlockData::blank(new GridBlockType()), 'a table starts with 2 columns and 2 rows');
         self::assertSame([], BlockData::skeleton(new EveryFieldBlockType()->schema()), 'empty lists are left out');
         self::assertSame([['cells' => [[]]]], BlockData::skeleton(['type' => 'array', 'minItems' => 1, 'items' => ['type' => 'object', 'properties' => ['cells' => ['type' => 'array', 'minItems' => 1, 'items' => ['type' => 'object', 'properties' => []]]]]]));
         self::assertSame([], BlockData::skeleton(['type' => 'array', 'minItems' => 'two']));

@@ -9,7 +9,7 @@ use SightPress\Core\Block\RichText\BlockRichText;
 use SightPress\Core\Block\Rule\TableRule;
 use SightPress\Core\Block\ShapedBlockType;
 use SightPress\Core\Block\SiteBlockContext;
-use SightPress\Core\Block\Table\TableShape;
+use SightPress\Core\Block\Contract\TableShape;
 use SightPress\Core\Template\Message;
 use SightPress\Core\Template\TextDirection;
 use SightPress\Core\Template\Translations;

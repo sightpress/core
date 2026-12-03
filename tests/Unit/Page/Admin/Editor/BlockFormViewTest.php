@@ -14,6 +14,8 @@ use SightPress\Core\Media\MediaTypes;
 use SightPress\Core\Page\Admin\Editor\BlockFormView;
 use SightPress\Core\Page\Admin\Editor\EditorBlocks;
 use SightPress\Core\Page\Admin\Editor\MediaChoices;
+use SightPress\Core\Page\Admin\Editor\TableConfirmation;
+use SightPress\Core\Template\Message;
 use SightPress\Core\Tests\Support\BlockFixture;
 use SightPress\Core\Tests\Support\EveryFieldBlockType;
 use SightPress\Core\Tests\Support\GridBlockType;
@@ -204,9 +206,59 @@ final class BlockFormViewTest extends TestCase
             ['type' => 'rich_text', 'version' => 1, 'data' => ['html' => '<p>Text</p>']],
         ])->list;
         [$grid, $text] = self::items(self::get($list, 'blocks'));
-        $cell = self::get($grid, 'controls', 3, 'items', 0, 'controls', 0, 'items', 0, 'controls', 0);
+        $cell = self::get($grid, 'controls', 2, 'rows', 0, 'cells', 0);
 
         self::assertSame(['html', true, '<em>Monday</em>', '/blocks/0/data/rows/0/cells/0/html'], Text::of([self::get($cell, 'kind'), self::get($cell, 'inline'), self::get($cell, 'value'), self::get($cell, 'pointer')]));
         self::assertFalse(self::get($text, 'controls', 0, 'inline'));
+    }
+
+    public function testATableIsAGridWithButtonsForItsRowsAndColumns(): void
+    {
+        $fixture = new BlockFixture([new GridBlockType()]);
+        $view = new BlockFormView($fixture->types, new MediaChoices(new MediaRepository($fixture->database->entityManager), new MediaTypes()), $fixture->details());
+        $data = ['caption' => 'Hours', 'columns' => [['heading' => 'Day'], [], ['heading' => 'Closes', 'align' => 'end']], 'rows' => [['cells' => [['html' => 'Monday'], ['html' => '9']]], ['cells' => 'odd'], ['cells' => [[], [], []]]]];
+        $confirm = new TableConfirmation('/blocks/0/data/rows', 'en-gb-blocks-0-data-rows-confirm', new Message('Remove it?'), 'row-remove-confirmed:/blocks/0/data/rows/0', new Message('Remove row 1'), 'keep-row:/blocks/0/data/rows/0', new Message('Keep row 1'));
+        $editor = $view->build('en-GB', [['type' => 'acme.grid', 'version' => 1, 'data' => $data]], ['/blocks/0/data/rows/1/cells' => 'Row 2 needs 3 cells.', '/blocks/0/data/rows/0/cells/1/html' => 'Too long.'], [], $confirm);
+        $controls = self::get($editor->list, 'blocks', 0, 'controls');
+        $grid = self::get($controls, 2);
+
+        self::assertSame(['/blocks/0/data/caption', '/blocks/0/data/row_headings', '/blocks/0/data/rows'], array_column(self::items($controls), 'pointer'));
+        self::assertSame('table', self::get($controls, 2, 'kind'));
+        self::assertSame(['/blocks/0/data/rows', 'en-gb-blocks-0-data-rows', 'Columns and rows', '3 columns and 3 rows', 'row-add:/blocks/0/data/rows', 'column-add:/blocks/0/data/columns'], Text::of([self::get($grid, 'pointer'), self::get($grid, 'id'), self::get($grid, 'label'), self::get($grid, 'size'), self::get($grid, 'add_row'), self::get($grid, 'add_column')]));
+        self::assertSame($confirm, self::get($grid, 'confirm'));
+
+        $columns = self::items(self::get($grid, 'columns'));
+        self::assertSame(['column Day', 'column 2', 'column Closes'], Text::of(array_column($columns, 'short')));
+        self::assertSame(['Day', '', 'Closes'], array_column($columns, 'heading'));
+        self::assertSame([['right', 'remove'], ['left', 'right', 'remove'], ['left', 'remove']], array_column($columns, 'moves'));
+        self::assertSame(['Heading of column 3', 'Closes', 'Line up the text of column 3', 'end'], Text::of([self::get($columns, 2, 'controls', 0, 'label'), self::get($columns, 2, 'controls', 0, 'value'), self::get($columns, 2, 'controls', 1, 'label'), self::get($columns, 2, 'controls', 1, 'value')]));
+
+        $rows = self::items(self::get($grid, 'rows'));
+        self::assertSame(['Row 1', 'Row 2', 'Row 3'], Text::of(array_column($rows, 'label')));
+        self::assertSame([['down', 'remove'], ['up', 'down', 'remove'], ['up', 'remove']], array_column($rows, 'moves'));
+        self::assertSame(['Row 1, Day', 'Row 1, column 2', 'Row 1, Closes'], Text::of(array_column(self::items(self::get($rows, 0, 'cells')), 'label')));
+        self::assertSame(['Monday', '9', ''], array_column(self::items(self::get($rows, 0, 'cells')), 'value'));
+        self::assertSame(['', '', ''], array_column(self::items(self::get($rows, 1, 'cells')), 'value'), 'a short row is filled');
+        self::assertSame(['Row 2 needs 3 cells.'], self::get($rows, 1, 'errors'));
+        self::assertSame(['Too long.'], self::get($rows, 0, 'cells', 1, 'errors'));
+        self::assertSame(['Row 1, column 2: Too long.', 'Row 2: Row 2 needs 3 cells.'], Text::of(array_column($editor->errors, 'message')));
+        self::assertSame(['en-gb-blocks-0-data-rows-0-cells-1-html', 'en-gb-blocks-0-data-rows-1'], array_column($editor->errors, 'id'));
+    }
+
+    public function testATableAtItsLimitsCanNotGrowAndAOneByOneTableKeepsItsLastRowAndColumn(): void
+    {
+        $fixture = new BlockFixture([new GridBlockType()]);
+        $view = new BlockFormView($fixture->types, new MediaChoices(new MediaRepository($fixture->database->entityManager), new MediaTypes()), $fixture->details());
+        $full = ['columns' => array_fill(0, 12, ['heading' => 'A']), 'rows' => array_fill(0, 100, ['cells' => array_fill(0, 12, [])])];
+        $grid = self::get($view->build('en-GB', [['type' => 'acme.grid', 'version' => 1, 'data' => $full]])->list, 'blocks', 0, 'controls', 2);
+        self::assertSame([null, null, '12 columns and 100 rows'], Text::of([self::get($grid, 'add_row'), self::get($grid, 'add_column'), self::get($grid, 'size')]));
+
+        $one = self::get($view->build('en-GB', [['type' => 'acme.grid', 'version' => 1, 'data' => ['columns' => [[]], 'rows' => [['cells' => [[]]]]]]], [], [], new TableConfirmation('/blocks/9/data/rows', 'x', new Message('?'), 'a', new Message('a'), 'b', new Message('b')))->list, 'blocks', 0, 'controls', 2);
+        self::assertSame([[], [], '1 column and 1 row'], Text::of([self::get($one, 'columns', 0, 'moves'), self::get($one, 'rows', 0, 'moves'), self::get($one, 'size')]));
+        self::assertIsArray($one);
+        self::assertArrayNotHasKey('confirm', $one);
+        $columns = self::get($view->build('en-GB', [['type' => 'columns', 'version' => 1, 'data' => ['columns' => [['blocks' => []]]]]], [], [], new TableConfirmation('/blocks/0/data/rows', 'x', new Message('?'), 'a', new Message('a'), 'b', new Message('b')))->list, 'blocks', 0);
+        self::assertIsArray($columns);
+        self::assertArrayNotHasKey('confirm', $columns);
     }
 }

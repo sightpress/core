@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Page\Admin\Editor;
 
+use SightPress\Core\Block\Contract\TableEdit;
+use SightPress\Core\Block\Contract\TableShape;
 use SightPress\Core\Template\Message;
 use SightPress\Core\Content\BlockTypeCatalogue;
 
@@ -17,6 +19,19 @@ final readonly class BlockOperation
 {
     public const array MOVES = ['up', 'down', 'remove'];
 
+    /**
+     * The buttons of a table's grid: on its rows (`row-up:/blocks/0/data/rows/2`), its columns
+     * (`column-right:/blocks/0/data/columns/1`) or the whole list (`row-add:/blocks/0/data/rows`). Removing a row or
+     * column with text asks first (`…-remove-confirmed` removes it, `keep-…` doesn't).
+     */
+    public const array TABLE = [
+        'row-add', 'row-up', 'row-down', 'row-remove', 'row-remove-confirmed', 'keep-row',
+        'column-add', 'column-left', 'column-right', 'column-remove', 'column-remove-confirmed', 'keep-column',
+    ];
+
+    /** How much of a row's or column's text the question before removing it quotes. */
+    private const int QUOTED = 80;
+
     public function __construct(private BlockTypeCatalogue $types)
     {
     }
@@ -29,6 +44,9 @@ final readonly class BlockOperation
     {
         [$action, $pointer] = array_pad(explode(':', $op, 2), 2, '');
         $document = ['blocks' => $blocks];
+        if (in_array($action, self::TABLE, true)) {
+            return $this->table($locale, $document, $action, $pointer);
+        }
         if ($action === 'add') {
             return $this->add($locale, $document, $pointer, $addType);
         }
@@ -62,6 +80,132 @@ final readonly class BlockOperation
         $focus = $moved . '-' . ($still ? $action : ($action === 'up' ? 'down' : 'up'));
 
         return $this->result($document, $listPointer, $items, new Message('Moved {what} {action}. It is now {noun} {to} of {value}.', ['what' => $what, 'action' => $action, 'noun' => Message::of($list['noun']), 'to' => $to + 1, 'value' => (string) $count]), $focus);
+    }
+
+    /**
+     * @param array<string, mixed> $document
+     */
+    private function table(string $locale, array $document, string $action, string $pointer): ?OperationResult
+    {
+        $row = str_starts_with($action, 'row-') || $action === 'keep-row';
+        $whole = str_ends_with($action, '-add');
+        $parts = Pointer::parts($pointer);
+        $index = $whole ? null : array_pop($parts);
+        if (array_pop($parts) !== ($row ? 'rows' : 'columns') || ($index !== null && !ctype_digit($index)) || array_pop($parts) !== 'data') {
+            return null;
+        }
+        $block = '/' . implode('/', $parts);
+        $at = $block . '/data';
+        $stored = Pointer::get($document, $block);
+        $type = is_array($stored) && is_string($stored['type'] ?? null) ? $this->types->get($stored['type']) : null;
+        $data = is_array($stored) ? ($stored['data'] ?? null) : null;
+        if ($type === null || !TableShape::is($type->schema()) || !is_array($data)) {
+            return null;
+        }
+        /** @var array<string, mixed> $data */
+        $grid = $at . '/rows';
+        $list = $row ? (is_array($data['rows'] ?? null) ? $data['rows'] : []) : (is_array($data['columns'] ?? null) ? $data['columns'] : []);
+        $count = count($list);
+        if ($whole) {
+            if ($count >= ($row ? TableShape::MAX_ROWS : TableShape::MAX_COLUMNS)) {
+                return null;
+            }
+            $data = $row ? TableEdit::addRow($data) : TableEdit::addColumn($data);
+
+            return $row
+                ? $this->tableResult($document, $at, $data, new Message('Added row {index} of {count}.', ['index' => $count + 1, 'count' => $count + 1]), Pointer::id($locale, $grid . '/' . $count . '/cells/0/html'))
+                : $this->tableResult($document, $at, $data, new Message('Added column {index} of {count}.', ['index' => $count + 1, 'count' => $count + 1]), Pointer::id($locale, $at . '/columns/' . $count));
+        }
+        $index = (int) $index;
+        if ($index >= $count) {
+            return null;
+        }
+        $what = $row ? new Message('row {index}', ['index' => $index + 1]) : BlockFormView::columnName($index, self::heading($list[$index]));
+        $id = Pointer::id($locale, $pointer);
+
+        return match ($action) {
+            'keep-row', 'keep-column' => $this->tableResult($document, $at, $data, new Message('Kept {what}.', ['what' => $what]), $id . '-remove'),
+            'row-remove', 'column-remove', 'row-remove-confirmed', 'column-remove-confirmed' => $this->removal($locale, $document, $at, $data, $row, $index, $count, $what, $action, $pointer),
+            default => $this->tableMove($locale, $document, $at, $data, $row, $index, $count, $what, $action, $pointer),
+        };
+    }
+
+    /**
+     * @param array<string, mixed> $document
+     * @param array<string, mixed> $data
+     */
+    private function removal(string $locale, array $document, string $at, array $data, bool $row, int $index, int $count, Message $what, string $action, string $pointer): ?OperationResult
+    {
+        if ($count < 2) {
+            return null;
+        }
+        $text = $row ? TableEdit::rowText($data, $index) : TableEdit::columnText($data, $index);
+        $grid = $at . '/rows';
+        if ($text !== '' && !str_ends_with($action, '-confirmed')) {
+            $quoted = mb_strlen($text) > self::QUOTED ? rtrim(mb_substr($text, 0, self::QUOTED - 1)) . '…' : $text;
+            $question = $row
+                ? new Message('There is text in {what}: “{text}”. Remove it?', ['what' => $what, 'text' => $quoted])
+                : new Message('There is text in {what}: “{text}”. Remove it, with its cell in every row?', ['what' => $what, 'text' => $quoted]);
+            $confirm = new TableConfirmation(
+                $grid,
+                Pointer::id($locale, $grid) . '-confirm',
+                $question,
+                ($row ? 'row' : 'column') . '-remove-confirmed:' . $pointer,
+                new Message('Remove {what}', ['what' => $what]),
+                'keep-' . ($row ? 'row' : 'column') . ':' . $pointer,
+                new Message('Keep {what}', ['what' => $what]),
+            );
+            $blocks = $document['blocks'] ?? [];
+            /** @var list<array{type: string, version: int, data: array<string, mixed>, styles?: array<string, string>}> $blocks */
+            return new OperationResult($blocks, $question, $confirm->id, $confirm);
+        }
+        $data = $row ? TableEdit::removeRow($data, $index) : TableEdit::removeColumn($data, $index);
+
+        return $this->tableResult($document, $at, $data, $row
+            ? new Message('Removed {what}. The table has {count, plural, one {1 row} other {# rows}} now.', ['what' => $what, 'count' => $count - 1])
+            : new Message('Removed {what}. The table has {count, plural, one {1 column} other {# columns}} now.', ['what' => $what, 'count' => $count - 1]), Pointer::id($locale, $grid));
+    }
+
+    /**
+     * @param array<string, mixed> $document
+     * @param array<string, mixed> $data
+     */
+    private function tableMove(string $locale, array $document, string $at, array $data, bool $row, int $index, int $count, Message $what, string $action, string $pointer): ?OperationResult
+    {
+        $back = in_array($action, ['row-up', 'column-left'], true);
+        $to = $back ? $index - 1 : $index + 1;
+        if ($to < 0 || $to >= $count) {
+            return null;
+        }
+        $data = $row ? TableEdit::moveRow($data, $index, $to) : TableEdit::moveColumn($data, $index, $to);
+        $verb = explode('-', $action, 2)[1];
+        $still = $back ? $to > 0 : $to < $count - 1;
+        $opposite = ['up' => 'down', 'down' => 'up', 'left' => 'right', 'right' => 'left'][$verb];
+        $focus = Pointer::id($locale, Pointer::parent($pointer) . '/' . $to) . '-' . ($still ? $verb : $opposite);
+        $message = match ($verb) {
+            'up' => new Message('Moved {what} up. It is now row {to} of {count}.', ['what' => $what, 'to' => $to + 1, 'count' => $count]),
+            'down' => new Message('Moved {what} down. It is now row {to} of {count}.', ['what' => $what, 'to' => $to + 1, 'count' => $count]),
+            'left' => new Message('Moved {what} left. It is now column {to} of {count}.', ['what' => $what, 'to' => $to + 1, 'count' => $count]),
+            default => new Message('Moved {what} right. It is now column {to} of {count}.', ['what' => $what, 'to' => $to + 1, 'count' => $count]),
+        };
+
+        return $this->tableResult($document, $at, $data, $message, $focus);
+    }
+
+    /**
+     * @param array<string, mixed> $document
+     * @param array<string, mixed> $data
+     */
+    private function tableResult(array $document, string $at, array $data, Message $message, string $focus): OperationResult
+    {
+        $blocks = Pointer::set($document, $at, $data)['blocks'] ?? [];
+        /** @var list<array{type: string, version: int, data: array<string, mixed>, styles?: array<string, string>}> $blocks */
+        return new OperationResult(array_values($blocks), new Message('{change} Save the page to keep this change.', ['change' => $message]), $focus);
+    }
+
+    private static function heading(mixed $column): string
+    {
+        return is_array($column) && is_string($column['heading'] ?? null) ? trim($column['heading']) : '';
     }
 
     /**

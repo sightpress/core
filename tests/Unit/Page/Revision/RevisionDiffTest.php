@@ -17,6 +17,8 @@ use SightPress\Core\Page\Revision\DiffRow;
 use SightPress\Core\Page\Revision\DiffSection;
 use SightPress\Core\Page\Revision\RevisionDiff;
 use SightPress\Core\Template\Message;
+use SightPress\Core\Tests\Support\GridBlockType;
+use SightPress\Core\Tests\Support\Text;
 
 #[CoversClass(RevisionDiff::class)]
 #[CoversClass(DiffRow::class)]
@@ -30,7 +32,7 @@ final class RevisionDiffTest extends TestCase
     {
         $this->diff = new RevisionDiff(new BlockTypeCatalogue(array_map(
             static fn (object $type): array => ['module' => 'test', 'type' => $type],
-            [new HeadingBlock(), new RichTextBlock(), new ImageBlock(), new ColumnsBlock(), new GalleryBlock()],
+            [new HeadingBlock(), new RichTextBlock(), new ImageBlock(), new ColumnsBlock(), new GalleryBlock(), new GridBlockType()],
         )));
     }
 
@@ -148,6 +150,21 @@ final class RevisionDiffTest extends TestCase
         ], self::rows($sections[1]));
         self::assertSame([], self::rows($sections[2]));
         self::assertSame([], $diff->compare(['title' => 'x', 'blocks' => 'nope'], ['title' => 'x'])[0]->rows);
+    }
+
+    public function testATableRowAddedAtTheTopIsOneAddedRow(): void
+    {
+        $table = static fn (array $rows, string $caption = 'Hours'): array => ['type' => 'acme.grid', 'version' => 1, 'data' => ['caption' => $caption, 'columns' => [['heading' => 'Day']], 'rows' => $rows]];
+        $old = self::translation(['blocks' => [$table([['cells' => [['html' => 'Monday']]], ['cells' => [['html' => 'Tuesday']]]])]]);
+        $new = self::translation(['blocks' => [$table([['cells' => [['html' => 'Sunday']]], ['cells' => [['html' => 'Monday']]], ['cells' => [['html' => 'Tuesday']]]], 'Opening hours')]]);
+
+        $sections = $this->diff->compare($old, $new);
+
+        self::assertSame('changed', $sections[1]->status);
+        self::assertSame([['Table caption', 'changed'], ['Row 1', 'added']], array_map(static fn (DiffRow $row): array => [Text::of($row->label[0]), $row->status], $sections[1]->rows));
+        $removed = $this->diff->compare($old, self::translation([]));
+        self::assertSame(['removed', 'Column 1 before', 'Row 1 before', 'Row 2 before'], [$removed[1]->status, ...array_map(static fn (DiffRow $row): mixed => Text::of($row->label[0]), array_slice($removed[1]->rows, 1))]);
+        self::assertSame('same', $this->diff->compare($old, $old)[1]->status);
     }
 
     /**

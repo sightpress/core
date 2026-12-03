@@ -153,8 +153,8 @@ function extractPhp(string $src): array
 
             private function isBlockType(): bool
             {
-                // `Block/Table/` holds the table's schema, which the table block and the page editors share.
-                return str_contains($this->path, '/Block/Type/') || str_contains($this->path, '/Block/Table/') || str_contains($this->path, 'Block.php');
+                // `Block/Contract/TableShape.php` holds the table's schema, which the table block and the page editors share.
+                return str_contains($this->path, '/Block/Type/') || str_ends_with($this->path, '/Block/Contract/TableShape.php') || str_contains($this->path, 'Block.php');
             }
 
             /**

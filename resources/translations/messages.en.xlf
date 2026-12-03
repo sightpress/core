@@ -13675,5 +13675,221 @@
         <target>A row has no heading. With row headings on, the first cell of each row is its heading: give it text, or turn row headings off.</target>
       </segment>
     </unit>
+    <unit id="e4389f55053e22b5">
+      <segment>
+        <source>Add a column</source>
+        <target>Add a column</target>
+      </segment>
+    </unit>
+    <unit id="590b2c57168facd6">
+      <segment>
+        <source>Add a row</source>
+        <target>Add a row</target>
+      </segment>
+    </unit>
+    <unit id="b14140ea68efac05">
+      <segment>
+        <source>Added column {index} of {count}.</source>
+        <target>Added column {index} of {count}.</target>
+      </segment>
+    </unit>
+    <unit id="35f9057f3aa41206">
+      <segment>
+        <source>Added row {index} of {count}.</source>
+        <target>Added row {index} of {count}.</target>
+      </segment>
+    </unit>
+    <unit id="7ae0fc47d7edcd78">
+      <segment>
+        <source>An empty row</source>
+        <target>An empty row</target>
+      </segment>
+    </unit>
+    <unit id="650ca330a949e4ee">
+      <segment>
+        <source>At the start</source>
+        <target>At the start</target>
+      </segment>
+    </unit>
+    <unit id="5336387190572a22">
+      <segment>
+        <source>Buttons for the row</source>
+        <target>Buttons for the row</target>
+      </segment>
+    </unit>
+    <unit id="3a1598378c8e117e">
+      <segment>
+        <source>Column {index}</source>
+        <target>Column {index}</target>
+      </segment>
+    </unit>
+    <unit id="8d3fdd88f2fd707c">
+      <segment>
+        <source>Column {index} before</source>
+        <target>Column {index} before</target>
+      </segment>
+    </unit>
+    <unit id="1ddd9b491f28ca0c">
+      <segment>
+        <source>Column {index} of {count}</source>
+        <target>Column {index} of {count}</target>
+      </segment>
+    </unit>
+    <unit id="db5f63a2cdce5bdd">
+      <segment>
+        <source>Columns and rows</source>
+        <target>Columns and rows</target>
+      </segment>
+    </unit>
+    <unit id="ca36fba703421986">
+      <segment>
+        <source>Heading of column {index}</source>
+        <target>Heading of column {index}</target>
+      </segment>
+    </unit>
+    <unit id="7985d351ef1fcb44">
+      <segment>
+        <source>Keep {what}</source>
+        <target>Keep {what}</target>
+      </segment>
+    </unit>
+    <unit id="3c82de81a980d2b4">
+      <segment>
+        <source>Kept {what}.</source>
+        <target>Kept {what}.</target>
+      </segment>
+    </unit>
+    <unit id="967731eb3fb3934c">
+      <segment>
+        <source>Line up the text of column {index}</source>
+        <target>Line up the text of column {index}</target>
+      </segment>
+    </unit>
+    <unit id="6c94221edd26ec06">
+      <segment>
+        <source>Move left</source>
+        <target>Move left</target>
+      </segment>
+    </unit>
+    <unit id="8d60decd44f3c39e">
+      <segment>
+        <source>Move right</source>
+        <target>Move right</target>
+      </segment>
+    </unit>
+    <unit id="6d9ec49b89c13425">
+      <segment>
+        <source>Moved here from column {from}.</source>
+        <target>Moved here from column {from}.</target>
+      </segment>
+    </unit>
+    <unit id="49fcc46b210094eb">
+      <segment>
+        <source>Moved here from row {from}.</source>
+        <target>Moved here from row {from}.</target>
+      </segment>
+    </unit>
+    <unit id="199a1dc17b264941">
+      <segment>
+        <source>Moved {what} down. It is now row {to} of {count}.</source>
+        <target>Moved {what} down. It is now row {to} of {count}.</target>
+      </segment>
+    </unit>
+    <unit id="de919e1964177952">
+      <segment>
+        <source>Moved {what} up. It is now row {to} of {count}.</source>
+        <target>Moved {what} up. It is now row {to} of {count}.</target>
+      </segment>
+    </unit>
+    <unit id="f1e527ce5b364a2b">
+      <segment>
+        <source>Moved {what} left. It is now column {to} of {count}.</source>
+        <target>Moved {what} left. It is now column {to} of {count}.</target>
+      </segment>
+    </unit>
+    <unit id="5d15ad517c10a4ad">
+      <segment>
+        <source>Moved {what} right. It is now column {to} of {count}.</source>
+        <target>Moved {what} right. It is now column {to} of {count}.</target>
+      </segment>
+    </unit>
+    <unit id="4396fc592b859efc">
+      <segment>
+        <source>No heading</source>
+        <target>No heading</target>
+      </segment>
+    </unit>
+    <unit id="11a34b436f1ff799">
+      <segment>
+        <source>Remove {what}</source>
+        <target>Remove {what}</target>
+      </segment>
+    </unit>
+    <unit id="048fcab83c786980">
+      <segment>
+        <source>Removed {what}. The table has {count, plural, one {1 column} other {# columns}} now.</source>
+        <target>Removed {what}. The table has {count, plural, one {1 column} other {# columns}} now.</target>
+      </segment>
+    </unit>
+    <unit id="4130f5ba75734733">
+      <segment>
+        <source>Removed {what}. The table has {count, plural, one {1 row} other {# rows}} now.</source>
+        <target>Removed {what}. The table has {count, plural, one {1 row} other {# rows}} now.</target>
+      </segment>
+    </unit>
+    <unit id="46a2d811e7bee5bb">
+      <segment>
+        <source>Row {index}</source>
+        <target>Row {index}</target>
+      </segment>
+    </unit>
+    <unit id="3dffd65546eb1836">
+      <segment>
+        <source>Row {index} before</source>
+        <target>Row {index} before</target>
+      </segment>
+    </unit>
+    <unit id="799eaf4647b4b196">
+      <segment>
+        <source>Row {row}, {column}</source>
+        <target>Row {row}, {column}</target>
+      </segment>
+    </unit>
+    <unit id="ea848208cdd5d091">
+      <segment>
+        <source>There is text in {what}: “{text}”. Remove it, with its cell in every row?</source>
+        <target>There is text in {what}: “{text}”. Remove it, with its cell in every row?</target>
+      </segment>
+    </unit>
+    <unit id="d8e80feabb598e3c">
+      <segment>
+        <source>There is text in {what}: “{text}”. Remove it?</source>
+        <target>There is text in {what}: “{text}”. Remove it?</target>
+      </segment>
+    </unit>
+    <unit id="3591f0b9711724b7">
+      <segment>
+        <source>column {heading}</source>
+        <target>column {heading}</target>
+      </segment>
+    </unit>
+    <unit id="6e29ac8ad9433912">
+      <segment>
+        <source>column {index}</source>
+        <target>column {index}</target>
+      </segment>
+    </unit>
+    <unit id="9ae827b577203f17">
+      <segment>
+        <source>row {index}</source>
+        <target>row {index}</target>
+      </segment>
+    </unit>
+    <unit id="8a5f82a607f7b480">
+      <segment>
+        <source>{columns, plural, one {1 column} other {# columns}} and {rows, plural, one {1 row} other {# rows}}</source>
+        <target>{columns, plural, one {1 column} other {# columns}} and {rows, plural, one {1 row} other {# rows}}</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

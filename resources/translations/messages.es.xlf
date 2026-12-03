@@ -13675,5 +13675,221 @@
         <target>Una fila no tiene encabezado. Con los encabezados de fila activados, la primera celda de cada fila es su encabezado: escribe un texto en ella o desactiva los encabezados de fila.</target>
       </segment>
     </unit>
+    <unit id="e4389f55053e22b5">
+      <segment state="translated">
+        <source>Add a column</source>
+        <target>Añadir una columna</target>
+      </segment>
+    </unit>
+    <unit id="590b2c57168facd6">
+      <segment state="translated">
+        <source>Add a row</source>
+        <target>Añadir una fila</target>
+      </segment>
+    </unit>
+    <unit id="b14140ea68efac05">
+      <segment state="translated">
+        <source>Added column {index} of {count}.</source>
+        <target>Se añadió la columna {index} de {count}.</target>
+      </segment>
+    </unit>
+    <unit id="35f9057f3aa41206">
+      <segment state="translated">
+        <source>Added row {index} of {count}.</source>
+        <target>Se añadió la fila {index} de {count}.</target>
+      </segment>
+    </unit>
+    <unit id="7ae0fc47d7edcd78">
+      <segment state="translated">
+        <source>An empty row</source>
+        <target>Una fila vacía</target>
+      </segment>
+    </unit>
+    <unit id="650ca330a949e4ee">
+      <segment state="translated">
+        <source>At the start</source>
+        <target>Al principio</target>
+      </segment>
+    </unit>
+    <unit id="5336387190572a22">
+      <segment state="translated">
+        <source>Buttons for the row</source>
+        <target>Botones de la fila</target>
+      </segment>
+    </unit>
+    <unit id="3a1598378c8e117e">
+      <segment state="translated">
+        <source>Column {index}</source>
+        <target>Columna {index}</target>
+      </segment>
+    </unit>
+    <unit id="8d3fdd88f2fd707c">
+      <segment state="translated">
+        <source>Column {index} before</source>
+        <target>Columna {index} antes</target>
+      </segment>
+    </unit>
+    <unit id="1ddd9b491f28ca0c">
+      <segment state="translated">
+        <source>Column {index} of {count}</source>
+        <target>Columna {index} de {count}</target>
+      </segment>
+    </unit>
+    <unit id="db5f63a2cdce5bdd">
+      <segment state="translated">
+        <source>Columns and rows</source>
+        <target>Columnas y filas</target>
+      </segment>
+    </unit>
+    <unit id="ca36fba703421986">
+      <segment state="translated">
+        <source>Heading of column {index}</source>
+        <target>Encabezado de la columna {index}</target>
+      </segment>
+    </unit>
+    <unit id="7985d351ef1fcb44">
+      <segment state="translated">
+        <source>Keep {what}</source>
+        <target>Mantener la {what}</target>
+      </segment>
+    </unit>
+    <unit id="3c82de81a980d2b4">
+      <segment state="translated">
+        <source>Kept {what}.</source>
+        <target>Se mantuvo la {what}.</target>
+      </segment>
+    </unit>
+    <unit id="967731eb3fb3934c">
+      <segment state="translated">
+        <source>Line up the text of column {index}</source>
+        <target>Alinear el texto de la columna {index}</target>
+      </segment>
+    </unit>
+    <unit id="6c94221edd26ec06">
+      <segment state="translated">
+        <source>Move left</source>
+        <target>Mover a la izquierda</target>
+      </segment>
+    </unit>
+    <unit id="8d60decd44f3c39e">
+      <segment state="translated">
+        <source>Move right</source>
+        <target>Mover a la derecha</target>
+      </segment>
+    </unit>
+    <unit id="6d9ec49b89c13425">
+      <segment state="translated">
+        <source>Moved here from column {from}.</source>
+        <target>Venía de la columna {from}.</target>
+      </segment>
+    </unit>
+    <unit id="49fcc46b210094eb">
+      <segment state="translated">
+        <source>Moved here from row {from}.</source>
+        <target>Venía de la fila {from}.</target>
+      </segment>
+    </unit>
+    <unit id="199a1dc17b264941">
+      <segment state="translated">
+        <source>Moved {what} down. It is now row {to} of {count}.</source>
+        <target>La {what} bajó. Ahora es la fila {to} de {count}.</target>
+      </segment>
+    </unit>
+    <unit id="de919e1964177952">
+      <segment state="translated">
+        <source>Moved {what} up. It is now row {to} of {count}.</source>
+        <target>La {what} subió. Ahora es la fila {to} de {count}.</target>
+      </segment>
+    </unit>
+    <unit id="f1e527ce5b364a2b">
+      <segment state="translated">
+        <source>Moved {what} left. It is now column {to} of {count}.</source>
+        <target>La {what} se movió a la izquierda. Ahora es la columna {to} de {count}.</target>
+      </segment>
+    </unit>
+    <unit id="5d15ad517c10a4ad">
+      <segment state="translated">
+        <source>Moved {what} right. It is now column {to} of {count}.</source>
+        <target>La {what} se movió a la derecha. Ahora es la columna {to} de {count}.</target>
+      </segment>
+    </unit>
+    <unit id="4396fc592b859efc">
+      <segment state="translated">
+        <source>No heading</source>
+        <target>Sin encabezado</target>
+      </segment>
+    </unit>
+    <unit id="11a34b436f1ff799">
+      <segment state="translated">
+        <source>Remove {what}</source>
+        <target>Quitar la {what}</target>
+      </segment>
+    </unit>
+    <unit id="048fcab83c786980">
+      <segment state="translated">
+        <source>Removed {what}. The table has {count, plural, one {1 column} other {# columns}} now.</source>
+        <target>Se quitó la {what}. La tabla tiene ahora {count, plural, one {1 columna} other {# columnas}}.</target>
+      </segment>
+    </unit>
+    <unit id="4130f5ba75734733">
+      <segment state="translated">
+        <source>Removed {what}. The table has {count, plural, one {1 row} other {# rows}} now.</source>
+        <target>Se quitó la {what}. La tabla tiene ahora {count, plural, one {1 fila} other {# filas}}.</target>
+      </segment>
+    </unit>
+    <unit id="46a2d811e7bee5bb">
+      <segment state="translated">
+        <source>Row {index}</source>
+        <target>Fila {index}</target>
+      </segment>
+    </unit>
+    <unit id="3dffd65546eb1836">
+      <segment state="translated">
+        <source>Row {index} before</source>
+        <target>Fila {index} antes</target>
+      </segment>
+    </unit>
+    <unit id="799eaf4647b4b196">
+      <segment state="translated">
+        <source>Row {row}, {column}</source>
+        <target>Fila {row}, {column}</target>
+      </segment>
+    </unit>
+    <unit id="ea848208cdd5d091">
+      <segment state="translated">
+        <source>There is text in {what}: “{text}”. Remove it, with its cell in every row?</source>
+        <target>La {what} tiene texto: «{text}». ¿Quitarla, con su celda en todas las filas?</target>
+      </segment>
+    </unit>
+    <unit id="d8e80feabb598e3c">
+      <segment state="translated">
+        <source>There is text in {what}: “{text}”. Remove it?</source>
+        <target>La {what} tiene texto: «{text}». ¿Quitarla?</target>
+      </segment>
+    </unit>
+    <unit id="3591f0b9711724b7">
+      <segment state="translated">
+        <source>column {heading}</source>
+        <target>columna {heading}</target>
+      </segment>
+    </unit>
+    <unit id="6e29ac8ad9433912">
+      <segment state="translated">
+        <source>column {index}</source>
+        <target>columna {index}</target>
+      </segment>
+    </unit>
+    <unit id="9ae827b577203f17">
+      <segment state="translated">
+        <source>row {index}</source>
+        <target>fila {index}</target>
+      </segment>
+    </unit>
+    <unit id="8a5f82a607f7b480">
+      <segment state="translated">
+        <source>{columns, plural, one {1 column} other {# columns}} and {rows, plural, one {1 row} other {# rows}}</source>
+        <target>{columns, plural, one {1 columna} other {# columnas}} y {rows, plural, one {1 fila} other {# filas}}</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

@@ -9,7 +9,7 @@ use SightPress\Module\Block\BlockType;
 
 /**
  * A core block type whose data has rules its schema can't say, such as a table's rows each having one cell per
- * column ({@see Table\TableShape}). The block validator asks after the schema passed; any problem keeps the block
+ * column ({@see Contract\TableShape}). The block validator asks after the schema passed; any problem keeps the block
  * from being saved.
  */
 interface ShapedBlockType extends BlockType

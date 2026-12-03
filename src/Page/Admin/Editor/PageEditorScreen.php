@@ -188,12 +188,13 @@ final readonly class PageEditorScreen
         ?string $focus = null,
         ?PublishReport $refused = null,
         int $status = 200,
+        ?TableConfirmation $confirm = null,
     ): ResponseInterface {
         $actor = Actor::fromRequest($request);
         $editable = $this->authorizer->can($actor, PageAction::Edit->value, $page);
         $uri = $request->getUri();
         $baseUrl = $uri->getScheme() . '://' . $uri->getAuthority();
-        $editor = $this->view->build($locale, $blocks, $blockErrors, $editable ? $this->previews($locale, $blocks, $baseUrl, $request) : []);
+        $editor = $this->view->build($locale, $blocks, $blockErrors, $editable ? $this->previews($locale, $blocks, $baseUrl, $request) : [], $confirm);
         $translation = $page->translation($locale);
         $title = $translation?->title() ?? new Message('Page {id}', ['id' => (string) (int) $page->id()]);
         $errorCount = count($form->errors()) + count($editor->errors);

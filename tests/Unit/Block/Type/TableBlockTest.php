@@ -9,7 +9,7 @@ use PHPUnit\Framework\Attributes\UsesNamespace;
 use PHPUnit\Framework\TestCase;
 use SightPress\Core\Block\Contract\InvalidBlocks;
 use SightPress\Core\Block\Rule\TableRule;
-use SightPress\Core\Block\Table\TableShape;
+use SightPress\Core\Block\Contract\TableShape;
 use SightPress\Core\Block\Type\TableBlock;
 use SightPress\Core\Page\SearchText;
 use SightPress\Core\Template\Translations;

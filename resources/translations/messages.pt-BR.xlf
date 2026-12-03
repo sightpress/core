@@ -5677,5 +5677,17 @@
         <target>Uma linha não tem título. Com os títulos de linha ativados, a primeira célula de cada linha é o título dela: escreva um texto nela ou desative os títulos de linha.</target>
       </segment>
     </unit>
+    <unit id="ea848208cdd5d091">
+      <segment state="translated">
+        <source>There is text in {what}: “{text}”. Remove it, with its cell in every row?</source>
+        <target>A {what} tem texto: “{text}”. Remover a coluna, com a célula dela em todas as linhas?</target>
+      </segment>
+    </unit>
+    <unit id="d8e80feabb598e3c">
+      <segment state="translated">
+        <source>There is text in {what}: “{text}”. Remove it?</source>
+        <target>A {what} tem texto: “{text}”. Remover a linha?</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

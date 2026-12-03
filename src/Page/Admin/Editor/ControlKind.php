@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SightPress\Core\Page\Admin\Editor;
 
 use SightPress\Core\Block\Contract\BlockSchema;
+use SightPress\Core\Block\Contract\TableShape;
 
 /**
  * Which control the page editor shows for one field of a block's JSON Schema.
@@ -28,6 +29,12 @@ enum ControlKind: string
 
     /** A list of blocks inside a block (the blocks of a column). */
     case Blocks = 'blocks';
+
+    /**
+     * A table's columns and rows ({@see TableShape}), shown as a real table of text areas named by row and column,
+     * with buttons for whole rows and columns.
+     */
+    case Table = 'table';
 
     /** Longer text than this gets a text area. */
     public const int TEXTAREA_FROM = 300;

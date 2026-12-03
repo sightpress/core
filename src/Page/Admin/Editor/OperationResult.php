@@ -8,7 +8,8 @@ use SightPress\Core\Template\Message;
 
 /**
  * The blocks after a page editor button changed them, the sentence that says what happened (for the live region)
- * and the `id` that gets focus.
+ * and the `id` that gets focus. A button that would remove text asks first: then nothing changed yet, and `confirm`
+ * holds the question with its two buttons.
  */
 final readonly class OperationResult
 {
@@ -19,6 +20,7 @@ final readonly class OperationResult
         public array $blocks,
         public string|Message $message,
         public string $focus,
+        public ?TableConfirmation $confirm = null,
     ) {
     }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Page\Revision;
 
+use SightPress\Core\Block\Contract\TableShape;
 use SightPress\Core\Content\BlockTypeCatalogue;
 use SightPress\Core\Template\Message;
 
@@ -36,12 +37,12 @@ final readonly class RevisionDiff
         foreach (self::align($oldBlocks, $newBlocks) as [$before, $after]) {
             if ($after === null) {
                 /** @var array{type: string, data: array<array-key, mixed>} $before */
-                $sections[] = $this->section(new Message('Removed block: {label}', ['label' => $this->label($before['type'])]), $this->fields($before), [], false, true);
+                $sections[] = $this->section(new Message('Removed block: {label}', ['label' => $this->label($before['type'])]), $this->fields($before), [], false, true, $this->table($before, null));
                 continue;
             }
             ++$index;
             $heading = new Message('Block {index} of {count}: {label}', ['index' => $index, 'count' => $count, 'label' => $this->label($after['type'])]);
-            $sections[] = $this->section($heading, $before === null ? [] : $this->fields($before), $this->fields($after), $before === null, false);
+            $sections[] = $this->section($heading, $before === null ? [] : $this->fields($before), $this->fields($after), $before === null, false, $this->table($before, $after));
         }
 
         return $sections;
@@ -66,8 +67,9 @@ final readonly class RevisionDiff
     /**
      * @param array<string, array{list<Message>, string|Message}> $old
      * @param array<string, array{list<Message>, string|Message}> $new
+     * @param list<DiffRow>                                         $extra rows compared on their own (a table's)
      */
-    private function section(Message $heading, array $old, array $new, bool $added, bool $removed): DiffSection
+    private function section(Message $heading, array $old, array $new, bool $added, bool $removed, array $extra = []): DiffSection
     {
         $rows = [];
         foreach (array_keys($new + $old) as $key) {
@@ -86,6 +88,7 @@ final readonly class RevisionDiff
                 $rows[] = new DiffRow($after[0], DiffRow::CHANGED, TextDiff::compare($before[1], $after[1]));
             }
         }
+        $rows = [...$rows, ...$extra];
         $status = match (true) {
             $added => TextDiff::ADDED,
             $removed => TextDiff::REMOVED,
@@ -189,7 +192,7 @@ final readonly class RevisionDiff
     }
 
     /**
-     * The longest run of values both lists have, in order, as index pairs: `[i, j]` for a value in both, `[i, null]`
+     * The longest run of values both lists have, in order, as index pairs (also for {@see TableDiff}): `[i, j]` for a value in both, `[i, null]`
      * for one only in the first list and `[null, j]` for one only in the second, in reading order.
      *
      * @param list<string> $a
@@ -197,7 +200,7 @@ final readonly class RevisionDiff
      *
      * @return list<array{?int, ?int}>
      */
-    private static function common(array $a, array $b): array
+    public static function common(array $a, array $b): array
     {
         $n = count($a);
         $m = count($b);
@@ -223,6 +226,25 @@ final readonly class RevisionDiff
         return $pairs;
     }
 
+    /**
+     * The changes to a table's columns and rows, when both versions of the block are tables ({@see TableDiff}).
+     *
+     * @param array{type: string, data: array<array-key, mixed>}|null $before
+     * @param array{type: string, data: array<array-key, mixed>}|null $after
+     *
+     * @return list<DiffRow>
+     */
+    private function table(?array $before, ?array $after): array
+    {
+        foreach ([$before, $after] as $block) {
+            if ($block !== null && !TableShape::is($this->types->get($block['type'])?->schema() ?? [])) {
+                return [];
+            }
+        }
+
+        return TableDiff::compare($before['data'] ?? [], $after['data'] ?? []);
+    }
+
     private function label(string $type): Message
     {
         return Message::of($this->types->get($type)?->label() ?? $type);
@@ -238,8 +260,9 @@ final readonly class RevisionDiff
     private function fields(array $block): array
     {
         $schema = $this->types->get($block['type'])?->schema() ?? [];
+        $data = TableShape::is($schema) ? array_diff_key($block['data'], ['columns' => true, 'rows' => true]) : $block['data'];
 
-        return $this->flatten($block['data'], $schema, [], '');
+        return $this->flatten($data, $schema, [], '');
     }
 
     /**
@@ -328,7 +351,7 @@ final readonly class RevisionDiff
      * Text as a reader sees it: rich text without its tags (a tag that ends a paragraph or a line becomes a space),
      * whitespace tidied.
      */
-    private static function plain(string $value): string
+    public static function plain(string $value): string
     {
         if (str_contains($value, '<')) {
             $value = html_entity_decode(strip_tags((string) preg_replace('~<(?:br|/?(?:p|li|ul|ol|h[1-6]|blockquote|div|td|th|tr|table))\b[^>]*>~i', ' ', $value)), ENT_QUOTES | ENT_HTML5, 'UTF-8');

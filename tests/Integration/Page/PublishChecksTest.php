@@ -6,7 +6,7 @@ namespace SightPress\Core\Tests\Integration\Page;
 
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
-use SightPress\Core\Block\Table\TableShape;
+use SightPress\Core\Block\Contract\TableShape;
 use SightPress\Core\Infrastructure\Container\Services;
 use SightPress\Core\Page\Contract\PageTransition;
 use SightPress\Core\Page\Contract\PublishIssue;

@@ -284,7 +284,7 @@
 /* Tables (BL-7). A real table at every width: a wide one scrolls inside its own region (named by the caption, reached
    by the keyboard), never the page. Table parts keep their display, so they keep their roles. Every cell has a border,
    so stripes are never the only sign of where a row ends. Alignment is logical, so right-to-left needs nothing else. */
-:where(.block-table) { max-inline-size: 100%; margin: 0 0 var(--space-4, 1.5rem); overflow-x: auto; }
+:where(.block-table) { position: relative; max-inline-size: 100%; margin: 0 0 var(--space-4, 1.5rem); overflow-x: auto; }
 :where(.block-table:focus-visible) { outline: var(--focus-width, 3px) solid var(--color-focus); outline-offset: var(--focus-offset, 2px); }
 :where(.block-table table) { inline-size: 100%; border-collapse: collapse; color: inherit; }
 :where(.block-table caption) { margin: 0 0 var(--space-2, 0.5rem); font-weight: 700; text-align: start; }

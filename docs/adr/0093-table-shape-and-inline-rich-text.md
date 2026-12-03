@@ -45,4 +45,6 @@ only warns).
   module needs it (it would be a module-interface change).
 - A site with a low `max_input_vars` can't save a long page at all instead of losing its end. The message says what
   to raise; `ServerLimitsCheck` keeps warning before it happens.
-- `tools/translations.php` reads the schema in `src/Block/Table/` like a block type's, so its titles are translated.
+- `TableShape` and `TableEdit` are in `Block\Contract`, so the page editor (block view, history, later the document
+  editors) shares them. `tools/translations.php` reads the schema there like a block type's, so its titles are
+  translated.

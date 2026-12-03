@@ -142,6 +142,19 @@
 .block-editor__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
 .block-editor textarea { width: 100%; }
 .block-editor__preview { margin-top: var(--space-2); }
+.table-grid:focus, .table-grid__scroll:focus-visible, .table-grid__confirm:focus, .table-grid tr:focus { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+/* The table grid (BL-7.3): columns side by side while there is room; the grid scrolls in its own region, never the page. */
+.table-grid__columns { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.table-grid__column { flex: 1 1 14rem; margin: 0; }
+.table-grid__scroll { position: relative; overflow-x: auto; max-width: 100%; margin-block: var(--space-3); }
+.table-grid__table { border-collapse: collapse; }
+.table-grid__table caption { text-align: start; font-weight: 700; padding-bottom: var(--space-2); }
+.table-grid__table th, .table-grid__table td { padding: var(--space-1); border: 1px solid var(--color-border); vertical-align: top; text-align: start; }
+.table-grid__table textarea { min-inline-size: 10rem; width: 100%; }
+.table-grid__table .block-editor__actions { margin-top: 0; flex-wrap: nowrap; }
+.table-grid__size { font-weight: 400; }
+.table-grid__confirm { padding: var(--space-3); margin-block-end: var(--space-3); border: 3px solid var(--color-error, currentColor); border-radius: 0.25rem; }
+.table-grid__confirm p { margin-top: 0; }
 .block-editor__preview-content { padding: var(--space-2); border-inline-start: 0.25rem solid var(--color-border); }
 
 /* Branding (C-7.3) */

@@ -11,10 +11,13 @@ use PHPUnit\Framework\TestCase;
 use SightPress\Core\Block\Type\GalleryBlock;
 use SightPress\Core\Page\Admin\Editor\BlockOperation;
 use SightPress\Core\Page\Admin\Editor\OperationResult;
+use SightPress\Core\Page\Admin\Editor\TableConfirmation;
+use SightPress\Core\Tests\Support\GridBlockType;
 use SightPress\Core\Tests\Support\BlockFixture;
 
 #[CoversClass(BlockOperation::class)]
 #[CoversClass(OperationResult::class)]
+#[CoversClass(TableConfirmation::class)]
 #[UsesNamespace('SightPress\Core')]
 final class BlockOperationTest extends TestCase
 {
@@ -112,5 +115,130 @@ final class BlockOperationTest extends TestCase
         ] as $op) {
             self::assertNull($this->operations->apply('en-GB', $this->blocks, $op, 'heading'), $op);
         }
+    }
+
+    /**
+     * @return list<array{type: string, version: int, data: array<string, mixed>}>
+     */
+    private static function table(string $first = 'Monday'): array
+    {
+        return [
+            ['type' => 'heading', 'version' => 1, 'data' => ['text' => 'Hours', 'level' => 2]],
+            ['type' => 'acme.grid', 'version' => 1, 'data' => [
+                'caption' => 'Opening hours',
+                'columns' => [['heading' => 'Day'], ['heading' => 'Opens'], []],
+                'rows' => [['cells' => [['html' => $first], ['html' => '09:00'], []]], ['cells' => [[], [], []]], ['cells' => [['html' => 'Sunday'], [], []]]],
+            ]],
+        ];
+    }
+
+    private function grid(): BlockOperation
+    {
+        return new BlockOperation(new BlockFixture([new GridBlockType()])->types);
+    }
+
+    public function testAddsRowsAndColumnsToATable(): void
+    {
+        $row = $this->grid()->apply('en-GB', self::table(), 'row-add:/blocks/1/data/rows');
+        self::assertNotNull($row);
+        self::assertSame(['cells' => [[], [], []]], self::at($row->blocks, 1, 'data', 'rows', 3));
+        self::assertSame('Opening hours', self::at($row->blocks, 1, 'data', 'caption'));
+        self::assertSame(['Added row 4 of 4.' . self::SAVE, 'en-gb-blocks-1-data-rows-3-cells-0-html'], Text::of([$row->message, $row->focus]));
+
+        $column = $this->grid()->apply('en-GB', self::table(), 'column-add:/blocks/1/data/columns');
+        self::assertNotNull($column);
+        self::assertCount(4, (array) self::at($column->blocks, 1, 'data', 'columns'));
+        self::assertSame([4, 4, 4], array_map(static fn (mixed $cells): int => is_array($cells) ? count($cells) : 0, array_column((array) self::at($column->blocks, 1, 'data', 'rows'), 'cells')));
+        self::assertSame(['Added column 4 of 4.' . self::SAVE, 'en-gb-blocks-1-data-columns-3'], Text::of([$column->message, $column->focus]));
+
+        $full = [['type' => 'acme.grid', 'version' => 1, 'data' => ['columns' => array_fill(0, 12, []), 'rows' => array_fill(0, 100, ['cells' => array_fill(0, 12, [])])]]];
+        self::assertNull($this->grid()->apply('en-GB', $full, 'row-add:/blocks/0/data/rows'));
+        self::assertNull($this->grid()->apply('en-GB', $full, 'column-add:/blocks/0/data/columns'));
+    }
+
+    public function testMovesRowsAndColumnsAndSaysWhereFocusGoes(): void
+    {
+        $up = $this->grid()->apply('en-GB', self::table(), 'row-up:/blocks/1/data/rows/2');
+        self::assertNotNull($up);
+        self::assertSame('Sunday', self::at($up->blocks, 1, 'data', 'rows', 1, 'cells', 0, 'html'));
+        self::assertSame(['Moved row 3 up. It is now row 2 of 3.' . self::SAVE, 'en-gb-blocks-1-data-rows-1-up'], Text::of([$up->message, $up->focus]));
+        $down = $this->grid()->apply('en-GB', self::table(), 'row-down:/blocks/1/data/rows/1');
+        self::assertSame(['Moved row 2 down. It is now row 3 of 3.' . self::SAVE, 'en-gb-blocks-1-data-rows-2-up'], Text::of([$down?->message, $down?->focus]));
+
+        $right = $this->grid()->apply('en-GB', self::table(), 'column-right:/blocks/1/data/columns/1');
+        self::assertNotNull($right);
+        self::assertSame([[], ['heading' => 'Opens']], array_slice((array) self::at($right->blocks, 1, 'data', 'columns'), 1));
+        self::assertSame([[], ['html' => '09:00']], array_slice((array) self::at($right->blocks, 1, 'data', 'rows', 0, 'cells'), 1));
+        self::assertSame(['Moved column Opens right. It is now column 3 of 3.' . self::SAVE, 'en-gb-blocks-1-data-columns-2-left'], Text::of([$right->message, $right->focus]));
+        $left = $this->grid()->apply('en-GB', self::table(), 'column-left:/blocks/1/data/columns/2');
+        self::assertSame(['Moved column 3 left. It is now column 2 of 3.' . self::SAVE, 'en-gb-blocks-1-data-columns-1-left'], Text::of([$left?->message, $left?->focus]));
+
+        self::assertNull($this->grid()->apply('en-GB', self::table(), 'row-up:/blocks/1/data/rows/0'));
+        self::assertNull($this->grid()->apply('en-GB', self::table(), 'column-right:/blocks/1/data/columns/2'));
+    }
+
+    public function testAsksBeforeRemovingARowOrColumnWithText(): void
+    {
+        $empty = $this->grid()->apply('en-GB', self::table(), 'row-remove:/blocks/1/data/rows/1');
+        self::assertNotNull($empty);
+        self::assertNull($empty->confirm);
+        self::assertCount(2, (array) self::at($empty->blocks, 1, 'data', 'rows'));
+        self::assertSame(['Removed row 2. The table has 2 rows now.' . self::SAVE, 'en-gb-blocks-1-data-rows'], Text::of([$empty->message, $empty->focus]));
+
+        $asked = $this->grid()->apply('en-GB', self::table(), 'column-remove:/blocks/1/data/columns/1');
+        self::assertNotNull($asked);
+        self::assertSame(self::table(), $asked->blocks, 'nothing changes yet');
+        $confirm = $asked->confirm;
+        self::assertNotNull($confirm);
+        self::assertSame(['/blocks/1/data/rows', 'en-gb-blocks-1-data-rows-confirm', 'column-remove-confirmed:/blocks/1/data/columns/1', 'keep-column:/blocks/1/data/columns/1'], [$confirm->table, $confirm->id, $confirm->remove, $confirm->keep]);
+        self::assertSame(['There is text in column Opens: “Opens, 09:00”. Remove it, with its cell in every row?', 'Remove column Opens', 'Keep column Opens', 'en-gb-blocks-1-data-rows-confirm'], Text::of([$confirm->question, $confirm->removeLabel, $confirm->keepLabel, $asked->focus]));
+        self::assertSame('There is text in column Opens: “Opens, 09:00”. Remove it, with its cell in every row?', Text::of($asked->message));
+
+        $removed = $this->grid()->apply('en-GB', self::table(), $confirm->remove);
+        self::assertNotNull($removed);
+        self::assertSame([['heading' => 'Day'], []], self::at($removed->blocks, 1, 'data', 'columns'));
+        self::assertSame([['html' => 'Monday'], []], self::at($removed->blocks, 1, 'data', 'rows', 0, 'cells'));
+        self::assertSame('Removed column Opens. The table has 2 columns now.' . self::SAVE, Text::of($removed->message));
+
+        $kept = $this->grid()->apply('en-GB', self::table(), $confirm->keep);
+        self::assertSame(['Kept column Opens.' . self::SAVE, 'en-gb-blocks-1-data-columns-1-remove'], Text::of([$kept?->message, $kept?->focus]));
+        self::assertSame(self::table(), $kept?->blocks);
+
+        $long = self::table(str_repeat('word ', 30));
+        $row = $this->grid()->apply('en-GB', $long, 'row-remove:/blocks/1/data/rows/0')?->confirm;
+        self::assertSame('There is text in row 1: “' . rtrim(str_repeat('word ', 16)) . '…”. Remove it?', Text::of($row?->question));
+        self::assertSame('keep-row:/blocks/1/data/rows/0', $row?->keep);
+        self::assertSame('Kept row 1.' . self::SAVE, Text::of($this->grid()->apply('en-GB', $long, 'keep-row:/blocks/1/data/rows/0')?->message));
+    }
+
+    public function testRefusesTableButtonsThatDoNotMatchATable(): void
+    {
+        $one = [self::table()[0], ['type' => 'acme.grid', 'version' => 1, 'data' => ['columns' => [['heading' => 'A']], 'rows' => [['cells' => [['html' => 'x']]]]]]];
+        foreach ([
+            [$one, 'row-remove:/blocks/1/data/rows/0'],
+            [$one, 'column-remove-confirmed:/blocks/1/data/columns/0'],
+            [self::table(), 'row-up:/blocks/1/data/rows/9'],
+            [self::table(), 'row-up:/blocks/1/data/rows/x'],
+            [self::table(), 'row-up:/blocks/1/data/columns/1'],
+            [self::table(), 'row-add:/blocks/1/data/columns'],
+            [self::table(), 'row-add:/blocks/1/rows'],
+            [self::table(), 'row-add:/blocks/0/data/rows'],
+            [self::table(), 'row-add:/blocks/7/data/rows'],
+            [[['type' => 'acme.grid', 'version' => 1, 'data' => 'odd']], 'row-add:/blocks/0/data/rows'],
+            [[['type' => 'acme.grid', 'version' => 1, 'data' => ['columns' => 'x', 'rows' => 'y']]], 'row-up:/blocks/0/data/rows/0'],
+        ] as [$blocks, $op]) {
+            /** @var list<array{type: string, version: int, data: array<string, mixed>}> $blocks */
+            self::assertNull($this->grid()->apply('en-GB', $blocks, $op), $op);
+        }
+    }
+
+    private static function at(mixed $tree, int|string ...$keys): mixed
+    {
+        foreach ($keys as $key) {
+            self::assertIsArray($tree);
+            $tree = $tree[$key] ?? null;
+        }
+
+        return $tree;
     }
 }

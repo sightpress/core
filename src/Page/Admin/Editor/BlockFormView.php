@@ -7,6 +7,7 @@ namespace SightPress\Core\Page\Admin\Editor;
 use SightPress\Core\Block\Contract\BlockSchema;
 use SightPress\Core\Block\Contract\BlockStyleChoices;
 use SightPress\Core\Block\Contract\BlockStyleLabels;
+use SightPress\Core\Block\Contract\TableShape;
 use SightPress\Core\Block\Contract\TextDetails;
 use SightPress\Core\Template\Message;
 use SightPress\Core\Content\BlockTypeCatalogue;
@@ -24,6 +25,9 @@ use SightPress\Module\Block\BlockType;
  */
 final readonly class BlockFormView
 {
+    /** The keys of a node that hold the nodes inside it. */
+    private const array CHILDREN = ['blocks', 'controls', 'styles', 'items', 'columns', 'rows', 'cells'];
+
     public function __construct(
         private BlockTypeCatalogue $types,
         private MediaChoices $media,
@@ -35,10 +39,14 @@ final readonly class BlockFormView
      * @param list<array{type: string, version: int, data: array<string, mixed>, styles?: array<string, string>}> $blocks
      * @param array<string, string|Message>                                            $errors   pointer (`/blocks/2/data/alt`) => message
      * @param array<string, string>                                               $previews pointer of a block => its HTML
+     * @param TableConfirmation|null                                              $confirm  a question to show in the table grid it is about
      */
-    public function build(string $locale, array $blocks, array $errors = [], array $previews = []): EditorBlocks
+    public function build(string $locale, array $blocks, array $errors = [], array $previews = [], ?TableConfirmation $confirm = null): EditorBlocks
     {
         $list = $this->blockList($locale, '/blocks', $blocks, 'Blocks', PageContent::MAX_BLOCKS, true, $previews);
+        if ($confirm !== null) {
+            $list = self::ask($list, $confirm);
+        }
         $known = [];
         self::collect($list, $known);
         $assigned = [];
@@ -125,12 +133,120 @@ final readonly class BlockFormView
             'legend' => new Message('Block {index} of {value}: {label}', ['index' => $index + 1, 'value' => (string) $count, 'label' => $label]),
             'short' => new Message('block {index}, {label}', ['index' => $index + 1, 'label' => $label]),
             'moves' => self::moves($index, $count, true),
-            'controls' => $type === null ? [] : $this->withDetails($name, $this->controls($locale, $pointer . '/data', $type->schema(), $data, $previews)),
+            'controls' => match (true) {
+                $type === null => [],
+                TableShape::is($type->schema()) => $this->table($locale, $pointer . '/data', $type->schema(), $data, $previews),
+                default => $this->withDetails($name, $this->controls($locale, $pointer . '/data', $type->schema(), $data, $previews)),
+            },
             'styles' => $this->styles($locale, $pointer, $name, $block['styles'] ?? null),
             'kept' => $type === null ? json_encode((object) $data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null,
             'preview' => $previews[$pointer] ?? null,
             'errors' => [],
         ];
+    }
+
+    /**
+     * A table's fields: the caption and the row headings choice, then its columns and rows as one grid
+     * ({@see ControlKind::Table}). Every row shows one cell per column, so a short row is filled with empty ones.
+     *
+     * @param array<string, mixed>    $schema
+     * @param array<array-key, mixed> $data
+     * @param array<string, string>   $previews
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function table(string $locale, string $pointer, array $schema, array $data, array $previews): array
+    {
+        $properties = BlockData::properties($schema);
+        $controls = [];
+        foreach (['caption', 'row_headings'] as $name) {
+            $controls[] = $this->control($locale, $pointer . '/' . $name, $name, $properties[$name], $data[$name] ?? null, false, $previews);
+        }
+        /** @var array<string, mixed> $columnSchema */
+        $columnSchema = $properties['columns']['items'];
+        $columnFields = BlockData::properties($columnSchema);
+        $columnList = is_array($data['columns'] ?? null) ? array_values($data['columns']) : [];
+        $columnCount = count($columnList);
+        $columns = [];
+        $headings = [];
+        foreach ($columnList as $index => $column) {
+            $column = is_array($column) ? $column : [];
+            $at = $pointer . '/columns/' . $index;
+            $heading = is_string($column['heading'] ?? null) ? trim($column['heading']) : '';
+            $headings[] = $heading;
+            $headingControl = $this->control($locale, $at . '/heading', 'heading', $columnFields['heading'], $column['heading'] ?? null, false, $previews);
+            $align = $this->control($locale, $at . '/align', 'align', $columnFields['align'], $column['align'] ?? null, false, $previews);
+            $columns[] = [
+                'kind' => 'column',
+                'pointer' => $at,
+                'id' => Pointer::id($locale, $at),
+                'name' => Pointer::name($at),
+                'number' => $index + 1,
+                'label' => new Message('Column {index}', ['index' => $index + 1]),
+                'heading' => $heading,
+                'short' => self::columnName($index, $heading),
+                'controls' => [
+                    ['label' => new Message('Heading of column {index}', ['index' => $index + 1])] + $headingControl,
+                    ['label' => new Message('Line up the text of column {index}', ['index' => $index + 1])] + $align,
+                ],
+                'moves' => array_keys(array_filter(['left' => $index > 0, 'right' => $index < $columnCount - 1, 'remove' => $columnCount > 1])),
+                'errors' => [],
+            ];
+        }
+        /** @var array<string, mixed> $rowSchema */
+        $rowSchema = $properties['rows']['items'];
+        /** @var array<string, mixed> $cellSchema */
+        $cellSchema = BlockData::properties($rowSchema)['cells']['items'];
+        $cellField = BlockData::properties($cellSchema)['html'];
+        $rowList = is_array($data['rows'] ?? null) ? array_values($data['rows']) : [];
+        $rowCount = count($rowList);
+        $rows = [];
+        foreach ($rowList as $index => $row) {
+            $at = $pointer . '/rows/' . $index;
+            $cells = is_array($row) && is_array($row['cells'] ?? null) ? array_values($row['cells']) : [];
+            $cellControls = [];
+            foreach ($headings as $column => $heading) {
+                $cell = is_array($cells[$column] ?? null) ? $cells[$column] : [];
+                $cellControls[] = ['label' => new Message('Row {row}, {column}', ['row' => $index + 1, 'column' => $heading === '' ? new Message('column {index}', ['index' => $column + 1]) : $heading])]
+                    + $this->control($locale, $at . '/cells/' . $column . '/html', 'html', $cellField, $cell['html'] ?? null, false, $previews);
+            }
+            $rows[] = [
+                'kind' => 'row',
+                'pointer' => $at,
+                'id' => Pointer::id($locale, $at),
+                'name' => Pointer::name($at),
+                'number' => $index + 1,
+                'label' => new Message('Row {index}', ['index' => $index + 1]),
+                'short' => new Message('row {index}', ['index' => $index + 1]),
+                'cells' => $cellControls,
+                'moves' => array_keys(array_filter(['up' => $index > 0, 'down' => $index < $rowCount - 1, 'remove' => $rowCount > 1])),
+                'errors' => [],
+            ];
+        }
+        $at = $pointer . '/rows';
+        $controls[] = [
+            'kind' => ControlKind::Table->value,
+            'pointer' => $at,
+            'id' => Pointer::id($locale, $at),
+            'name' => Pointer::name($at),
+            'label' => new Message('Columns and rows'),
+            'size' => new Message('{columns, plural, one {1 column} other {# columns}} and {rows, plural, one {1 row} other {# rows}}', ['columns' => $columnCount, 'rows' => $rowCount]),
+            'columns' => $columns,
+            'rows' => $rows,
+            'add_row' => $rowCount < TableShape::MAX_ROWS ? 'row-add:' . $at : null,
+            'add_column' => $columnCount < TableShape::MAX_COLUMNS ? 'column-add:' . $pointer . '/columns' : null,
+            'errors' => [],
+        ];
+
+        return $controls;
+    }
+
+    /**
+     * "column Opens", or "column 2" while it has no heading.
+     */
+    public static function columnName(int $index, string $heading): Message
+    {
+        return $heading === '' ? new Message('column {index}', ['index' => $index + 1]) : new Message('column {heading}', ['heading' => $heading]);
     }
 
     /**
@@ -368,7 +484,7 @@ final readonly class BlockFormView
         if (is_string($node['pointer'] ?? null)) {
             $known[$node['pointer']] = true;
         }
-        foreach (['blocks', 'controls', 'styles', 'items'] as $children) {
+        foreach (self::CHILDREN as $children) {
             foreach (is_array($node[$children] ?? null) ? $node[$children] : [] as $child) {
                 if (is_array($child)) {
                     /** @var array<string, mixed> $child */
@@ -376,6 +492,29 @@ final readonly class BlockFormView
                 }
             }
         }
+    }
+
+    /**
+     * Puts the question in the grid it is about.
+     *
+     * @param array<string, mixed> $node
+     *
+     * @return array<string, mixed>
+     */
+    private static function ask(array $node, TableConfirmation $confirm): array
+    {
+        if (($node['kind'] ?? null) === ControlKind::Table->value && ($node['pointer'] ?? null) === $confirm->table) {
+            $node['confirm'] = $confirm;
+        }
+        foreach (['blocks', 'controls', 'items'] as $children) {
+            if (is_array($node[$children] ?? null)) {
+                /** @var list<array<string, mixed>> $list */
+                $list = $node[$children];
+                $node[$children] = array_map(static fn (array $child): array => self::ask($child, $confirm), $list);
+            }
+        }
+
+        return $node;
     }
 
     /**
@@ -396,7 +535,7 @@ final readonly class BlockFormView
         foreach ($node['errors'] as $message) {
             $summary[] = ['id' => $id, 'message' => is_string($about) || $about instanceof Message ? new Message('{about}: {problem}', ['about' => Message::of($about), 'problem' => Message::of($message)]) : $message];
         }
-        foreach (['blocks', 'controls', 'styles', 'items'] as $children) {
+        foreach (self::CHILDREN as $children) {
             if (is_array($node[$children] ?? null)) {
                 $node[$children] = array_map(
                     static function (mixed $child) use ($assigned, &$summary): mixed {

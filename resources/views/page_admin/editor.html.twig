@@ -386,9 +386,96 @@
     {%- endfor %}
 {% endmacro %}
 
+{#
+    A table's columns and rows (ControlKind::Table): first each column's heading, alignment and buttons, then the grid
+    itself, a real table whose headings are the column headings and "Row n", with a text area per cell named
+    "Row 2, Opens" and each row's buttons in its last cell. The buttons send the form like the block buttons do; one
+    that would remove text asks first, in the grid.
+#}
+{% macro table(c, focus) %}
+    {%- import _self as e %}
+    <div class="table-grid" id="{{ c.id }}" tabindex="-1"{% if focus == c.id %} autofocus{% endif %}>
+        {{ e.errors(c) }}
+        {%- if c.confirm is defined %}
+        <div class="table-grid__confirm" role="group" id="{{ c.confirm.id }}" tabindex="-1" aria-labelledby="{{ c.confirm.id }}-question"{% if focus == c.confirm.id %} autofocus{% endif %}>
+            <p id="{{ c.confirm.id }}-question">{{ t(c.confirm.question) }}</p>
+            <div class="block-editor__actions">
+                <button type="submit" name="op" value="{{ c.confirm.remove }}" class="button button--danger">{{ t(c.confirm.removeLabel) }}</button>
+                <button type="submit" name="op" value="{{ c.confirm.keep }}" class="button button--secondary">{{ t(c.confirm.keepLabel) }}</button>
+            </div>
+        </div>
+        {%- endif %}
+        <fieldset class="block-editor__group">
+            <legend>{{ t('Columns') }}</legend>
+            <div class="table-grid__columns">
+                {%- for column in c.columns %}
+                <fieldset class="block-editor__item table-grid__column" id="{{ column.id }}" tabindex="-1"{% if focus == column.id %} autofocus{% endif %}>
+                    <legend>{{ t('Column {index} of {count}', {index: column.number, count: c.columns|length}) }}</legend>
+                    {{ e.errors(column) }}
+                    {%- for control in column.controls %}
+                    {{ e.control(control, focus) }}
+                    {%- endfor %}
+                    {{ e.grid_moves(column, focus) }}
+                </fieldset>
+                {%- endfor %}
+            </div>
+            {%- if c.add_column %}
+            <button type="submit" name="op" value="{{ c.add_column }}" class="button button--secondary">{{ t('Add a column') }}</button>
+            {%- endif %}
+        </fieldset>
+        <div class="table-grid__scroll" role="region" tabindex="0" aria-labelledby="{{ c.id }}-caption">
+            <table class="table-grid__table">
+                <caption id="{{ c.id }}-caption">{{ t('Cells') }} <span class="table-grid__size">({{ t(c.size) }})</span></caption>
+                <thead>
+                    <tr>
+                        <td></td>
+                        {%- for column in c.columns %}
+                        <th scope="col">{% if column.heading != '' %}{{ column.heading }}{% else %}{{ t(column.label) }}{% endif %}</th>
+                        {%- endfor %}
+                        <th scope="col"><span class="visually-hidden">{{ t('Buttons for the row') }}</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {%- for row in c.rows %}
+                    <tr id="{{ row.id }}" tabindex="-1">
+                        <th scope="row">{{ t(row.label) }}</th>
+                        {%- for cell in row.cells %}
+                        {%- set error = cell.errors|first %}
+                        <td{% if error %} class="field--error"{% endif %}>
+                            <label class="visually-hidden" for="{{ cell.id }}">{{ t(cell.label) }}</label>
+                            {%- if error %}<p class="field-error" id="{{ cell.id }}-error"><span class="visually-hidden">{{ t('Error:') }}</span> {{ t(error) }}</p>{% endif %}
+                            <textarea id="{{ cell.id }}" name="{{ cell.name }}" rows="2" spellcheck="true"{% if error %} aria-describedby="{{ cell.id }}-error" aria-invalid="true"{% endif %}{% if focus == cell.id %} autofocus{% endif %}>{{ cell.value }}</textarea>
+                        </td>
+                        {%- endfor %}
+                        <td>{{ e.errors(row) }}{{ e.grid_moves(row, focus) }}</td>
+                    </tr>
+                    {%- endfor %}
+                </tbody>
+            </table>
+        </div>
+        {%- if c.add_row %}
+        <button type="submit" name="op" value="{{ c.add_row }}" class="button button--secondary">{{ t('Add a row') }}</button>
+        {%- endif %}
+    </div>
+{% endmacro %}
+
+{% macro grid_moves(node, focus) %}
+    {%- if node.moves is not empty %}
+    <div class="block-editor__actions">
+        {%- for move in node.moves %}
+        {%- set text = {up: t('Move up'), down: t('Move down'), left: t('Move left'), right: t('Move right'), remove: t('Remove')}[move] %}
+        {%- set id = node.id ~ '-' ~ move %}
+        <button type="submit" name="op" value="{{ node.kind }}-{{ move }}:{{ node.pointer }}" id="{{ id }}" class="button {{ move == 'remove' ? 'button--danger' : 'button--secondary' }}" aria-label="{{ text }}: {{ t(node.short) }}"{% if focus == id %} autofocus{% endif %}>{{ text }}</button>
+        {%- endfor %}
+    </div>
+    {%- endif %}
+{% endmacro %}
+
 {% macro control(c, focus) %}
     {%- import _self as e %}
-    {%- if c.kind == 'blocks' %}
+    {%- if c.kind == 'table' %}
+    {{ e.table(c, focus) }}
+    {%- elseif c.kind == 'blocks' %}
     <fieldset class="block-editor__group">
         <legend>{{ t(c.label) }}</legend>
         {{ e.block_list(c, focus) }}

@@ -13675,5 +13675,221 @@
         <target>Eine Zeile hat keine Überschrift. Mit Zeilenüberschriften ist die erste Zelle jeder Zeile ihre Überschrift: Schreiben Sie einen Text hinein oder schalten Sie die Zeilenüberschriften aus.</target>
       </segment>
     </unit>
+    <unit id="e4389f55053e22b5">
+      <segment state="translated">
+        <source>Add a column</source>
+        <target>Spalte hinzufügen</target>
+      </segment>
+    </unit>
+    <unit id="590b2c57168facd6">
+      <segment state="translated">
+        <source>Add a row</source>
+        <target>Zeile hinzufügen</target>
+      </segment>
+    </unit>
+    <unit id="b14140ea68efac05">
+      <segment state="translated">
+        <source>Added column {index} of {count}.</source>
+        <target>Spalte {index} von {count} hinzugefügt.</target>
+      </segment>
+    </unit>
+    <unit id="35f9057f3aa41206">
+      <segment state="translated">
+        <source>Added row {index} of {count}.</source>
+        <target>Zeile {index} von {count} hinzugefügt.</target>
+      </segment>
+    </unit>
+    <unit id="7ae0fc47d7edcd78">
+      <segment state="translated">
+        <source>An empty row</source>
+        <target>Eine leere Zeile</target>
+      </segment>
+    </unit>
+    <unit id="650ca330a949e4ee">
+      <segment state="translated">
+        <source>At the start</source>
+        <target>Am Anfang</target>
+      </segment>
+    </unit>
+    <unit id="5336387190572a22">
+      <segment state="translated">
+        <source>Buttons for the row</source>
+        <target>Schaltflächen der Zeile</target>
+      </segment>
+    </unit>
+    <unit id="3a1598378c8e117e">
+      <segment state="translated">
+        <source>Column {index}</source>
+        <target>Spalte {index}</target>
+      </segment>
+    </unit>
+    <unit id="8d3fdd88f2fd707c">
+      <segment state="translated">
+        <source>Column {index} before</source>
+        <target>Spalte {index} vorher</target>
+      </segment>
+    </unit>
+    <unit id="1ddd9b491f28ca0c">
+      <segment state="translated">
+        <source>Column {index} of {count}</source>
+        <target>Spalte {index} von {count}</target>
+      </segment>
+    </unit>
+    <unit id="db5f63a2cdce5bdd">
+      <segment state="translated">
+        <source>Columns and rows</source>
+        <target>Spalten und Zeilen</target>
+      </segment>
+    </unit>
+    <unit id="ca36fba703421986">
+      <segment state="translated">
+        <source>Heading of column {index}</source>
+        <target>Überschrift von Spalte {index}</target>
+      </segment>
+    </unit>
+    <unit id="7985d351ef1fcb44">
+      <segment state="translated">
+        <source>Keep {what}</source>
+        <target>{what} behalten</target>
+      </segment>
+    </unit>
+    <unit id="3c82de81a980d2b4">
+      <segment state="translated">
+        <source>Kept {what}.</source>
+        <target>Die {what} bleibt.</target>
+      </segment>
+    </unit>
+    <unit id="967731eb3fb3934c">
+      <segment state="translated">
+        <source>Line up the text of column {index}</source>
+        <target>Text in Spalte {index} ausrichten</target>
+      </segment>
+    </unit>
+    <unit id="6c94221edd26ec06">
+      <segment state="translated">
+        <source>Move left</source>
+        <target>Nach links</target>
+      </segment>
+    </unit>
+    <unit id="8d60decd44f3c39e">
+      <segment state="translated">
+        <source>Move right</source>
+        <target>Nach rechts</target>
+      </segment>
+    </unit>
+    <unit id="6d9ec49b89c13425">
+      <segment state="translated">
+        <source>Moved here from column {from}.</source>
+        <target>Von Spalte {from} hierher verschoben.</target>
+      </segment>
+    </unit>
+    <unit id="49fcc46b210094eb">
+      <segment state="translated">
+        <source>Moved here from row {from}.</source>
+        <target>Von Zeile {from} hierher verschoben.</target>
+      </segment>
+    </unit>
+    <unit id="199a1dc17b264941">
+      <segment state="translated">
+        <source>Moved {what} down. It is now row {to} of {count}.</source>
+        <target>Die {what} wurde nach unten verschoben. Sie ist jetzt Zeile {to} von {count}.</target>
+      </segment>
+    </unit>
+    <unit id="de919e1964177952">
+      <segment state="translated">
+        <source>Moved {what} up. It is now row {to} of {count}.</source>
+        <target>Die {what} wurde nach oben verschoben. Sie ist jetzt Zeile {to} von {count}.</target>
+      </segment>
+    </unit>
+    <unit id="f1e527ce5b364a2b">
+      <segment state="translated">
+        <source>Moved {what} left. It is now column {to} of {count}.</source>
+        <target>Die {what} wurde nach links verschoben. Sie ist jetzt Spalte {to} von {count}.</target>
+      </segment>
+    </unit>
+    <unit id="5d15ad517c10a4ad">
+      <segment state="translated">
+        <source>Moved {what} right. It is now column {to} of {count}.</source>
+        <target>Die {what} wurde nach rechts verschoben. Sie ist jetzt Spalte {to} von {count}.</target>
+      </segment>
+    </unit>
+    <unit id="4396fc592b859efc">
+      <segment state="translated">
+        <source>No heading</source>
+        <target>Ohne Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="11a34b436f1ff799">
+      <segment state="translated">
+        <source>Remove {what}</source>
+        <target>{what} entfernen</target>
+      </segment>
+    </unit>
+    <unit id="048fcab83c786980">
+      <segment state="translated">
+        <source>Removed {what}. The table has {count, plural, one {1 column} other {# columns}} now.</source>
+        <target>Die {what} wurde entfernt. Die Tabelle hat jetzt {count, plural, one {1 Spalte} other {# Spalten}}.</target>
+      </segment>
+    </unit>
+    <unit id="4130f5ba75734733">
+      <segment state="translated">
+        <source>Removed {what}. The table has {count, plural, one {1 row} other {# rows}} now.</source>
+        <target>Die {what} wurde entfernt. Die Tabelle hat jetzt {count, plural, one {1 Zeile} other {# Zeilen}}.</target>
+      </segment>
+    </unit>
+    <unit id="46a2d811e7bee5bb">
+      <segment state="translated">
+        <source>Row {index}</source>
+        <target>Zeile {index}</target>
+      </segment>
+    </unit>
+    <unit id="3dffd65546eb1836">
+      <segment state="translated">
+        <source>Row {index} before</source>
+        <target>Zeile {index} vorher</target>
+      </segment>
+    </unit>
+    <unit id="799eaf4647b4b196">
+      <segment state="translated">
+        <source>Row {row}, {column}</source>
+        <target>Zeile {row}, {column}</target>
+      </segment>
+    </unit>
+    <unit id="ea848208cdd5d091">
+      <segment state="translated">
+        <source>There is text in {what}: “{text}”. Remove it, with its cell in every row?</source>
+        <target>Die {what} enthält Text: „{text}“. Mit ihrer Zelle in jeder Zeile entfernen?</target>
+      </segment>
+    </unit>
+    <unit id="d8e80feabb598e3c">
+      <segment state="translated">
+        <source>There is text in {what}: “{text}”. Remove it?</source>
+        <target>Die {what} enthält Text: „{text}“. Entfernen?</target>
+      </segment>
+    </unit>
+    <unit id="3591f0b9711724b7">
+      <segment state="translated">
+        <source>column {heading}</source>
+        <target>Spalte {heading}</target>
+      </segment>
+    </unit>
+    <unit id="6e29ac8ad9433912">
+      <segment state="translated">
+        <source>column {index}</source>
+        <target>Spalte {index}</target>
+      </segment>
+    </unit>
+    <unit id="9ae827b577203f17">
+      <segment state="translated">
+        <source>row {index}</source>
+        <target>Zeile {index}</target>
+      </segment>
+    </unit>
+    <unit id="8a5f82a607f7b480">
+      <segment state="translated">
+        <source>{columns, plural, one {1 column} other {# columns}} and {rows, plural, one {1 row} other {# rows}}</source>
+        <target>{columns, plural, one {1 Spalte} other {# Spalten}} und {rows, plural, one {1 Zeile} other {# Zeilen}}</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
