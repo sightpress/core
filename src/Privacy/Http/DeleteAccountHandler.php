@@ -88,7 +88,7 @@ final readonly class DeleteAccountHandler implements RequestHandlerInterface
             'email' => $account->email(),
             'form' => $form,
             'action' => self::PATH,
-        ], $form->isValid() ? 200 : 422)->withHeader('Cache-Control', 'private, no-store')->withHeader('X-Robots-Tag', 'noindex, nofollow');
+        ], $form->submitted && !$form->isValid() ? 422 : 200)->withHeader('Cache-Control', 'private, no-store')->withHeader('X-Robots-Tag', 'noindex, nofollow');
     }
 
     private function signedOut(ServerRequestInterface $request): ResponseInterface

@@ -110,11 +110,41 @@ final class PrivacyExtensionsTest extends TestCase
         $twice->providers();
     }
 
+    public function testAModuleThatIsOffTakesPartInErasureOnlyWhileTheSiteHasItsData(): void
+    {
+        $provider = new ExamplePersonalDataProvider();
+        $declares = static function (ModuleRegistrar $registrar): void {
+            $registrar->privacy()->addProvider(ExamplePersonalDataProvider::class);
+        };
+        /** @var \ArrayObject<int, string> $asked */
+        $asked = new \ArrayObject();
+        $extensions = (static fn (ModuleRegistry $on, bool $data): PrivacyExtensions => new PrivacyExtensions(
+            new ArrayContainer([ExamplePersonalDataProvider::class => $provider]),
+            $on,
+            new RecordingLogger(),
+            allModules: self::registry($declares),
+            hasData: static function (string $module) use ($asked, $data): bool {
+                $asked[] = $module;
+
+                return $data;
+            },
+        ));
+        $off = self::registry(static fn (ModuleRegistrar $registrar) => null, 'acme.other');
+
+        self::assertSame([], $extensions($off, false)->everyProvider(), 'never on: it has no tables to read');
+        self::assertSame(['acme_events.bookings' => $provider], $extensions($off, true)->everyProvider(), 'turned off: its data is still there');
+        self::assertSame(['acme.events', 'acme.events'], $asked->getArrayCopy());
+
+        $asked->exchangeArray([]);
+        self::assertSame(['acme_events.bookings' => $provider], $extensions(self::registry($declares), false)->everyProvider());
+        self::assertCount(0, $asked, 'a module that is on is never asked about');
+    }
+
     /**
      * @param \Closure(ModuleRegistrar): void $register
      */
-    private static function registry(\Closure $register): ModuleRegistry
+    private static function registry(\Closure $register, string $id = 'acme.events'): ModuleRegistry
     {
-        return ModuleRegistry::register(new ModuleLoader('0.6.0')->catalogue([new ModuleCandidate(new FakeModule('acme.events', register: $register), 'acme/events')])->resolve(new ModuleSelection()));
+        return ModuleRegistry::register(new ModuleLoader('0.6.0')->catalogue([new ModuleCandidate(new FakeModule($id, register: $register), 'acme/' . explode('.', $id)[1])])->resolve(new ModuleSelection()));
     }
 }

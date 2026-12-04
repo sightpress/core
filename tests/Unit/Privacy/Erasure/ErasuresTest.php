@@ -150,7 +150,9 @@ final class ErasuresTest extends TestCase
         $browser = $this->signIn('bea@example.org');
         $phone = $this->signIn('bea@example.org');
         self::assertStringContainsString('href="/account/delete"', (string) $browser->request('GET', '/account')->getBody());
-        $page = (string) $browser->request('GET', '/account/delete')->getBody();
+        $opened = $browser->request('GET', '/account/delete');
+        self::assertSame(200, $opened->getStatusCode(), 'nothing is refused before the form is sent');
+        $page = (string) $opened->getBody();
         foreach (['<h1>Delete your account</h1>', 'What is deleted', '<li>Your profile picture</li>', 'What stays, without names or contact details', 'Pages belong to the site, so they stay', 'What stays as it is', 'The account is deleted after 7 days; to keep it, sign in before then.'] as $text) {
             self::assertStringContainsString($text, $page);
         }

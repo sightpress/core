@@ -16,8 +16,10 @@ use SightPress\Core\Site\Contract\SiteProvisioning;
 /**
  * Demo content, step 3 of 4: a published page with one block of every kind core has, using the demo media files,
  * and a published page under it written by the demo contributor; a published page for members only, a page in the
- * trash, a redirect (`/visit` → `/every-block`) and a page in each optional layout. On a site in several languages, these pages are copied into every
- * other language and published there, so the demo has translations (as "Translate from" starts them: to translate).
+ * trash, a redirect (`/visit` → `/every-block`) and a page in each optional layout. The page with every block and the
+ * page for members use placeholders (BL-6): site and page details, and the reader's first name for members. On a site
+ * in several languages, these pages are copied into every other language and published there, so the demo has
+ * translations (as "Translate from" starts them: to translate).
  * Shares `demo.page`, `demo.subpage` and `demo.members`.
  */
 final readonly class DemoPages
@@ -117,6 +119,8 @@ final readonly class DemoPages
                 ['type' => 'page_list', 'version' => 1, 'data' => ['source' => 'pages_under_a_page', 'count' => 12, 'show_summaries' => true], 'styles' => ['variant' => 'cards']],
                 $heading('A map'),
                 ['type' => 'embed', 'version' => 1, 'data' => ['url' => 'https://www.openstreetmap.org/?mlat=51.5072&mlon=-0.1276#map=17/51.5072/-0.1276', 'title' => 'Map of the streets around the demo office']],
+                $heading('Details that fill themselves in'),
+                $text('<p>This page is “{{ page.title }}” on {{ site.name }}. Call {{ site.phone | "the number on the contact page" }} or write to {{ site.email | "the address on the contact page" }}: when the site’s details change, this text changes with them.</p>'),
                 $heading('A sign language video'),
                 ['type' => 'sign_language_video', 'version' => 1, 'data' => ['media' => $media('video'), 'title' => 'Test pattern, signed', 'sign_language' => 'british', 'captions' => $media('captions'), 'transcript' => 'A test pattern plays for two seconds. Nobody signs yet: this is where a signed version of the page would go.']],
             ],
@@ -135,7 +139,7 @@ final readonly class DemoPages
             'for-members',
             'A demo page that only people with an account can read, once they sign in.',
             'A demo page for members only.',
-            [$text('<p>Only people with an account on this site can read this page, once they sign in.</p>')],
+            [$text('<p>Welcome, {{ user.first_name | "member" }}. Only people with an account on {{ site.name }} can read this page, once they sign in.</p>')],
         ), null, $event->adminId());
         $members->setPublic(false, $now);
         $members->changeState(PageState::Published, $now);

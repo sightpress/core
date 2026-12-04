@@ -41,7 +41,7 @@ final class BrandingHeadTest extends TestCase
         $listener($event);
         $head = $event->head();
 
-        $v = '?v=' . $this->fixture?->service()->state()->version;
+        $v = '?v=' . $this->fixture()->service()->state()->version;
         self::assertNotSame('?v=', $v, 'the generated pictures were made on the first page');
         self::assertStringContainsString('<link rel="icon" href="https://demo.example/favicon.ico' . $v . '" sizes="32x32">', $head);
         self::assertStringContainsString('<link rel="icon" href="https://demo.example/icon.svg' . $v . '" type="image/svg+xml">', $head);
@@ -69,20 +69,18 @@ final class BrandingHeadTest extends TestCase
     public function testUploadedPicturesAndAPagesOwnShareImageAreUsed(): void
     {
         $listener = $this->listener(OwnerType::Person, regenerate: true);
-        $branding = $this->fixture?->service();
-        self::assertNotNull($branding);
+        $branding = $this->fixture()->service();
         $branding->set(BrandAsset::Logo, BrandingFixture::svg(), 'Ada’s workshop');
         $branding->set(BrandAsset::Icon, MediaFixture::png(512, 512));
         $branding->set(BrandAsset::ShareImage, MediaFixture::jpeg(1200, 630), 'The workshop');
-        $settings = $this->fixture?->database->settings();
-        self::assertNotNull($settings);
+        $settings = $this->fixture()->database->settings();
         foreach ([
             SiteProfile::DESCRIPTION => 'Ada makes furniture.', SiteProfile::EMAIL => 'ada@example.org', SiteProfile::PHONE => '+44 20 7946 0000',
             SiteProfile::ADDRESS => '1 Mill Lane, Leeds', SiteProfile::LEGAL_NAME => 'Ignored for a person', SiteProfile::SAME_AS => "https://example.social/@ada\nnot a link",
         ] as $key => $value) {
             $settings->set($key, $value);
         }
-        $blocks = new BlockFixture([], $this->fixture?->database);
+        $blocks = new BlockFixture([], $this->fixture()->database);
         $picture = $blocks->addMedia();
         $draft = $blocks->addMedia(published: false);
         $video = $blocks->addMedia(kind: MediaKind::Video, fileName: 'tour.mp4');
@@ -153,5 +151,10 @@ final class BrandingHeadTest extends TestCase
         $request = new ServerRequest('GET', 'https://demo.example/hours')->withAttribute(CspNonce::class, new CspNonce('n0nce'));
 
         return new PublicPageRendering($request, 3, 'en-GB', $home ? '/' : '/hours', 'https://demo.example/', 'Opening hours', null, $description, [], $home, true, new DateTimeImmutable(), $socialImage);
+    }
+
+    private function fixture(): BrandingFixture
+    {
+        return $this->fixture ?? self::fail('No branding fixture yet.');
     }
 }

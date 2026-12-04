@@ -17,7 +17,10 @@
  * crawl; `themed` on port 8064, on a second installed theme; `cloud` on port 8063, with its files in MinIO and a CDN
  * address; `mediajourney` on port 8062 for tests/A11y/journeys-themes-media.spec.ts; `embeds` on port 8056 for
  * tests/A11y/blocks-m4.spec.ts; `extended` on port 8055 for the M4 crawl, tests/A11y/crawl-m4.spec.ts; `extjourney` on
- * port 8054 for the M4 journeys, tests/A11y/journeys-m4.spec.ts), so specs never reset each other's site.
+ * port 8054 for the M4 journeys, tests/A11y/journeys-m4.spec.ts; `sixcrawl` on port 8047 for the 0.6 crawl,
+ * tests/A11y/crawl-0-6.spec.ts; `sixjourney` on port 8046 for the 0.6 journeys, tests/A11y/journeys-0-6.spec.ts;
+ * `onelocale` on port 8045, a site made in en-GB and pt-PT whose pt-PT was then removed, for the 0.6 crawl), so specs
+ * never reset each other's site.
  *
  * The M4 copies (`extended`, `extjourney`) are a tenant of an organisation that lets people at example.org register on
  * its members-only sites, with text messages through the pretend "Test SMS" service of a test package (nothing leaves
@@ -28,6 +31,14 @@
  * `/_test/journey/install-module` and `/_test/journey/remove-module` add and remove the package, as Composer would,
  * and `/_test/journey/phone-reset?email=…` runs `site:user:phone:reset`. Sign-up is open on `demo`, `journeys` and the M4 copies. Its search index is built after site:create.
  * The site's address uses the port it is served on.
+ *
+ * The 0.6 copies (`sixcrawl` in en-GB and fr, `sixjourney` in en-GB and fr-CA) send text messages with the same
+ * pretend service, offer the interface languages nobody has reviewed yet (as to a reviewer), and have two-step
+ * confirmation off. On `sixcrawl` Bea's download of her data is ready, Max has asked to delete his account (the
+ * waiting time has started) and Cleo has a confirmed number. `/_test/privacy` does the privacy work of the next
+ * `schedule:run` now (`?days=` as if that many days had passed, `&purge=1` with the retention purge too);
+ * `/_test/backup` copies the site's database and `/_test/restore` puts the copy back, as restoring an older backup
+ * would; `/_test/reapply-erasures` runs `site:privacy:reapply-erasures` and answers with what it printed.
  *
  * `/_test/schedule` runs `schedule:run` once and answers with what it printed.
  *
@@ -109,7 +120,9 @@ $project = sys_get_temp_dir() . '/sightpress-a11y-' . $copy;
 // The crawl's site is written in three languages, one of them right to left; the journeys' site in two.
 $locales = match ($copy) {
     'demo' => 'en-GB,pt-PT,he',
-    'journeys', 'mediajourney' => 'en-GB,pt-PT',
+    'journeys', 'mediajourney', 'onelocale' => 'en-GB,pt-PT',
+    'sixcrawl' => 'en-GB,fr',
+    'sixjourney' => 'en-GB,fr-CA',
     default => 'en-GB',
 };
 $port = is_numeric($_SERVER['SERVER_PORT'] ?? null) ? (int) $_SERVER['SERVER_PORT'] : 8087;
@@ -118,14 +131,15 @@ $uri = $_SERVER['REQUEST_URI'] ?? '/';
 $path = (string) parse_url(is_string($uri) ? $uri : '/', PHP_URL_PATH);
 // Production, as a real site: pages may be indexed.
 $environment = ['APP_ENV' => 'production', 'APP_SECRET' => SECRET];
-// The M4 copies send text messages with the pretend "Test SMS" service.
+// The M4 copies send text messages with the pretend "Test SMS" service, and so do the 0.6 ones.
 $extended = in_array($copy, ['extended', 'extjourney'], true);
+$six = in_array($copy, ['sixcrawl', 'sixjourney'], true);
 // The journeys on `extjourney` each come from their own client address, so together they stay under the write limit.
 $client = $_SERVER['HTTP_X_TEST_CLIENT'] ?? null;
 if ($copy === 'extjourney' && is_string($client) && filter_var($client, FILTER_VALIDATE_IP) !== false) {
     $_SERVER['REMOTE_ADDR'] = $client;
 }
-if ($extended) {
+if ($extended || $six) {
     $environment['SMS_API_KEY'] = 'test-sms-key-0123';
 }
 
@@ -146,6 +160,9 @@ if (!is_file($project . '/config/sites.php')) {
         'domain_registration' => 'on',
         // Every journey comes from 127.0.0.1, so the limit per device is raised; the others stay as they are.
         'sms' => ['provider' => 'test_sms', 'sender' => 'Riverside', 'limits' => ['per_client' => 100, 'per_site' => 200]],
+    ] : []) + ($six ? [
+        'sms' => ['provider' => 'test_sms', 'sender' => 'Riverside', 'limits' => ['per_client' => 100, 'per_site' => 200]],
+        'admin' => ['default_locale' => 'en-GB', 'draft_languages' => true],
     ] : []) + ($copy === 'mediajourney' ? [
         'media' => ['limits' => ['document' => '2G', 'max' => ['document' => '2G']]],
         'uploads' => ['temp_path' => $project . '/var/uploads', 'max_chunked_bytes' => '2G'],
@@ -154,7 +171,7 @@ if (!is_file($project . '/config/sites.php')) {
     if (function_exists('opcache_invalidate')) {
         opcache_invalidate($project . '/config/sites.php', true);
     }
-    if ($extended) {
+    if ($extended || $six) {
         installPackages($project, $copy === 'extended');
     }
     // The `themed` copy has a second theme installed, as Composer would list it.
@@ -165,6 +182,7 @@ if (!is_file($project . '/config/sites.php')) {
         ]]));
     }
     $kernel = Kernel::boot($project, $environment);
+    keepMail($kernel, $mailbox);
     $console = $kernel->console();
     $console->setAutoExit(false);
     $status = $console->run(new ArrayInput([
@@ -193,7 +211,7 @@ if (!is_file($project . '/config/sites.php')) {
     $services = Services::get($kernel->container(), SiteContainerFactory::class)->forSite($site);
     $settings = Services::get($services, SiteSettings::class);
     // People may sign up on the crawl's and the journeys' sites (M4 ones too); the `members` copy is members-only.
-    if (in_array($copy, ['demo', 'journeys', 'extended', 'extjourney'], true)) {
+    if (in_array($copy, ['demo', 'journeys', 'extended', 'extjourney', 'sixcrawl', 'sixjourney'], true)) {
         $settings->set(SignUp::SETTING, '1');
     }
     if ($copy === 'members') {
@@ -227,6 +245,39 @@ if (!is_file($project . '/config/sites.php')) {
     if ($extended) {
         setUpExtended($kernel, $command, $project, $port, $copy === 'extended', $hash);
     }
+    if ($six) {
+        $command(['command' => 'site:sms:enable', 'slug' => 'demo']);
+    }
+    if ($copy === 'sixcrawl') {
+        setUpSixCrawl($kernel);
+    }
+    // A site made in two languages and then turned to one: the pt-PT translations stay, hidden (I-10).
+    if ($copy === 'onelocale') {
+        $command(['command' => 'site:locale:remove', 'slug' => 'demo', 'locale' => 'pt-PT', '--yes' => true]);
+        if (function_exists('opcache_invalidate')) {
+            opcache_invalidate($project . '/config/sites.php', true);
+        }
+    }
+}
+
+/**
+ * The people of the 0.6 crawl (see the top of this file): Bea's download is ready, Max's account waits to be deleted,
+ * Cleo has a confirmed number.
+ */
+function setUpSixCrawl(Kernel $kernel): void
+{
+    $site = Services::get($kernel->container(), SiteRepository::class)->find('demo') ?? throw new LogicException('No site.');
+    $factory = Services::get($kernel->container(), SiteContainerFactory::class);
+    $factory->evict('demo');
+    $services = $factory->forSite($site);
+    $users = Services::get($services, UserRepository::class);
+    $id = static fn (string $name): int => (int) ($users->findByEmail($name . '@example.org') ?? throw new LogicException($name . ' is missing.'))->id();
+    $now = Services::get($services, Psr\Clock\ClockInterface::class)->now();
+    $exports = Services::get($services, SightPress\Core\Privacy\Export\DataExports::class);
+    $exports->request($id('bea'), $id('bea'), $now);
+    $exports->runDue($now);
+    Services::get($services, SightPress\Core\Privacy\Erasure\Erasures::class)->schedule($id('max'), $id('max'), $now);
+    $users->confirmPhone($id('cleo'), '+447400123403', 'mobile GB');
 }
 
 /**
@@ -342,7 +393,7 @@ if ($copy === 'mediajourney' && str_starts_with($path, '/_test/journey/')) {
     return;
 }
 
-if ($extended && $path === '/_test/texts') {
+if (($extended || $six) && $path === '/_test/texts') {
     // The latest text message to a number (`?to=+447…`) and how many it got, as JSON, or 404.
     $texts = is_file($project . '/texts.json') ? json_decode((string) file_get_contents($project . '/texts.json'), true) : [];
     $to = array_values(array_filter(is_array($texts) ? $texts : [], static fn (mixed $text): bool => is_array($text) && ($text['to'] ?? null) === ($_GET['to'] ?? null)));
@@ -371,6 +422,46 @@ if ($copy === 'extjourney' && $path === '/_test/journey/phone-reset') {
     $console = Kernel::boot($project, $environment)->console();
     $console->setAutoExit(false);
     $status = $console->run(new ArrayInput(['command' => 'site:user:phone:reset', 'slug' => 'demo', 'email' => is_string($_GET['email'] ?? null) ? $_GET['email'] : '']), $output = new BufferedOutput());
+    header('Content-Type: application/json');
+    echo json_encode(['status' => $status, 'output' => $output->fetch()]);
+
+    return;
+}
+
+// The 0.6 copies (Q-1, Q-2): the privacy work of the next `schedule:run` now (`?days=` as if that many days had
+// passed), a backup of the site's database and its restore, and site:privacy:reapply-erasures as an operator runs it.
+if ($six && $path === '/_test/privacy') {
+    $kernel = Kernel::boot($project, $environment);
+    keepMail($kernel, $mailbox);
+    $site = Services::get($kernel->container(), SiteRepository::class)->find('demo') ?? throw new LogicException('No site.');
+    $services = Services::get($kernel->container(), SiteContainerFactory::class)->forSite($site);
+    $now = Services::get($services, Psr\Clock\ClockInterface::class)->now();
+    Services::get($services, SightPress\Core\Privacy\Export\DataExports::class)->runDue($now);
+    $days = is_numeric($_GET['days'] ?? null) ? (int) $_GET['days'] : 0;
+    $then = $now->modify(sprintf('+%d days', $days));
+    Services::get($services, SightPress\Core\Privacy\Erasure\Erasures::class)->runDue($then);
+    // `?purge=1`: and what is past its retention then is deleted, as site:privacy:purge would.
+    if (isset($_GET['purge'])) {
+        Services::get($services, SightPress\Core\Privacy\PrivacyPurge::class)->run($then);
+    }
+    http_response_code(204);
+
+    return;
+}
+if ($six && in_array($path, ['/_test/backup', '/_test/restore'], true)) {
+    $path === '/_test/backup'
+        ? copy($project . '/demo.sqlite', $project . '/backup.sqlite')
+        : copy($project . '/backup.sqlite', $project . '/demo.sqlite');
+    http_response_code(204);
+
+    return;
+}
+if ($six && $path === '/_test/reapply-erasures') {
+    $kernel = Kernel::boot($project, $environment);
+    keepMail($kernel, $mailbox);
+    $console = $kernel->console();
+    $console->setAutoExit(false);
+    $status = $console->run(new ArrayInput(['command' => 'site:privacy:reapply-erasures', 'slug' => 'demo']), $output = new BufferedOutput());
     header('Content-Type: application/json');
     echo json_encode(['status' => $status, 'output' => $output->fetch()]);
 
@@ -409,24 +500,32 @@ if ($path === '/_test/mail') {
 }
 
 $kernel = Kernel::boot($project, $environment);
-$container = $kernel->container();
-if (!$container instanceof DI\Container) {
-    throw new LogicException('The kernel container can\'t be changed.');
-}
-$container->set(MailSender::class, new readonly class ($mailbox) implements MailSender {
-    public function __construct(private string $folder)
-    {
-    }
-
-    public function send(Email $email): void
-    {
-        @mkdir($this->folder, 0o777, true);
-        file_put_contents($this->folder . '/' . sprintf('%.6f', microtime(true)) . '-' . bin2hex(random_bytes(4)) . '.json', json_encode([
-            'to' => array_map(static fn ($address): string => strtolower($address->getAddress()), $email->getTo()),
-            'subject' => $email->getSubject(),
-            'text' => $email->getTextBody(),
-            'html' => $email->getHtmlBody(),
-        ]));
-    }
-});
+keepMail($kernel, $mailbox);
 $kernel->run();
+
+/**
+ * Keeps the emails the site would send in a folder, for `/_test/mail`.
+ */
+function keepMail(Kernel $kernel, string $mailbox): void
+{
+    $container = $kernel->container();
+    if (!$container instanceof DI\Container) {
+        throw new LogicException('The kernel container can\'t be changed.');
+    }
+    $container->set(MailSender::class, new readonly class ($mailbox) implements MailSender {
+        public function __construct(private string $folder)
+        {
+        }
+
+        public function send(Email $email): void
+        {
+            @mkdir($this->folder, 0o777, true);
+            file_put_contents($this->folder . '/' . sprintf('%.6f', microtime(true)) . '-' . bin2hex(random_bytes(4)) . '.json', json_encode([
+                'to' => array_map(static fn ($address): string => strtolower($address->getAddress()), $email->getTo()),
+                'subject' => $email->getSubject(),
+                'text' => $email->getTextBody(),
+                'html' => $email->getHtmlBody(),
+            ]));
+        }
+    });
+}

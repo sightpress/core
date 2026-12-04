@@ -112,6 +112,17 @@ export default defineConfig({
       stdout: 'ignore' as const,
       stderr: 'ignore' as const,
     })),
+    // Three copies of the demo site for 0.6 (Q-1, Q-2): `sixcrawl` (in en-GB and fr) for the crawl (crawl-0-6.spec.ts),
+    // `sixjourney` (in en-GB and fr-CA) for the journeys (journeys-0-6.spec.ts), and `onelocale`, made in two languages
+    // and turned to one. No opcode cache, because the journeys change the site registry.
+    ...Object.entries({ sixcrawl: 8047, sixjourney: 8046, onelocale: 8045 }).map(([copy, port]) => ({
+      command: `SIGHTPRESS_A11Y_SITE=${copy} php -d opcache.enable_cli=0 -d opcache.enable=0 -S 127.0.0.1:${port} tests/A11y/demo/index.php`,
+      url: `http://127.0.0.1:${port}/robots.txt`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 300_000,
+      stdout: 'ignore' as const,
+      stderr: 'ignore' as const,
+    })),
     // A second copy of the demo site, with its test mailbox, for the journeys from start to finish (journeys.spec.ts).
     {
       command: 'SIGHTPRESS_A11Y_SITE=journeys php -S 127.0.0.1:8086 tests/A11y/demo/index.php',

@@ -182,6 +182,7 @@ final class SiteContainerFactory
         $config = $this->config;
         $entityPaths = $this->entityPaths;
         $tenantModules = $this->modules;
+        $factory = $this;
         $sessions = new SessionStores($config);
         $customSessions = $sessions->customClass();
 
@@ -274,6 +275,8 @@ final class SiteContainerFactory
                 Services::get($container, ModuleRegistry::class),
                 Services::get($container, LoggerInterface::class),
                 allModules: $tenantModules,
+                // A module that is off keeps its data, unless it was never on: then it has no tables to read.
+                hasData: $tenantModules === null ? null : static fn (string $module): bool => new SiteMigrator($factory, $tenantModules)->hasData($site, $module),
             )),
             ConsentManager::class => autowire(SiteConsent::class),
             ConsentRecords::class => factory(static fn (ContainerInterface $container): ConsentRecords => new ConsentRecords(

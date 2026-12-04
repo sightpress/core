@@ -21,6 +21,11 @@
   color: var(--color-on-accent, var(--color-on-primary));
   --color-focus: var(--color-on-accent, var(--color-on-primary));
 }
+/* In forced colours the browser draws the system colours anyway; saying so keeps -webkit-text-fill-color (which
+   Chromium still works out from the accent's own text colour) in step, so checkers measure what people see. */
+@media (forced-colors: active) {
+  :where(.block--background-accent) { background: Canvas; color: CanvasText; }
+}
 :where(.block--background-accent) :where(a, a:visited) { color: inherit; text-decoration: underline; }
 :where(.block--background-accent) :where(.button) {
   background: var(--color-on-accent, var(--color-on-primary));

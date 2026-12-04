@@ -69,7 +69,7 @@ final class SeoTest extends TestCase
             $moved = $browser->request('GET', $path);
             self::assertSame([301, $location], [$moved->getStatusCode(), $moved->getHeaderLine('Location')], $path);
         }
-        $alias = new Browser($this->site->kernel ?? self::fail(), 'https://www.example.org')->request('GET', '/about?ref=1');
+        $alias = new Browser($this->kernelSite()->kernel, 'https://www.example.org')->request('GET', '/about?ref=1');
         self::assertSame([301, 'https://example.org/about?ref=1'], [$alias->getStatusCode(), $alias->getHeaderLine('Location')]);
 
         $copy = $browser->request('GET', '/copy');
@@ -108,7 +108,7 @@ final class SeoTest extends TestCase
         self::assertMatchesRegularExpression('#<lastmod>\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+00:00</lastmod>#', $byLocale['en-gb']);
         self::assertSame(404, $browser->request('GET', '/sitemap-fr-fr.xml')->getStatusCode());
 
-        $container = $this->site?->container() ?? self::fail();
+        $container = $this->kernelSite()->container();
         $this->pages['plans']->changeState(PageState::Published, new DateTimeImmutable());
         Services::get($container, PageEditor::class)->save($this->pages['plans'], 'en-GB', new PageContent('Plans', 'plans', 'What comes next.'));
         self::assertContains('https://example.org/plans', $this->locations((string) $browser->request('GET', '/sitemap-en-gb.xml')->getBody()), 'the cached sitemap was refreshed');
@@ -116,7 +116,7 @@ final class SeoTest extends TestCase
         $robots = (string) $browser->request('GET', '/robots.txt')->getBody();
         self::assertStringContainsString("User-agent: *\nDisallow: /admin\n", $robots);
         self::assertStringContainsString("\nSitemap: https://example.org/sitemap.xml\n", $robots);
-        self::assertStringContainsString('Sitemap: https://example.org/sitemap.xml', (string) new Browser($this->site->kernel ?? self::fail(), 'https://www.example.org')->request('GET', '/robots.txt')->getBody(), 'always the first domain');
+        self::assertStringContainsString('Sitemap: https://example.org/sitemap.xml', (string) new Browser($this->kernelSite()->kernel, 'https://www.example.org')->request('GET', '/robots.txt')->getBody(), 'always the first domain');
     }
 
     public function testOutsideProductionEverythingIsKeptOutOfSearch(): void
@@ -132,11 +132,11 @@ final class SeoTest extends TestCase
     public function testTheCheckReportsWhatSearchEnginesWillFind(): void
     {
         $this->browser('test');
-        $container = $this->site?->container() ?? self::fail();
+        $container = $this->kernelSite()->container();
         Services::get($container, PageEditor::class)->create('en-GB', new PageContent('About us', 'about-us-again'))->changeState(PageState::Published, new DateTimeImmutable());
         Services::get($container, PageRepository::class)->flush();
 
-        $application = $this->site->kernel->console();
+        $application = $this->kernelSite()->kernel->console();
         $application->setAutoExit(false);
         $tester = new ApplicationTester($application);
         $status = $tester->run(['command' => 'site:seo:check', 'slug' => 'demo'], ['capture_stderr_separately' => true]);
@@ -155,7 +155,7 @@ final class SeoTest extends TestCase
     private function browser(string $environment): Browser
     {
         $this->site = new KernelSite('seo', ['example.org', 'www.example.org'], $environment, ['en-GB', 'pt-PT']);
-        $container = $this->site->container();
+        $container = $this->kernelSite()->container();
         $editor = Services::get($container, PageEditor::class);
         $text = static fn (string $html): array => [['type' => 'rich_text', 'version' => 1, 'data' => ['html' => $html]]];
         $this->pages['home'] = $editor->create('en-GB', new PageContent('Welcome to Demo', 'home', 'The library by the river.'));
@@ -173,7 +173,7 @@ final class SeoTest extends TestCase
         }
         Services::get($container, PageRepository::class)->flush();
 
-        return new Browser($this->site->kernel, 'https://example.org');
+        return new Browser($this->kernelSite()->kernel, 'https://example.org');
     }
 
     /**
@@ -211,5 +211,10 @@ final class SeoTest extends TestCase
         preg_match_all('#<loc>([^<]+)</loc>#', $xml, $matches);
 
         return $matches[1];
+    }
+
+    private function kernelSite(): KernelSite
+    {
+        return $this->site ?? self::fail('No site yet.');
     }
 }

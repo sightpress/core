@@ -66,6 +66,43 @@ Nothing changes on existing pages. Until someone checks it, the dashboard says t
   in the editor, or say that the page is right.
 - `bin/sightpress site:privacy:report <site>` prints the record of processing.
 
+### Personal data is deleted after the time the site keeps it
+
+`bin/sightpress schedule:run` now deletes, once a day, personal data older than each site keeps it: audit log entries
+(24 months), accounts never confirmed (7 days), invitations (30 days), used and expired 6-digit codes (1 day), the
+record of text messages sent (90 days) and of the AI assistant's use (13 months). Site admins choose other times on
+*Settings → Privacy*.
+
+- Nothing is deleted that is younger than these times, so the first run only removes what was already older.
+- To change the defaults and the limits for every site, set `'privacy' => ['retention' => […]]` in
+  `config/tenant.php`. A wrong value stops SightPress at start with a message.
+- `bin/sightpress site:privacy:purge <site>` does it at once and prints the counts.
+
+### Dates and numbers follow the reader's language
+
+Dates, times, month and weekday names and numbers are written the way the language of the page (on the public site) or
+the person's admin language (in the admin, their emails and text messages) writes them. Money always shows its own
+currency's format. Nothing to set.
+
+- Themes can use the new Twig filters `format_date`, `format_time`, `format_datetime`, `format_number`, `format_money`
+  and the functions `month_name()` and `weekday_name()`; `user_date` and `user_datetime` still work.
+
+### A site in one language shows nothing about languages
+
+A site with one language no longer shows a language switcher, `hreflang` links, or translation screens in the admin.
+Its stored translations of a removed language are kept, hidden, and come back when the language is added again.
+Addresses of a removed language (`/pt-pt/…`) now redirect (301) to the same page in the site's language while the
+translation is kept, instead of answering "not found".
+
+- Themes: show the language switcher only when `languages` isn't empty (`site.multilingual` says the same).
+  `theme:validate` checks it.
+
+### Thirteen new kinds of block, and details in text
+
+Quote, List, Callout, Accordion, Questions and answers, Divider, Space, Hero, Buttons in a row, Contact details, Links to
+social networks, Code and Table, and details such as `{{ site.phone }}` in text. Nothing to do: existing pages don't
+change. The demo content (`site:create --with-demo-content`) shows them all on `/every-block`.
+
 ### Vonage is no longer a text message provider
 
 Core ships Twilio only; a module can add another provider. A site, or the tenant's `sms.provider`, still set to `vonage`

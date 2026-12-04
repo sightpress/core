@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Infrastructure\Privacy;
 
+use Closure;
 use LogicException;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
@@ -36,6 +37,8 @@ final class PrivacyExtensions
     /**
      * @param list<OutboundHostSource> $hostSources core's services that call the operator's own hosts
      * @param ModuleRegistry|null      $allModules  every module of the tenant, also those off on the site
+     * @param (Closure(string): bool)|null $hasData whether the site's database holds tables of a module (its
+     *                                              migrations ran); a module that is off and was never on has none
      */
     public function __construct(
         private readonly ContainerInterface $container,
@@ -43,6 +46,7 @@ final class PrivacyExtensions
         private readonly LoggerInterface $logger,
         private readonly array $hostSources = [],
         private readonly ?ModuleRegistry $allModules = null,
+        private readonly ?Closure $hasData = null,
     ) {
     }
 
@@ -57,11 +61,18 @@ final class PrivacyExtensions
     }
 
     /**
-     * @return array<non-empty-string, PersonalDataProvider> also those of modules that are off on the site
+     * @return array<non-empty-string, PersonalDataProvider> also those of modules that are off on the site but still
+     *                                                       have their data (a module never turned on has no tables)
      */
     public function everyProvider(): array
     {
-        return array_map(static fn (array $entry): PersonalDataProvider => $entry[1], $this->build($this->allModules ?? $this->registry));
+        $hasData = $this->hasData;
+        $entries = $this->build($this->allModules ?? $this->registry);
+        if ($hasData !== null) {
+            $entries = array_filter($entries, fn (array $entry): bool => $this->registry->has($entry[0]) || $hasData($entry[0]));
+        }
+
+        return array_map(static fn (array $entry): PersonalDataProvider => $entry[1], $entries);
     }
 
     public function provider(string $key): ?PersonalDataProvider
