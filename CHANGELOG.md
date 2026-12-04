@@ -1,5 +1,45 @@
 # Changelog
 
+## [0.6.0](https://github.com/sightpress/core/compare/0.5.0...0.6.0) (2026-12-04)
+
+
+### Features
+
+* a Privacy Policy made from what the site keeps, with a review when it changes, and the record of processing (GD-5) ([#140](https://github.com/sightpress/core/issues/140)) ([9088679](https://github.com/sightpress/core/commit/90886796ccb342012a116ce5c8020c7276d9c42f))
+* a site with one language shows nothing about languages (I-10) ([#150](https://github.com/sightpress/core/issues/150)) ([22160c7](https://github.com/sightpress/core/commit/22160c7589ef26199fb3b222ce8437a97ce0eba5))
+* accept theme-interface 0.4 and leave out samples of blocks core doesn't have yet (TI-0.4) ([#141](https://github.com/sightpress/core/issues/141)) ([1ed4d1f](https://github.com/sightpress/core/commit/1ed4d1fc3fe0b670dc2ca5d7c1857a42525872c4))
+* check the provider facts, declare how transfers are protected, and remove Vonage ([#136](https://github.com/sightpress/core/issues/136)) ([9deb615](https://github.com/sightpress/core/commit/9deb615e6e932cd1e282cfb81c9c4587da30306a))
+* dates, times and numbers in the reader's format locale, and money in its own currency's format (I-9) ([#149](https://github.com/sightpress/core/issues/149)) ([0291891](https://github.com/sightpress/core/commit/0291891719eba8b910ae7d86e24e8e027276ef02))
+* delete an account, erase it after the waiting time, and erase again after a restored backup (GD-4) ([#139](https://github.com/sightpress/core/issues/139)) ([32562c2](https://github.com/sightpress/core/commit/32562c21f468a22d5cfbc2e4afa4e0ac3fbd63c7))
+* delete personal data after the site's retention, and choose it on Settings → Privacy (GD-2) ([#133](https://github.com/sightpress/core/issues/133)) ([7168666](https://github.com/sightpress/core/commit/7168666fb1d633cfe15eb9bde3c3c7548427b0b7))
+* French, German and Italian, with their regions, starter pages and glossaries (I-7) ([#148](https://github.com/sightpress/core/issues/148)) ([e34198d](https://github.com/sightpress/core/commit/e34198d5af68b23f5fc456e3971a037091c00666))
+* hero, buttons in a row, contact details and social links (BL-5) ([#143](https://github.com/sightpress/core/issues/143)) ([915e117](https://github.com/sightpress/core/commit/915e11711e7e69eeb0f97fb9134636182b8f379a))
+* interface text in a file per language and one per region, and translations:check (I-5) ([#146](https://github.com/sightpress/core/issues/146)) ([21dc544](https://github.com/sightpress/core/commit/21dc54492d6924721779b2189ac558f97c95b2d4))
+* keep consent with the text agreed to, say what forms are for, and ask for an age when the site wants it (GD-7) ([#138](https://github.com/sightpress/core/issues/138)) ([a325690](https://github.com/sightpress/core/commit/a3256906f45347f825f505b9d90058c7a1584a33))
+* no third parties, no cookies for visitors who only read, and theme checks for remote files (GD-6) ([#137](https://github.com/sightpress/core/issues/137)) ([006254f](https://github.com/sightpress/core/commit/006254f1f46c93a6ffc5d359283ade6a49d8b74b))
+* personal data inventory, privacy module and outgoing request allow-list (GD-1) ([#132](https://github.com/sightpress/core/issues/132)) ([5fb2b31](https://github.com/sightpress/core/commit/5fb2b31bfcbc06581716c89a6b8220b859035a69))
+* placeholders in text, with an Insert detail menu (BL-6) ([#145](https://github.com/sightpress/core/issues/145)) ([af81052](https://github.com/sightpress/core/commit/af8105293b7b416c5f2f4a8a51f95b7e0b0383c4))
+* quote, list, callout, accordion, FAQ, divider and space blocks (BL-3) ([#142](https://github.com/sightpress/core/issues/142)) ([a0f365d](https://github.com/sightpress/core/commit/a0f365dbe7b076aff82802110ee7f0e38646d1f1))
+* regions of English, Portuguese and Spanish (I-6) ([#147](https://github.com/sightpress/core/issues/147)) ([1399d6c](https://github.com/sightpress/core/commit/1399d6c0b981077de016f626454d557ce020d1d3))
+* require module-interface 0.6 and collect privacy, placeholder and code language registrations (MI-0.6) ([#130](https://github.com/sightpress/core/issues/130)) ([904856e](https://github.com/sightpress/core/commit/904856e6715ae309023806421d3a9360a065e21e))
+* shared sessions — database by default, Redis and files as options (H-9) ([#129](https://github.com/sightpress/core/issues/129)) ([4745a6b](https://github.com/sightpress/core/commit/4745a6b4650312bb310ffc49e39b07b4ad767da5))
+* the code block, with language tabs, highlighting and a copy button (BL-4) ([#144](https://github.com/sightpress/core/issues/144)) ([ce86363](https://github.com/sightpress/core/commit/ce86363c77db51e0a57a8d065b57a835d948233f))
+* the table block, a real table that scrolls in its own region and is checked before publishing (BL-7.2) ([#152](https://github.com/sightpress/core/issues/152)) ([446c4f2](https://github.com/sightpress/core/commit/446c4f20926d3271af6c332d50217448cc9e1793))
+* the table's grid in the block view, buttons for rows and columns, and rows paired in older versions (BL-7.3) ([#153](https://github.com/sightpress/core/issues/153)) ([e4691e0](https://github.com/sightpress/core/commit/e4691e0020d0e27ad4dd5c091a89c4adbca05b20))
+* the table's stored shape, inline rich text for its cells, and no saving of a cut-off page form (BL-7.1) ([#151](https://github.com/sightpress/core/issues/151)) ([a9818e2](https://github.com/sightpress/core/commit/a9818e246512b0cd1378e49b907e9bf19513bbd4))
+* Your data, downloads of a person's data and site:user:export (GD-3) ([#134](https://github.com/sightpress/core/issues/134)) ([02a09cb](https://github.com/sightpress/core/commit/02a09cb6b7130b271da34688da1ad6b41f48af36))
+
+
+### Bug fixes
+
+* erase accounts on sites where a module was never on, and add the 0.6 crawl and journeys (Q-1, Q-2) ([#155](https://github.com/sightpress/core/issues/155)) ([8f5e118](https://github.com/sightpress/core/commit/8f5e118d2bdbb58cbbb5972a4ac1f6a959e4b67a))
+* update the assistant's help index from the documentation ([#127](https://github.com/sightpress/core/issues/127)) ([6daeb43](https://github.com/sightpress/core/commit/6daeb4375119f811c58d1071a53684a44e574ba2))
+
+
+### Documentation
+
+* privacy model and module-interface 0.6 contract ADRs (GD-0) ([#128](https://github.com/sightpress/core/issues/128)) ([821ee89](https://github.com/sightpress/core/commit/821ee89274e37f22d6d50837f10614d561c9d748))
+
 ## [0.5.0](https://github.com/sightpress/core/compare/0.4.0...0.5.0) (2026-11-27)
 
 
