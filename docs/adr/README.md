@@ -92,24 +92,24 @@ An ADR records one decision: the context, the decision and its consequences. It 
 | [0072](0072-phone-sign-in.md) | Signing in and resetting the password with a mobile number | Accepted |
 | [0073](0073-two-step-confirmation.md) | Two-step confirmation for important changes | Accepted |
 | [0074](0074-embed-page-list-sign-language-video.md) | The embed, page list and sign language video blocks | Accepted |
-| [0075](0075-privacy-model.md) | Privacy model: roles, inventory, retention, erasure by tombstone, no third parties by default | Proposed |
-| [0076](0076-module-contract-0-6-scope.md) | What `module-interface` 0.6 adds: privacy, placeholders, code languages and locale formats | Proposed |
-| [0077](0077-privacy-contract.md) | Privacy contract for modules: personal data, cookies, processors and consent | Proposed |
-| [0078](0078-placeholders-contract.md) | Placeholders contract for modules | Proposed |
-| [0079](0079-code-languages-contract.md) | Code languages for the `code` block | Proposed |
-| [0080](0080-locale-formats-and-site-languages-contract.md) | Locale formats, money and site languages for modules | Proposed |
-| [0081](0081-shared-sessions.md) | Shared sessions: the database by default, Redis supported | Proposed |
-| [0082](0082-no-third-parties-no-cookies.md) | No third parties and no cookies for visitors who only read | Proposed |
-| [0083](0083-consent-records-and-notices.md) | Consent records, privacy notices on forms and the age confirmation | Proposed |
-| [0084](0084-erasing-accounts.md) | Erasing accounts: the waiting time, the tombstone and the erasure log | Proposed |
-| [0085](0085-generated-privacy-policy.md) | The generated Privacy Policy, its review and the record of processing | Proposed |
-| [0086](0086-short-text-blocks.md) | Quote, list, callout, accordion, FAQ, divider and space blocks | Proposed |
-| [0087](0087-hero-buttons-contact-and-social-links.md) | Hero, buttons in a row, contact details and social links | Proposed |
-| [0088](0088-code-block.md) | The code block | Proposed |
-| [0089](0089-placeholders-in-text.md) | Placeholders in text | Proposed |
-| [0090](0090-language-and-region-catalogues.md) | Language and region catalogues | Proposed |
-| [0091](0091-format-locale-and-money.md) | The format locale and money formats | Proposed |
-| [0092](0092-single-language-sites.md) | Sites with one language show nothing about languages | Proposed |
-| [0093](0093-table-shape-and-inline-rich-text.md) | The table's shape, inline rich text and cut-off forms | Proposed |
+| [0075](0075-privacy-model.md) | Privacy model: roles, inventory, retention, erasure by tombstone, no third parties by default | Accepted |
+| [0076](0076-module-contract-0-6-scope.md) | What `module-interface` 0.6 adds: privacy, placeholders, code languages and locale formats | Accepted |
+| [0077](0077-privacy-contract.md) | Privacy contract for modules: personal data, cookies, processors and consent | Accepted |
+| [0078](0078-placeholders-contract.md) | Placeholders contract for modules | Accepted |
+| [0079](0079-code-languages-contract.md) | Code languages for the `code` block | Accepted |
+| [0080](0080-locale-formats-and-site-languages-contract.md) | Locale formats, money and site languages for modules | Accepted |
+| [0081](0081-shared-sessions.md) | Shared sessions: the database by default, Redis supported | Accepted |
+| [0082](0082-no-third-parties-no-cookies.md) | No third parties and no cookies for visitors who only read | Accepted |
+| [0083](0083-consent-records-and-notices.md) | Consent records, privacy notices on forms and the age confirmation | Accepted |
+| [0084](0084-erasing-accounts.md) | Erasing accounts: the waiting time, the tombstone and the erasure log | Accepted |
+| [0085](0085-generated-privacy-policy.md) | The generated Privacy Policy, its review and the record of processing | Accepted |
+| [0086](0086-short-text-blocks.md) | Quote, list, callout, accordion, FAQ, divider and space blocks | Accepted |
+| [0087](0087-hero-buttons-contact-and-social-links.md) | Hero, buttons in a row, contact details and social links | Accepted |
+| [0088](0088-code-block.md) | The code block | Accepted |
+| [0089](0089-placeholders-in-text.md) | Placeholders in text | Accepted |
+| [0090](0090-language-and-region-catalogues.md) | Language and region catalogues | Accepted |
+| [0091](0091-format-locale-and-money.md) | The format locale and money formats | Accepted |
+| [0092](0092-single-language-sites.md) | Sites with one language show nothing about languages | Accepted |
+| [0093](0093-table-shape-and-inline-rich-text.md) | The table's shape, inline rich text and cut-off forms | Accepted |
 
 When an ADR's status changes, update it here too.

@@ -1,6 +1,6 @@
 # 0082 — No third parties and no cookies for visitors who only read
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-30
 
 ## Context

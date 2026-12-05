@@ -1,6 +1,6 @@
 # 0076 — What `module-interface` 0.6 adds: privacy, placeholders, code languages and locale formats
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 
 ## Context

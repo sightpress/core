@@ -1,6 +1,6 @@
 # 0081 — Shared sessions: the database by default, Redis supported
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 
 ## Context

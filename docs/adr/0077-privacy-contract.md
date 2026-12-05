@@ -1,6 +1,6 @@
 # 0077 — Privacy contract for modules: personal data, cookies, processors and consent
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 
 ## Context

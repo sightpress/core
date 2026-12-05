@@ -1,6 +1,6 @@
 # 0086 — Quote, list, callout, accordion, FAQ, divider and space blocks
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-30
 
 ## Context

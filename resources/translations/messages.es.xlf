@@ -10568,805 +10568,805 @@
       </segment>
     </unit>
     <unit id="68344d566701b2c9">
-      <segment state="translated">
+      <segment state="final">
         <source>Accordion</source>
         <target>Acordeón</target>
       </segment>
     </unit>
     <unit id="b2a3aa602762a782">
-      <segment state="translated">
+      <segment state="final">
         <source>Answer</source>
         <target>Respuesta</target>
       </segment>
     </unit>
     <unit id="c0763d1dc9ea68d5">
-      <segment state="translated">
+      <segment state="final">
         <source>Bulleted</source>
         <target>Con viñetas</target>
       </segment>
     </unit>
     <unit id="14bfdc0e32aa60d3">
-      <segment state="translated">
+      <segment state="final">
         <source>Callout</source>
         <target>Recuadro destacado</target>
       </segment>
     </unit>
     <unit id="7346030400bf2031">
-      <segment state="translated">
+      <segment state="final">
         <source>Checklist</source>
         <target>Lista de comprobación</target>
       </segment>
     </unit>
     <unit id="cc29053ff492a0bc">
-      <segment state="translated">
+      <segment state="final">
         <source>Divider</source>
         <target>Línea divisoria</target>
       </segment>
     </unit>
     <unit id="824df14ea03e5706">
-      <segment state="translated">
+      <segment state="final">
         <source>Done (only used in a checklist)</source>
         <target>Hecho (solo se usa en una lista de comprobación)</target>
       </segment>
     </unit>
     <unit id="025136485cfd05f8">
-      <segment state="translated">
+      <segment state="final">
         <source>Done:</source>
         <target>Hecho:</target>
       </segment>
     </unit>
     <unit id="4d238256ad692183">
-      <segment state="translated">
+      <segment state="final">
         <source>First number</source>
         <target>Primer número</target>
       </segment>
     </unit>
     <unit id="82a87cc819d738a2">
-      <segment state="translated">
+      <segment state="final">
         <source>For example the title of the article or book the words come from.</source>
         <target>Por ejemplo, el título del artículo o del libro del que proceden las palabras.</target>
       </segment>
     </unit>
     <unit id="170322a32f3c35b2">
-      <segment state="translated">
+      <segment state="final">
         <source>Info</source>
         <target>Información</target>
       </segment>
     </unit>
     <unit id="131dab1a8b490b36">
-      <segment state="translated">
+      <segment state="final">
         <source>Info:</source>
         <target>Información:</target>
       </segment>
     </unit>
     <unit id="c8dcc1cc92457d0a">
-      <segment state="translated">
+      <segment state="final">
         <source>Kind of callout</source>
         <target>Tipo de recuadro</target>
       </segment>
     </unit>
     <unit id="f61dbbaf5c617acf">
-      <segment state="translated">
+      <segment state="final">
         <source>Kind of list</source>
         <target>Tipo de lista</target>
       </segment>
     </unit>
     <unit id="c6967d80b1e3fb27">
-      <segment state="translated">
+      <segment state="final">
         <source>Link to the source</source>
         <target>Enlace a la fuente</target>
       </segment>
     </unit>
     <unit id="201333ac71bc9aa5">
-      <segment state="translated">
+      <segment state="final">
         <source>List item</source>
         <target>Elemento de la lista</target>
       </segment>
     </unit>
     <unit id="7fdd310bf84aac66">
-      <segment state="translated">
+      <segment state="final">
         <source>List items</source>
         <target>Elementos de la lista</target>
       </segment>
     </unit>
     <unit id="8e5f243bb63ba142">
-      <segment state="translated">
+      <segment state="final">
         <source>Name of the source</source>
         <target>Nombre de la fuente</target>
       </segment>
     </unit>
     <unit id="01ea5f12947fe9d8">
-      <segment state="translated">
+      <segment state="final">
         <source>Numbered</source>
         <target>Numerada</target>
       </segment>
     </unit>
     <unit id="1942f0e78a67deb0">
-      <segment state="translated">
+      <segment state="final">
         <source>Only used for a numbered list, which starts at 1 when this is empty.</source>
         <target>Solo se usa en una lista numerada, que empieza en 1 cuando este campo está vacío.</target>
       </segment>
     </unit>
     <unit id="8570a2e1669ff057">
-      <segment state="translated">
+      <segment state="final">
         <source>Part</source>
         <target>Parte</target>
       </segment>
     </unit>
     <unit id="289aff12b04274cb">
-      <segment state="translated">
+      <segment state="final">
         <source>Question</source>
         <target>Pregunta</target>
       </segment>
     </unit>
     <unit id="9a72221a27476f3e">
-      <segment state="translated">
+      <segment state="final">
         <source>Questions</source>
         <target>Preguntas</target>
       </segment>
     </unit>
     <unit id="973cb06e505b1c6c">
-      <segment state="translated">
+      <segment state="final">
         <source>Questions and answers</source>
         <target>Preguntas y respuestas</target>
       </segment>
     </unit>
     <unit id="eb4cdebd82bf1194">
-      <segment state="translated">
+      <segment state="final">
         <source>Quote</source>
         <target>Cita</target>
       </segment>
     </unit>
     <unit id="7be5c8014f03b15e">
-      <segment state="translated">
+      <segment state="final">
         <source>Role or organisation</source>
         <target>Cargo u organización</target>
       </segment>
     </unit>
     <unit id="a252d3c8ac31f492">
-      <segment state="translated">
+      <segment state="final">
         <source>Shown after the word, for example "Warning: The lift is closed".</source>
         <target>Se muestra después de la palabra, por ejemplo "Advertencia: El ascensor está cerrado".</target>
       </segment>
     </unit>
     <unit id="042cc70da84b38eb">
-      <segment state="translated">
+      <segment state="final">
         <source>Shown as a word and an icon at the start of the box.</source>
         <target>Se muestra como una palabra y un icono al principio del recuadro.</target>
       </segment>
     </unit>
     <unit id="20eac5aae274985f">
-      <segment state="translated">
+      <segment state="final">
         <source>Space</source>
         <target>Espacio</target>
       </segment>
     </unit>
     <unit id="c88a0b907419a70c">
-      <segment state="translated">
+      <segment state="final">
         <source>Success</source>
         <target>Éxito</target>
       </segment>
     </unit>
     <unit id="8665c3cb3cfd47ef">
-      <segment state="translated">
+      <segment state="final">
         <source>The words themselves, without quotation marks. An empty line starts a new paragraph.</source>
         <target>Las propias palabras, sin comillas. Una línea vacía empieza un párrafo nuevo.</target>
       </segment>
     </unit>
     <unit id="a4245a3c4f566cab">
-      <segment state="translated">
+      <segment state="final">
         <source>Tip</source>
         <target>Consejo</target>
       </segment>
     </unit>
     <unit id="ab744fe26b887abd">
-      <segment state="translated">
+      <segment state="final">
         <source>Tip:</source>
         <target>Consejo:</target>
       </segment>
     </unit>
     <unit id="573a0575861faffb">
-      <segment state="translated">
+      <segment state="final">
         <source>To do:</source>
         <target>Pendiente:</target>
       </segment>
     </unit>
     <unit id="e981ddae45d8f4ca">
-      <segment state="translated">
+      <segment state="final">
         <source>Warning</source>
         <target>Advertencia</target>
       </segment>
     </unit>
     <unit id="d916794e4eb0c19f">
-      <segment state="translated">
+      <segment state="final">
         <source>Who said it</source>
         <target>Quién lo dijo</target>
       </segment>
     </unit>
     <unit id="0a17d4360156840d">
-      <segment state="translated">
+      <segment state="final">
         <source>A picture behind the text is darkened so the text stays readable, and is only decoration.</source>
         <target>Una imagen detrás del texto se oscurece para que el texto siga siendo legible, y es solo decoración.</target>
       </segment>
     </unit>
     <unit id="c600bd3d06d8d15d">
-      <segment state="translated">
+      <segment state="final">
         <source>A picture from the media library. Not shown in the layout with only text.</source>
         <target>Una imagen de la biblioteca multimedia. No se muestra en la disposición de solo texto.</target>
       </segment>
     </unit>
     <unit id="3c5896b146a45bd9">
-      <segment state="translated">
+      <segment state="final">
         <source>Address of the profile</source>
         <target>Dirección del perfil</target>
       </segment>
     </unit>
     <unit id="3ae766d8fb1bcceb">
-      <segment state="translated">
+      <segment state="final">
         <source>Badges in brand colours</source>
         <target>Insignias con los colores de las marcas</target>
       </segment>
     </unit>
     <unit id="ec7322ddb77748c8">
-      <segment state="translated">
+      <segment state="final">
         <source>Brand colours, where they are easy to see</source>
         <target>Colores de las marcas, donde se ven bien</target>
       </segment>
     </unit>
     <unit id="707eab0c23ecbf6e">
-      <segment state="translated">
+      <segment state="final">
         <source>Button</source>
         <target>Botón</target>
       </segment>
     </unit>
     <unit id="d452583a74d0e772">
-      <segment state="translated">
+      <segment state="final">
         <source>Buttons</source>
         <target>Botones</target>
       </segment>
     </unit>
     <unit id="c281df7a0b298f6b">
-      <segment state="translated">
+      <segment state="final">
         <source>Buttons in a row</source>
         <target>Botones en fila</target>
       </segment>
     </unit>
     <unit id="975222cf186e4d84">
-      <segment state="translated">
+      <segment state="final">
         <source>Changes to links</source>
         <target>Cambios en los enlaces</target>
       </segment>
     </unit>
     <unit id="3b9dd6f5859ea8e0">
-      <segment state="translated">
+      <segment state="final">
         <source>Colour of the icons</source>
         <target>Color de los iconos</target>
       </segment>
     </unit>
     <unit id="9681395de456c72b">
-      <segment state="translated">
+      <segment state="final">
         <source>Contact details</source>
         <target>Datos de contacto</target>
       </segment>
     </unit>
     <unit id="17507dcf845793fa">
-      <segment state="translated">
+      <segment state="final">
         <source>Email:</source>
         <target>Correo electrónico:</target>
       </segment>
     </unit>
     <unit id="3334ce204006e56d">
-      <segment state="translated">
+      <segment state="final">
         <source>Exactly as in the site settings.</source>
         <target>Exactamente como en los ajustes del sitio.</target>
       </segment>
     </unit>
     <unit id="72a9345fb29494a4">
-      <segment state="translated">
+      <segment state="final">
         <source>Hero</source>
         <target>Cabecera destacada</target>
       </segment>
     </unit>
     <unit id="a35abcd6dac9a2e5">
-      <segment state="translated">
+      <segment state="final">
         <source>Icon</source>
         <target>Icono</target>
       </segment>
     </unit>
     <unit id="645978287991a6f4">
-      <segment state="translated">
+      <segment state="final">
         <source>Lead</source>
         <target>Entradilla</target>
       </segment>
     </unit>
     <unit id="3a4efd5fe2ca4665">
-      <segment state="translated">
+      <segment state="final">
         <source>Leave out the address</source>
         <target>Omitir la dirección</target>
       </segment>
     </unit>
     <unit id="859b7996b8d6fe5f">
-      <segment state="translated">
+      <segment state="final">
         <source>Leave out the email address</source>
         <target>Omitir la dirección de correo electrónico</target>
       </segment>
     </unit>
     <unit id="3447ba49c7e6af54">
-      <segment state="translated">
+      <segment state="final">
         <source>Leave out the name</source>
         <target>Omitir el nombre</target>
       </segment>
     </unit>
     <unit id="4f2f99da563c1858">
-      <segment state="translated">
+      <segment state="final">
         <source>Leave out the phone number</source>
         <target>Omitir el número de teléfono</target>
       </segment>
     </unit>
     <unit id="c7abe55074d6d93d">
-      <segment state="translated">
+      <segment state="final">
         <source>Links to social networks</source>
         <target>Enlaces a redes sociales</target>
       </segment>
     </unit>
     <unit id="b3a9c511a3ef7017">
-      <segment state="translated">
+      <segment state="final">
         <source>Name to show</source>
         <target>Nombre que se muestra</target>
       </segment>
     </unit>
     <unit id="bf4106db9473566a">
-      <segment state="translated">
+      <segment state="final">
         <source>Names of the networks</source>
         <target>Nombres de las redes</target>
       </segment>
     </unit>
     <unit id="ac766d58e0062193">
-      <segment state="translated">
+      <segment state="final">
         <source>One line for each day or group of days, for example "Monday to Friday, 10:00 to 18:00".</source>
         <target>Una línea para cada día o grupo de días, por ejemplo "De lunes a viernes, de 10:00 a 18:00".</target>
       </segment>
     </unit>
     <unit id="716acb9c27d6db9e">
-      <segment state="translated">
+      <segment state="final">
         <source>One or two short sentences under the heading.</source>
         <target>Una o dos frases cortas debajo del título.</target>
       </segment>
     </unit>
     <unit id="7541fef0f6fddbff">
-      <segment state="translated">
+      <segment state="final">
         <source>Only for screen readers</source>
         <target>Solo para lectores de pantalla</target>
       </segment>
     </unit>
     <unit id="bd32756f5c6bc4d8">
-      <segment state="translated">
+      <segment state="final">
         <source>Only one button can be primary. Make the others secondary, so the main thing to do stands out.</source>
         <target>Solo un botón puede ser principal. Haz secundarios los demás, para que destaque la acción principal.</target>
       </segment>
     </unit>
     <unit id="3d08b9727f892d92">
-      <segment state="translated">
+      <segment state="final">
         <source>Only one button can be primary: the main thing to do.</source>
         <target>Solo un botón puede ser principal: la acción más importante.</target>
       </segment>
     </unit>
     <unit id="15593ba3c3ed0f7b">
-      <segment state="translated">
+      <segment state="final">
         <source>Only text</source>
         <target>Solo texto</target>
       </segment>
     </unit>
     <unit id="a5967b7127f6b71b">
-      <segment state="translated">
+      <segment state="final">
         <source>Only the first block of the page can be its title. Move this block to the top, or untick this.</source>
         <target>Solo el primer bloque de la página puede ser su título. Mueve este bloque al principio o desmarca esta opción.</target>
       </segment>
     </unit>
     <unit id="7c01795782fe2bc4">
-      <segment state="translated">
+      <segment state="final">
         <source>Opening hours</source>
         <target>Horario de apertura</target>
       </segment>
     </unit>
     <unit id="ee38c59125954b88">
-      <segment state="translated">
+      <segment state="final">
         <source>Opening hours:</source>
         <target>Horario de apertura:</target>
       </segment>
     </unit>
     <unit id="3305eb58093dce17">
-      <segment state="translated">
+      <segment state="final">
         <source>Phone:</source>
         <target>Teléfono:</target>
       </segment>
     </unit>
     <unit id="9cd2646326a67677">
-      <segment state="translated">
+      <segment state="final">
         <source>Picture after the text</source>
         <target>Imagen después del texto</target>
       </segment>
     </unit>
     <unit id="965c4676111a19dc">
-      <segment state="translated">
+      <segment state="final">
         <source>Picture before the text</source>
         <target>Imagen antes del texto</target>
       </segment>
     </unit>
     <unit id="1a787a859af4da96">
-      <segment state="translated">
+      <segment state="final">
         <source>Picture behind the text</source>
         <target>Imagen detrás del texto</target>
       </segment>
     </unit>
     <unit id="efe10c80ec8a9f38">
-      <segment state="translated">
+      <segment state="final">
         <source>Primary</source>
         <target>Principal</target>
       </segment>
     </unit>
     <unit id="62f2ccfffcc5103e">
-      <segment state="translated">
+      <segment state="final">
         <source>Secondary</source>
         <target>Secundario</target>
       </segment>
     </unit>
     <unit id="60216b7c9e6754e2">
-      <segment state="translated">
+      <segment state="final">
         <source>Shown next to the icons</source>
         <target>Se muestran junto a los iconos</target>
       </segment>
     </unit>
     <unit id="2a5940c3407a3512">
-      <segment state="translated">
+      <segment state="final">
         <source>Code can only hold text, tabs and line breaks.</source>
         <target>El código solo puede tener texto, tabulaciones y saltos de línea.</target>
       </segment>
     </unit>
     <unit id="8d525e5f158b9afe">
-      <segment state="translated">
+      <segment state="final">
         <source>Copied</source>
         <target>Copiado</target>
       </segment>
     </unit>
     <unit id="335c9e97dc8885ca">
-      <segment state="translated">
+      <segment state="final">
         <source>Copy {language} code</source>
         <target>Copiar el código {language}</target>
       </segment>
     </unit>
     <unit id="3efed3de9d4b5170">
-      <segment state="translated">
+      <segment state="final">
         <source>File name</source>
         <target>Nombre del archivo</target>
       </segment>
     </unit>
     <unit id="4292082f23f48421">
-      <segment state="translated">
+      <segment state="final">
         <source>It could not be copied. Select the code and copy it yourself.</source>
         <target>No se ha podido copiar. Selecciona el código y cópialo.</target>
       </segment>
     </unit>
     <unit id="46d7f0121abc941d">
-      <segment state="translated">
+      <segment state="final">
         <source>It is 1 when this is empty.</source>
         <target>Es 1 cuando este campo está vacío.</target>
       </segment>
     </unit>
     <unit id="3b74471552cbc389">
-      <segment state="translated">
+      <segment state="final">
         <source>Lines to highlight</source>
         <target>Líneas que se resaltan</target>
       </segment>
     </unit>
     <unit id="d6ea5e7e5b8f5f9c">
-      <segment state="translated">
+      <segment state="final">
         <source>Name of the version</source>
         <target>Nombre de la versión</target>
       </segment>
     </unit>
     <unit id="3d14b2b7269bad99">
-      <segment state="translated">
+      <segment state="final">
         <source>Number of the first line</source>
         <target>Número de la primera línea</target>
       </segment>
     </unit>
     <unit id="a3f789c93bbd56fb">
-      <segment state="translated">
+      <segment state="final">
         <source>Numbers and ranges, for example 3-5,9.</source>
         <target>Números e intervalos, por ejemplo 3-5,9.</target>
       </segment>
     </unit>
     <unit id="7c21fb7d72653b4c">
-      <segment state="translated">
+      <segment state="final">
         <source>Pick a language, so readers know what this is.</source>
         <target>Elige un lenguaje, para que los lectores sepan qué es.</target>
       </segment>
     </unit>
     <unit id="31abc4783a764edb">
-      <segment state="translated">
+      <segment state="final">
         <source>Programming language</source>
         <target>Lenguaje de programación</target>
       </segment>
     </unit>
     <unit id="aa3756d64e0df000">
-      <segment state="translated">
+      <segment state="final">
         <source>Address of the site</source>
         <target>Dirección del sitio</target>
       </segment>
     </unit>
     <unit id="3c0db28347e39a4b">
-      <segment state="translated">
+      <segment state="final">
         <source>Details you can put in the text</source>
         <target>Datos que puedes poner en el texto</target>
       </segment>
     </unit>
     <unit id="fdbb6a39450bd2b7">
-      <segment state="translated">
+      <segment state="final">
         <source>Each reader sees their own, on pages for members only.</source>
         <target>Cada lector ve el suyo, en las páginas solo para miembros.</target>
       </segment>
     </unit>
     <unit id="d83d077c3c3be148">
-      <segment state="translated">
+      <segment state="final">
         <source>First name of the reader</source>
         <target>Nombre de pila del lector</target>
       </segment>
     </unit>
     <unit id="ab819218616e5721">
-      <segment state="translated">
+      <segment state="final">
         <source>Insert detail</source>
         <target>Insertar dato</target>
       </segment>
     </unit>
     <unit id="b474fcdfcceab851">
-      <segment state="translated">
+      <segment state="final">
         <source>Inserted:</source>
         <target>Insertado:</target>
       </segment>
     </unit>
     <unit id="3c0465c2151f5512">
-      <segment state="translated">
+      <segment state="final">
         <source>Name of the reader</source>
         <target>Nombre del lector</target>
       </segment>
     </unit>
     <unit id="b105d731d64ea3bd">
-      <segment state="translated">
+      <segment state="final">
         <source>Name of the site</source>
         <target>Nombre del sitio</target>
       </segment>
     </unit>
     <unit id="d7ed55732f536110">
-      <segment state="translated">
+      <segment state="final">
         <source>Not set: shows nothing without a fallback.</source>
         <target>Sin definir: no muestra nada sin un texto alternativo.</target>
       </segment>
     </unit>
     <unit id="26960779d067433f">
-      <segment state="translated">
+      <segment state="final">
         <source>The contact email address, from the site settings.</source>
         <target>La dirección de correo electrónico de contacto, de los ajustes del sitio.</target>
       </segment>
     </unit>
     <unit id="6cb3b52f9dc67bec">
-      <segment state="translated">
+      <segment state="final">
         <source>The contact phone number, from the site settings.</source>
         <target>El número de teléfono de contacto, de los ajustes del sitio.</target>
       </segment>
     </unit>
     <unit id="eac846c344086b49">
-      <segment state="translated">
+      <segment state="final">
         <source>The day the page last changed.</source>
         <target>El día en que la página cambió por última vez.</target>
       </segment>
     </unit>
     <unit id="d354192e48637736">
-      <segment state="translated">
+      <segment state="final">
         <source>The first name of the person reading. Only on pages for members only.</source>
         <target>El nombre de pila de la persona que lee. Solo en páginas solo para miembros.</target>
       </segment>
     </unit>
     <unit id="72d38253873ac1f9">
-      <segment state="translated">
+      <segment state="final">
         <source>The full legal name of who runs the site, from the site settings.</source>
         <target>El nombre legal completo de quien gestiona el sitio, de los ajustes del sitio.</target>
       </segment>
     </unit>
     <unit id="25def80abcff7e5f">
-      <segment state="translated">
+      <segment state="final">
         <source>The name the person reading shows to others. Only on pages for members only.</source>
         <target>El nombre que la persona que lee muestra a los demás. Solo en páginas solo para miembros.</target>
       </segment>
     </unit>
     <unit id="7ae43283daa9fafa">
-      <segment state="translated">
+      <segment state="final">
         <source>The postal address, from the site settings.</source>
         <target>La dirección postal, de los ajustes del sitio.</target>
       </segment>
     </unit>
     <unit id="a93a6284e2628fc0">
-      <segment state="translated">
+      <segment state="final">
         <source>The short description of the site, from the site settings.</source>
         <target>La descripción breve del sitio, de los ajustes del sitio.</target>
       </segment>
     </unit>
     <unit id="45c68f99ec35e183">
-      <segment state="translated">
+      <segment state="final">
         <source>The site’s name, from the site settings.</source>
         <target>El nombre del sitio, de los ajustes del sitio.</target>
       </segment>
     </unit>
     <unit id="07a8f736da6cf85b">
-      <segment state="translated">
+      <segment state="final">
         <source>The title of the page the text is on.</source>
         <target>El título de la página en la que está el texto.</target>
       </segment>
     </unit>
     <unit id="b1d3bb87b49122b3">
-      <segment state="translated">
+      <segment state="final">
         <source>The web address of the site’s home page.</source>
         <target>La dirección web de la página de inicio del sitio.</target>
       </segment>
     </unit>
     <unit id="6cee022f359bede7">
-      <segment state="translated">
+      <segment state="final">
         <source>The year it is when the page is read, for example for a copyright notice.</source>
         <target>El año en que se lee la página, por ejemplo para un aviso de derechos de autor.</target>
       </segment>
     </unit>
     <unit id="98597183c8c66328">
-      <segment state="translated">
+      <segment state="final">
         <source>This year</source>
         <target>Este año</target>
       </segment>
     </unit>
     <unit id="424767cf97f29858">
-      <segment state="translated">
+      <segment state="final">
         <source>Title of this page</source>
         <target>Título de esta página</target>
       </segment>
     </unit>
     <unit id="9060e3202d583e58">
-      <segment state="translated">
+      <segment state="final">
         <source>When this page changed</source>
         <target>Cuándo cambió esta página</target>
       </segment>
     </unit>
     <unit id="eb05f8017eee996b">
-      <segment state="translated">
+      <segment state="final">
         <source>Write one of these in a text or a link, and it shows the value the site has when the page is read. To show something else when there is no value, add it in quotation marks, for example {example}.</source>
         <target>Escribe uno de estos en un texto o en un enlace, y muestra el valor que tiene el sitio cuando se lee la página. Para mostrar otra cosa cuando no hay valor, añádela entre comillas, por ejemplo {example}.</target>
       </segment>
     </unit>
     <unit id="0337bd6a9e8eb46c">
-      <segment state="translated">
+      <segment state="final">
         <source>{detail} isn’t a known detail. Choose one with “Insert detail”, or write it in another way.</source>
         <target>{detail} no es un dato conocido. Elige uno con «Insertar dato» o escríbelo de otra forma.</target>
       </segment>
     </unit>
     <unit id="dd26901adb2427c2">
-      <segment state="translated">
+      <segment state="final">
         <source>{{ detail }} isn’t a detail that can be used here. Choose one with “Insert detail”, or write it in another way.</source>
         <target>{{ detail }} no es un dato que se pueda usar aquí. Elige uno con «Insertar dato» o escríbelo de otra forma.</target>
       </segment>
     </unit>
     <unit id="6c1bdcad31715c85">
-      <segment state="translated">
+      <segment state="final">
         <source>“{label}” is only shown on pages for members only, so here the text will show nothing. Add a fallback, such as {example}.</source>
         <target>«{label}» solo se muestra en páginas solo para miembros, así que aquí el texto no mostrará nada. Añade un texto alternativo, como {example}.</target>
       </segment>
     </unit>
     <unit id="5bfff0ea97922414">
-      <segment state="translated">
+      <segment state="final">
         <source>“{label}” isn’t set, so the text will show nothing.</source>
         <target>«{label}» no está definido, así que el texto no mostrará nada.</target>
       </segment>
     </unit>
     <unit id="270d256e5679de11">
-      <segment state="translated">
+      <segment state="final">
         <source>Remembers which programming language you picked in a code example, so other examples show it too. It stays in your browser.</source>
         <target>Recuerda el lenguaje de programación que elegiste en un ejemplo de código, para que los demás ejemplos también lo muestren. Se queda en tu navegador.</target>
       </segment>
     </unit>
     <unit id="d03262ba19b05a7d">
-      <segment state="translated">
+      <segment state="final">
         <source>Show line numbers</source>
         <target>Mostrar números de línea</target>
       </segment>
     </unit>
     <unit id="6014f899f2e2a3c8">
-      <segment state="translated">
+      <segment state="final">
         <source>Shown exactly as you write it.</source>
         <target>Se muestra exactamente como lo escribes.</target>
       </segment>
     </unit>
     <unit id="191cc707c7cd147b">
-      <segment state="translated">
+      <segment state="final">
         <source>Shown under the code, for everyone.</source>
         <target>Se muestra debajo del código, para todo el mundo.</target>
       </segment>
     </unit>
     <unit id="38e30eba3b925d1f">
-      <segment state="translated">
+      <segment state="final">
         <source>The name of the language when this is empty.</source>
         <target>El nombre del lenguaje cuando este campo está vacío.</target>
       </segment>
     </unit>
     <unit id="a2e86fe3b7c009c9">
-      <segment state="translated">
+      <segment state="final">
         <source>The same code in each language you want to show. Readers pick the one they use.</source>
         <target>El mismo código en cada lenguaje que quieras mostrar. Los lectores eligen el que usan.</target>
       </segment>
     </unit>
     <unit id="88a464d944469eed">
-      <segment state="translated">
+      <segment state="final">
         <source>Two versions have the same name. Give each its own, for example "PHP 8" and "PHP 7".</source>
         <target>Dos versiones tienen el mismo nombre. Dale a cada una el suyo, por ejemplo "PHP 8" y "PHP 7".</target>
       </segment>
     </unit>
     <unit id="f89ea27036ac1d31">
-      <segment state="translated">
+      <segment state="final">
         <source>Versions</source>
         <target>Versiones</target>
       </segment>
     </unit>
     <unit id="55e30ac2c658eae6">
-      <segment state="translated">
+      <segment state="final">
         <source>Versions of this code</source>
         <target>Versiones de este código</target>
       </segment>
     </unit>
     <unit id="df46f0603d045426">
-      <segment state="translated">
+      <segment state="final">
         <source>Wrap long lines instead of scrolling sideways</source>
         <target>Dividir las líneas largas en lugar de desplazarse hacia los lados</target>
       </segment>
     </unit>
     <unit id="65656cbc18a57cba">
-      <segment state="translated">
+      <segment state="final">
         <source>highlighted:</source>
         <target>resaltado:</target>
       </segment>
     </unit>
     <unit id="3c38d11dedef5b6f">
-      <segment state="translated">
+      <segment state="final">
         <source>{language} code</source>
         <target>Código {language}</target>
       </segment>
     </unit>
     <unit id="e4c086c8972f0a6a">
-      <segment state="translated">
+      <segment state="final">
         <source>Some brand colours are hard to see on this site’s background, so those icons are shown in the text colour there. Choose badges to keep every brand colour.</source>
         <target>Algunos colores de marca se ven mal sobre el fondo de este sitio, así que esos iconos se muestran ahí con el color del texto. Elige insignias para conservar todos los colores de las marcas.</target>
       </segment>
     </unit>
     <unit id="4e5ec044ca6d2be0">
-      <segment state="translated">
+      <segment state="final">
         <source>The colour of the text</source>
         <target>El color del texto</target>
       </segment>
     </unit>
     <unit id="df992f6e9aebb8eb">
-      <segment state="translated">
+      <segment state="final">
         <source>The links come from the site settings (“Profiles on other sites”).</source>
         <target>Los enlaces vienen de los ajustes del sitio («Perfiles en otros sitios»).</target>
       </segment>
     </unit>
     <unit id="ea9e31005f2198a8">
-      <segment state="translated">
+      <segment state="final">
         <source>The name of an icon, for example "mastodon", when the address doesn't say which network it is. "link" is the plain one.</source>
         <target>El nombre de un icono, por ejemplo "mastodon", cuando la dirección no dice qué red es. "link" es el icono sencillo.</target>
       </segment>
     </unit>
     <unit id="f603b4589483df2a">
-      <segment state="translated">
+      <segment state="final">
         <source>The name, address, phone number and email address come from the site settings.</source>
         <target>El nombre, la dirección, el número de teléfono y la dirección de correo electrónico vienen de los ajustes del sitio.</target>
       </segment>
     </unit>
     <unit id="d15478ebbf612bbc">
-      <segment state="translated">
+      <segment state="final">
         <source>This heading is the title of the page (only in the first block): it takes the place of the page’s own title</source>
         <target>Este encabezado es el título de la página (solo en el primer bloque): sustituye al título propio de la página</target>
       </segment>
@@ -11690,97 +11690,97 @@
       </segment>
     </unit>
     <unit id="bab75276d757716f">
-      <segment state="translated">
+      <segment state="final">
         <source>Sign-in sessions</source>
         <target>Sesiones de inicio de sesión</target>
       </segment>
     </unit>
     <unit id="43422b7b52e0f326">
-      <segment state="translated">
+      <segment state="final">
         <source>To keep you signed in, to protect the forms you send and to show you messages about what you just did.</source>
         <target>Para mantener tu sesión iniciada, proteger los formularios que envías y mostrarte mensajes sobre lo que acabas de hacer.</target>
       </segment>
     </unit>
     <unit id="af5a05db419fe1f3">
-      <segment state="translated">
+      <segment state="final">
         <source>A session ends after a time without using the site (2 hours, unless whoever runs the site changed it) or when you sign out, and is then deleted. Only a scrambled form of its code is kept.</source>
         <target>Una sesión termina tras un tiempo sin usar el sitio (2 horas, salvo que quien gestiona el sitio lo haya cambiado) o cuando cierras sesión, y entonces se elimina. Solo se guarda una forma cifrada de su código.</target>
       </segment>
     </unit>
     <unit id="0ed96f2003c7b218">
-      <segment state="translated">
+      <segment state="final">
         <source>Keeps you signed in and protects the forms you send. It is only set once you sign in or fill in a form, and ends when you close the browser.</source>
         <target>Mantiene tu sesión iniciada y protege los formularios que envías. Solo se crea cuando inicias sesión o rellenas un formulario, y termina cuando cierras el navegador.</target>
       </segment>
     </unit>
     <unit id="b005f89db5098e47">
-      <segment state="translated">
+      <segment state="final">
         <source>An invitation that wasn’t accepted is deleted 30 days after it expired.</source>
         <target>Una invitación que no se aceptó se borra 30 días después de caducar.</target>
       </segment>
     </unit>
     <unit id="573cd208d56c86f9">
-      <segment state="translated">
+      <segment state="final">
         <source>Codes we sent you</source>
         <target>Códigos que te enviamos</target>
       </segment>
     </unit>
     <unit id="f8109ebc5f3aa017">
-      <segment state="translated">
+      <segment state="final">
         <source>Devices that keep you signed in</source>
         <target>Dispositivos que mantienen tu sesión iniciada</target>
       </segment>
     </unit>
     <unit id="4b1e834ed7e1e647">
-      <segment state="translated">
+      <segment state="final">
         <source>Email addresses and the text of the emails the site sends: codes, invitations, notifications and contact form messages.</source>
         <target>Direcciones de correo electrónico y el texto de los correos que envía el sitio: códigos, invitaciones, avisos y mensajes de formularios de contacto.</target>
       </segment>
     </unit>
     <unit id="c430eec9ec24b4db">
-      <segment state="translated">
+      <segment state="final">
         <source>Features you turned on or off</source>
         <target>Funciones que activaste o desactivaste</target>
       </segment>
     </unit>
     <unit id="d7f3630bc0246ac5">
-      <segment state="translated">
+      <segment state="final">
         <source>Files you added</source>
         <target>Archivos que añadiste</target>
       </segment>
     </unit>
     <unit id="14210e691c877f63">
-      <segment state="translated">
+      <segment state="final">
         <source>Invitations</source>
         <target>Invitaciones</target>
       </segment>
     </unit>
     <unit id="03efc406f4265033">
-      <segment state="translated">
+      <segment state="final">
         <source>Keeps you signed in on this device, only if you ticked “Keep me signed in”.</source>
         <target>Mantiene tu sesión iniciada en este dispositivo, solo si marcaste «Mantener la sesión iniciada».</target>
       </segment>
     </unit>
     <unit id="d0fa95636f03f1ab">
-      <segment state="translated">
+      <segment state="final">
         <source>Kept for 90 days. If you replied STOP, a scrambled form of the number is kept so it gets no more texts.</source>
         <target>Se guardan 90 días. Si respondiste STOP, se guarda una forma cifrada del número para que no reciba más mensajes.</target>
       </segment>
     </unit>
     <unit id="6bf518e6e26f52e8">
-      <segment state="translated">
+      <segment state="final">
         <source>Limits on attempts</source>
         <target>Límites de intentos</target>
       </segment>
     </unit>
     <unit id="3cee044c8d82f712">
-      <segment state="translated">
+      <segment state="final">
         <source>Manage privacy</source>
         <target>Gestionar la privacidad</target>
       </segment>
     </unit>
     <unit id="f02d93c70a62ae5f">
-      <segment state="translated">
+      <segment state="final">
         <source>Messages sent with a contact form are sent by email and never stored on the site.</source>
         <target>Los mensajes enviados con un formulario de contacto se envían por correo electrónico y nunca se guardan en el sitio.</target>
       </segment>
@@ -11816,2077 +11816,2077 @@
       </segment>
     </unit>
     <unit id="a795ab7a94a128de">
-      <segment state="translated">
+      <segment state="final">
         <source>Mobile numbers and the text of the messages the site sends (sign-in codes and the notifications people chose), to deliver them and to check that a number is a real mobile number.</source>
         <target>Números de móvil y el texto de los mensajes que envía el sitio (códigos de inicio de sesión y los avisos que las personas eligieron), para entregarlos y comprobar que un número es realmente un móvil.</target>
       </segment>
     </unit>
     <unit id="1372826c2325d68e">
-      <segment state="translated">
+      <segment state="final">
         <source>Only a scrambled form of each code and of where it went is kept. Used and expired codes are deleted after a day.</source>
         <target>Solo se guarda una forma cifrada de cada código y de adónde se envió. Los códigos usados y caducados se borran al cabo de un día.</target>
       </segment>
     </unit>
     <unit id="954968f3d7485f05">
-      <segment state="translated">
+      <segment state="final">
         <source>Only counts are kept, under a scrambled form of the email address or account and the internet address that tried, so they can’t be linked back to you or listed. They end by themselves within a day.</source>
         <target>Solo se guardan recuentos, con una forma cifrada de la dirección de correo o la cuenta y de la dirección de internet que lo intentó, así que no se pueden relacionar contigo ni listar. Terminan solas en un día como máximo.</target>
       </segment>
     </unit>
     <unit id="1949ccefe27916d3">
-      <segment state="translated">
+      <segment state="final">
         <source>Only if you added a number. Text notifications are sent only while you agree to them, and you can stop them at any time.</source>
         <target>Solo si añadiste un número. Los avisos por mensaje solo se envían mientras lo aceptes, y puedes pararlos en cualquier momento.</target>
       </segment>
     </unit>
     <unit id="c2ca4a054f1ef78d">
-      <segment state="translated">
+      <segment state="final">
         <source>Only which task, service and model were used and how much, never what was asked or the answer.</source>
         <target>Solo qué tarea, servicio y modelo se usaron y cuánto, nunca lo que se pidió ni la respuesta.</target>
       </segment>
     </unit>
     <unit id="b00191aff147971f">
-      <segment state="translated">
+      <segment state="final">
         <source>Pages belong to the site, so they stay when an account is deleted and show “Former user” as who wrote or changed them.</source>
         <target>Las páginas pertenecen al sitio, así que se quedan cuando se borra una cuenta y muestran «Antiguo usuario» como quien las escribió o cambió.</target>
       </segment>
     </unit>
     <unit id="bc278b0ea14ce5fa">
-      <segment state="translated">
+      <segment state="final">
         <source>Pages you wrote or changed</source>
         <target>Páginas que escribiste o cambiaste</target>
       </segment>
     </unit>
     <unit id="3b1f9aa2ac3a531e">
-      <segment state="translated">
+      <segment state="final">
         <source>See what personal data the site keeps and who it is shared with, choose how long it is kept, and answer people’s requests for their data.</source>
         <target>Ver qué datos personales guarda el sitio y con quién se comparten, elegir cuánto tiempo se guardan y responder a las solicitudes de las personas sobre sus datos.</target>
       </segment>
     </unit>
     <unit id="354efeb57b7664f9">
-      <segment state="translated">
+      <segment state="final">
         <source>Site search keeps only the text of published pages, never accounts. What people search for is counted like visits, without anything that identifies them.</source>
         <target>La búsqueda del sitio solo guarda el texto de las páginas publicadas, nunca cuentas. Lo que la gente busca se cuenta como las visitas, sin nada que la identifique.</target>
       </segment>
     </unit>
     <unit id="a2832775e8a3b5d6">
-      <segment state="translated">
+      <segment state="final">
         <source>Text messages we sent you</source>
         <target>Mensajes de texto que te enviamos</target>
       </segment>
     </unit>
     <unit id="caec73c6cc9a556b">
-      <segment state="translated">
+      <segment state="final">
         <source>The addresses of pages when they are published or taken down, so search engines update them sooner. Nothing about the people who use the site.</source>
         <target>Las direcciones de las páginas cuando se publican o se retiran, para que los buscadores las actualicen antes. Nada sobre las personas que usan el sitio.</target>
       </segment>
     </unit>
     <unit id="d5ad2b15cbb87f7e">
-      <segment state="translated">
+      <segment state="final">
         <source>The audit log</source>
         <target>El registro de auditoría</target>
       </segment>
     </unit>
     <unit id="bee0da5fef446651">
-      <segment state="translated">
+      <segment state="final">
         <source>The files added to the media library and the profile pictures of accounts, to keep them and deliver them to visitors.</source>
         <target>Los archivos añadidos a la biblioteca multimedia y las fotos de perfil de las cuentas, para guardarlos y entregarlos a los visitantes.</target>
       </segment>
     </unit>
     <unit id="2ca30214f0fe2de6">
-      <segment state="translated">
+      <segment state="final">
         <source>The files belong to the site, so they stay when an account is deleted and show “Former user” as who added them. Uploads that never finished are removed.</source>
         <target>Los archivos pertenecen al sitio, así que se quedan cuando se borra una cuenta y muestran «Antiguo usuario» como quien los añadió. Las subidas que nunca terminaron se eliminan.</target>
       </segment>
     </unit>
     <unit id="801510f59f9050eb">
-      <segment state="translated">
+      <segment state="final">
         <source>The internet address and browser details of visitors, as they download the site’s files, pictures and styles from it.</source>
         <target>La dirección de internet y los datos del navegador de los visitantes, cuando descargan de él los archivos, imágenes y estilos del sitio.</target>
       </segment>
     </unit>
     <unit id="d3e8ddb5b36dafa7">
-      <segment state="translated">
+      <segment state="final">
         <source>The picture you uploaded, or one made from your initials and a colour if you didn’t.</source>
         <target>La imagen que subiste, o una hecha con tus iniciales y un color si no subiste ninguna.</target>
       </segment>
     </unit>
     <unit id="cd63ccb7e2c2cf19">
-      <segment state="translated">
+      <segment state="final">
         <source>The site keeps the choice when an account is deleted, under “Former user”.</source>
         <target>El sitio mantiene la elección cuando se borra una cuenta, a nombre de «Antiguo usuario».</target>
       </segment>
     </unit>
     <unit id="e5963eace5c2cc2b">
-      <segment state="translated">
+      <segment state="final">
         <source>The text, page content and pictures someone asks the assistant about, only when they ask for a suggestion. Not who asked.</source>
         <target>El texto, el contenido de las páginas y las imágenes sobre los que alguien pregunta al asistente, solo cuando pide una sugerencia. No quién preguntó.</target>
       </segment>
     </unit>
     <unit id="875fe2051ab01227">
-      <segment state="translated">
+      <segment state="final">
         <source>They end after 30 days, when you sign out, or when your password changes.</source>
         <target>Terminan a los 30 días, cuando cierras la sesión o cuando cambia tu contraseña.</target>
       </segment>
     </unit>
     <unit id="64d99f52eb742dd5">
-      <segment state="translated">
+      <segment state="final">
         <source>To check the 6-digit codes we send by email or text when you sign up, sign in or change something important.</source>
         <target>Para comprobar los códigos de 6 cifras que enviamos por correo o mensaje cuando te registras, inicias sesión o cambias algo importante.</target>
       </segment>
     </unit>
     <unit id="506984abeed012ef">
-      <segment state="translated">
+      <segment state="final">
         <source>To decide what you may do on the site.</source>
         <target>Para decidir qué puedes hacer en el sitio.</target>
       </segment>
     </unit>
     <unit id="efe9b4e62ace9898">
-      <segment state="translated">
+      <segment state="final">
         <source>To keep to the site’s monthly budget and each person’s limits.</source>
         <target>Para respetar el presupuesto mensual del sitio y los límites de cada persona.</target>
       </segment>
     </unit>
     <unit id="ba267ac560312337">
-      <segment state="translated">
+      <segment state="final">
         <source>To let someone who was invited join the site with the role they were given.</source>
         <target>Para que alguien que fue invitado pueda unirse al sitio con el rol que se le dio.</target>
       </segment>
     </unit>
     <unit id="e16d9fa160b7d45d">
-      <segment state="translated">
+      <segment state="final">
         <source>To let you sign in and work on the site, and to show your name next to what you do in the admin.</source>
         <target>Para que puedas iniciar sesión y trabajar en el sitio, y para mostrar tu nombre junto a lo que haces en la administración.</target>
       </segment>
     </unit>
     <unit id="dc930f3db7638555">
-      <segment state="translated">
+      <segment state="final">
         <source>To send texts, try again when sending fails and show that they arrived.</source>
         <target>Para enviar mensajes, volver a intentarlo cuando falla el envío y mostrar que llegaron.</target>
       </segment>
     </unit>
     <unit id="e9272086b8fcc50c">
-      <segment state="translated">
+      <segment state="final">
         <source>To show the history of each page and who to ask about it.</source>
         <target>Para mostrar el historial de cada página y a quién preguntar sobre ella.</target>
       </segment>
     </unit>
     <unit id="b011677910c3e338">
-      <segment state="translated">
+      <segment state="final">
         <source>To show who added a file to the media library, and to finish an upload that arrives in parts.</source>
         <target>Para mostrar quién añadió un archivo a la biblioteca multimedia y para terminar una subida que llega por partes.</target>
       </segment>
     </unit>
     <unit id="8bac8589b290dacf">
-      <segment state="translated">
+      <segment state="final">
         <source>To show who changed what on the site, for its security and so changes can be explained.</source>
         <target>Para mostrar quién cambió qué en el sitio, por su seguridad y para que los cambios se puedan explicar.</target>
       </segment>
     </unit>
     <unit id="5b6f420a3e7cc566">
-      <segment state="translated">
+      <segment state="final">
         <source>To show who did what in the admin.</source>
         <target>Para mostrar quién hizo qué en la administración.</target>
       </segment>
     </unit>
     <unit id="7e280b153760af37">
-      <segment state="translated">
+      <segment state="final">
         <source>To show who last changed each feature of the site.</source>
         <target>Para mostrar quién cambió por última vez cada función del sitio.</target>
       </segment>
     </unit>
     <unit id="d8e8ea90d1528dfb">
-      <segment state="translated">
+      <segment state="final">
         <source>To sign you in again on a device where you ticked “Keep me signed in”.</source>
         <target>Para volver a iniciar tu sesión en un dispositivo donde marcaste «Mantener la sesión iniciada».</target>
       </segment>
     </unit>
     <unit id="0865c8446f7a9c8e">
-      <segment state="translated">
+      <segment state="final">
         <source>To sign you in with a code by text, to confirm important changes and to send you the text notifications you chose.</source>
         <target>Para iniciar tu sesión con un código por mensaje, confirmar cambios importantes y enviarte los avisos por mensaje que elegiste.</target>
       </segment>
     </unit>
     <unit id="035bbc3903c532f7">
-      <segment state="translated">
+      <segment state="final">
         <source>To stop password guessing and the misuse of forms, by counting attempts for a short time.</source>
         <target>Para impedir que se adivinen contraseñas y el abuso de los formularios, contando los intentos durante poco tiempo.</target>
       </segment>
     </unit>
     <unit id="5151983518f7f183">
-      <segment state="translated">
+      <segment state="final">
         <source>Use of the AI assistant</source>
         <target>Uso del asistente de IA</target>
       </segment>
     </unit>
     <unit id="33659860ce77162f">
-      <segment state="translated">
+      <segment state="final">
         <source>Visitor statistics keep no internet address, browser details or anything else that identifies a visitor: only a code made with a key that is thrown away every day. People who are signed in, and browsers that ask not to be tracked, are never counted.</source>
         <target>Las estadísticas de visitas no guardan direcciones de internet, datos del navegador ni nada que identifique a un visitante: solo un código hecho con una clave que se tira cada día. Las personas con sesión iniciada y los navegadores que piden no ser rastreados nunca se cuentan.</target>
       </segment>
     </unit>
     <unit id="470f5d35cc9dfde1">
-      <segment state="translated">
+      <segment state="final">
         <source>When an account is deleted, its email address, names, password, time zone and language are removed. What the person wrote stays on the site under “Former user”. Accounts that were never confirmed are removed after 7 days.</source>
         <target>Cuando se borra una cuenta, se eliminan su dirección de correo, nombres, contraseña, zona horaria e idioma. Lo que la persona escribió se queda en el sitio a nombre de «Antiguo usuario». Las cuentas que nunca se confirmaron se eliminan a los 7 días.</target>
       </segment>
     </unit>
     <unit id="4c581f94055ca435">
-      <segment state="translated">
+      <segment state="final">
         <source>When an account is deleted, its entries stay under “Former user”, without the person’s name or contact details.</source>
         <target>Cuando se borra una cuenta, sus entradas se quedan a nombre de «Antiguo usuario», sin el nombre ni los datos de contacto de la persona.</target>
       </segment>
     </unit>
     <unit id="dbb5f6371b6a2a67">
-      <segment state="translated">
+      <segment state="final">
         <source>Your account</source>
         <target>Tu cuenta</target>
       </segment>
     </unit>
     <unit id="fb3aab5ebefdc214">
-      <segment state="translated">
+      <segment state="final">
         <source>Your profile picture</source>
         <target>Tu foto de perfil</target>
       </segment>
     </unit>
     <unit id="0c0e9ba3d7b33a01">
-      <segment state="translated">
+      <segment state="final">
         <source>Your roles</source>
         <target>Tus roles</target>
       </segment>
     </unit>
     <unit id="3e56f781b2744054">
-      <segment state="translated">
+      <segment state="final">
         <source>6-digit codes</source>
         <target>Códigos de 6 cifras</target>
       </segment>
     </unit>
     <unit id="a8bb609ff1553ce3">
-      <segment state="translated">
+      <segment state="final">
         <source>Accounts never confirmed</source>
         <target>Cuentas nunca confirmadas</target>
       </segment>
     </unit>
     <unit id="3bded39f8706118e">
-      <segment state="translated">
+      <segment state="final">
         <source>Accounts whose email address was never confirmed are deleted this long after they were made.</source>
         <target>Las cuentas cuya dirección de correo nunca se confirmó se borran este tiempo después de crearse.</target>
       </segment>
     </unit>
     <unit id="d7e7d63e49a00644">
-      <segment state="translated">
+      <segment state="final">
         <source>Choose how long the site keeps each kind of personal data. Records older than what you choose are deleted once a day. The suggested times are a starting point: you decide what your site needs, within the limits whoever runs your sites set. This isn’t legal advice.</source>
         <target>Elige cuánto tiempo guarda el sitio cada tipo de datos personales. Los registros más antiguos de lo que elijas se borran una vez al día. Los tiempos sugeridos son un punto de partida: tú decides lo que necesita tu sitio, dentro de los límites que fijó quien gestiona tus sitios. Esto no es asesoramiento jurídico.</target>
       </segment>
     </unit>
     <unit id="dbce07900d265a58">
-      <segment state="translated">
+      <segment state="final">
         <source>Entries older than this are deleted. Until then they show who changed what, for the site’s security.</source>
         <target>Las entradas más antiguas que esto se borran. Hasta entonces muestran quién cambió qué, por la seguridad del sitio.</target>
       </segment>
     </unit>
     <unit id="926307b8ec44e553">
-      <segment state="translated">
+      <segment state="final">
         <source>How long personal data is kept</source>
         <target>Cuánto tiempo se guardan los datos personales</target>
       </segment>
     </unit>
     <unit id="7d3e3dd2f452b912">
-      <segment state="translated">
+      <segment state="final">
         <source>How long personal data is kept has been saved. Older records are deleted within a day.</source>
         <target>Se ha guardado cuánto tiempo se guardan los datos personales. Los registros más antiguos se borran en un día como máximo.</target>
       </segment>
     </unit>
     <unit id="e84bbd73240f186f">
-      <segment state="translated">
+      <segment state="final">
         <source>Invitations are deleted this long after they expired or were accepted, with the name and email address in them.</source>
         <target>Las invitaciones se borran este tiempo después de caducar o de aceptarse, con el nombre y la dirección de correo que contienen.</target>
       </segment>
     </unit>
     <unit id="e32fc8952c87642d">
-      <segment state="translated">
+      <segment state="final">
         <source>Other personal data</source>
         <target>Otros datos personales</target>
       </segment>
     </unit>
     <unit id="54a57c3147c49f33">
-      <segment state="translated">
+      <segment state="final">
         <source>Privacy</source>
         <target>Privacidad</target>
       </segment>
     </unit>
     <unit id="adef4309be794f37">
-      <segment state="translated">
+      <segment state="final">
         <source>Records older than this are deleted.</source>
         <target>Los registros más antiguos que esto se borran.</target>
       </segment>
     </unit>
     <unit id="df343c30ae2190da">
-      <segment state="translated">
+      <segment state="final">
         <source>Text messages sent</source>
         <target>Mensajes de texto enviados</target>
       </segment>
     </unit>
     <unit id="da18965058af7c51">
-      <segment state="translated">
+      <segment state="final">
         <source>The record of each text message, with its text and the masked number, is deleted after this.</source>
         <target>El registro de cada mensaje de texto, con su texto y el número enmascarado, se borra después de esto.</target>
       </segment>
     </unit>
     <unit id="b0569367982a185c">
-      <segment state="translated">
+      <segment state="final">
         <source>The record of what the assistant was used for and how much is deleted after this. A shorter time can’t keep a whole month for the budget.</source>
         <target>El registro de para qué se usó el asistente y cuánto se borra después de esto. Un tiempo más corto no puede guardar un mes entero para el presupuesto.</target>
       </segment>
     </unit>
     <unit id="af9dfe0e911b6461">
-      <segment state="translated">
+      <segment state="final">
         <source>Used and expired codes are deleted after this. Only a scrambled form of each is kept anyway.</source>
         <target>Los códigos usados y caducados se borran después de esto. De todos modos, solo se guarda una forma cifrada de cada uno.</target>
       </segment>
     </unit>
     <unit id="2968ce35de85b92b">
-      <segment state="translated">
+      <segment state="final">
         <source>{count, plural, one {# day} other {# days}} (suggested)</source>
         <target>{count, plural, one {# día} other {# días}} (sugerido)</target>
       </segment>
     </unit>
     <unit id="8abb70830c14f16d">
-      <segment state="translated">
+      <segment state="final">
         <source>{count, plural, one {# month} other {# months}}</source>
         <target>{count, plural, one {# mes} other {# meses}}</target>
       </segment>
     </unit>
     <unit id="0ba03655e2790028">
-      <segment state="translated">
+      <segment state="final">
         <source>{count, plural, one {# month} other {# months}} (suggested)</source>
         <target>{count, plural, one {# mes} other {# meses}} (sugerido)</target>
       </segment>
     </unit>
     <unit id="f08059cf2ebeb5e7">
-      <segment state="translated">
+      <segment state="final">
         <source>A ZIP file with everything above that is about you: a page you can open in any browser, and the same data as a JSON file for other services.</source>
         <target>Un archivo ZIP con todo lo anterior que trata sobre ti: una página que puedes abrir en cualquier navegador, y los mismos datos en un archivo JSON para otros servicios.</target>
       </segment>
     </unit>
     <unit id="0f6a7d843637226d">
-      <segment state="translated">
+      <segment state="final">
         <source>A download is deleted 7 days after it is ready.</source>
         <target>Una descarga se borra 7 días después de estar lista.</target>
       </segment>
     </unit>
     <unit id="9e2b4caed8c6a1cc">
-      <segment state="translated">
+      <segment state="final">
         <source>Ask for a download of your data</source>
         <target>Pedir una descarga de tus datos</target>
       </segment>
     </unit>
     <unit id="11b2bf44df264af7">
-      <segment state="translated">
+      <segment state="final">
         <source>Back to {name}</source>
         <target>Volver a {name}</target>
       </segment>
     </unit>
     <unit id="80a425d5b939b5aa">
-      <segment state="translated">
+      <segment state="final">
         <source>Data of {name}</source>
         <target>Datos de {name}</target>
       </segment>
     </unit>
     <unit id="6847ddbfbd3df8f9">
-      <segment state="translated">
+      <segment state="final">
         <source>Data the site keeps about {name}</source>
         <target>Datos que el sitio guarda sobre {name}</target>
       </segment>
     </unit>
     <unit id="51ace86be82e64f0">
-      <segment state="translated">
+      <segment state="final">
         <source>Download the data of {name}</source>
         <target>Descargar los datos de {name}</target>
       </segment>
     </unit>
     <unit id="9dc32fa22a5d6114">
-      <segment state="translated">
+      <segment state="final">
         <source>Download the data of {name} (ZIP file)</source>
         <target>Descargar los datos de {name} (archivo ZIP)</target>
       </segment>
     </unit>
     <unit id="fdbb4b35c4c483a4">
-      <segment state="translated">
+      <segment state="final">
         <source>Download your data</source>
         <target>Descargar tus datos</target>
       </segment>
     </unit>
     <unit id="cb359539c895ddf8">
-      <segment state="translated">
+      <segment state="final">
         <source>Download your data (ZIP file)</source>
         <target>Descargar tus datos (archivo ZIP)</target>
       </segment>
     </unit>
     <unit id="865a2bf0fb7279fd">
-      <segment state="translated">
+      <segment state="final">
         <source>Everything {site} keeps about you, on {date}. The file data.json next to this page has the same data, for taking it to another service.</source>
         <target>Todo lo que {site} guarda sobre ti, a {date}. El archivo data.json junto a esta página tiene los mismos datos, para llevarlos a otro servicio.</target>
       </segment>
     </unit>
     <unit id="58f01a5e66be97a7">
-      <segment state="translated">
+      <segment state="final">
         <source>It can be downloaded until {date}, only by you. Then it is deleted.</source>
         <target>Se puede descargar hasta el {date}, solo tú. Después se borra.</target>
       </segment>
     </unit>
     <unit id="9bbe43b2e1aa215e">
-      <segment state="translated">
+      <segment state="final">
         <source>It can be downloaded until {date}. Then it is deleted.</source>
         <target>Se puede descargar hasta el {date}. Después se borra.</target>
       </segment>
     </unit>
     <unit id="eda248cc028a322f">
-      <segment state="translated">
+      <segment state="final">
         <source>Kept while your account exists.</source>
         <target>Se guarda mientras exista tu cuenta.</target>
       </segment>
     </unit>
     <unit id="09eb45f3e8edcf4f">
-      <segment state="translated">
+      <segment state="final">
         <source>Nothing is kept about you here.</source>
         <target>Aquí no se guarda nada sobre ti.</target>
       </segment>
     </unit>
     <unit id="255ac5210ccb35f1">
-      <segment state="translated">
+      <segment state="final">
         <source>Prepare a download of the data of {name}</source>
         <target>Preparar una descarga de los datos de {name}</target>
       </segment>
     </unit>
     <unit id="33437d7419bcfb79">
-      <segment state="translated">
+      <segment state="final">
         <source>Record {number} of {count}</source>
         <target>Registro {number} de {count}</target>
       </segment>
     </unit>
     <unit id="624d1aad18bfe099">
-      <segment state="translated">
+      <segment state="final">
         <source>See and download your data</source>
         <target>Ver y descargar tus datos</target>
       </segment>
     </unit>
     <unit id="d9704f7a4948828b">
-      <segment state="translated">
+      <segment state="final">
         <source>See what the site keeps about you, and download a copy of it.</source>
         <target>Mira lo que el sitio guarda sobre ti y descarga una copia.</target>
       </segment>
     </unit>
     <unit id="68468bad0f137212">
-      <segment state="translated">
+      <segment state="final">
         <source>The download of an account’s data that you asked for on {site} is ready.</source>
         <target>La descarga de los datos de una cuenta que pediste en {site} está lista.</target>
       </segment>
     </unit>
     <unit id="973463cd92d32b68">
-      <segment state="translated">
+      <segment state="final">
         <source>The download of your data from {site} is ready.</source>
         <target>La descarga de tus datos de {site} está lista.</target>
       </segment>
     </unit>
     <unit id="b3b66b32080604c1">
-      <segment state="translated">
+      <segment state="final">
         <source>The last download couldn’t be prepared. Please ask again.</source>
         <target>No se pudo preparar la última descarga. Vuelve a pedirla, por favor.</target>
       </segment>
     </unit>
     <unit id="ee0cbb760d769bf3">
-      <segment state="translated">
+      <segment state="final">
         <source>This email has no link on purpose: type the site’s address yourself.</source>
         <target>Este correo no tiene ningún enlace a propósito: escribe tú la dirección del sitio.</target>
       </segment>
     </unit>
     <unit id="e3d63462756d2355">
-      <segment state="translated">
+      <segment state="final">
         <source>To get it, sign in to {site} and go to My account, then Your data. It is kept for 7 days.</source>
         <target>Para conseguirla, inicia sesión en {site} y ve a Mi cuenta y luego a Tus datos. Se guarda 7 días.</target>
       </segment>
     </unit>
     <unit id="5bb95c73ae195d53">
-      <segment state="translated">
+      <segment state="final">
         <source>To get it, sign in to {site} and open the account in People, then Data. It is kept for 7 days.</source>
         <target>Para conseguirla, inicia sesión en {site} y abre la cuenta en Personas y luego en Datos. Se guarda 7 días.</target>
       </segment>
     </unit>
     <unit id="dbe1740064ea4707">
-      <segment state="translated">
+      <segment state="final">
         <source>To prepare the downloads of your data you ask for, and to delete your account when you ask.</source>
         <target>Para preparar las descargas de tus datos que pides, y para borrar tu cuenta cuando lo pidas.</target>
       </segment>
     </unit>
     <unit id="4d5fed04fbbfd891">
-      <segment state="translated">
+      <segment state="final">
         <source>We are preparing it. We’ll email you when it is ready, usually within a few minutes.</source>
         <target>La estamos preparando. Te enviaremos un correo cuando esté lista, normalmente en unos minutos.</target>
       </segment>
     </unit>
     <unit id="cc4a42bf358fd85d">
-      <segment state="translated">
+      <segment state="final">
         <source>We are preparing the download of the data of {name}. We’ll email you when it is ready, usually within a few minutes.</source>
         <target>Estamos preparando la descarga de los datos de {name}. Te enviaremos un correo cuando esté lista, normalmente en unos minutos.</target>
       </segment>
     </unit>
     <unit id="ffa0e79fce9ac6eb">
-      <segment state="translated">
+      <segment state="final">
         <source>We are preparing your download. We’ll email you when it is ready, usually within a few minutes.</source>
         <target>Estamos preparando tu descarga. Te enviaremos un correo cuando esté lista, normalmente en unos minutos.</target>
       </segment>
     </unit>
     <unit id="2f4421dd9b6809e8">
-      <segment state="translated">
+      <segment state="final">
         <source>What the site keeps about people</source>
         <target>Lo que el sitio guarda sobre las personas</target>
       </segment>
     </unit>
     <unit id="640ae2951ba4a4f0">
-      <segment state="translated">
+      <segment state="final">
         <source>What this site keeps about you, why, and for how long. Whoever runs the site decides some of the times.</source>
         <target>Lo que este sitio guarda sobre ti, por qué y durante cuánto tiempo. Quien gestiona el sitio decide algunos de estos tiempos.</target>
       </segment>
     </unit>
     <unit id="27f159a3ea45d225">
-      <segment state="translated">
+      <segment state="final">
         <source>What we don’t keep</source>
         <target>Lo que no guardamos</target>
       </segment>
     </unit>
     <unit id="e12796a571a160e9">
-      <segment state="translated">
+      <segment state="final">
         <source>What we keep</source>
         <target>Lo que guardamos</target>
       </segment>
     </unit>
     <unit id="59d1a66d4f7f8c20">
-      <segment state="translated">
+      <segment state="final">
         <source>When someone asks for the data the site keeps about them, download it here and send it to them in a safe way, or ask them to download it themselves from My account → Your data.</source>
         <target>Cuando alguien pida los datos que el sitio guarda sobre él, descárgalos aquí y envíaselos de forma segura, o pídele que los descargue en Mi cuenta → Tus datos.</target>
       </segment>
     </unit>
     <unit id="ee5ef73aae180f3e">
-      <segment state="translated">
+      <segment state="final">
         <source>Your data</source>
         <target>Tus datos</target>
       </segment>
     </unit>
     <unit id="0adbbcbffb2968ee">
-      <segment state="translated">
+      <segment state="final">
         <source>Your data from {site}</source>
         <target>Tus datos de {site}</target>
       </segment>
     </unit>
     <unit id="f8e56f20a99d5aaa">
-      <segment state="translated">
+      <segment state="final">
         <source>Your download from {site} is ready</source>
         <target>Tu descarga de {site} está lista</target>
       </segment>
     </unit>
     <unit id="ae443c439ae8ceca">
-      <segment state="translated">
+      <segment state="final">
         <source>Your last download was deleted after 7 days. You can ask for a new one.</source>
         <target>Tu última descarga se borró a los 7 días. Puedes pedir una nueva.</target>
       </segment>
     </unit>
     <unit id="bdfc87d2a48bf901">
-      <segment state="translated">
+      <segment state="final">
         <source>Your requests about your data</source>
         <target>Tus solicitudes sobre tus datos</target>
       </segment>
     </unit>
     <unit id="a0352a89dde877b5">
-      <segment state="translated">
+      <segment state="final">
         <source>{count, plural, one {Kept for # day.} other {Kept for # days.}}</source>
         <target>{count, plural, one {Se guarda # día.} other {Se guarda # días.}}</target>
       </segment>
     </unit>
     <unit id="71826a939f93592a">
-      <segment state="translated">
+      <segment state="final">
         <source>{count, plural, one {Kept for # month.} other {Kept for # months.}}</source>
         <target>{count, plural, one {Se guarda # mes.} other {Se guarda # meses.}}</target>
       </segment>
     </unit>
     <unit id="a7b8eb73f468afaf">
-      <segment state="translated">
+      <segment state="final">
         <source>Ask people to confirm their age</source>
         <target>Pedir a las personas que confirmen su edad</target>
       </segment>
     </unit>
     <unit id="6d12a78fdbfd84d5">
-      <segment state="translated">
+      <segment state="final">
         <source>Confirm that you are {age} or older. People who are younger can’t create an account here.</source>
         <target>Confirma que tienes {age} años o más. Las personas más jóvenes no pueden crear una cuenta aquí.</target>
       </segment>
     </unit>
     <unit id="b1a03162593b8ae8">
-      <segment state="translated">
+      <segment state="final">
         <source>Forms that ask for personal data link to this page, once it is published.</source>
         <target>Los formularios que piden datos personales enlazan a esta página, una vez publicada.</target>
       </segment>
     </unit>
     <unit id="81e56ecab48c23c7">
-      <segment state="translated">
+      <segment state="final">
         <source>I am {age} or older</source>
         <target>Tengo {age} años o más</target>
       </segment>
     </unit>
     <unit id="2212422d6989fd59">
-      <segment state="translated">
+      <segment state="final">
         <source>People who create an account must tick a box to say that they are old enough. The box is never ticked for them, and their answer isn’t kept.</source>
         <target>Quien crea una cuenta debe marcar una casilla para decir que tiene la edad suficiente. La casilla nunca aparece marcada y la respuesta no se guarda.</target>
       </segment>
     </unit>
     <unit id="506ff394621596dd">
-      <segment state="translated">
+      <segment state="final">
         <source>Privacy Policy</source>
         <target>Política de privacidad</target>
       </segment>
     </unit>
     <unit id="8d9e3262e52a3e4d">
-      <segment state="translated">
+      <segment state="final">
         <source>Privacy Policy page</source>
         <target>Página de la política de privacidad</target>
       </segment>
     </unit>
     <unit id="eb4432296e55ad31">
-      <segment state="translated">
+      <segment state="final">
         <source>Read our Privacy Policy</source>
         <target>Lee nuestra política de privacidad</target>
       </segment>
     </unit>
     <unit id="4a460b8205cb06d5">
-      <segment state="translated">
+      <segment state="final">
         <source>Save the Privacy Policy page</source>
         <target>Guardar la página de la política de privacidad</target>
       </segment>
     </unit>
     <unit id="5db9883d734ec5c2">
-      <segment state="translated">
+      <segment state="final">
         <source>Text notifications</source>
         <target>Notificaciones por SMS</target>
       </segment>
     </unit>
     <unit id="6592944c181b0698">
-      <segment state="translated">
+      <segment state="final">
         <source>The Privacy Policy page has been saved. Forms that ask for personal data link to it.</source>
         <target>La página de la política de privacidad se ha guardado. Los formularios que piden datos personales enlazan a ella.</target>
       </segment>
     </unit>
     <unit id="1ffdcfaa8eff181e">
-      <segment state="translated">
+      <segment state="final">
         <source>The age at which someone can agree to this themselves is 13 in the UK and from 13 to 16 in the countries of the EU. This isn’t legal advice.</source>
         <target>La edad a la que alguien puede dar este consentimiento por sí mismo es de 13 años en el Reino Unido y de 13 a 16 en los países de la UE. Esto no es asesoramiento jurídico.</target>
       </segment>
     </unit>
     <unit id="ef839e3b4b081bce">
-      <segment state="translated">
+      <segment state="final">
         <source>The site sends the notifications you chose to your mobile number by text message. Codes you ask for don’t need this.</source>
         <target>El sitio envía por SMS a tu número las notificaciones que elegiste. Los códigos que pidas no necesitan esto.</target>
       </segment>
     </unit>
     <unit id="9bcf20089dbcce0b">
-      <segment state="translated">
+      <segment state="final">
         <source>To prove what you agreed to and when, and to stop when you change your mind.</source>
         <target>Para demostrar qué aceptaste y cuándo, y para parar cuando cambies de opinión.</target>
       </segment>
     </unit>
     <unit id="bf5508a4d724ec89">
-      <segment state="translated">
+      <segment state="final">
         <source>We don’t keep your answer.</source>
         <target>No guardamos tu respuesta.</target>
       </segment>
     </unit>
     <unit id="125b8dbe518ed0c2">
-      <segment state="translated">
+      <segment state="final">
         <source>We use what you type here for your account on this site and to show who did what.</source>
         <target>Usamos lo que escribas aquí para tu cuenta en este sitio y para mostrar quién hizo qué.</target>
       </segment>
     </unit>
     <unit id="10c01414745ee249">
-      <segment state="translated">
+      <segment state="final">
         <source>We use your name, email address and message only to answer you. They are sent by email and aren’t kept on this site.</source>
         <target>Usamos tu nombre, dirección de correo y mensaje solo para responderte. Se envían por correo y no se guardan en este sitio.</target>
       </segment>
     </unit>
     <unit id="12ed8bbdc38691eb">
-      <segment state="translated">
+      <segment state="final">
         <source>We use your number to check that it is yours, to sign you in, to confirm important changes and to send you the text messages you choose. The company that sends our text messages gets it too.</source>
         <target>Usamos tu número para comprobar que es tuyo, para iniciar sesión, para confirmar cambios importantes y para enviarte los SMS que elijas. La empresa que envía nuestros SMS también lo recibe.</target>
       </segment>
     </unit>
     <unit id="476652eba87c0cf8">
-      <segment state="translated">
+      <segment state="final">
         <source>What you agreed to</source>
         <target>Lo que aceptaste</target>
       </segment>
     </unit>
     <unit id="77a569e1dc160d71">
-      <segment state="translated">
+      <segment state="final">
         <source>Withdraw your consent</source>
         <target>Retirar tu consentimiento</target>
       </segment>
     </unit>
     <unit id="258bc2e162982839">
-      <segment state="translated">
+      <segment state="final">
         <source>You agreed on {date} (text version: {version}).</source>
         <target>Aceptaste el {date} (versión del texto: {version}).</target>
       </segment>
     </unit>
     <unit id="98010edb69945902">
-      <segment state="translated">
+      <segment state="final">
         <source>You have withdrawn your consent. It stopped at once.</source>
         <target>Has retirado tu consentimiento. Se ha detenido de inmediato.</target>
       </segment>
     </unit>
     <unit id="1880c02d03b76b27">
-      <segment state="translated">
+      <segment state="final">
         <source>You haven’t agreed to anything that needs your consent.</source>
         <target>No has aceptado nada que necesite tu consentimiento.</target>
       </segment>
     </unit>
     <unit id="2fad4c01d35475a6">
-      <segment state="translated">
+      <segment state="final">
         <source>You withdrew it on {date}.</source>
         <target>Lo retiraste el {date}.</target>
       </segment>
     </unit>
     <unit id="edcf70f8f074590e">
-      <segment state="translated">
+      <segment state="final">
         <source>Youngest age</source>
         <target>Edad mínima</target>
       </segment>
     </unit>
     <unit id="3f252b35be5b32b4">
-      <segment state="translated">
+      <segment state="final">
         <source>Your picture is shown next to your name on this site.</source>
         <target>Tu imagen aparece junto a tu nombre en este sitio.</target>
       </segment>
     </unit>
     <unit id="2e2c6f0acb168410">
-      <segment state="translated">
+      <segment state="final">
         <source>{title} ({url})</source>
         <target>{title} ({url})</target>
       </segment>
     </unit>
     <unit id="94bf3626857e6b09">
-      <segment state="translated">
+      <segment state="final">
         <source>Accounts that were deleted</source>
         <target>Cuentas que se eliminaron</target>
       </segment>
     </unit>
     <unit id="ac6fc2cb65354e28">
-      <segment state="translated">
+      <segment state="final">
         <source>Back to the data of {name}</source>
         <target>Volver a los datos de {name}</target>
       </segment>
     </unit>
     <unit id="b8da0d41ec07bdb1">
-      <segment state="translated">
+      <segment state="final">
         <source>Contact forms that send their messages to this email address. Change the address on those pages first.</source>
         <target>Los formularios de contacto que envían sus mensajes a esta dirección de correo. Cambia antes la dirección en esas páginas.</target>
       </segment>
     </unit>
     <unit id="21d5294717e25f75">
-      <segment state="translated">
+      <segment state="final">
         <source>Delete my account</source>
         <target>Eliminar mi cuenta</target>
       </segment>
     </unit>
     <unit id="5be9c6b6c01a1a13">
-      <segment state="translated">
+      <segment state="final">
         <source>Delete the account of {name}</source>
         <target>Eliminar la cuenta de {name}</target>
       </segment>
     </unit>
     <unit id="940d3d5474e2f9c9">
-      <segment state="translated">
+      <segment state="final">
         <source>Delete the account of {name} now</source>
         <target>Eliminar ahora la cuenta de {name}</target>
       </segment>
     </unit>
     <unit id="5e78b96603b3df92">
-      <segment state="translated">
+      <segment state="final">
         <source>Delete this account</source>
         <target>Eliminar esta cuenta</target>
       </segment>
     </unit>
     <unit id="7ab60595358e5d64">
-      <segment state="translated">
+      <segment state="final">
         <source>Delete your account</source>
         <target>Eliminar tu cuenta</target>
       </segment>
     </unit>
     <unit id="afb54b58bb66ec1c">
-      <segment state="translated">
+      <segment state="final">
         <source>Don’t delete the account of {name}</source>
         <target>No eliminar la cuenta de {name}</target>
       </segment>
     </unit>
     <unit id="3c9226487bc53f30">
-      <segment state="translated">
+      <segment state="final">
         <source>Download your data first, if you want to keep a copy</source>
         <target>Descarga antes tus datos, si quieres guardar una copia</target>
       </segment>
     </unit>
     <unit id="6f48f04fa43f926c">
-      <segment state="translated">
+      <segment state="final">
         <source>Former user</source>
         <target>Usuario anterior</target>
       </segment>
     </unit>
     <unit id="e17ff27348b91c95">
-      <segment state="translated">
+      <segment state="final">
         <source>Within a few minutes</source>
         <target>En unos minutos</target>
       </segment>
     </unit>
     <unit id="59939c794623e73e">
-      <segment state="translated">
+      <segment state="final">
         <source>Now. This can’t be undone</source>
         <target>Ahora. Esto no se puede deshacer</target>
       </segment>
     </unit>
     <unit id="af584dfbc4c39945">
-      <segment state="translated">
+      <segment state="final">
         <source>Only the account’s number and a scrambled form of its email address, which nobody can read back, and only once the account is deleted. It is kept after that.</source>
         <target>Solo el número de la cuenta y una forma codificada de su dirección de correo, que nadie puede leer, y solo una vez eliminada la cuenta. Se guarda después.</target>
       </segment>
     </unit>
     <unit id="e30630b39ff1c6ab">
-      <segment state="translated">
+      <segment state="final">
         <source>See what is deleted and delete the account of {name}</source>
         <target>Ver qué se elimina y eliminar la cuenta de {name}</target>
       </segment>
     </unit>
     <unit id="8c77658eb43173d2">
-      <segment state="translated">
+      <segment state="final">
         <source>The account couldn’t be deleted now. It will be tried again within an hour.</source>
         <target>No se ha podido eliminar la cuenta ahora. Se volverá a intentar en el plazo de una hora.</target>
       </segment>
     </unit>
     <unit id="edc9b99d74f660c2">
-      <segment state="translated">
+      <segment state="final">
         <source>The account is deleted. What the person wrote stays, under “Former user”.</source>
         <target>La cuenta se ha eliminado. Lo que escribió la persona se queda, a nombre de “Usuario anterior”.</target>
       </segment>
     </unit>
     <unit id="92835a267f33ada1">
-      <segment state="translated">
+      <segment state="final">
         <source>The account of {name} won’t be deleted.</source>
         <target>La cuenta de {name} no se eliminará.</target>
       </segment>
     </unit>
     <unit id="1412a924c6ee6558">
-      <segment state="translated">
+      <segment state="final">
         <source>The account will be deleted on {date}.</source>
         <target>La cuenta se eliminará el {date}.</target>
       </segment>
     </unit>
     <unit id="dc4b4b4a25db7b30">
-      <segment state="translated">
+      <segment state="final">
         <source>The text of pages and the files in the media library, because they belong to the site. A name or email address written in them stays until someone edits them.</source>
         <target>El texto de las páginas y los archivos de la biblioteca multimedia, porque pertenecen al sitio. Un nombre o una dirección de correo escritos en ellos se quedan hasta que alguien los edite.</target>
       </segment>
     </unit>
     <unit id="c7a8aebdedbffe82">
-      <segment state="translated">
+      <segment state="final">
         <source>This is the only admin account that can sign in, so it can’t be deleted. Make someone else an admin first.</source>
         <target>Esta es la única cuenta de administrador que puede iniciar sesión, así que no se puede eliminar. Haz antes administrador a otra persona.</target>
       </segment>
     </unit>
     <unit id="63a0f37c768dba37">
-      <segment state="translated">
+      <segment state="final">
         <source>Tick the box to say that you want to delete this account</source>
         <target>Marca la casilla para decir que quieres eliminar esta cuenta</target>
       </segment>
     </unit>
     <unit id="fac794a0979c5193">
-      <segment state="translated">
+      <segment state="final">
         <source>To delete an account again if an older backup of the site is restored.</source>
         <target>Para volver a eliminar una cuenta si se restaura una copia de seguridad más antigua del sitio.</target>
       </segment>
     </unit>
     <unit id="dbac7f5f7460ff7d">
-      <segment state="translated">
+      <segment state="final">
         <source>To keep it, sign in before then. If you didn’t ask for this, sign in and change your password.</source>
         <target>Para conservarla, inicia sesión antes. Si no lo pediste, inicia sesión y cambia tu contraseña.</target>
       </segment>
     </unit>
     <unit id="416d268b55baadec">
-      <segment state="translated">
+      <segment state="final">
         <source>Until then {name} can keep it by signing in.</source>
         <target>Hasta entonces, {name} puede conservarla iniciando sesión.</target>
       </segment>
     </unit>
     <unit id="f68dfa0714084a3a">
-      <segment state="translated">
+      <segment state="final">
         <source>Welcome back. Your account won’t be deleted.</source>
         <target>Te damos la bienvenida de nuevo. Tu cuenta no se eliminará.</target>
       </segment>
     </unit>
     <unit id="3bc09c8ca63c8388">
-      <segment state="translated">
+      <segment state="final">
         <source>What is deleted</source>
         <target>Qué se elimina</target>
       </segment>
     </unit>
     <unit id="32b487a6e041a098">
-      <segment state="translated">
+      <segment state="final">
         <source>What stays as it is</source>
         <target>Qué se queda como está</target>
       </segment>
     </unit>
     <unit id="2d0ad755a7166bad">
-      <segment state="translated">
+      <segment state="final">
         <source>What stays, without names or contact details</source>
         <target>Qué se queda, sin nombres ni datos de contacto</target>
       </segment>
     </unit>
     <unit id="e69c8f06a46f42d2">
-      <segment state="translated">
+      <segment state="final">
         <source>You are about to delete your account {email} on {site}.</source>
         <target>Estás a punto de eliminar tu cuenta {email} en {site}.</target>
       </segment>
     </unit>
     <unit id="ed80ac6ce1d26d0a">
-      <segment state="translated">
+      <segment state="final">
         <source>You are signed out everywhere at once, and the account is deleted within a few minutes. This can’t be undone.</source>
         <target>Tu sesión se cierra de inmediato en todas partes y la cuenta se elimina en unos minutos. Esto no se puede deshacer.</target>
       </segment>
     </unit>
     <unit id="f8df73b9ed0e7bc8">
-      <segment state="translated">
+      <segment state="final">
         <source>Your account is deactivated and you are signed out. It will be deleted within a few minutes.</source>
         <target>Tu cuenta está desactivada y tu sesión se ha cerrado. Se eliminará en unos minutos.</target>
       </segment>
     </unit>
     <unit id="0aea690568e17c1c">
-      <segment state="translated">
+      <segment state="final">
         <source>Your account on {site} can’t be used any more and will be deleted on {date}.</source>
         <target>Tu cuenta en {site} ya no se puede usar y se eliminará el {date}.</target>
       </segment>
     </unit>
     <unit id="418b5b91b83aa042">
-      <segment state="translated">
+      <segment state="final">
         <source>Your account on {site} has been deleted</source>
         <target>Tu cuenta en {site} se ha eliminado</target>
       </segment>
     </unit>
     <unit id="0c2acb3aff7be8c3">
-      <segment state="translated">
+      <segment state="final">
         <source>Your account on {site} has been deleted, with your name, email address and other details. What you wrote stays on the site, without your name.</source>
         <target>Tu cuenta en {site} se ha eliminado, con tu nombre, dirección de correo y otros datos. Lo que escribiste se queda en el sitio, sin tu nombre.</target>
       </segment>
     </unit>
     <unit id="287983f67b738f7e">
-      <segment state="translated">
+      <segment state="final">
         <source>Your account on {site} will be deleted</source>
         <target>Tu cuenta en {site} se va a eliminar</target>
       </segment>
     </unit>
     <unit id="33cd14bcec26c9cb">
-      <segment state="translated">
+      <segment state="final">
         <source>{name} can’t sign in any more. The account will be deleted at the end of the waiting time.</source>
         <target>{name} ya no puede iniciar sesión. La cuenta se eliminará al terminar el plazo de espera.</target>
       </segment>
     </unit>
     <unit id="39097b6ec8e9ccf0">
-      <segment state="translated">
+      <segment state="final">
         <source>In {days, plural, one {# day} other {# days}}. Until then the person can keep their account by signing in</source>
         <target>En {days, plural, one {# día} other {# días}}. Hasta entonces, la persona puede conservar su cuenta iniciando sesión</target>
       </segment>
     </unit>
     <unit id="b9c301391b9a496c">
-      <segment state="translated">
+      <segment state="final">
         <source>You are signed out everywhere at once. The account is deleted after {days, plural, one {# day} other {# days}}; to keep it, sign in before then. After that it can’t be undone.</source>
         <target>Tu sesión se cierra de inmediato en todas partes. La cuenta se elimina al cabo de {days, plural, one {# día} other {# días}}; para conservarla, inicia sesión antes. Después no se puede deshacer.</target>
       </segment>
     </unit>
     <unit id="e6e2037a11de48b9">
-      <segment state="translated">
+      <segment state="final">
         <source>Your account is deactivated and you are signed out. It will be deleted in {days, plural, one {# day} other {# days}}. To keep it, sign in before then.</source>
         <target>Tu cuenta está desactivada y tu sesión se ha cerrado. Se eliminará en {days, plural, one {# día} other {# días}}. Para conservarla, inicia sesión antes.</target>
       </segment>
     </unit>
     <unit id="a21f382138507d04">
-      <segment state="translated">
+      <segment state="final">
         <source>A name and an address. Only if the owner is outside the EU and offers something to people in it.</source>
         <target>Un nombre y una dirección. Solo si el propietario está fuera de la UE y ofrece algo a personas en ella.</target>
       </segment>
     </unit>
     <unit id="8e1918f40798adc7">
-      <segment state="translated">
+      <segment state="final">
         <source>A name and an address. Only if the owner is outside the UK and offers something to people in it.</source>
         <target>Un nombre y una dirección. Solo si el propietario está fuera del Reino Unido y ofrece algo a personas en él.</target>
       </segment>
     </unit>
     <unit id="09cbc5a6fdd4930d">
-      <segment state="translated">
+      <segment state="final">
         <source>Address: {address}.</source>
         <target>Dirección: {address}.</target>
       </segment>
     </unit>
     <unit id="eea65de9d92960b3">
-      <segment state="translated">
+      <segment state="final">
         <source>Another country</source>
         <target>Otro país</target>
       </segment>
     </unit>
     <unit id="73f3ce02609ffbab">
-      <segment state="translated">
+      <segment state="final">
         <source>As suggested: {basis}</source>
         <target>Como se sugiere: {basis}</target>
       </segment>
     </unit>
     <unit id="27ad21795a729291">
-      <segment state="translated">
+      <segment state="final">
         <source>Back to the privacy settings</source>
         <target>Volver a los ajustes de privacidad</target>
       </segment>
     </unit>
     <unit id="b92479ea421b240e">
-      <segment state="translated">
+      <segment state="final">
         <source>Changed: {what}</source>
         <target>Ha cambiado: {what}</target>
       </segment>
     </unit>
     <unit id="09531de83e4ef429">
-      <segment state="translated">
+      <segment state="final">
         <source>Contact me for anything else</source>
         <target>Ponte en contacto conmigo para cualquier otra cosa</target>
       </segment>
     </unit>
     <unit id="8cfde22375aef8f8">
-      <segment state="translated">
+      <segment state="final">
         <source>Contact us for anything else</source>
         <target>Ponte en contacto con nosotros para cualquier otra cosa</target>
       </segment>
     </unit>
     <unit id="141395eb35564fe5">
-      <segment state="translated">
+      <segment state="final">
         <source>Cookies</source>
         <target>Cookies</target>
       </segment>
     </unit>
     <unit id="d06112390e54c04b">
-      <segment state="translated">
+      <segment state="final">
         <source>Country: {country}.</source>
         <target>País: {country}.</target>
       </segment>
     </unit>
     <unit id="90d16651a152b546">
-      <segment state="translated">
+      <segment state="final">
         <source>Data protection officer</source>
         <target>Delegado de protección de datos</target>
       </segment>
     </unit>
     <unit id="a87fe178d0b76cbf">
-      <segment state="translated">
+      <segment state="final">
         <source>Data protection officer: {who}</source>
         <target>Delegado de protección de datos: {who}</target>
       </segment>
     </unit>
     <unit id="b48ff39c2e0f5451">
-      <segment state="translated">
+      <segment state="final">
         <source>Deleted</source>
         <target>Se elimina</target>
       </segment>
     </unit>
     <unit id="3b5e8d07e9100c6d">
-      <segment state="translated">
+      <segment state="final">
         <source>Download the record as a CSV file</source>
         <target>Descargar el registro como archivo CSV</target>
       </segment>
     </unit>
     <unit id="3d377ae910dce03a">
-      <segment state="translated">
+      <segment state="final">
         <source>Feature</source>
         <target>Función</target>
       </segment>
     </unit>
     <unit id="8ddab050d5e09f41">
-      <segment state="translated">
+      <segment state="final">
         <source>How long</source>
         <target>Durante cuánto tiempo</target>
       </segment>
     </unit>
     <unit id="83e4ae48b54741d2">
-      <segment state="translated">
+      <segment state="final">
         <source>How that is protected</source>
         <target>Cómo se protege</target>
       </segment>
     </unit>
     <unit id="3df30f7a3c29a1a4">
-      <segment state="translated">
+      <segment state="final">
         <source>How to complain</source>
         <target>Cómo presentar una reclamación</target>
       </segment>
     </unit>
     <unit id="4e1be212d78807b9">
-      <segment state="translated">
+      <segment state="final">
         <source>How to reach them, for example a name and an email address. Only some organisations need one.</source>
         <target>Cómo contactar con él, por ejemplo un nombre y una dirección de correo. Solo algunas organizaciones lo necesitan.</target>
       </segment>
     </unit>
     <unit id="cf899f30a1bc78cb">
-      <segment state="translated">
+      <segment state="final">
         <source>I have checked the page: it is right</source>
         <target>He comprobado la página: es correcta</target>
       </segment>
     </unit>
     <unit id="bbc202fbf3ff74eb">
-      <segment state="translated">
+      <segment state="final">
         <source>If you are not happy with how your personal information is handled, you can complain to the data protection authority of the country you live in.</source>
         <target>Si no estás de acuerdo con cómo se tratan tus datos personales, puedes reclamar ante la autoridad de protección de datos del país en el que vives.</target>
       </segment>
     </unit>
     <unit id="4ae8cdc8ddf9978e">
-      <segment state="translated">
+      <segment state="final">
         <source>If you are not happy with how your personal information is handled, you can complain to the supervisory authority:</source>
         <target>Si no estás de acuerdo con cómo se tratan tus datos personales, puedes reclamar ante la autoridad de control:</target>
       </segment>
     </unit>
     <unit id="9a1da69412d7d064">
-      <segment state="translated">
+      <segment state="final">
         <source>If you have an account, you can do most of this yourself in My account: see and download your data, change your details, withdraw your consent and delete your account.</source>
         <target>Si tienes una cuenta, puedes hacer casi todo esto en Mi cuenta: ver y descargar tus datos, cambiarlos, retirar tu consentimiento y eliminar tu cuenta.</target>
       </segment>
     </unit>
     <unit id="7729222bac475953">
-      <segment state="translated">
+      <segment state="final">
         <source>In Germany you can also go to the authority of your federal state.</source>
         <target>En Alemania también puedes acudir a la autoridad de tu estado federado.</target>
       </segment>
     </unit>
     <unit id="f2305477de0c70db">
-      <segment state="translated">
+      <segment state="final">
         <source>It is handled in: {countries}, and other countries.</source>
         <target>Se trata en: {countries}, y en otros países.</target>
       </segment>
     </unit>
     <unit id="e5f8c99ed22df1cf">
-      <segment state="translated">
+      <segment state="final">
         <source>It is handled in: {countries}.</source>
         <target>Se trata en: {countries}.</target>
       </segment>
     </unit>
     <unit id="16b826f2780e1ecb">
-      <segment state="translated">
+      <segment state="final">
         <source>It is set only if you agree.</source>
         <target>Solo se usa si aceptas.</target>
       </segment>
     </unit>
     <unit id="9aa710b5a9872582">
-      <segment state="translated">
+      <segment state="final">
         <source>It is strictly necessary.</source>
         <target>Es estrictamente necesaria.</target>
       </segment>
     </unit>
     <unit id="c81daf424a5bec03">
-      <segment state="translated">
+      <segment state="final">
         <source>It lasts: {lifetime}.</source>
         <target>Dura: {lifetime}.</target>
       </segment>
     </unit>
     <unit id="cb4f03471aec4db3">
-      <segment state="translated">
+      <segment state="final">
         <source>Kinds of data</source>
         <target>Tipos de datos</target>
       </segment>
     </unit>
     <unit id="f97e20ac02dbe68b">
-      <segment state="translated">
+      <segment state="final">
         <source>Lawful bases</source>
         <target>Bases jurídicas</target>
       </segment>
     </unit>
     <unit id="988015bfb5ebea95">
-      <segment state="translated">
+      <segment state="final">
         <source>Lawful basis</source>
         <target>Base jurídica</target>
       </segment>
     </unit>
     <unit id="a36e53baabebc169">
-      <segment state="translated">
+      <segment state="final">
         <source>Legal basis: {basis}.</source>
         <target>Base jurídica: {basis}.</target>
       </segment>
     </unit>
     <unit id="feb6cd04c9d5a982">
-      <segment state="translated">
+      <segment state="final">
         <source>New: {what}</source>
         <target>Nuevo: {what}</target>
       </segment>
     </unit>
     <unit id="eff81da6e3e31b9d">
-      <segment state="translated">
+      <segment state="final">
         <source>No longer there: {what}</source>
         <target>Ya no está: {what}</target>
       </segment>
     </unit>
     <unit id="2fafe51480419779">
-      <segment state="translated">
+      <segment state="final">
         <source>No other company gets personal data from this website, apart from the one that hosts it.</source>
         <target>Ninguna otra empresa recibe datos personales de este sitio, aparte de la que lo aloja.</target>
       </segment>
     </unit>
     <unit id="cf43bee1411c94db">
-      <segment state="translated">
+      <segment state="final">
         <source>No other company gets your personal information from this website, apart from the one that hosts it.</source>
         <target>Ninguna otra empresa recibe tus datos personales de este sitio, aparte de la que lo aloja.</target>
       </segment>
     </unit>
     <unit id="be71c56252603aec">
-      <segment state="translated">
+      <segment state="final">
         <source>Not given</source>
         <target>No indicado</target>
       </segment>
     </unit>
     <unit id="068109fd3f73fbbb">
-      <segment state="translated">
+      <segment state="final">
         <source>Not stated</source>
         <target>No declarado</target>
       </segment>
     </unit>
     <unit id="f3a8de7787e55b5b">
-      <segment state="translated">
+      <segment state="final">
         <source>Nothing changes until you save it there.</source>
         <target>Nada cambia hasta que lo guardes ahí.</target>
       </segment>
     </unit>
     <unit id="044cce59a838b071">
-      <segment state="translated">
+      <segment state="final">
         <source>Nothing has changed.</source>
         <target>No ha cambiado nada.</target>
       </segment>
     </unit>
     <unit id="981e1bdbb97678ca">
-      <segment state="translated">
+      <segment state="final">
         <source>Open the Privacy Policy page in the editor</source>
         <target>Abrir la página de la política de privacidad en el editor</target>
       </segment>
     </unit>
     <unit id="ba7c4ca58d3d5835">
-      <segment state="translated">
+      <segment state="final">
         <source>Open this version in the editor</source>
         <target>Abrir esta versión en el editor</target>
       </segment>
     </unit>
     <unit id="1c8e6dadaac31f3f">
-      <segment state="translated">
+      <segment state="final">
         <source>Outside the UK, the EEA and Switzerland</source>
         <target>Fuera del Reino Unido, el EEE y Suiza</target>
       </segment>
     </unit>
     <unit id="306f1bb20677a622">
-      <segment state="translated">
+      <segment state="final">
         <source>Phone number</source>
         <target>Número de teléfono</target>
       </segment>
     </unit>
     <unit id="a3283c235a43c461">
-      <segment state="translated">
+      <segment state="final">
         <source>Phone number: {phone}.</source>
         <target>Número de teléfono: {phone}.</target>
       </segment>
     </unit>
     <unit id="cb828c2953902146">
-      <segment state="translated">
+      <segment state="final">
         <source>Privacy notice of {name}</source>
         <target>Aviso de privacidad de {name}</target>
       </segment>
     </unit>
     <unit id="562aebb54fa6ce1e">
-      <segment state="translated">
+      <segment state="final">
         <source>Put the text below in the page’s history, to compare it</source>
         <target>Poner el texto de abajo en el historial de la página, para compararlo</target>
       </segment>
     </unit>
     <unit id="9795e4aa56a7ad9a">
-      <segment state="translated">
+      <segment state="final">
         <source>Record of processing</source>
         <target>Registro de actividades de tratamiento</target>
       </segment>
     </unit>
     <unit id="9e3edae08181060b">
-      <segment state="translated">
+      <segment state="final">
         <source>Representative in the EU</source>
         <target>Representante en la UE</target>
       </segment>
     </unit>
     <unit id="4461d4c505b9293a">
-      <segment state="translated">
+      <segment state="final">
         <source>Representative in the European Union: {who}</source>
         <target>Representante en la Unión Europea: {who}</target>
       </segment>
     </unit>
     <unit id="d498b80d93eb3f77">
-      <segment state="translated">
+      <segment state="final">
         <source>Representative in the UK</source>
         <target>Representante en el Reino Unido</target>
       </segment>
     </unit>
     <unit id="788c43a8b8b9440b">
-      <segment state="translated">
+      <segment state="final">
         <source>Representative in the United Kingdom: {who}</source>
         <target>Representante en el Reino Unido: {who}</target>
       </segment>
     </unit>
     <unit id="d2003712ffe558cb">
-      <segment state="translated">
+      <segment state="final">
         <source>Review the Privacy Policy</source>
         <target>Revisar la política de privacidad</target>
       </segment>
     </unit>
     <unit id="0cce4e7ce3e7bc3f">
-      <segment state="translated">
+      <segment state="final">
         <source>Save the lawful bases</source>
         <target>Guardar las bases jurídicas</target>
       </segment>
     </unit>
     <unit id="97604b2e7e962578">
-      <segment state="translated">
+      <segment state="final">
         <source>Save who is responsible</source>
         <target>Guardar quién es responsable</target>
       </segment>
     </unit>
     <unit id="cd797aae8e52c1e2">
-      <segment state="translated">
+      <segment state="final">
         <source>Stays</source>
         <target>Se queda</target>
       </segment>
     </unit>
     <unit id="0a1a064a5b2483e2">
-      <segment state="translated">
+      <segment state="final">
         <source>Stays without names or contact details</source>
         <target>Se queda sin nombres ni datos de contacto</target>
       </segment>
     </unit>
     <unit id="201781ce6b223300">
-      <segment state="translated">
+      <segment state="final">
         <source>Supervisory authority</source>
         <target>Autoridad de control</target>
       </segment>
     </unit>
     <unit id="27446084cda0e9e6">
-      <segment state="translated">
+      <segment state="final">
         <source>Thank you. You’ll be told when what the site keeps changes again.</source>
         <target>Gracias. Se te avisará cuando vuelva a cambiar lo que guarda el sitio.</target>
       </segment>
     </unit>
     <unit id="12116be9588b2904">
-      <segment state="translated">
+      <segment state="final">
         <source>The Privacy Policy hasn’t been compared with what this site keeps yet.</source>
         <target>La política de privacidad aún no se ha comparado con lo que guarda este sitio.</target>
       </segment>
     </unit>
     <unit id="2e876f0c1d1e91dd">
-      <segment state="translated">
+      <segment state="final">
         <source>The Privacy Policy needs a review</source>
         <target>La política de privacidad necesita una revisión</target>
       </segment>
     </unit>
     <unit id="8a4a3f20e4ba12e0">
-      <segment state="translated">
+      <segment state="final">
         <source>The editor shows the older or proposed version you chose. Nothing changes until you save.</source>
         <target>El editor muestra la versión anterior o propuesta que elegiste. Nada cambia hasta que guardes.</target>
       </segment>
     </unit>
     <unit id="6d410e2255e3933a">
-      <segment state="translated">
+      <segment state="final">
         <source>The law needs a reason for keeping each kind of data. These are suggestions: you decide which one fits your site.</source>
         <target>La ley exige un motivo para guardar cada tipo de datos. Estos son sugerencias: tú decides cuál se ajusta a tu sitio.</target>
       </segment>
     </unit>
     <unit id="a0c1331d0071aed1">
-      <segment state="translated">
+      <segment state="final">
         <source>The lawful bases have been saved.</source>
         <target>Las bases jurídicas se han guardado.</target>
       </segment>
     </unit>
     <unit id="755a1925792d45f7">
-      <segment state="translated">
+      <segment state="final">
         <source>The new text is version {version} of the page. Visitors don’t see it: compare it here, then open it in the editor to use it.</source>
         <target>El nuevo texto es la versión {version} de la página. Los visitantes no lo ven: compáralo aquí y después ábrelo en el editor para usarlo.</target>
       </segment>
     </unit>
     <unit id="5de34af7f72d56f8">
-      <segment state="translated">
+      <segment state="final">
         <source>The owner’s name, email address, phone number and postal address are in the site settings.</source>
         <target>El nombre, la dirección de correo, el teléfono y la dirección postal del propietario están en los ajustes del sitio.</target>
       </segment>
     </unit>
     <unit id="4bd84943b3ca892c">
-      <segment state="translated">
+      <segment state="final">
         <source>The page is yours and never changes by itself. It also doesn’t know what you do outside this website, such as mailing lists or paper forms: add that yourself. This isn’t legal advice.</source>
         <target>La página es tuya y nunca cambia por sí sola. Tampoco sabe lo que haces fuera de este sitio, como listas de correo o formularios en papel: añádelo tú. Esto no es asesoramiento jurídico.</target>
       </segment>
     </unit>
     <unit id="ce6f402ca3f0c924">
-      <segment state="translated">
+      <segment state="final">
         <source>The text from what this site keeps now: {language}</source>
         <target>El texto a partir de lo que guarda este sitio ahora: {language}</target>
       </segment>
     </unit>
     <unit id="961a3e2cfeef406d">
-      <segment state="translated">
+      <segment state="final">
         <source>The web server keeps short-lived logs of requests, such as the address of the page and your internet address, to keep the website secure.</source>
         <target>El servidor web guarda durante poco tiempo registros de las peticiones, como la dirección de la página y tu dirección de internet, para mantener seguro el sitio.</target>
       </segment>
     </unit>
     <unit id="a1028bfb5ba8dc9e">
-      <segment state="translated">
+      <segment state="final">
         <source>They don’t state in which countries it is handled.</source>
         <target>No declaran en qué países se trata.</target>
       </segment>
     </unit>
     <unit id="c7b6981ddd579f66">
-      <segment state="translated">
+      <segment state="final">
         <source>This can be outside the United Kingdom, the European Economic Area and Switzerland.</source>
         <target>Esto puede ser fuera del Reino Unido, el Espacio Económico Europeo y Suiza.</target>
       </segment>
     </unit>
     <unit id="b3ff62421664c025">
-      <segment state="translated">
+      <segment state="final">
         <source>This can be outside the United Kingdom, the European Economic Area and Switzerland. It is protected by: {safeguards}</source>
         <target>Esto puede ser fuera del Reino Unido, el Espacio Económico Europeo y Suiza. Se protege con: {safeguards}</target>
       </segment>
     </unit>
     <unit id="8732f943a9c04ebc">
-      <segment state="translated">
+      <segment state="final">
         <source>This notice explains what personal information {site} collects, why, for how long, and what you can do about it. It was last updated on {date}.</source>
         <target>Este aviso explica qué datos personales recoge {site}, por qué, durante cuánto tiempo y qué puedes hacer. Se actualizó por última vez el {date}.</target>
       </segment>
     </unit>
     <unit id="bf64e3746deb78f0">
-      <segment state="translated">
+      <segment state="final">
         <source>This site has no Privacy Policy page. Make a page, then choose it in the privacy settings.</source>
         <target>Este sitio no tiene una página de política de privacidad. Crea una página y elígela en los ajustes de privacidad.</target>
       </segment>
     </unit>
     <unit id="ba337b263df49ffb">
-      <segment state="translated">
+      <segment state="final">
         <source>This website sets no cookie while you only read it, and no advertising or tracking cookies. It sets these, each only when you do something that needs it:</source>
         <target>Este sitio no usa ninguna cookie mientras solo lo lees, ni cookies de publicidad o de seguimiento. Usa estas, cada una solo cuando haces algo que la necesita:</target>
       </segment>
     </unit>
     <unit id="b6d60727ef95ff4a">
-      <segment state="translated">
+      <segment state="final">
         <source>Visitor statistics</source>
         <target>Estadísticas de visitas</target>
       </segment>
     </unit>
     <unit id="ccfa9dd039be3860">
-      <segment state="translated">
+      <segment state="final">
         <source>What changed since it was last checked</source>
         <target>Qué ha cambiado desde la última comprobación</target>
       </segment>
     </unit>
     <unit id="3383f7a796a834b8">
-      <segment state="translated">
+      <segment state="final">
         <source>What is collected when you visit</source>
         <target>Qué se recoge cuando visitas el sitio</target>
       </segment>
     </unit>
     <unit id="20a899329b8d5c0f">
-      <segment state="translated">
+      <segment state="final">
         <source>What is kept</source>
         <target>Qué se guarda</target>
       </segment>
     </unit>
     <unit id="7d97ef4db20bd472">
-      <segment state="translated">
+      <segment state="final">
         <source>What is kept if you have an account</source>
         <target>Qué se guarda si tienes una cuenta</target>
       </segment>
     </unit>
     <unit id="0c6e69932f9abfc3">
-      <segment state="translated">
+      <segment state="final">
         <source>What they get</source>
         <target>Qué reciben</target>
       </segment>
     </unit>
     <unit id="5bf9d116abd0bd2f">
-      <segment state="translated">
+      <segment state="final">
         <source>What this site keeps about people has changed since the policy was last checked. The page doesn’t change by itself.</source>
         <target>Lo que este sitio guarda sobre las personas ha cambiado desde la última comprobación de la política. La página no cambia por sí sola.</target>
       </segment>
     </unit>
     <unit id="d01eb249f0e1b185">
-      <segment state="translated">
+      <segment state="final">
         <source>What this site keeps about people, why, for how long, and who else gets it, from the features that are on now. Add what you do outside this website yourself. This isn’t legal advice.</source>
         <target>Qué guarda este sitio sobre las personas, por qué, durante cuánto tiempo y quién más lo recibe, según las funciones activas ahora. Añade tú lo que haces fuera de este sitio. Esto no es asesoramiento jurídico.</target>
       </segment>
     </unit>
     <unit id="fc9ed3348dcd528a">
-      <segment state="translated">
+      <segment state="final">
         <source>When someone is erased</source>
         <target>Cuando se elimina a alguien</target>
       </segment>
     </unit>
     <unit id="1daaa38f33cd860e">
-      <segment state="translated">
+      <segment state="final">
         <source>Where</source>
         <target>Dónde</target>
       </segment>
     </unit>
     <unit id="4773aeb3dcf43c0b">
-      <segment state="translated">
+      <segment state="final">
         <source>Where the site’s owner is. It says which supervisory authority people can complain to.</source>
         <target>Dónde está el propietario del sitio. Determina ante qué autoridad de control se puede reclamar.</target>
       </segment>
     </unit>
     <unit id="acc7979881a62e8d">
-      <segment state="translated">
+      <segment state="final">
         <source>Who else gets it</source>
         <target>Quién más lo recibe</target>
       </segment>
     </unit>
     <unit id="78263442d81cefe7">
-      <segment state="translated">
+      <segment state="final">
         <source>Who is responsible</source>
         <target>Quién es responsable</target>
       </segment>
     </unit>
     <unit id="9ae91f6ff1d8e453">
-      <segment state="translated">
+      <segment state="final">
         <source>Who is responsible has been saved. Review the Privacy Policy to show it there.</source>
         <target>Se ha guardado quién es responsable. Revisa la política de privacidad para mostrarlo ahí.</target>
       </segment>
     </unit>
     <unit id="d3ae14a50bfe463f">
-      <segment state="translated">
+      <segment state="final">
         <source>Why</source>
         <target>Por qué</target>
       </segment>
     </unit>
     <unit id="3d4d6a7f5e1a6a8e">
-      <segment state="translated">
+      <segment state="final">
         <source>Yes, or it may be</source>
         <target>Sí, o puede ser</target>
       </segment>
     </unit>
     <unit id="b8f1a310f1f0b2b2">
-      <segment state="translated">
+      <segment state="final">
         <source>You can ask to see your personal information, to have it corrected or deleted, to get a copy of it that you can take elsewhere, and to limit what is done with it. You can object to it being used, and you can withdraw what you agreed to at any time.</source>
         <target>Puedes pedir ver tus datos personales, corregirlos o eliminarlos, recibir una copia que puedas llevarte a otro sitio y limitar lo que se hace con ellos. Puedes oponerte a que se usen y retirar lo que aceptaste en cualquier momento.</target>
       </segment>
     </unit>
     <unit id="b7b920c456e3829f">
-      <segment state="translated">
+      <segment state="final">
         <source>Your personal information isn’t sold. These companies get only what they need to do their part:</source>
         <target>Tus datos personales no se venden. Estas empresas reciben solo lo que necesitan para hacer su parte:</target>
       </segment>
     </unit>
     <unit id="08440e966836527e">
-      <segment state="translated">
+      <segment state="final">
         <source>Your rights</source>
         <target>Tus derechos</target>
       </segment>
     </unit>
     <unit id="86fe84ba3f15b2a6">
-      <segment state="translated">
+      <segment state="final">
         <source>a legal duty</source>
         <target>una obligación legal</target>
       </segment>
     </unit>
     <unit id="a542f5521852474e">
-      <segment state="translated">
+      <segment state="final">
         <source>a task in the public interest</source>
         <target>una misión de interés público</target>
       </segment>
     </unit>
     <unit id="49cbc8cfa0932c53">
-      <segment state="translated">
+      <segment state="final">
         <source>account details</source>
         <target>datos de la cuenta</target>
       </segment>
     </unit>
     <unit id="12423e0482f3e81c">
-      <segment state="translated">
+      <segment state="final">
         <source>consent</source>
         <target>consentimiento</target>
       </segment>
     </unit>
     <unit id="7284e7b53001f5d1">
-      <segment state="translated">
+      <segment state="final">
         <source>contact details</source>
         <target>datos de contacto</target>
       </segment>
     </unit>
     <unit id="4fce117a0fc54b54">
-      <segment state="translated">
+      <segment state="final">
         <source>legitimate interests, such as the site’s security</source>
         <target>intereses legítimos, como la seguridad del sitio</target>
       </segment>
     </unit>
     <unit id="f5cccfb737512bed">
-      <segment state="translated">
+      <segment state="final">
         <source>messages</source>
         <target>mensajes</target>
       </segment>
     </unit>
     <unit id="f6aa87d5b23f3731">
-      <segment state="translated">
+      <segment state="final">
         <source>names and pictures</source>
         <target>nombres e imágenes</target>
       </segment>
     </unit>
     <unit id="de21cd55378130f8">
-      <segment state="translated">
+      <segment state="final">
         <source>needed for what the person asked for, such as an account (contract)</source>
         <target>necesario para lo que la persona pidió, como una cuenta (contrato)</target>
       </segment>
     </unit>
     <unit id="00279f8735933f70">
-      <segment state="translated">
+      <segment state="final">
         <source>protecting someone’s life</source>
         <target>proteger la vida de alguien</target>
       </segment>
     </unit>
     <unit id="613b1eaf6592ab26">
-      <segment state="translated">
+      <segment state="final">
         <source>technical details</source>
         <target>datos técnicos</target>
       </segment>
     </unit>
     <unit id="2e80b1f61a8e5363">
-      <segment state="translated">
+      <segment state="final">
         <source>things they wrote or uploaded</source>
         <target>cosas que escribió o subió</target>
       </segment>
     </unit>
     <unit id="af8f758829c2120c">
-      <segment state="translated">
+      <segment state="final">
         <source>until you close the browser</source>
         <target>hasta que cierres el navegador</target>
       </segment>
     </unit>
     <unit id="4e2ef4e7ba65285d">
-      <segment state="translated">
+      <segment state="final">
         <source>what they agreed to</source>
         <target>lo que aceptó</target>
       </segment>
     </unit>
     <unit id="3d5647e31b7c2d64">
-      <segment state="translated">
+      <segment state="final">
         <source>what they did</source>
         <target>lo que hizo</target>
       </segment>
     </unit>
     <unit id="241bdde72d974c0d">
-      <segment state="translated">
+      <segment state="final">
         <source>{basis} (suggested: you decide)</source>
         <target>{basis} (sugerida: tú decides)</target>
       </segment>
     </unit>
     <unit id="1ee2f3933b22f7ad">
-      <segment state="translated">
+      <segment state="final">
         <source>{countries} and other countries</source>
         <target>{countries} y otros países</target>
       </segment>
     </unit>
     <unit id="89987e3b23c408d0">
-      <segment state="translated">
+      <segment state="final">
         <source>{name} is the organisation responsible for your personal information on this website (the controller).</source>
         <target>{name} es la organización responsable de tus datos personales en este sitio (el responsable del tratamiento).</target>
       </segment>
     </unit>
     <unit id="981d4d5925fad857">
-      <segment state="translated">
+      <segment state="final">
         <source>{name} runs this website and is responsible for your personal information on it (the controller).</source>
         <target>{name} lleva este sitio y es responsable de tus datos personales en él (el responsable del tratamiento).</target>
       </segment>
     </unit>
     <unit id="7e46463df0f46c55">
-      <segment state="translated">
+      <segment state="final">
         <source>{what}</source>
         <target>{what}</target>
       </segment>
     </unit>
     <unit id="b89bb24db4bca8ec">
-      <segment state="translated">
+      <segment state="final">
         <source>A WebVTT file (.vtt).</source>
         <target>Un archivo WebVTT (.vtt).</target>
       </segment>
     </unit>
     <unit id="b9305acbfae74b4f">
-      <segment state="translated">
+      <segment state="final">
         <source>Captions file</source>
         <target>Archivo de subtítulos</target>
       </segment>
     </unit>
     <unit id="1db39e6d849bf50f">
-      <segment state="translated">
+      <segment state="final">
         <source>No captions yet.</source>
         <target>Todavía no hay subtítulos.</target>
       </segment>
     </unit>
     <unit id="3cdf6259d4d477d1">
-      <segment state="translated">
+      <segment state="final">
         <source>The text from what this site keeps now</source>
         <target>El texto a partir de lo que guarda este sitio ahora</target>
       </segment>
     </unit>
     <unit id="530e132f8ec1fc19">
-      <segment state="translated">
+      <segment state="final">
         <source>{count, plural, =0 {No page is translated into {language}.} one {# page is translated into {language}. Its address, starting with {prefix}, then leads to the same page in {main}.} other {# pages are translated into {language}. Their addresses, starting with {prefix}, then lead to the same pages in {main}.}}</source>
         <target>{count, plural, =0 {Ninguna página está traducida al {language}.} one {# página está traducida al {language}. Su dirección, que empieza por {prefix}, pasa a llevar a la misma página en {main}.} other {# páginas están traducidas al {language}. Sus direcciones, que empiezan por {prefix}, pasan a llevar a las mismas páginas en {main}.}}</target>
       </segment>
     </unit>
     <unit id="1b65b8916cd52657">
-      <segment state="translated">
+      <segment state="final">
         <source>{main} is then the only language of the site, so it shows nothing about languages: no list of languages on its pages, and no translations in the admin panel.</source>
         <target>El {main} pasa a ser el único idioma del sitio, así que no muestra nada sobre idiomas: ni la lista de idiomas en sus páginas ni las traducciones en la administración.</target>
       </segment>
     </unit>
     <unit id="1b76ac86aa883614">
-      <segment state="translated">
+      <segment state="final">
         <source>The address that should lead somewhere else, starting with a slash: for example /old-news. No page may use it.</source>
         <target>La dirección que debe llevar a otro sitio, empezando por una barra: por ejemplo /noticias-antiguas. Ninguna página puede estar usándola.</target>
       </segment>
     </unit>
     <unit id="2af2f4f38dffadc4">
-      <segment state="translated">
+      <segment state="final">
         <source>Where it should lead: for example /news.</source>
         <target>Adónde debe llevar: por ejemplo /noticias.</target>
       </segment>
     </unit>
     <unit id="4152841bb86519c0">
-      <segment state="translated">
+      <segment state="final">
         <source>At the end of the line</source>
         <target>Al final de la línea</target>
       </segment>
     </unit>
     <unit id="75fa386342e8b702">
-      <segment state="translated">
+      <segment state="final">
         <source>Cell</source>
         <target>Celda</target>
       </segment>
     </unit>
     <unit id="6e0aea0573b97d40">
-      <segment state="translated">
+      <segment state="final">
         <source>Cells</source>
         <target>Celdas</target>
       </segment>
     </unit>
     <unit id="beea061fa9986db1">
-      <segment state="translated">
+      <segment state="final">
         <source>Column heading</source>
         <target>Encabezado de la columna</target>
       </segment>
     </unit>
     <unit id="c57e8eb426c81ba5">
-      <segment state="translated">
+      <segment state="final">
         <source>Line up the text</source>
         <target>Alinear el texto</target>
       </segment>
     </unit>
     <unit id="365f12fcdbbd13b0">
-      <segment state="translated">
+      <segment state="final">
         <source>Nothing was saved: the server received only part of the page, because it takes at most {vars} fields from a form (the server setting max_input_vars) and this page has more. The editor shows the page as it was last saved, so your latest changes are lost. Ask whoever runs the server to raise max_input_vars to at least {needed}.</source>
         <target>No se ha guardado nada: el servidor recibió solo una parte de la página, porque acepta como máximo {vars} campos de un formulario (el ajuste del servidor max_input_vars) y esta página tiene más. El editor muestra la página tal como se guardó por última vez, así que se han perdido tus últimos cambios. Pide a quien gestiona el servidor que aumente max_input_vars a {needed} como mínimo.</target>
       </segment>
     </unit>
     <unit id="95110d74c4c00912">
-      <segment state="translated">
+      <segment state="final">
         <source>Row</source>
         <target>Fila</target>
       </segment>
     </unit>
     <unit id="1b88825f135af249">
-      <segment state="translated">
+      <segment state="final">
         <source>Row {row} needs {count, plural, one {1 cell} other {# cells}}, one for each column, but it has {cells}.</source>
         <target>La fila {row} necesita {count, plural, one {1 celda} other {# celdas}}, una por columna, pero tiene {cells}.</target>
       </segment>
     </unit>
     <unit id="101f2ff3de22441f">
-      <segment state="translated">
+      <segment state="final">
         <source>Rows</source>
         <target>Filas</target>
       </segment>
     </unit>
     <unit id="c91a1f43f9461082">
-      <segment state="translated">
+      <segment state="final">
         <source>Table caption</source>
         <target>Título de la tabla</target>
       </segment>
     </unit>
     <unit id="fb8d811d935ca8d2">
-      <segment state="translated">
+      <segment state="final">
         <source>The first cell of each row is the row’s heading</source>
         <target>La primera celda de cada fila es el encabezado de la fila</target>
       </segment>
     </unit>
     <unit id="70951e8586ebdea8">
-      <segment state="translated">
+      <segment state="final">
         <source>The table’s name, shown above it. Screen readers read it first.</source>
         <target>El nombre de la tabla, que se muestra encima de ella. Los lectores de pantalla lo leen primero.</target>
       </segment>
     </unit>
     <unit id="16d1c9050a0b32e8">
-      <segment state="translated">
+      <segment state="final">
         <source>Table</source>
         <target>Tabla</target>
       </segment>
     </unit>
     <unit id="5f21c1a1b06dc408">
-      <segment state="translated">
+      <segment state="final">
         <source>Striped</source>
         <target>Con franjas</target>
       </segment>
     </unit>
     <unit id="99452646e34b6970">
-      <segment state="translated">
+      <segment state="final">
         <source>Compact</source>
         <target>Compacto</target>
       </segment>
     </unit>
     <unit id="6e1f7cd05d275ed6">
-      <segment state="translated">
+      <segment state="final">
         <source>Give the table a caption: it is the table’s name, which screen readers read first.</source>
         <target>Pon un título a la tabla: es su nombre, y los lectores de pantalla lo leen primero.</target>
       </segment>
     </unit>
     <unit id="2e84dbc2d77f26d1">
-      <segment state="translated">
+      <segment state="final">
         <source>A column has no heading. Give every column a heading, so each cell can be understood on its own.</source>
         <target>Una columna no tiene encabezado. Pon un encabezado a cada columna, para que cada celda se entienda por sí sola.</target>
       </segment>
     </unit>
     <unit id="efa631160eb6cf4e">
-      <segment state="translated">
+      <segment state="final">
         <source>Two columns have the same heading. Give each column its own, so readers can tell them apart.</source>
         <target>Dos columnas tienen el mismo encabezado. Pon a cada columna el suyo, para que se puedan distinguir.</target>
       </segment>
     </unit>
     <unit id="33ecc87ae3c4ec6e">
-      <segment state="translated">
+      <segment state="final">
         <source>This table has one column. A list is easier to read.</source>
         <target>Esta tabla tiene una columna. Una lista se lee mejor.</target>
       </segment>
     </unit>
     <unit id="9d5bf26898860448">
-      <segment state="translated">
+      <segment state="final">
         <source>A row has no heading. With row headings on, the first cell of each row is its heading: give it text, or turn row headings off.</source>
         <target>Una fila no tiene encabezado. Con los encabezados de fila activados, la primera celda de cada fila es su encabezado: escribe un texto en ella o desactiva los encabezados de fila.</target>
       </segment>
     </unit>
     <unit id="e4389f55053e22b5">
-      <segment state="translated">
+      <segment state="final">
         <source>Add a column</source>
         <target>Añadir una columna</target>
       </segment>
     </unit>
     <unit id="590b2c57168facd6">
-      <segment state="translated">
+      <segment state="final">
         <source>Add a row</source>
         <target>Añadir una fila</target>
       </segment>
     </unit>
     <unit id="b14140ea68efac05">
-      <segment state="translated">
+      <segment state="final">
         <source>Added column {index} of {count}.</source>
         <target>Se añadió la columna {index} de {count}.</target>
       </segment>
     </unit>
     <unit id="35f9057f3aa41206">
-      <segment state="translated">
+      <segment state="final">
         <source>Added row {index} of {count}.</source>
         <target>Se añadió la fila {index} de {count}.</target>
       </segment>
     </unit>
     <unit id="7ae0fc47d7edcd78">
-      <segment state="translated">
+      <segment state="final">
         <source>An empty row</source>
         <target>Una fila vacía</target>
       </segment>
     </unit>
     <unit id="650ca330a949e4ee">
-      <segment state="translated">
+      <segment state="final">
         <source>At the start</source>
         <target>Al principio</target>
       </segment>
     </unit>
     <unit id="5336387190572a22">
-      <segment state="translated">
+      <segment state="final">
         <source>Buttons for the row</source>
         <target>Botones de la fila</target>
       </segment>
     </unit>
     <unit id="3a1598378c8e117e">
-      <segment state="translated">
+      <segment state="final">
         <source>Column {index}</source>
         <target>Columna {index}</target>
       </segment>
     </unit>
     <unit id="8d3fdd88f2fd707c">
-      <segment state="translated">
+      <segment state="final">
         <source>Column {index} before</source>
         <target>Columna {index} antes</target>
       </segment>
     </unit>
     <unit id="1ddd9b491f28ca0c">
-      <segment state="translated">
+      <segment state="final">
         <source>Column {index} of {count}</source>
         <target>Columna {index} de {count}</target>
       </segment>
     </unit>
     <unit id="db5f63a2cdce5bdd">
-      <segment state="translated">
+      <segment state="final">
         <source>Columns and rows</source>
         <target>Columnas y filas</target>
       </segment>
     </unit>
     <unit id="ca36fba703421986">
-      <segment state="translated">
+      <segment state="final">
         <source>Heading of column {index}</source>
         <target>Encabezado de la columna {index}</target>
       </segment>
     </unit>
     <unit id="7985d351ef1fcb44">
-      <segment state="translated">
+      <segment state="final">
         <source>Keep {what}</source>
         <target>Mantener la {what}</target>
       </segment>
     </unit>
     <unit id="3c82de81a980d2b4">
-      <segment state="translated">
+      <segment state="final">
         <source>Kept {what}.</source>
         <target>Se mantuvo la {what}.</target>
       </segment>
     </unit>
     <unit id="967731eb3fb3934c">
-      <segment state="translated">
+      <segment state="final">
         <source>Line up the text of column {index}</source>
         <target>Alinear el texto de la columna {index}</target>
       </segment>
     </unit>
     <unit id="6c94221edd26ec06">
-      <segment state="translated">
+      <segment state="final">
         <source>Move left</source>
         <target>Mover a la izquierda</target>
       </segment>
     </unit>
     <unit id="8d60decd44f3c39e">
-      <segment state="translated">
+      <segment state="final">
         <source>Move right</source>
         <target>Mover a la derecha</target>
       </segment>
     </unit>
     <unit id="6d9ec49b89c13425">
-      <segment state="translated">
+      <segment state="final">
         <source>Moved here from column {from}.</source>
         <target>Venía de la columna {from}.</target>
       </segment>
     </unit>
     <unit id="49fcc46b210094eb">
-      <segment state="translated">
+      <segment state="final">
         <source>Moved here from row {from}.</source>
         <target>Venía de la fila {from}.</target>
       </segment>
     </unit>
     <unit id="199a1dc17b264941">
-      <segment state="translated">
+      <segment state="final">
         <source>Moved {what} down. It is now row {to} of {count}.</source>
         <target>La {what} bajó. Ahora es la fila {to} de {count}.</target>
       </segment>
     </unit>
     <unit id="de919e1964177952">
-      <segment state="translated">
+      <segment state="final">
         <source>Moved {what} up. It is now row {to} of {count}.</source>
         <target>La {what} subió. Ahora es la fila {to} de {count}.</target>
       </segment>
     </unit>
     <unit id="f1e527ce5b364a2b">
-      <segment state="translated">
+      <segment state="final">
         <source>Moved {what} left. It is now column {to} of {count}.</source>
         <target>La {what} se movió a la izquierda. Ahora es la columna {to} de {count}.</target>
       </segment>
     </unit>
     <unit id="5d15ad517c10a4ad">
-      <segment state="translated">
+      <segment state="final">
         <source>Moved {what} right. It is now column {to} of {count}.</source>
         <target>La {what} se movió a la derecha. Ahora es la columna {to} de {count}.</target>
       </segment>
     </unit>
     <unit id="4396fc592b859efc">
-      <segment state="translated">
+      <segment state="final">
         <source>No heading</source>
         <target>Sin encabezado</target>
       </segment>
     </unit>
     <unit id="11a34b436f1ff799">
-      <segment state="translated">
+      <segment state="final">
         <source>Remove {what}</source>
         <target>Quitar la {what}</target>
       </segment>
     </unit>
     <unit id="048fcab83c786980">
-      <segment state="translated">
+      <segment state="final">
         <source>Removed {what}. The table has {count, plural, one {1 column} other {# columns}} now.</source>
         <target>Se quitó la {what}. La tabla tiene ahora {count, plural, one {1 columna} other {# columnas}}.</target>
       </segment>
     </unit>
     <unit id="4130f5ba75734733">
-      <segment state="translated">
+      <segment state="final">
         <source>Removed {what}. The table has {count, plural, one {1 row} other {# rows}} now.</source>
         <target>Se quitó la {what}. La tabla tiene ahora {count, plural, one {1 fila} other {# filas}}.</target>
       </segment>
     </unit>
     <unit id="46a2d811e7bee5bb">
-      <segment state="translated">
+      <segment state="final">
         <source>Row {index}</source>
         <target>Fila {index}</target>
       </segment>
     </unit>
     <unit id="3dffd65546eb1836">
-      <segment state="translated">
+      <segment state="final">
         <source>Row {index} before</source>
         <target>Fila {index} antes</target>
       </segment>
     </unit>
     <unit id="799eaf4647b4b196">
-      <segment state="translated">
+      <segment state="final">
         <source>Row {row}, {column}</source>
         <target>Fila {row}, {column}</target>
       </segment>
     </unit>
     <unit id="ea848208cdd5d091">
-      <segment state="translated">
+      <segment state="final">
         <source>There is text in {what}: “{text}”. Remove it, with its cell in every row?</source>
         <target>La {what} tiene texto: «{text}». ¿Quitarla, con su celda en todas las filas?</target>
       </segment>
     </unit>
     <unit id="d8e80feabb598e3c">
-      <segment state="translated">
+      <segment state="final">
         <source>There is text in {what}: “{text}”. Remove it?</source>
         <target>La {what} tiene texto: «{text}». ¿Quitarla?</target>
       </segment>
     </unit>
     <unit id="3591f0b9711724b7">
-      <segment state="translated">
+      <segment state="final">
         <source>column {heading}</source>
         <target>columna {heading}</target>
       </segment>
     </unit>
     <unit id="6e29ac8ad9433912">
-      <segment state="translated">
+      <segment state="final">
         <source>column {index}</source>
         <target>columna {index}</target>
       </segment>
     </unit>
     <unit id="9ae827b577203f17">
-      <segment state="translated">
+      <segment state="final">
         <source>row {index}</source>
         <target>fila {index}</target>
       </segment>
     </unit>
     <unit id="8a5f82a607f7b480">
-      <segment state="translated">
+      <segment state="final">
         <source>{columns, plural, one {1 column} other {# columns}} and {rows, plural, one {1 row} other {# rows}}</source>
         <target>{columns, plural, one {1 columna} other {# columnas}} y {rows, plural, one {1 fila} other {# filas}}</target>
       </segment>

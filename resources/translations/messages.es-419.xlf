@@ -2,985 +2,985 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en-GB" trgLang="es-419">
   <file id="messages">
     <unit id="bff8bb82dc963fb1">
-      <segment state="translated">
+      <segment state="final">
         <source>"{timezone}" is not a time zone. Use an IANA time zone such as "Europe/London".</source>
         <target>"{timezone}" no es una zona horaria. Usa una zona horaria IANA, como "America/Bogota".</target>
       </segment>
     </unit>
     <unit id="52c319d3eb1e35fa">
-      <segment state="translated">
+      <segment state="final">
         <source>A media checksum must be a SHA-256 hash in lower-case hex.</source>
         <target>La suma de verificación de un archivo debe ser un hash SHA-256 en hexadecimal en minúsculas.</target>
       </segment>
     </unit>
     <unit id="939c9ee3ad52ea23">
-      <segment state="translated">
+      <segment state="final">
         <source>A video from the media library.</source>
         <target>Un video de la biblioteca multimedia.</target>
       </segment>
     </unit>
     <unit id="9f13a3596bf77089">
-      <segment state="translated">
+      <segment state="final">
         <source>About this check</source>
         <target>Sobre esta verificación</target>
       </segment>
     </unit>
     <unit id="8f27dd2091dd413c">
-      <segment state="translated">
+      <segment state="final">
         <source>Add a captions file, or say that the video has no speech.</source>
         <target>Agrega un archivo de subtítulos o indica que el video no tiene diálogo.</target>
       </segment>
     </unit>
     <unit id="d78f78ba893ada5d">
-      <segment state="translated">
+      <segment state="final">
         <source>Add a language</source>
         <target>Agregar un idioma</target>
       </segment>
     </unit>
     <unit id="b1109578faeffc9b">
-      <segment state="translated">
+      <segment state="final">
         <source>Add a link</source>
         <target>Agregar un enlace</target>
       </segment>
     </unit>
     <unit id="ca18fd7475a0b71e">
-      <segment state="translated">
+      <segment state="final">
         <source>Add a page</source>
         <target>Agregar una página</target>
       </segment>
     </unit>
     <unit id="7a50f485f104a87b">
-      <segment state="translated">
+      <segment state="final">
         <source>Add a redirect</source>
         <target>Agregar una redirección</target>
       </segment>
     </unit>
     <unit id="b09e4fcba1ad369f">
-      <segment state="translated">
+      <segment state="final">
         <source>Add a transcript of what is said and shown, for people who can't see or hear the video.</source>
         <target>Agrega una transcripción de lo que se dice y se muestra, para quien no puede ver ni oír el video.</target>
       </segment>
     </unit>
     <unit id="01ea6af5c8e871da">
-      <segment state="translated">
+      <segment state="final">
         <source>Add a transcript, for people who can't hear the audio.</source>
         <target>Agrega una transcripción, para quien no puede oír el audio.</target>
       </segment>
     </unit>
     <unit id="b3295f0a2532bb28">
-      <segment state="translated">
+      <segment state="final">
         <source>Add a {thing}</source>
         <target>Agregar {thing}</target>
       </segment>
     </unit>
     <unit id="96ab9f9f2ceb4e1d">
-      <segment state="translated">
+      <segment state="final">
         <source>Add at least {{ limit }}.</source>
         <target>Agrega al menos {{ limit }}.</target>
       </segment>
     </unit>
     <unit id="328e818521e4efde">
-      <segment state="translated">
+      <segment state="final">
         <source>Add block</source>
         <target>Agregar bloque</target>
       </segment>
     </unit>
     <unit id="7ef7c4415c8ea5de">
-      <segment state="translated">
+      <segment state="final">
         <source>Add language</source>
         <target>Agregar idioma</target>
       </segment>
     </unit>
     <unit id="dfe9ca4d0f96ed0a">
-      <segment state="translated">
+      <segment state="final">
         <source>Add link</source>
         <target>Agregar enlace</target>
       </segment>
     </unit>
     <unit id="ae764a4a4d8bb1e9">
-      <segment state="translated">
+      <segment state="final">
         <source>Add page</source>
         <target>Agregar página</target>
       </segment>
     </unit>
     <unit id="11673112c3dfa89c">
-      <segment state="translated">
+      <segment state="final">
         <source>Add pictures, video, audio and files.</source>
         <target>Agrega imágenes, video, audio y archivos.</target>
       </segment>
     </unit>
     <unit id="db0c533c72869324">
-      <segment state="translated">
+      <segment state="final">
         <source>Add redirect</source>
         <target>Agregar redirección</target>
       </segment>
     </unit>
     <unit id="1b588cbf7539b8b0">
-      <segment state="translated">
+      <segment state="final">
         <source>Add to the end of the page</source>
         <target>Agregar al final de la página</target>
       </segment>
     </unit>
     <unit id="6b02e0d363a4af1c">
-      <segment state="translated">
+      <segment state="final">
         <source>Added</source>
         <target>Agregado</target>
       </segment>
     </unit>
     <unit id="a5fc2478b82afe6c">
-      <segment state="translated">
+      <segment state="final">
         <source>Added a {label} block. It is {noun} {items} of {items2}.</source>
         <target>Se ha agregado un bloque {label}. Es {noun} {items} de {items2}.</target>
       </segment>
     </unit>
     <unit id="bccb6d49f2b4dea9">
-      <segment state="translated">
+      <segment state="final">
         <source>Added the redirect: {from} now leads to {to}.</source>
         <target>Redirección agregada: {from} lleva ahora a {to}.</target>
       </segment>
     </unit>
     <unit id="253f82797bf5a8fc">
-      <segment state="translated">
+      <segment state="final">
         <source>Added {added}. Translate pages into it from each page’s editor.</source>
         <target>Se ha agregado {added}. Traduce las páginas desde el editor de cada una.</target>
       </segment>
     </unit>
     <unit id="b2ea461200b088b7">
-      <segment state="translated">
+      <segment state="final">
         <source>Added {noun} {items} of {items2}.</source>
         <target>Se ha agregado {noun} {items} de {items2}.</target>
       </segment>
     </unit>
     <unit id="ae2a4621d7caadbb">
-      <segment state="translated">
+      <segment state="final">
         <source>Check the spelling of each word.</source>
         <target>Verifica cómo has escrito cada palabra.</target>
       </segment>
     </unit>
     <unit id="c8a50c818e2a05bd">
-      <segment state="translated">
+      <segment state="final">
         <source>Choose the language to add</source>
         <target>Elige el idioma que quieres agregar</target>
       </segment>
     </unit>
     <unit id="76ed42d22129dc35">
-      <segment state="translated">
+      <segment state="final">
         <source>Computer</source>
         <target>Computadora</target>
       </segment>
     </unit>
     <unit id="43f6eafd1b516de1">
-      <segment state="translated">
+      <segment state="final">
         <source>Describe what the video shows in the transcript, for people who can't see it.</source>
         <target>Describe en la transcripción lo que muestra el video, para quien no puede verlo.</target>
       </segment>
     </unit>
     <unit id="a0b5cf3a55b6fa2e">
-      <segment state="translated">
+      <segment state="final">
         <source>Everything it adds disappears from the site and the admin panel: its pages answer “not found”.</source>
         <target>Todo lo que agrega desaparece del sitio y del panel de administración: sus páginas responden «no encontrada».</target>
       </segment>
     </unit>
     <unit id="6ad9fd6476cd8173">
-      <segment state="translated">
+      <segment state="final">
         <source>Everything said and shown, as text, for people who can't watch or hear the video.</source>
         <target>Todo lo que se dice y se muestra, como texto, para quien no puede ver ni oír el video.</target>
       </segment>
     </unit>
     <unit id="4fd45b788d809b6f">
-      <segment state="translated">
+      <segment state="final">
         <source>Explain this check</source>
         <target>Explicar esta verificación</target>
       </segment>
     </unit>
     <unit id="5494cca4538b4b5e">
-      <segment state="translated">
+      <segment state="final">
         <source>Files larger than {limit} can’t be uploaded because of your server’s settings, although the site accepts pictures up to {image} and documents up to {document}. Ask your hosting provider to raise {settings}.</source>
         <target>Los archivos de más de {limit} no se pueden subir por la configuración de tu servidor, aunque el sitio acepta imágenes de hasta {image} y documentos de hasta {document}. Pide a tu proveedor de hospedaje que suba {settings}.</target>
       </segment>
     </unit>
     <unit id="c84cd8462f4d60e7">
-      <segment state="translated">
+      <segment state="final">
         <source>For example: How do I add a page to the main menu?</source>
         <target>Por ejemplo: ¿Cómo agrego una página al menú principal?</target>
       </segment>
     </unit>
     <unit id="d97c8d4e567d13b6">
-      <segment state="translated">
+      <segment state="final">
         <source>From Google Search Console, when you add the site there with the "HTML tag" method: only the code in content="…".</source>
         <target>De Google Search Console, al agregar el sitio con el método "Etiqueta HTML": solo el código de content="…".</target>
       </segment>
     </unit>
     <unit id="321c2c005347bbd2">
-      <segment state="translated">
+      <segment state="final">
         <source>If you pasted the web address, check you copied the entire address.</source>
         <target>Si has pegado la dirección web, verifica que la has copiado entera.</target>
       </segment>
     </unit>
     <unit id="251d7c8df34da1a8">
-      <segment state="translated">
+      <segment state="final">
         <source>If you typed the web address, check it is correct.</source>
         <target>Si has escrito la dirección web, verifica que es correcta.</target>
       </segment>
     </unit>
     <unit id="201dbbc3231e98a5">
-      <segment state="translated">
+      <segment state="final">
         <source>Language to add</source>
         <target>Idioma que agregar</target>
       </segment>
     </unit>
     <unit id="b6e1a4cce648c1df">
-      <segment state="translated">
+      <segment state="final">
         <source>Large files go through this server, because the bucket can’t be reached to check its upload rules.</source>
         <target>Los archivos grandes pasan por este servidor, porque no se puede contactar con el bucket para verificar sus reglas de subida.</target>
       </segment>
     </unit>
     <unit id="fe144f52404230ef">
-      <segment state="translated">
+      <segment state="final">
         <source>Names the video for screen readers and search engines.</source>
         <target>Da nombre al video para lectores de pantalla y buscadores.</target>
       </segment>
     </unit>
     <unit id="c7184db03014c6d2">
-      <segment state="translated">
+      <segment state="final">
         <source>Nothing is kept until you save. The buttons that add, move or remove blocks don’t save.</source>
         <target>No se guarda nada hasta que guardes. Los botones que agregan, mueven o quitan bloques no guardan.</target>
       </segment>
     </unit>
     <unit id="e1136f0418c7d008">
-      <segment state="translated">
+      <segment state="final">
         <source>Only video and audio files have a transcript.</source>
         <target>Solo los archivos de video y audio tienen transcripción.</target>
       </segment>
     </unit>
     <unit id="63dceb8800b2dd4a">
-      <segment state="translated">
+      <segment state="final">
         <source>Phone</source>
         <target>Celular</target>
       </segment>
     </unit>
     <unit id="93356de6958c41d1">
-      <segment state="translated">
+      <segment state="final">
         <source>Removed {locale}. Its translations are kept: add the language again to bring them back.</source>
         <target>Se ha quitado el {locale}. Sus traducciones se conservan: agrega el idioma de nuevo para recuperarlas.</target>
       </segment>
     </unit>
     <unit id="95299f33ebab0600">
-      <segment state="translated">
+      <segment state="final">
         <source>Sends a tiny request to the service, to check that the key and the model work. It counts towards the budget, like any other use.</source>
         <target>Envía una petición muy pequeña al servicio para verificar que la clave y el modelo funcionan. Cuenta para el presupuesto, como cualquier otro uso.</target>
       </segment>
     </unit>
     <unit id="22d8ad321f6863d2">
-      <segment state="translated">
+      <segment state="final">
         <source>Shown before the video plays.</source>
         <target>Se muestra antes de que empiece el video.</target>
       </segment>
     </unit>
     <unit id="4d27cc16b286a7ca">
-      <segment state="translated">
+      <segment state="final">
         <source>Shown in browser tabs, bookmarks and on phone home screens. A square picture, at least {icon_min} × {icon_min} pixels: SVG, PNG or WebP.</source>
         <target>Se muestra en las pestañas del navegador, los marcadores y las pantallas de inicio de los celulares. Una imagen cuadrada, de al menos {icon_min} × {icon_min} píxeles: SVG, PNG o WebP.</target>
       </segment>
     </unit>
     <unit id="1345dd71533f7ba8">
-      <segment state="translated">
+      <segment state="final">
         <source>The account with the AI service has no credit left, or has reached its spending limit. An admin can check it with the AI service.</source>
         <target>La cuenta del servicio de IA no tiene saldo o ha alcanzado su límite de gasto. Un administrador puede verificarlo con el servicio de IA.</target>
       </segment>
     </unit>
     <unit id="9b0ee7c96af36d41">
-      <segment state="translated">
+      <segment state="final">
         <source>The assistant’s address {host} is on a private or local network, which isn’t allowed. Your hosting provider can allow it with the tenant setting assistant.allow_private_hosts.</source>
         <target>La dirección del asistente {host} está en una red privada o local, y eso no está permitido. Tu proveedor de hospedaje puede permitirlo con el ajuste de la organización assistant.allow_private_hosts.</target>
       </segment>
     </unit>
     <unit id="c19744e4cd7bd55a">
-      <segment state="translated">
+      <segment state="final">
         <source>The draft is added to the end of the page’s blocks, unsaved, for you to check and change.</source>
         <target>El borrador se agrega al final de los bloques de la página, sin guardar, para que lo revises y lo cambies.</target>
       </segment>
     </unit>
     <unit id="084c9d28e93bf657">
-      <segment state="translated">
+      <segment state="final">
         <source>The site isn't written in "{locale}" any more. Remove this language from the page, or add it to the site.</source>
         <target>El sitio ya no está escrito en "{locale}". Quita este idioma de la página o agrégalo al sitio.</target>
       </segment>
     </unit>
     <unit id="852c98d41ff32e43">
-      <segment state="translated">
+      <segment state="final">
         <source>The text colour {foreground} on {behind} has a contrast of {ratio}:1{mode}; it needs at least 4.5:1. Choose another colour, add a background colour that goes with it, or remove it.</source>
         <target>El color del texto {foreground} sobre {behind} tiene un contraste de {ratio}:1{mode}; necesita al menos 4.5:1. Elige otro color, agrega un color de fondo que vaya con él o quítalo.</target>
       </segment>
     </unit>
     <unit id="bece0f39ee3543aa">
-      <segment state="translated">
+      <segment state="final">
         <source>The translations are kept. Add {language} again to bring them back as they were.</source>
         <target>Las traducciones se conservan. Agrega el {language} de nuevo para recuperarlas tal como estaban.</target>
       </segment>
     </unit>
     <unit id="faddea156dd2c1a9">
-      <segment state="translated">
+      <segment state="final">
         <source>The translation’s blocks didn’t pass the checks, so it wasn’t saved. Try again.</source>
         <target>Los bloques de la traducción no pasaron las verificaciones, así que no se guardó. Inténtalo de nuevo.</target>
       </segment>
     </unit>
     <unit id="b7f3bc8fae1065da">
-      <segment state="translated">
+      <segment state="final">
         <source>The video has no speech or important sounds, so it needs no captions</source>
         <target>El video no tiene diálogo ni sonidos importantes, así que no necesita subtítulos</target>
       </segment>
     </unit>
     <unit id="e5dca7495b786c4e">
-      <segment state="translated">
+      <segment state="final">
         <source>The web server’s request body limit isn’t stated (uploads.proxy_body_limit in config/tenant.php), so it couldn’t be checked.</source>
         <target>No se indica el límite del cuerpo de las peticiones del servidor web (uploads.proxy_body_limit en config/tenant.php), así que no se ha podido verificar.</target>
       </segment>
     </unit>
     <unit id="9dd80ea3cf8063b8">
-      <segment state="translated">
+      <segment state="final">
         <source>The website could not understand the request. Go back, check what you entered and try again.</source>
         <target>El sitio web no ha entendido la solicitud. Vuelve atrás, verifica lo que has escrito e inténtalo de nuevo.</target>
       </segment>
     </unit>
     <unit id="346d867592183370">
-      <segment state="translated">
+      <segment state="final">
         <source>There are no blocks yet. Add the first one below.</source>
         <target>Aún no hay bloques. Agrega el primero abajo.</target>
       </segment>
     </unit>
     <unit id="6c10ed12e5bf4e46">
-      <segment state="translated">
+      <segment state="final">
         <source>There is no block type "{type}" on this site. Remove the block or turn on the module that adds it.</source>
         <target>No hay ningún tipo de bloque "{type}" en este sitio. Quita el bloque o activa el módulo que lo agrega.</target>
       </segment>
     </unit>
     <unit id="f27f74ba5ce7a460">
-      <segment state="translated">
+      <segment state="final">
         <source>These colours replace the ones of {name}, the site’s theme, on every page of the site. They must keep enough contrast: text 4.5 to 1, borders and buttons 3 to 1. The admin panel keeps its own colours.</source>
         <target>Estos colores sustituyen a los de {name}, el tema del sitio, en todas las páginas del sitio. Deben mantener suficiente contraste: texto 4.5 a 1, bordes y botones 3 a 1. El panel de administración conserva sus propios colores.</target>
       </segment>
     </unit>
     <unit id="e7ca5d58fa6f183e">
-      <segment state="translated">
+      <segment state="final">
         <source>This block was saved by a newer version of the "{label}" block. Update the module that adds it.</source>
         <target>Este bloque lo guardó una versión más reciente del bloque "{label}". Actualiza el módulo que lo agrega.</target>
       </segment>
     </unit>
     <unit id="04083a32b3e0b1bc">
-      <segment state="translated">
+      <segment state="final">
         <source>This form has expired</source>
         <target>Este formulario ha vencido</target>
       </segment>
     </unit>
     <unit id="09a89f87d85763e5">
-      <segment state="translated">
+      <segment state="final">
         <source>This heading jumps from level {heading} to level {level}. Use level {heading2}, or add the missing level before it.</source>
         <target>Este encabezado salta del nivel {heading} al nivel {level}. Usa el nivel {heading2} o agrega antes el nivel que falta.</target>
       </segment>
     </unit>
     <unit id="369ea12094bf19a2">
-      <segment state="translated">
+      <segment state="final">
         <source>This menu is empty. Add a page or a link below.</source>
         <target>Este menú está vacío. Agrega una página o un enlace abajo.</target>
       </segment>
     </unit>
     <unit id="ac99f7b8c6a0c806">
-      <segment state="translated">
+      <segment state="final">
         <source>Turn the site’s optional features on or off. Turning one off hides everything it adds, on the site and in the admin panel, and keeps its data, so turning it on again brings it back.</source>
         <target>Activa o desactiva las funciones opcionales del sitio. Desactivar una oculta todo lo que agrega, en el sitio y en el panel de administración, y conserva sus datos, así que al volver a activarla vuelve tal como estaba.</target>
       </segment>
     </unit>
     <unit id="2c55d4896ea6ef39">
-      <segment state="translated">
+      <segment state="final">
         <source>Type of block to add</source>
         <target>Tipo de bloque que agregar</target>
       </segment>
     </unit>
     <unit id="a368990dabf8bc6f">
-      <segment state="translated">
+      <segment state="final">
         <source>Type of block to add here</source>
         <target>Tipo de bloque que agregar aquí</target>
       </segment>
     </unit>
     <unit id="9ed19a054dc5de8c">
-      <segment state="translated">
+      <segment state="final">
         <source>Version {number} can’t be restored: some of its blocks no longer pass the checks. Copy what you need from it instead.</source>
         <target>No se puede restaurar la versión {number}: algunos de sus bloques ya no pasan las verificaciones. Copia de ella lo que necesites.</target>
       </segment>
     </unit>
     <unit id="d534be829e32196b">
-      <segment state="translated">
+      <segment state="final">
         <source>Video</source>
         <target>Video</target>
       </segment>
     </unit>
     <unit id="caa17f04b5a52473">
-      <segment state="translated">
+      <segment state="final">
         <source>We email a code to this address to check it is yours.</source>
         <target>Enviamos un código por correo a esta dirección para verificar que es tuya.</target>
       </segment>
     </unit>
     <unit id="abc36c9c6eee7a79">
-      <segment state="translated">
+      <segment state="final">
         <source>We email you a code to check it is yours. You sign in with it.</source>
         <target>Te enviamos un código por correo para verificar que la dirección es tuya. Con ella inicias sesión.</target>
       </segment>
     </unit>
     <unit id="af38f6a1030c016d">
-      <segment state="translated">
+      <segment state="final">
         <source>What the file is, for example "Annual report 2026". Its type and size are added for you.</source>
         <target>Qué es el archivo, por ejemplo "Informe anual 2026". El tipo y el tamaño se agregan solos.</target>
       </segment>
     </unit>
     <unit id="ea66a754cf1cc732">
-      <segment state="translated">
+      <segment state="final">
         <source>With the country code, for example +44 20 7946 0000. Leave it empty to keep it private.</source>
         <target>Con el prefijo del país, por ejemplo +57 300 123 4567. Déjalo vacío para mantenerlo privado.</target>
       </segment>
     </unit>
     <unit id="12491c890ef4e92f">
-      <segment state="translated">
+      <segment state="final">
         <source>Words that were taken out are shown as “[removed: …]” and crossed out; words that were put in are shown as “[added: …]” and underlined.</source>
         <target>Las palabras quitadas aparecen como «[quitado: …]» y tachadas; las palabras agregadas aparecen como «[agregado: …]» y subrayadas.</target>
       </segment>
     </unit>
     <unit id="55184fa2cf345fe1">
-      <segment state="translated">
+      <segment state="final">
         <source>You can upload pictures ({pictures}), video ({video}), audio ({audio}) and documents ({documents}).</source>
         <target>Puedes subir imágenes ({pictures}), video ({video}), audio ({audio}) y documentos ({documents}).</target>
       </segment>
     </unit>
     <unit id="1adf839155d9c4c9">
-      <segment state="translated">
+      <segment state="final">
         <source>Your code has run out of time. Ask for a new code to choose your password.</source>
         <target>Tu código ha vencido. Pide un código nuevo para elegir tu contraseña.</target>
       </segment>
     </unit>
     <unit id="ae9fe23aff15b2b7">
-      <segment state="translated">
+      <segment state="final">
         <source>added:</source>
         <target>agregado:</target>
       </segment>
     </unit>
     <unit id="c38c63d8f14f4353">
-      <segment state="translated">
+      <segment state="final">
         <source>check: {check}</source>
         <target>verificación: {check}</target>
       </segment>
     </unit>
     <unit id="26760e7ce5a56f4b">
-      <segment state="translated">
+      <segment state="final">
         <source>videos</source>
         <target>videos</target>
       </segment>
     </unit>
     <unit id="52ec82df02e75c7a">
-      <segment state="translated">
+      <segment state="final">
         <source>{item} has been added to the {label}.</source>
         <target>Se ha agregado {item} al {label}.</target>
       </segment>
     </unit>
     <unit id="f1caeb7ff5e2c2be">
-      <segment state="translated">
+      <segment state="final">
         <source>{name} has arrived. Checking the file…</source>
         <target>{name} ha llegado. Verificando el archivo…</target>
       </segment>
     </unit>
     <unit id="1ca6e358d78e465e">
-      <segment state="translated">
+      <segment state="final">
         <source>{name} is already in the library, so it wasn’t added again. Here it is.</source>
         <target>{name} ya está en la biblioteca, así que no se ha vuelto a agregar. Aquí está.</target>
       </segment>
     </unit>
     <unit id="36d747060c7fe568">
-      <segment state="translated">
+      <segment state="final">
         <source>“{title}” has been started as a draft. Add its content, then save it.</source>
         <target>Se ha empezado «{title}» como borrador. Agrega su contenido y después guárdala.</target>
       </segment>
     </unit>
     <unit id="2ef404105ce3b401">
-      <segment state="translated">
+      <segment state="final">
         <source>This contacts {provider}, a third party, and creates the items below in its account. It may cost money.</source>
         <target>Esto contacta con {provider}, un tercero, y crea en su cuenta los elementos siguientes. Puede tener un costo.</target>
       </segment>
     </unit>
     <unit id="fe8a8dfdc48cf4f6">
-      <segment state="translated">
+      <segment state="final">
         <source>I checked the transcript against the recording</source>
         <target>He verificado la transcripción con la grabación</target>
       </segment>
     </unit>
     <unit id="3b0158b9d0dd9bc8">
-      <segment state="translated">
+      <segment state="final">
         <source>I checked the transcript in {language} against the recording</source>
         <target>He verificado la transcripción en {language} con la grabación</target>
       </segment>
     </unit>
     <unit id="ce176563e0cac53e">
-      <segment state="translated">
+      <segment state="final">
         <source>Only videos have captions files.</source>
         <target>Solo los videos tienen archivos de subtítulos.</target>
       </segment>
     </unit>
     <unit id="bc157e4b6235d938">
-      <segment state="translated">
+      <segment state="final">
         <source>The AI assistant tidied the transcript of {name}, and nobody has checked it yet. Check it on the file’s page in the media library, or write the transcript here.</source>
         <target>El asistente de IA ha ordenado la transcripción de {name} y nadie la ha verificado todavía. Verifícala en la página del archivo en la biblioteca de medios o escribe aquí la transcripción.</target>
       </segment>
     </unit>
     <unit id="e284fbd7196e8ca3">
-      <segment state="translated">
+      <segment state="final">
         <source>The AI assistant tidied this transcript. Pages that show it can’t be published until someone checks it against the recording.</source>
         <target>El asistente de IA ha ordenado esta transcripción. Las páginas que la muestran no se pueden publicar hasta que alguien la verifique con la grabación.</target>
       </segment>
     </unit>
     <unit id="d3193f68506439c8">
-      <segment state="translated">
+      <segment state="final">
         <source>Text messages can’t be sent to this number. Check it, or use another mobile number.</source>
         <target>No se pueden enviar mensajes de texto a este número. Verifícalo o usa otro número de celular.</target>
       </segment>
     </unit>
     <unit id="dd2afb3ce9a805cf">
-      <segment state="translated">
+      <segment state="final">
         <source>This isn’t a mobile number, so it can’t get text messages. Use a mobile number.</source>
         <target>Este no es un número de celular, así que no puede recibir mensajes de texto. Usa un número de celular.</target>
       </segment>
     </unit>
     <unit id="0d6c19077352e7d7">
-      <segment state="translated">
+      <segment state="final">
         <source>Add a mobile number</source>
         <target>Agregar un número de celular</target>
       </segment>
     </unit>
     <unit id="2437591f77d77707">
-      <segment state="translated">
+      <segment state="final">
         <source>Add your mobile number</source>
         <target>Agrega tu número de celular</target>
       </segment>
     </unit>
     <unit id="aadce5ee2650bce4">
-      <segment state="translated">
+      <segment state="final">
         <source>Add your mobile number first, then choose the text messages you want.</source>
         <target>Agrega primero tu número de celular y luego elige los mensajes de texto que quieres recibir.</target>
       </segment>
     </unit>
     <unit id="f212bb06f2d0b74b">
-      <segment state="translated">
+      <segment state="final">
         <source>Confirm your mobile number</source>
         <target>Confirma tu número de celular</target>
       </segment>
     </unit>
     <unit id="0fca31f7da2cfb58">
-      <segment state="translated">
+      <segment state="final">
         <source>Enter a mobile number, like 07700 900123, or with the country code, like +44 7700 900123</source>
         <target>Escribe un número de celular, como 300 123 4567, o con el prefijo del país, como +57 300 123 4567</target>
       </segment>
     </unit>
     <unit id="3d3e0b4c3786383c">
-      <segment state="translated">
+      <segment state="final">
         <source>Enter your mobile number</source>
         <target>Escribe tu número de celular</target>
       </segment>
     </unit>
     <unit id="16480e93b2730d1e">
-      <segment state="translated">
+      <segment state="final">
         <source>For example 07700 900123. We send a 6-digit code to it by text message to check it is yours.</source>
         <target>Por ejemplo 300 123 4567. Le enviamos un código de 6 cifras por mensaje de texto para verificar que es tuyo.</target>
       </segment>
     </unit>
     <unit id="187e80ba4d8a22bb">
-      <segment state="translated">
+      <segment state="final">
         <source>Mobile number</source>
         <target>Número de celular</target>
       </segment>
     </unit>
     <unit id="939a13f3a05eee33">
-      <segment state="translated">
+      <segment state="final">
         <source>Mobile number and text messages</source>
         <target>Número de celular y mensajes de texto</target>
       </segment>
     </unit>
     <unit id="a14070de1b22a860">
-      <segment state="translated">
+      <segment state="final">
         <source>Mobile number:</source>
         <target>Número de celular:</target>
       </segment>
     </unit>
     <unit id="754d6c9de308acfa">
-      <segment state="translated">
+      <segment state="final">
         <source>No text message after a few minutes? Check the number. You can ask for a new code once a minute.</source>
         <target>¿No llega el mensaje después de unos minutos? Verifica el número. Puedes pedir un código nuevo una vez por minuto.</target>
       </segment>
     </unit>
     <unit id="5b4ed22eb77f1fe9">
-      <segment state="translated">
+      <segment state="final">
         <source>Send me text messages</source>
         <target>Envíenme mensajes de texto</target>
       </segment>
     </unit>
     <unit id="d7e8e1074d405f1c">
-      <segment state="translated">
+      <segment state="final">
         <source>That is already your mobile number.</source>
         <target>Ese ya es tu número de celular.</target>
       </segment>
     </unit>
     <unit id="b6042aa6d90d9b00">
-      <segment state="translated">
+      <segment state="final">
         <source>The site forgets your number and sends you no more text messages. You can add a number again at any time.</source>
         <target>El sitio olvida tu número y no te envía más mensajes de texto. Puedes volver a agregar un número en cualquier momento.</target>
       </segment>
     </unit>
     <unit id="60553e7618f3e137">
-      <segment state="translated">
+      <segment state="final">
         <source>This site can send you text messages, if you want them. A mobile number also lets you sign in with it instead of your email address.</source>
         <target>Este sitio puede enviarte mensajes de texto, si los quieres. Con un número de celular también puedes entrar con él en lugar de tu dirección de correo.</target>
       </segment>
     </unit>
     <unit id="200c89e15c2784a7">
-      <segment state="translated">
+      <segment state="final">
         <source>You haven’t added a mobile number.</source>
         <target>Todavía no has agregado un número de celular.</target>
       </segment>
     </unit>
     <unit id="f53a87b6a601d7d4">
-      <segment state="translated">
+      <segment state="final">
         <source>Your mobile number</source>
         <target>Tu número de celular</target>
       </segment>
     </unit>
     <unit id="dc9e00669b8a5d1e">
-      <segment state="translated">
+      <segment state="final">
         <source>Your mobile number is now {phone}.</source>
         <target>Tu número de celular es ahora {phone}.</target>
       </segment>
     </unit>
     <unit id="af38ed86f5d5b2d7">
-      <segment state="translated">
+      <segment state="final">
         <source>Your mobile number is removed. You get no more text messages from this site.</source>
         <target>Se ha quitado tu número de celular. No recibirás más mensajes de texto de este sitio.</target>
       </segment>
     </unit>
     <unit id="f9affc8784546ade">
-      <segment state="translated">
+      <segment state="final">
         <source>Your mobile number is {phone}.</source>
         <target>Tu número de celular es {phone}.</target>
       </segment>
     </unit>
     <unit id="5c28c3f802c75a66">
-      <segment state="translated">
+      <segment state="final">
         <source>For example 07700 900123, or with the country code. The test message counts towards the budget.</source>
         <target>Por ejemplo 300 123 4567, o con el prefijo del país. El mensaje de prueba cuenta para el presupuesto.</target>
       </segment>
     </unit>
     <unit id="d71bbd85bc383410">
-      <segment state="translated">
+      <segment state="final">
         <source>Email address or mobile number</source>
         <target>Dirección de correo o número de celular</target>
       </segment>
     </unit>
     <unit id="4ea5e8ceaa84fb5e">
-      <segment state="translated">
+      <segment state="final">
         <source>Enter a correct email address or mobile number, and password.</source>
         <target>Escribe una dirección de correo o un número de celular correctos, y la contraseña.</target>
       </segment>
     </unit>
     <unit id="55d635a5bb1b3916">
-      <segment state="translated">
+      <segment state="final">
         <source>Enter the email address or the confirmed mobile number you sign in with. We will send you a 6-digit code to type on the next page: by text to a number, by email to an address.</source>
         <target>Escribe la dirección de correo o el número de celular confirmado con el que entras. Te enviaremos un código de 6 cifras para escribir en la página siguiente: por mensaje de texto a un número, por correo a una dirección.</target>
       </segment>
     </unit>
     <unit id="7d7f90f5fc555470">
-      <segment state="translated">
+      <segment state="final">
         <source>Enter your email address or mobile number</source>
         <target>Escribe tu dirección de correo o número de celular</target>
       </segment>
     </unit>
     <unit id="623578e78c5daefd">
-      <segment state="translated">
+      <segment state="final">
         <source>Mobile numbers can start with + and the country code.</source>
         <target>Los números de celular pueden empezar por + y el prefijo del país.</target>
       </segment>
     </unit>
     <unit id="1dabed4f6fae709f">
-      <segment state="translated">
+      <segment state="final">
         <source>The address or confirmed number you sign in with. Mobile numbers can start with + and the country code.</source>
         <target>La dirección o el número confirmado con el que entras. Los números de celular pueden empezar por + y el prefijo del país.</target>
       </segment>
     </unit>
     <unit id="f8e89d0d77a65070">
-      <segment state="translated">
+      <segment state="final">
         <source>The password of your account on {site} was just changed, after a code we sent to your mobile number.</source>
         <target>Se acaba de cambiar la contraseña de tu cuenta en {site}, tras un código que enviamos a tu número de celular.</target>
       </segment>
     </unit>
     <unit id="7d51d65a177619bf">
-      <segment state="translated">
+      <segment state="final">
         <source>A WebVTT captions file (.vtt) from the media library, for people who don't sign or use another sign language.</source>
         <target>Un archivo de subtítulos WebVTT (.vtt) de la biblioteca multimedia, para quien no usa lengua de señas o usa otra.</target>
       </segment>
     </unit>
     <unit id="7d7493a4cedbb8ea">
-      <segment state="translated">
+      <segment state="final">
         <source>A YouTube or Vimeo video, or an OpenStreetMap map, for example https://www.youtube.com/watch?v=… Nothing is loaded from it until the reader asks.</source>
         <target>Un video de YouTube o Vimeo, o un mapa de OpenStreetMap, por ejemplo https://www.youtube.com/watch?v=… No se carga nada hasta que el lector lo pide.</target>
       </segment>
     </unit>
     <unit id="33571e5007795e3c">
-      <segment state="translated">
+      <segment state="final">
         <source>Link to the video or map</source>
         <target>Enlace al video o mapa</target>
       </segment>
     </unit>
     <unit id="9c05878f62d320cd">
-      <segment state="translated">
+      <segment state="final">
         <source>Names the video, for example "This page in British Sign Language".</source>
         <target>Da nombre al video, por ejemplo "Esta página en lengua de señas".</target>
       </segment>
     </unit>
     <unit id="7346030400bf2031">
-      <segment state="translated">
+      <segment state="final">
         <source>Checklist</source>
         <target>Lista de verificación</target>
       </segment>
     </unit>
     <unit id="824df14ea03e5706">
-      <segment state="translated">
+      <segment state="final">
         <source>Done (only used in a checklist)</source>
         <target>Hecho (solo se usa en una lista de verificación)</target>
       </segment>
     </unit>
     <unit id="eb05f8017eee996b">
-      <segment state="translated">
+      <segment state="final">
         <source>Write one of these in a text or a link, and it shows the value the site has when the page is read. To show something else when there is no value, add it in quotation marks, for example {example}.</source>
         <target>Escribe uno de estos en un texto o en un enlace, y muestra el valor que tiene el sitio cuando se lee la página. Para mostrar otra cosa cuando no hay valor, agrégala entre comillas, por ejemplo {example}.</target>
       </segment>
     </unit>
     <unit id="6c1bdcad31715c85">
-      <segment state="translated">
+      <segment state="final">
         <source>“{label}” is only shown on pages for members only, so here the text will show nothing. Add a fallback, such as {example}.</source>
         <target>«{label}» solo se muestra en páginas solo para miembros, así que aquí el texto no mostrará nada. Agrega un texto alternativo, como {example}.</target>
       </segment>
     </unit>
     <unit id="106b8bcfd85abc29">
-      <segment state="translated">
+      <segment state="final">
         <source>Show the video: {title}</source>
         <target>Mostrar el video: {title}</target>
       </segment>
     </unit>
     <unit id="3363c90e310143ee">
-      <segment state="translated">
+      <segment state="final">
         <source>Sign language</source>
         <target>Lengua de señas</target>
       </segment>
     </unit>
     <unit id="7456ce44ea2479b2">
-      <segment state="translated">
+      <segment state="final">
         <source>Sign language video</source>
         <target>Video en lengua de señas</target>
       </segment>
     </unit>
     <unit id="20a57117d3ddd621">
-      <segment state="translated">
+      <segment state="final">
         <source>The sign language the video is in. It is shown under the video.</source>
         <target>La lengua de señas del video. Se muestra debajo del video.</target>
       </segment>
     </unit>
     <unit id="0ad43ea6a6905d2a">
-      <segment state="translated">
+      <segment state="final">
         <source>This video is on {provider}. Showing it here lets {provider} see that you visited this page.</source>
         <target>Este video está en {provider}. Mostrarlo aquí permite a {provider} ver que ha visitado esta página.</target>
       </segment>
     </unit>
     <unit id="b69c4dd500c716dc">
-      <segment state="translated">
+      <segment state="final">
         <source>Video or map from another site</source>
         <target>Video o mapa de otro sitio</target>
       </segment>
     </unit>
     <unit id="50f340d761aca5fb">
-      <segment state="translated">
+      <segment state="final">
         <source>Add your own mobile number first, on My account: you need it to confirm changes once this is on.</source>
         <target>Agrega primero tu propio número de celular, en Mi cuenta: lo necesitarás para confirmar cambios cuando esto esté activado.</target>
       </segment>
     </unit>
     <unit id="e9c667a0b5a57e3e">
-      <segment state="translated">
+      <segment state="final">
         <source>Everyone who makes such changes needs a confirmed mobile number. There is no way round it by email. Someone who lost their phone asks a person who manages people to remove their number, and then adds the new one.</source>
         <target>Quien haga estos cambios necesita un número de celular confirmado. No hay alternativa por correo. Quien pierda el celular pide a quien gestiona las personas que quite su número, y luego agrega el nuevo.</target>
       </segment>
     </unit>
     <unit id="7d325bd14049d38b">
-      <segment state="translated">
+      <segment state="final">
         <source>First add your mobile number. We send the code to it, and no other way.</source>
         <target>Agrega primero tu número de celular. Enviamos el código a él, y de ninguna otra forma.</target>
       </segment>
     </unit>
     <unit id="6449b2d88677bd38">
-      <segment state="translated">
+      <segment state="final">
         <source>If {name} lost their phone or changed number, remove it here. They then add their new number on My account. Until then they can’t confirm important changes.</source>
         <target>Si {name} perdió el celular o cambió de número, quítalo aquí. Después agrega su nuevo número en Mi cuenta. Hasta entonces no puede confirmar cambios importantes.</target>
       </segment>
     </unit>
     <unit id="c317d7b6997be6d5">
-      <segment state="translated">
+      <segment state="final">
         <source>Lost your phone? Ask someone who manages people on this site, or whoever runs your sites, to remove your number. Then add your new one.</source>
         <target>¿Perdiste el celular? Pide a quien gestiona las personas en este sitio, o a quien gestiona tus sitios, que quite tu número. Luego agrega el nuevo.</target>
       </segment>
     </unit>
     <unit id="d03d69e5946dc07f">
-      <segment state="translated">
+      <segment state="final">
         <source>Remove mobile number</source>
         <target>Quitar el número de celular</target>
       </segment>
     </unit>
     <unit id="a08d0bba7e9de1d9">
-      <segment state="translated">
+      <segment state="final">
         <source>Remove the mobile number of {name}</source>
         <target>Quitar el número de celular de {name}</target>
       </segment>
     </unit>
     <unit id="002296d0132d762d">
-      <segment state="translated">
+      <segment state="final">
         <source>The mobile number of {effective_name} is removed. They can add a new one on My account.</source>
         <target>Se ha quitado el número de celular de {effective_name}. Puede agregar uno nuevo en Mi cuenta.</target>
       </segment>
     </unit>
     <unit id="4d371e46e31613a8">
-      <segment state="translated">
+      <segment state="final">
         <source>Two-step confirmation is on. Important changes now need a code sent to your mobile number.</source>
         <target>La confirmación en dos pasos está activada. Los cambios importantes necesitan ahora un código enviado a tu número de celular.</target>
       </segment>
     </unit>
     <unit id="ed0c86e372afa6c8">
-      <segment state="translated">
+      <segment state="final">
         <source>We will send a 6-digit code to your mobile number {phone}. It works for {duration}, and only once.</source>
         <target>Enviaremos un código de 6 cifras a tu número de celular {phone}. Funciona durante {duration}, y solo una vez.</target>
       </segment>
     </unit>
     <unit id="2d63ef5e9df81393">
-      <segment state="translated">
+      <segment state="final">
         <source>With two-step confirmation, a password alone can’t make important changes: changing a password, email address or mobile number, inviting an admin or editor, changing roles, turning features on or off, changing keys, who can read the site and who may sign up. Each time, the person types a 6-digit code we send to their mobile number, which then counts for 10 minutes.</source>
         <target>Con la confirmación en dos pasos, la contraseña sola no basta para los cambios importantes: cambiar una contraseña, dirección de correo o número de celular, invitar a un administrador o editor, cambiar roles, activar o desactivar funciones, cambiar claves, quién puede leer el sitio y quién puede registrarse. Cada vez, la persona escribe un código de 6 cifras que enviamos a su celular, que luego cuenta durante 10 minutos.</target>
       </segment>
     </unit>
     <unit id="e2276089d1eadff8">
-      <segment state="translated">
+      <segment state="final">
         <source>{effective_name} has no mobile number.</source>
         <target>{effective_name} no tiene número de celular.</target>
       </segment>
     </unit>
     <unit id="b005f89db5098e47">
-      <segment state="translated">
+      <segment state="final">
         <source>An invitation that wasn’t accepted is deleted 30 days after it expired.</source>
         <target>Una invitación que no se aceptó se borra 30 días después de vencer.</target>
       </segment>
     </unit>
     <unit id="d7f3630bc0246ac5">
-      <segment state="translated">
+      <segment state="final">
         <source>Files you added</source>
         <target>Archivos que agregaste</target>
       </segment>
     </unit>
     <unit id="a795ab7a94a128de">
-      <segment state="translated">
+      <segment state="final">
         <source>Mobile numbers and the text of the messages the site sends (sign-in codes and the notifications people chose), to deliver them and to check that a number is a real mobile number.</source>
         <target>Números de celular y el texto de los mensajes que envía el sitio (códigos de inicio de sesión y los avisos que las personas eligieron), para entregarlos y verificar que un número es realmente un celular.</target>
       </segment>
     </unit>
     <unit id="1372826c2325d68e">
-      <segment state="translated">
+      <segment state="final">
         <source>Only a scrambled form of each code and of where it went is kept. Used and expired codes are deleted after a day.</source>
         <target>Solo se guarda una forma cifrada de cada código y de adónde se envió. Los códigos usados y vencidos se borran al cabo de un día.</target>
       </segment>
     </unit>
     <unit id="1949ccefe27916d3">
-      <segment state="translated">
+      <segment state="final">
         <source>Only if you added a number. Text notifications are sent only while you agree to them, and you can stop them at any time.</source>
         <target>Solo si agregaste un número. Los avisos por mensaje solo se envían mientras lo aceptes, y puedes pararlos en cualquier momento.</target>
       </segment>
     </unit>
     <unit id="bee0da5fef446651">
-      <segment state="translated">
+      <segment state="final">
         <source>The files added to the media library and the profile pictures of accounts, to keep them and deliver them to visitors.</source>
         <target>Los archivos agregados a la biblioteca multimedia y las fotos de perfil de las cuentas, para guardarlos y entregarlos a los visitantes.</target>
       </segment>
     </unit>
     <unit id="2ca30214f0fe2de6">
-      <segment state="translated">
+      <segment state="final">
         <source>The files belong to the site, so they stay when an account is deleted and show “Former user” as who added them. Uploads that never finished are removed.</source>
         <target>Los archivos pertenecen al sitio, así que se quedan cuando se borra una cuenta y muestran «Antiguo usuario» como quien los agregó. Las subidas que nunca terminaron se eliminan.</target>
       </segment>
     </unit>
     <unit id="64d99f52eb742dd5">
-      <segment state="translated">
+      <segment state="final">
         <source>To check the 6-digit codes we send by email or text when you sign up, sign in or change something important.</source>
         <target>Para verificar los códigos de 6 cifras que enviamos por correo o mensaje cuando te registras, inicias sesión o cambias algo importante.</target>
       </segment>
     </unit>
     <unit id="b011677910c3e338">
-      <segment state="translated">
+      <segment state="final">
         <source>To show who added a file to the media library, and to finish an upload that arrives in parts.</source>
         <target>Para mostrar quién agregó un archivo a la biblioteca multimedia y para terminar una subida que llega por partes.</target>
       </segment>
     </unit>
     <unit id="e84bbd73240f186f">
-      <segment state="translated">
+      <segment state="final">
         <source>Invitations are deleted this long after they expired or were accepted, with the name and email address in them.</source>
         <target>Las invitaciones se borran este tiempo después de vencer o de aceptarse, con el nombre y la dirección de correo que contienen.</target>
       </segment>
     </unit>
     <unit id="af9dfe0e911b6461">
-      <segment state="translated">
+      <segment state="final">
         <source>Used and expired codes are deleted after this. Only a scrambled form of each is kept anyway.</source>
         <target>Los códigos usados y vencidos se borran después de esto. De todos modos, solo se guarda una forma cifrada de cada uno.</target>
       </segment>
     </unit>
     <unit id="12ed8bbdc38691eb">
-      <segment state="translated">
+      <segment state="final">
         <source>We use your number to check that it is yours, to sign you in, to confirm important changes and to send you the text messages you choose. The company that sends our text messages gets it too.</source>
         <target>Usamos tu número para verificar que es tuyo, para iniciar sesión, para confirmar cambios importantes y para enviarte los SMS que elijas. La empresa que envía nuestros SMS también lo recibe.</target>
       </segment>
     </unit>
     <unit id="cf899f30a1bc78cb">
-      <segment state="translated">
+      <segment state="final">
         <source>I have checked the page: it is right</source>
         <target>He verificado la página: es correcta</target>
       </segment>
     </unit>
     <unit id="2fafe51480419779">
-      <segment state="translated">
+      <segment state="final">
         <source>No other company gets personal data from this website, apart from the one that hosts it.</source>
         <target>Ninguna otra empresa recibe datos personales de este sitio, aparte de la que lo hospeda.</target>
       </segment>
     </unit>
     <unit id="cf43bee1411c94db">
-      <segment state="translated">
+      <segment state="final">
         <source>No other company gets your personal information from this website, apart from the one that hosts it.</source>
         <target>Ninguna otra empresa recibe tus datos personales de este sitio, aparte de la que lo hospeda.</target>
       </segment>
     </unit>
     <unit id="4bd84943b3ca892c">
-      <segment state="translated">
+      <segment state="final">
         <source>The page is yours and never changes by itself. It also doesn’t know what you do outside this website, such as mailing lists or paper forms: add that yourself. This isn’t legal advice.</source>
         <target>La página es tuya y nunca cambia por sí sola. Tampoco sabe lo que haces fuera de este sitio, como listas de correo o formularios en papel: agrégalo tú. Esto no es asesoramiento jurídico.</target>
       </segment>
     </unit>
     <unit id="ccfa9dd039be3860">
-      <segment state="translated">
+      <segment state="final">
         <source>What changed since it was last checked</source>
         <target>Qué ha cambiado desde la última verificación</target>
       </segment>
     </unit>
     <unit id="5bf9d116abd0bd2f">
-      <segment state="translated">
+      <segment state="final">
         <source>What this site keeps about people has changed since the policy was last checked. The page doesn’t change by itself.</source>
         <target>Lo que este sitio guarda sobre las personas ha cambiado desde la última verificación de la política. La página no cambia por sí sola.</target>
       </segment>
     </unit>
     <unit id="d01eb249f0e1b185">
-      <segment state="translated">
+      <segment state="final">
         <source>What this site keeps about people, why, for how long, and who else gets it, from the features that are on now. Add what you do outside this website yourself. This isn’t legal advice.</source>
         <target>Qué guarda este sitio sobre las personas, por qué, durante cuánto tiempo y quién más lo recibe, según las funciones activas ahora. Agrega tú lo que haces fuera de este sitio. Esto no es asesoramiento jurídico.</target>
       </segment>
