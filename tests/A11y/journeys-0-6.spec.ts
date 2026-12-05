@@ -84,9 +84,10 @@ async function addPhone(page: Page, request: APIRequestContext, national: string
   const text = await textAfter(request, e164, before);
   await page.locator('input[autocomplete="one-time-code"]').fill(code(text));
   await page.locator('input[autocomplete="one-time-code"]').press('Enter');
-  await page.waitForLoadState('load');
-  // The number is confirmed: back to its page, for the text message choices.
-  await page.goto(`${SITE}/account/phone`);
+  // Opened directly (not from the prompt after signing in): it stays on the phone page and says "Your mobile number
+  // is now …", in the person's language.
+  await expect(page).toHaveURL(`${SITE}/account/phone`);
+  await expect(page.getByRole('status')).toContainText(national);
   await expect(page.locator('main')).toContainText(national);
 
   return text;
