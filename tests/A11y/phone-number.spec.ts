@@ -21,7 +21,7 @@ async function signInAs(page: Page, email: string, path: string): Promise<void> 
 
 test('a member adds a mobile number by keyboard after signing in', async ({ page, request }) => {
   await signInAs(page, 'max@example.org', '/account');
-  await expect(page).toHaveURL(`${SITE}/account/phone`);
+  await expect(page).toHaveURL(`${SITE}/account/phone?prompt`);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Add your mobile number');
   await expect(page.getByLabel('Country')).toHaveValue('GB');
   await expect(page.getByLabel('Mobile number')).toHaveAttribute('type', 'tel');
@@ -68,7 +68,7 @@ test('a member adds a mobile number by keyboard after signing in', async ({ page
 
 test('the step can be skipped', async ({ page }) => {
   await signInAs(page, 'bea@example.org', '/admin');
-  await expect(page).toHaveURL(`${SITE}/account/phone`);
+  await expect(page).toHaveURL(`${SITE}/account/phone?prompt`);
   await page.getByRole('button', { name: 'Skip for now' }).focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(`${SITE}/admin`);

@@ -238,8 +238,9 @@ final class TwoStepFlowTest extends TestCase
         self::assertSame([303, '/confirm'], self::moved($browser->submit('/account/password', ['current_password' => self::PASSWORD, 'new_password' => 'A brand new long password 9!'])));
         $page = (string) $browser->request('GET', '/confirm')->getBody();
         self::assertStringContainsString('First add your mobile number.', $page);
-        self::assertStringContainsString('<a href="/account/phone">', $page);
-        self::assertSame([303, '/account/phone/code'], self::moved($browser->submit('/account/phone', ['op' => 'number', 'country' => 'GB', 'phone' => '07400 123457'])), 'adding a first number needs no code');
+        self::assertStringContainsString('<a href="/account/phone?prompt">', $page);
+        self::assertStringContainsString('<h1>Add your mobile number</h1>', (string) $browser->request('GET', '/account/phone?prompt')->getBody());
+        self::assertSame([303, '/account/phone/code'], self::moved($browser->submit('/account/phone?prompt', ['op' => 'number', 'country' => 'GB', 'phone' => '07400 123457'], '/account/phone')), 'adding a first number needs no code');
         self::assertSame([303, '/confirm'], self::moved($browser->submit('/account/phone/code', ['code' => self::code($this->text(0))])), 'and goes back to confirm');
     }
 
@@ -382,8 +383,8 @@ final class TwoStepFlowTest extends TestCase
         $browser = new Browser($this->site->kernel, 'http://example.org');
         $signedIn = $browser->submit('/login', ['email' => $email, 'password' => self::PASSWORD]);
         self::assertSame(303, $signedIn->getStatusCode());
-        if ($signedIn->getHeaderLine('Location') === '/account/phone') {
-            $browser->submit('/account/phone', ['op' => 'skip']);
+        if ($signedIn->getHeaderLine('Location') === '/account/phone?prompt') {
+            $browser->submit('/account/phone?prompt', ['op' => 'skip'], '/account/phone');
         }
 
         return $browser;

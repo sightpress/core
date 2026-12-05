@@ -73,6 +73,8 @@ final readonly class ChangePhoneHandler implements RequestHandlerInterface
         $session = Session::fromRequest($request);
         $id = (int) $account->id();
         if ($request->getMethod() !== 'POST') {
+            PhonePrompt::opened($session, $request->getQueryParams());
+
             return $this->show($request, $account, $this->numberForm(), $this->textsForm($id));
         }
 
