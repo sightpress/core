@@ -19,7 +19,7 @@
 {%- if phone is null %}
     {%- if add_number %}
     <p>{{ t('First add your mobile number. We send the code to it, and no other way.') }}</p>
-    <p><a href="/account/phone">{{ t('Add your mobile number') }}</a></p>
+    <p><a href="/account/phone?prompt">{{ t('Add your mobile number') }}</a></p>
     {%- else %}
     <p>{{ t('Text messages are off for this site, so no code can be sent. Ask whoever runs your sites.') }}</p>
     {%- endif %}

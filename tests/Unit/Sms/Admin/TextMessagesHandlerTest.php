@@ -129,8 +129,8 @@ final class TextMessagesHandlerTest extends TestCase
         $browser = new Browser($this->site->kernel, 'http://example.org');
         $signedIn = $browser->submit('/login', ['email' => $email, 'password' => self::PASSWORD]);
         self::assertSame(303, $signedIn->getStatusCode());
-        if ($signedIn->getHeaderLine('Location') === '/account/phone') {
-            $browser->submit('/account/phone', ['op' => 'skip']);
+        if ($signedIn->getHeaderLine('Location') === '/account/phone?prompt') {
+            $browser->submit('/account/phone?prompt', ['op' => 'skip'], '/account/phone');
         }
 
         return $browser;

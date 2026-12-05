@@ -114,13 +114,13 @@ final class PhonePagesTest extends TestCase
     {
         $this->boot();
         $browser = $this->signedIn('ada@example.org', '/account');
-        $page = (string) $browser->request('GET', '/account/phone')->getBody();
+        $page = (string) $browser->request('GET', '/account/phone?prompt')->getBody();
         self::assertStringContainsString('<h1>Add your mobile number</h1>', $page);
         self::assertStringContainsString('Skip for now', $page);
         self::assertStringContainsString('autocomplete="tel-national"', $page);
         self::assertStringContainsString('<option value="GB" selected>United Kingdom (+44)</option>', $page);
 
-        $skipped = $browser->submit('/account/phone', ['op' => 'skip']);
+        $skipped = $browser->submit('/account/phone?prompt', ['op' => 'skip'], '/account/phone');
         self::assertSame([303, '/account'], [$skipped->getStatusCode(), $skipped->getHeaderLine('Location')]);
         self::assertStringContainsString('You haven’t added a mobile number.', (string) $browser->request('GET', '/account')->getBody());
         self::assertSame('<h1>Add a mobile number</h1>', self::heading((string) $browser->request('GET', '/account/phone')->getBody()));
@@ -130,7 +130,7 @@ final class PhonePagesTest extends TestCase
     {
         $this->boot();
         $browser = $this->signedIn('ada@example.org', '/');
-        $sent = $browser->submit('/account/phone', ['op' => 'number', 'country' => 'GB', 'phone' => '07400 123456']);
+        $sent = $browser->submit('/account/phone?prompt', ['op' => 'number', 'country' => 'GB', 'phone' => '07400 123456'], '/account/phone');
         self::assertSame([303, '/account/phone/code'], [$sent->getStatusCode(), $sent->getHeaderLine('Location')]);
         self::assertCount(1, $this->texts);
         self::assertMatchesRegularExpression('/^\d{3} \d{3} is your code for Demo\. It works for 10 minutes\. Never share it\.$/', $this->texts[0]);
@@ -305,9 +305,35 @@ final class PhonePagesTest extends TestCase
     {
         $this->boot(['require_for_existing' => true]);
         $browser = $this->signedIn('ada@example.org', '/account');
-        self::assertStringNotContainsString('Skip for now', (string) $browser->request('GET', '/account/phone')->getBody());
-        self::assertSame(422, $browser->submit('/account/phone', ['op' => 'skip'])->getStatusCode(), 'no skipping');
-        self::assertSame('<h1>Add your mobile number</h1>', self::heading((string) $browser->request('GET', '/account/phone')->getBody()), 'still asked');
+        self::assertStringNotContainsString('Skip for now', (string) $browser->request('GET', '/account/phone?prompt')->getBody());
+        self::assertSame(422, $browser->submit('/account/phone?prompt', ['op' => 'skip'], '/account/phone')->getStatusCode(), 'no skipping');
+        self::assertSame('<h1>Add your mobile number</h1>', self::heading((string) $browser->request('GET', '/account/phone?prompt')->getBody()), 'still asked');
+
+        $again = new Browser($this->site->kernel, 'http://example.org')->submit('/login', ['email' => 'ada@example.org', 'password' => self::PASSWORD]);
+        self::assertSame([303, '/account/phone?prompt'], self::moved($again), 'asked again at the next sign-in');
+    }
+
+    public function testAddingANumberLaterStaysOnThePhonePage(): void
+    {
+        $this->boot();
+        $browser = $this->signedIn('ada@example.org', '/');
+        self::assertSame('<h1>Add your mobile number</h1>', self::heading((string) $browser->request('GET', '/account/phone?prompt')->getBody()));
+        $browser->request('GET', '/');
+
+        self::assertSame('<h1>Add a mobile number</h1>', self::heading((string) $browser->request('GET', '/account/phone')->getBody()), 'a direct visit is not the prompt');
+        $browser->submit('/account/phone', ['op' => 'number', 'country' => 'GB', 'phone' => '07400 123456']);
+        self::assertStringContainsString('<a href="/account/phone">Use another number</a>', (string) $browser->request('GET', '/account/phone/code')->getBody());
+        $code = str_replace(' ', '', substr($this->texts[0], 0, 7));
+        self::assertSame([303, '/account/phone'], self::moved($browser->submit('/account/phone/code', ['code' => $code])), 'not on to the stale return target');
+        self::assertStringContainsString('Your mobile number is now 07400 123456.', (string) $browser->request('GET', '/account/phone')->getBody());
+    }
+
+    public function testThePromptLinksBackToItself(): void
+    {
+        $this->boot();
+        $browser = $this->signedIn('ada@example.org', '/account');
+        $browser->submit('/account/phone?prompt', ['op' => 'number', 'country' => 'GB', 'phone' => '07400 123456'], '/account/phone');
+        self::assertStringContainsString('<a href="/account/phone?prompt">Use another number</a>', (string) $browser->request('GET', '/account/phone/code')->getBody());
     }
 
     public function testNothingChangesWhileTextMessagesAreOff(): void
@@ -351,6 +377,14 @@ final class PhonePagesTest extends TestCase
     private function userId(string $email): int
     {
         return (int) Services::get($this->site->container(), UserRepository::class)->findByEmail($email)?->id();
+    }
+
+    /**
+     * @return array{int, string}
+     */
+    private static function moved(\Psr\Http\Message\ResponseInterface $response): array
+    {
+        return [$response->getStatusCode(), $response->getHeaderLine('Location')];
     }
 
     private static function heading(string $page): string

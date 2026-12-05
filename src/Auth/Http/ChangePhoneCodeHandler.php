@@ -125,6 +125,7 @@ final readonly class ChangePhoneCodeHandler implements RequestHandlerInterface
             'title' => new Message('Confirm your mobile number'),
             'form' => $form,
             'action' => self::PATH,
+            'another' => PhonePrompt::page(Session::fromRequest($request)),
             'valid_for' => CodeEntry::duration(VerificationPurpose::PhoneVerify->lifetime(VerificationChannel::Sms)),
         ], $status);
     }
