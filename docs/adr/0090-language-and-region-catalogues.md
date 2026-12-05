@@ -1,6 +1,6 @@
 # 0090 — Language and region catalogues
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-01
 
 ## Context

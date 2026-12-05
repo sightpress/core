@@ -1,6 +1,6 @@
 # 0084 — Erasing accounts: the waiting time, the tombstone and the erasure log
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-30
 
 ## Context

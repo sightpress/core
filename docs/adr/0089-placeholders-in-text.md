@@ -1,6 +1,6 @@
 # 0089 — Placeholders in text
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-01
 
 ## Context

@@ -1,6 +1,6 @@
 # 0079 — Code languages for the `code` block
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 
 ## Context

@@ -1,6 +1,6 @@
 # 0075 — Privacy model: roles, inventory, retention, erasure by tombstone, no third parties by default
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 
 ## Context

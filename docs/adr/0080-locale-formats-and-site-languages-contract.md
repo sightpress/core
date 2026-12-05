@@ -1,6 +1,6 @@
 # 0080 — Locale formats, money and site languages for modules
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 
 ## Context

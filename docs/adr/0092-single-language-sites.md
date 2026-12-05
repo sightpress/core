@@ -1,6 +1,6 @@
 # 0092 — Sites with one language show nothing about languages
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-02
 
 ## Context
