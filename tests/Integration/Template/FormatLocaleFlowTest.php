@@ -71,8 +71,8 @@ final class FormatLocaleFlowTest extends TestCase
         $this->site = new KernelSite('formats', tenant: ['admin' => ['default_locale' => 'en-GB', 'draft_languages' => false]]);
         $this->pages(['en-GB' => 'about']);
 
-        // de-CH isn't offered until it is reviewed: the screen is in British English, and so are its dates.
-        self::assertMatchesRegularExpression('#<time datetime="[0-9T:Z-]+">\d{1,2} [A-Z][a-z]{2} \d{4}, \d{2}:\d{2}:\d{2}</time>#', (string) $this->signedIn('de-CH')->request('GET', '/admin')->getBody());
+        // Dutch isn't offered: the screen is in British English, and so are its dates.
+        self::assertMatchesRegularExpression('#<time datetime="[0-9T:Z-]+">\d{1,2} [A-Z][a-z]{2} \d{4}, \d{2}:\d{2}:\d{2}</time>#', (string) $this->signedIn('nl-NL')->request('GET', '/admin')->getBody());
     }
 
     public function testMachineDatesStayIso(): void

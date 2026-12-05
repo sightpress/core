@@ -2,427 +2,427 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en-GB" trgLang="en-US">
   <file id="messages">
     <unit id="bff8bb82dc963fb1">
-      <segment state="translated">
+      <segment state="final">
         <source>"{timezone}" is not a time zone. Use an IANA time zone such as "Europe/London".</source>
         <target>"{timezone}" is not a time zone. Use an IANA time zone such as "America/New_York".</target>
       </segment>
     </unit>
     <unit id="52c319d3eb1e35fa">
-      <segment state="translated">
+      <segment state="final">
         <source>A media checksum must be a SHA-256 hash in lower-case hex.</source>
         <target>A media checksum must be a SHA-256 hash in lowercase hex.</target>
       </segment>
     </unit>
     <unit id="e233b24593d5ee21">
-      <segment state="translated">
+      <segment state="final">
         <source>A media key must be 32 lower-case hex characters.</source>
         <target>A media key must be 32 lowercase hex characters.</target>
       </segment>
     </unit>
     <unit id="1f0cc35745fb7f9f">
-      <segment state="translated">
+      <segment state="final">
         <source>Avatar colour "{color}" must be written as #rrggbb in lower case.</source>
         <target>Avatar color "{color}" must be written as #rrggbb in lowercase.</target>
       </segment>
     </unit>
     <unit id="2028d82a974aca3c">
-      <segment state="translated">
+      <segment state="final">
         <source>Change the colours of the site’s theme</source>
         <target>Change the colors of the site’s theme</target>
       </segment>
     </unit>
     <unit id="88f20221cac178c4">
-      <segment state="translated">
+      <segment state="final">
         <source>Colours</source>
         <target>Colors</target>
       </segment>
     </unit>
     <unit id="1a3783e4c1771bca">
-      <segment state="translated">
+      <segment state="final">
         <source>For an organisation, its registered name, if it differs from the site name. Leave it empty otherwise.</source>
         <target>For an organization, its registered name, if it differs from the site name. Leave it empty otherwise.</target>
       </segment>
     </unit>
     <unit id="b5efac4b0a381ce5">
-      <segment state="translated">
+      <segment state="final">
         <source>How many tokens (pieces of words, sent and received) the site may use each month. Leave it empty to use your organisation’s budget ({tokens, plural, =0 {no limit} other {# tokens}}); 0 means no limit.</source>
         <target>How many tokens (pieces of words, sent and received) the site may use each month. Leave it empty to use your organization’s budget ({tokens, plural, =0 {no limit} other {# tokens}}); 0 means no limit.</target>
       </segment>
     </unit>
     <unit id="adbb88f873f59bfc">
-      <segment state="translated">
+      <segment state="final">
         <source>If you didn’t, someone else may know your password. Contact the people who run {site} straight away.</source>
         <target>If you didn’t, someone else may know your password. Contact the people who run {site} right away.</target>
       </segment>
     </unit>
     <unit id="8d1b6a48eac7c9ae">
-      <segment state="translated">
+      <segment state="final">
         <source>Must include a lower-case letter</source>
         <target>Must include a lowercase letter</target>
       </segment>
     </unit>
     <unit id="dbd7ce8cc0210a74">
-      <segment state="translated">
+      <segment state="final">
         <source>Off, set by your organisation</source>
         <target>Off, set by your organization</target>
       </segment>
     </unit>
     <unit id="a209774b23c5a7d2">
-      <segment state="translated">
+      <segment state="final">
         <source>On, set by your organisation</source>
         <target>On, set by your organization</target>
       </segment>
     </unit>
     <unit id="410c3aa8a88771e1">
-      <segment state="translated">
+      <segment state="final">
         <source>Only tick this on a device that only you use.</source>
         <target>Only check this on a device that only you use.</target>
       </segment>
     </unit>
     <unit id="2de23914417f2801">
-      <segment state="translated">
+      <segment state="final">
         <source>Postal address</source>
         <target>Mailing address</target>
       </segment>
     </unit>
     <unit id="67f2484154d126a8">
-      <segment state="translated">
+      <segment state="final">
         <source>Save the colours</source>
         <target>Save the colors</target>
       </segment>
     </unit>
     <unit id="95299f33ebab0600">
-      <segment state="translated">
+      <segment state="final">
         <source>Sends a tiny request to the service, to check that the key and the model work. It counts towards the budget, like any other use.</source>
         <target>Sends a tiny request to the service, to check that the key and the model work. It counts toward the budget, like any other use.</target>
       </segment>
     </unit>
     <unit id="c9dd40231ada84fb">
-      <segment state="translated">
+      <segment state="final">
         <source>Sites that use it share your organisation’s key.</source>
         <target>Sites that use it share your organization’s key.</target>
       </segment>
     </unit>
     <unit id="6cce1aa9ed6ecca5">
-      <segment state="translated">
+      <segment state="final">
         <source>That redirect would go round in a loop: the new address leads back to the old one.</source>
         <target>That redirect would go around in a loop: the new address leads back to the old one.</target>
       </segment>
     </unit>
     <unit id="d02f1c8d1b1e75f2">
-      <segment state="translated">
+      <segment state="final">
         <source>The address "{slug}" can only use lower-case letters a to z, digits and single hyphens between them, and be {max} characters or fewer.</source>
         <target>The address "{slug}" can only use lowercase letters a to z, digits and single hyphens between them, and be {max} characters or fewer.</target>
       </segment>
     </unit>
     <unit id="45a219ace49e290f">
-      <segment state="translated">
+      <segment state="final">
         <source>The colours are saved.</source>
         <target>The colors are saved.</target>
       </segment>
     </unit>
     <unit id="25e47d8969c50657">
-      <segment state="translated">
+      <segment state="final">
         <source>The site uses some colours of its own.</source>
         <target>The site uses some colors of its own.</target>
       </segment>
     </unit>
     <unit id="79f31e2e66c7685f">
-      <segment state="translated">
+      <segment state="final">
         <source>The site uses the colours of {name} again.</source>
         <target>The site uses the colors of {name} again.</target>
       </segment>
     </unit>
     <unit id="52a62a525c4f5b42">
-      <segment state="translated">
+      <segment state="final">
         <source>The site uses the theme’s own colours.</source>
         <target>The site uses the theme’s own colors.</target>
       </segment>
     </unit>
     <unit id="63abe0a5317f4901">
-      <segment state="translated">
+      <segment state="final">
         <source>The site’s theme and colours are on their own page:</source>
         <target>The site’s theme and colors are on their own page:</target>
       </segment>
     </unit>
     <unit id="852c98d41ff32e43">
-      <segment state="translated">
+      <segment state="final">
         <source>The text colour {foreground} on {behind} has a contrast of {ratio}:1{mode}; it needs at least 4.5:1. Choose another colour, add a background colour that goes with it, or remove it.</source>
         <target>The text color {foreground} on {behind} has a contrast of {ratio}:1{mode}; it needs at least 4.5:1. Choose another color, add a background color that goes with it, or remove it.</target>
       </segment>
     </unit>
     <unit id="6709bb7f5e27646c">
-      <segment state="translated">
+      <segment state="final">
         <source>The theme decides how the site looks: colours, fonts and the layout of its pages. Your pages stay the same when you change it.</source>
         <target>The theme decides how the site looks: colors, fonts and the layout of its pages. Your pages stay the same when you change it.</target>
       </segment>
     </unit>
     <unit id="f27f74ba5ce7a460">
-      <segment state="translated">
+      <segment state="final">
         <source>These colours replace the ones of {name}, the site’s theme, on every page of the site. They must keep enough contrast: text 4.5 to 1, borders and buttons 3 to 1. The admin panel keeps its own colours.</source>
         <target>These colors replace the ones of {name}, the site’s theme, on every page of the site. They must keep enough contrast: text 4.5 to 1, borders and buttons 3 to 1. The admin panel keeps its own colors.</target>
       </segment>
     </unit>
     <unit id="c321d9d2e31c3bac">
-      <segment state="translated">
+      <segment state="final">
         <source>Upload of {name} cancelled.</source>
         <target>Upload of {name} canceled.</target>
       </segment>
     </unit>
     <unit id="27198bab5a5c2091">
-      <segment state="translated">
+      <segment state="final">
         <source>Use the theme’s own colours</source>
         <target>Use the theme’s own colors</target>
       </segment>
     </unit>
     <unit id="ea66a754cf1cc732">
-      <segment state="translated">
+      <segment state="final">
         <source>With the country code, for example +44 20 7946 0000. Leave it empty to keep it private.</source>
         <target>With the country code, for example +1 212 555 0123. Leave it empty to keep it private.</target>
       </segment>
     </unit>
     <unit id="530d6263cb558743">
-      <segment state="translated">
+      <segment state="final">
         <source>Your organisation chooses the AI service for every site, so it can’t be changed here.</source>
         <target>Your organization chooses the AI service for every site, so it can’t be changed here.</target>
       </segment>
     </unit>
     <unit id="29bc2ec9acdfc86a">
-      <segment state="translated">
+      <segment state="final">
         <source>Your organisation chose this for every site, so it can’t be changed here.</source>
         <target>Your organization chose this for every site, so it can’t be changed here.</target>
       </segment>
     </unit>
     <unit id="7ebda9958344d118">
-      <segment state="translated">
+      <segment state="final">
         <source>Your organisation chose this service.</source>
         <target>Your organization chose this service.</target>
       </segment>
     </unit>
     <unit id="09e6c9ec857cb49e">
-      <segment state="translated">
+      <segment state="final">
         <source>Your organisation’s choice: {service} ({model}).</source>
         <target>Your organization’s choice: {service} ({model}).</target>
       </segment>
     </unit>
     <unit id="db245a89cfc8f5fd">
-      <segment state="translated">
+      <segment state="final">
         <source>a lower-case letter</source>
         <target>a lowercase letter</target>
       </segment>
     </unit>
     <unit id="a4357ab009ceb753">
-      <segment state="translated">
+      <segment state="final">
         <source>interface colour</source>
         <target>interface color</target>
       </segment>
     </unit>
     <unit id="886ed3a3b425ee14">
-      <segment state="translated">
+      <segment state="final">
         <source>{foreground} on {background} has a contrast of {ratio}:1 in dark mode; it needs at least {minimum}:1. Choose a darker or lighter colour.</source>
         <target>{foreground} on {background} has a contrast of {ratio}:1 in dark mode; it needs at least {minimum}:1. Choose a darker or lighter color.</target>
       </segment>
     </unit>
     <unit id="837e9d05cd0ef061">
-      <segment state="translated">
+      <segment state="final">
         <source>{foreground} on {background} has a contrast of {ratio}:1 in light mode; it needs at least {minimum}:1. Choose a darker or lighter colour.</source>
         <target>{foreground} on {background} has a contrast of {ratio}:1 in light mode; it needs at least {minimum}:1. Choose a darker or lighter color.</target>
       </segment>
     </unit>
     <unit id="066bdaa8793d50ae">
-      <segment state="translated">
+      <segment state="final">
         <source>{name} is set by your organisation, so it can’t be changed for this site.</source>
         <target>{name} is set by your organization, so it can’t be changed for this site.</target>
       </segment>
     </unit>
     <unit id="c9acb770441c8e6d">
-      <segment state="translated">
+      <segment state="final">
         <source>{name} won’t be able to sign in, and is signed out straight away. Their pages stay. You can reactivate the account later.</source>
         <target>{name} won’t be able to sign in, and is signed out right away. Their pages stay. You can reactivate the account later.</target>
       </segment>
     </unit>
     <unit id="84da3b0ff4e57f2b">
-      <segment state="translated">
+      <segment state="final">
         <source>“{id}” is set by your organisation to be on for every site.</source>
         <target>“{id}” is set by your organization to be on for every site.</target>
       </segment>
     </unit>
     <unit id="dbaf2035e46ffbd2">
-      <segment state="translated">
+      <segment state="final">
         <source>A role name is 1 to 50 lower-case letters, digits and “_”, starting with a letter, for example shop_staff.</source>
         <target>A role name is 1 to 50 lowercase letters, digits and “_”, starting with a letter, for example shop_staff.</target>
       </segment>
     </unit>
     <unit id="1619a8704cce8359">
-      <segment state="translated">
+      <segment state="final">
         <source>Tick what people with this role may do. A role with any permission can also use the admin panel. Features that are off aren’t listed; the role keeps what it had for them.</source>
         <target>Check what people with this role may do. A role with any permission can also use the admin panel. Features that are off aren’t listed; the role keeps what it had for them.</target>
       </segment>
     </unit>
     <unit id="60c520eeb8558e7d">
-      <segment state="translated">
+      <segment state="final">
         <source>On, as your organisation set it</source>
         <target>On, as your organization set it</target>
       </segment>
     </unit>
     <unit id="117a23fc08475b88">
-      <segment state="translated">
+      <segment state="final">
         <source>Register with your organisation email</source>
         <target>Register with your organization email</target>
       </segment>
     </unit>
     <unit id="6596bdbaf3e01ea8">
-      <segment state="translated">
+      <segment state="final">
         <source>Registration with an organisation email address</source>
         <target>Registration with an organization email address</target>
       </segment>
     </unit>
     <unit id="a63eeec25c99fee3">
-      <segment state="translated">
+      <segment state="final">
         <source>Your organisation lets people with an email address at {domains} create an account on members-only sites, even when anyone else can’t. They confirm their address with a code and get the role above.</source>
         <target>Your organization lets people with an email address at {domains} create an account on members-only sites, even when anyone else can’t. They confirm their address with a code and get the role above.</target>
       </segment>
     </unit>
     <unit id="84f43fde984101fa">
-      <segment state="translated">
+      <segment state="final">
         <source>A phone number must be in E.164 form, for example +447700900123.</source>
         <target>A phone number must be in E.164 form, for example +12125550123.</target>
       </segment>
     </unit>
     <unit id="0fca31f7da2cfb58">
-      <segment state="translated">
+      <segment state="final">
         <source>Enter a mobile number, like 07700 900123, or with the country code, like +44 7700 900123</source>
         <target>Enter a mobile number, like 212 555 0123, or with the country code, like +1 212 555 0123</target>
       </segment>
     </unit>
     <unit id="16480e93b2730d1e">
-      <segment state="translated">
+      <segment state="final">
         <source>For example 07700 900123. We send a 6-digit code to it by text message to check it is yours.</source>
         <target>For example 212 555 0123. We send a 6-digit code to it by text message to check it is yours.</target>
       </segment>
     </unit>
     <unit id="5c28c3f802c75a66">
-      <segment state="translated">
+      <segment state="final">
         <source>For example 07700 900123, or with the country code. The test message counts towards the budget.</source>
         <target>For example 212 555 0123, or with the country code. The test message counts toward the budget.</target>
       </segment>
     </unit>
     <unit id="9c753e32b042a770">
-      <segment state="translated">
+      <segment state="final">
         <source>Your organisation set up this provider.</source>
         <target>Your organization set up this provider.</target>
       </segment>
     </unit>
     <unit id="2532965439f33708">
-      <segment state="translated">
+      <segment state="final">
         <source>If you didn’t, choose “Forgot your password?” on the sign-in page of {site} to choose a new one, and contact the people who run it straight away.</source>
         <target>If you didn’t, choose “Forgot your password?” on the sign-in page of {site} to choose a new one, and contact the people who run it right away.</target>
       </segment>
     </unit>
     <unit id="6588e9d52aeeccb2">
-      <segment state="translated">
+      <segment state="final">
         <source>Colours come from the theme, so text on them always has enough contrast.</source>
         <target>Colors come from the theme, so text on them always has enough contrast.</target>
       </segment>
     </unit>
     <unit id="7be5c8014f03b15e">
-      <segment state="translated">
+      <segment state="final">
         <source>Role or organisation</source>
         <target>Role or organization</target>
       </segment>
     </unit>
     <unit id="3ae766d8fb1bcceb">
-      <segment state="translated">
+      <segment state="final">
         <source>Badges in brand colours</source>
         <target>Badges in brand colors</target>
       </segment>
     </unit>
     <unit id="ec7322ddb77748c8">
-      <segment state="translated">
+      <segment state="final">
         <source>Brand colours, where they are easy to see</source>
         <target>Brand colors, where they are easy to see</target>
       </segment>
     </unit>
     <unit id="3b9dd6f5859ea8e0">
-      <segment state="translated">
+      <segment state="final">
         <source>Colour of the icons</source>
         <target>Color of the icons</target>
       </segment>
     </unit>
     <unit id="7ae43283daa9fafa">
-      <segment state="translated">
+      <segment state="final">
         <source>The postal address, from the site settings.</source>
         <target>The mailing address, from the site settings.</target>
       </segment>
     </unit>
     <unit id="e4c086c8972f0a6a">
-      <segment state="translated">
+      <segment state="final">
         <source>Some brand colours are hard to see on this site’s background, so those icons are shown in the text colour there. Choose badges to keep every brand colour.</source>
         <target>Some brand colors are hard to see on this site’s background, so those icons are shown in the text color there. Choose badges to keep every brand color.</target>
       </segment>
     </unit>
     <unit id="4e5ec044ca6d2be0">
-      <segment state="translated">
+      <segment state="final">
         <source>The colour of the text</source>
         <target>The color of the text</target>
       </segment>
     </unit>
     <unit id="e9c667a0b5a57e3e">
-      <segment state="translated">
+      <segment state="final">
         <source>Everyone who makes such changes needs a confirmed mobile number. There is no way round it by email. Someone who lost their phone asks a person who manages people to remove their number, and then adds the new one.</source>
         <target>Everyone who makes such changes needs a confirmed mobile number. There is no way around it by email. Someone who lost their phone asks a person who manages people to remove their number, and then adds the new one.</target>
       </segment>
     </unit>
     <unit id="9df325ad5bea824d">
-      <segment state="translated">
+      <segment state="final">
         <source>Your organisation requires two-step confirmation on every site.</source>
         <target>Your organization requires two-step confirmation on every site.</target>
       </segment>
     </unit>
     <unit id="03efc406f4265033">
-      <segment state="translated">
+      <segment state="final">
         <source>Keeps you signed in on this device, only if you ticked “Keep me signed in”.</source>
         <target>Keeps you signed in on this device, only if you checked “Keep me signed in”.</target>
       </segment>
     </unit>
     <unit id="d3e8ddb5b36dafa7">
-      <segment state="translated">
+      <segment state="final">
         <source>The picture you uploaded, or one made from your initials and a colour if you didn’t.</source>
         <target>The picture you uploaded, or one made from your initials and a color if you didn’t.</target>
       </segment>
     </unit>
     <unit id="d8e8ea90d1528dfb">
-      <segment state="translated">
+      <segment state="final">
         <source>To sign you in again on a device where you ticked “Keep me signed in”.</source>
         <target>To sign you in again on a device where you checked “Keep me signed in”.</target>
       </segment>
     </unit>
     <unit id="2212422d6989fd59">
-      <segment state="translated">
+      <segment state="final">
         <source>People who create an account must tick a box to say that they are old enough. The box is never ticked for them, and their answer isn’t kept.</source>
         <target>People who create an account must check a box to say that they are old enough. The box is never checked for them, and their answer isn’t kept.</target>
       </segment>
     </unit>
     <unit id="63a0f37c768dba37">
-      <segment state="translated">
+      <segment state="final">
         <source>Tick the box to say that you want to delete this account</source>
         <target>Check the box to say that you want to delete this account</target>
       </segment>
     </unit>
     <unit id="4e1be212d78807b9">
-      <segment state="translated">
+      <segment state="final">
         <source>How to reach them, for example a name and an email address. Only some organisations need one.</source>
         <target>How to reach them, for example a name and an email address. Only some organizations need one.</target>
       </segment>
     </unit>
     <unit id="5de34af7f72d56f8">
-      <segment state="translated">
+      <segment state="final">
         <source>The owner’s name, email address, phone number and postal address are in the site settings.</source>
         <target>The owner’s name, email address, phone number and mailing address are in the site settings.</target>
       </segment>
     </unit>
     <unit id="89987e3b23c408d0">
-      <segment state="translated">
+      <segment state="final">
         <source>{name} is the organisation responsible for your personal information on this website (the controller).</source>
         <target>{name} is the organization responsible for your personal information on this website (the controller).</target>
       </segment>

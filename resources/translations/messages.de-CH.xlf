@@ -2,1249 +2,1249 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en-GB" trgLang="de-CH">
   <file id="messages">
     <unit id="007f12925f863798">
-      <segment state="translated">
+      <segment state="final">
         <source>"{email}" is not a valid email address.</source>
         <target>«{email}» ist keine gültige E-Mail-Adresse.</target>
       </segment>
     </unit>
     <unit id="ba8742d6d79b75c4">
-      <segment state="translated">
+      <segment state="final">
         <source>"{label}" can't be done now: the page is {from}.</source>
         <target>«{label}» ist jetzt nicht möglich: Die Seite ist {from}.</target>
       </segment>
     </unit>
     <unit id="04c58d5ff66793fa">
-      <segment state="translated">
+      <segment state="final">
         <source>"{lang}" is not a language code. Use a code such as "fr" or "pt-BR".</source>
         <target>«{lang}» ist kein Sprachcode. Verwenden Sie einen Code wie «fr» oder «pt-BR».</target>
       </segment>
     </unit>
     <unit id="841f4cba4705ff77">
-      <segment state="translated">
+      <segment state="final">
         <source>"{layout}" is not a layout name such as "default" or "home".</source>
         <target>«{layout}» ist kein Layoutname wie «default» oder «home».</target>
       </segment>
     </unit>
     <unit id="eb3c52b599e277d6">
-      <segment state="translated">
+      <segment state="final">
         <source>"{locale}" is not a locale code such as "en-GB".</source>
         <target>«{locale}» ist kein Sprachcode wie «en-GB».</target>
       </segment>
     </unit>
     <unit id="bff8bb82dc963fb1">
-      <segment state="translated">
+      <segment state="final">
         <source>"{timezone}" is not a time zone. Use an IANA time zone such as "Europe/London".</source>
         <target>«{timezone}» ist keine Zeitzone. Verwenden Sie eine IANA-Zeitzone wie «Europe/Zurich».</target>
       </segment>
     </unit>
     <unit id="dec2a89361238d51">
-      <segment state="translated">
+      <segment state="final">
         <source>A "{label}" block can't sit inside another block.</source>
         <target>Ein Block «{label}» kann nicht in einem anderen Block stehen.</target>
       </segment>
     </unit>
     <unit id="29171dd79e243fe5">
-      <segment state="translated">
+      <segment state="final">
         <source>A language tag such as en-GB. Leave it empty for the page's language.</source>
         <target>Ein Sprachcode wie de-CH. Lassen Sie das Feld leer für die Sprache der Seite.</target>
       </segment>
     </unit>
     <unit id="1c8f1ef3aa6c5c32">
-      <segment state="translated">
+      <segment state="final">
         <source>All fields are needed unless they say “optional”. After this, we email you a 6-digit code to type on the next page.</source>
         <target>Alle Felder sind erforderlich, sofern nicht «optional» dabeisteht. Danach senden wir Ihnen per E-Mail einen 6-stelligen Code, den Sie auf der nächsten Seite eingeben.</target>
       </segment>
     </unit>
     <unit id="16824499c0c8a776">
-      <segment state="translated">
+      <segment state="final">
         <source>An SVG logo must be 512 KB or smaller.</source>
         <target>Ein SVG-Logo darf höchstens 512 KB gross sein.</target>
       </segment>
     </unit>
     <unit id="51f7d5de980f3380">
-      <segment state="translated">
+      <segment state="final">
         <source>Another page is also called "{title}". Give this page a title of its own, so people can tell them apart in search results.</source>
         <target>Eine andere Seite heisst auch «{title}». Geben Sie dieser Seite einen eigenen Titel, damit man sie in Suchergebnissen unterscheiden kann.</target>
       </segment>
     </unit>
     <unit id="8c4122da16487ec0">
-      <segment state="translated">
+      <segment state="final">
         <source>Anyone can create an account. New accounts get the “{role}” role once they confirm their email address.</source>
         <target>Alle können ein Konto erstellen. Neue Konten bekommen die Rolle «{role}», sobald sie ihre E-Mail-Adresse bestätigt haben.</target>
       </segment>
     </unit>
     <unit id="1f0cc35745fb7f9f">
-      <segment state="translated">
+      <segment state="final">
         <source>Avatar colour "{color}" must be written as #rrggbb in lower case.</source>
         <target>Die Avatarfarbe «{color}» muss als #rrggbb in Kleinbuchstaben geschrieben sein.</target>
       </segment>
     </unit>
     <unit id="bb597922b06752dd">
-      <segment state="translated">
+      <segment state="final">
         <source>Change the main and footer menus.</source>
         <target>Das Hauptmenü und das Menü in der Fusszeile ändern.</target>
       </segment>
     </unit>
     <unit id="772294ff1dc42ad3">
-      <segment state="translated">
+      <segment state="final">
         <source>Change the menu entry “{name}”</source>
         <target>Menüeintrag «{name}» ändern</target>
       </segment>
     </unit>
     <unit id="7d9eb7acb13e2462">
-      <segment state="translated">
+      <segment state="final">
         <source>Close</source>
         <target>Schliessen</target>
       </segment>
     </unit>
     <unit id="a8697d67ebda3089">
-      <segment state="translated">
+      <segment state="final">
         <source>Counting goes on from now; turn analytics off on the Features screen to stop it.</source>
         <target>Ab jetzt wird weitergezählt; schalten Sie die Statistik auf der Seite «Funktionen» aus, um das zu beenden.</target>
       </segment>
     </unit>
     <unit id="2147ec2a251d4e35">
-      <segment state="translated">
+      <segment state="final">
         <source>Delete “{title}” for good?</source>
         <target>«{title}» endgültig löschen?</target>
       </segment>
     </unit>
     <unit id="abd94902b6fc2c9c">
-      <segment state="translated">
+      <segment state="final">
         <source>Deleted “{title}” for good. Its address now tells visitors the page is gone.</source>
         <target>«{title}» wurde endgültig gelöscht. Die Adresse sagt Besuchern jetzt, dass es die Seite nicht mehr gibt.</target>
       </segment>
     </unit>
     <unit id="8198d077be014f3b">
-      <segment state="translated">
+      <segment state="final">
         <source>Edit “{title}”</source>
         <target>«{title}» bearbeiten</target>
       </segment>
     </unit>
     <unit id="5bafec02e2558a28">
-      <segment state="translated">
+      <segment state="final">
         <source>Enter a number for “{field}”</source>
         <target>Geben Sie bei «{field}» eine Zahl ein</target>
       </segment>
     </unit>
     <unit id="2c1678c721775709">
-      <segment state="translated">
+      <segment state="final">
         <source>Enter a real date for “{field}”</source>
         <target>Geben Sie bei «{field}» ein echtes Datum ein</target>
       </segment>
     </unit>
     <unit id="a0b5cf3a55b6fa2e">
-      <segment state="translated">
+      <segment state="final">
         <source>Everything it adds disappears from the site and the admin panel: its pages answer “not found”.</source>
         <target>Alles, was die Funktion hinzufügt, verschwindet von der Website und aus der Verwaltung: Ihre Seiten antworten «nicht gefunden».</target>
       </segment>
     </unit>
     <unit id="26c87bb51e6978fe">
-      <segment state="translated">
+      <segment state="final">
         <source>Footer</source>
         <target>Fusszeile</target>
       </segment>
     </unit>
     <unit id="357956504457e190">
-      <segment state="translated">
+      <segment state="final">
         <source>Footer menu</source>
         <target>Menü in der Fusszeile</target>
       </segment>
     </unit>
     <unit id="788bd22024fa60ac">
-      <segment state="translated">
+      <segment state="final">
         <source>From Bing Webmaster Tools, with the "meta tag" method: only the code in content="…".</source>
         <target>Aus Bing Webmaster Tools, mit der Methode «meta tag»: nur der Code in content="…".</target>
       </segment>
     </unit>
     <unit id="d97c8d4e567d13b6">
-      <segment state="translated">
+      <segment state="final">
         <source>From Google Search Console, when you add the site there with the "HTML tag" method: only the code in content="…".</source>
         <target>Aus der Google Search Console, wenn Sie die Website dort mit der Methode «HTML-Tag» hinzufügen: nur der Code in content="…".</target>
       </segment>
     </unit>
     <unit id="db1d483d015e4e90">
-      <segment state="translated">
+      <segment state="final">
         <source>From Yandex Webmaster, with the "meta tag" method: only the code in content="…".</source>
         <target>Aus Yandex Webmaster, mit der Methode «meta tag»: nur der Code in content="…".</target>
       </segment>
     </unit>
     <unit id="a58ca1f73e05acfb">
-      <segment state="translated">
+      <segment state="final">
         <source>How to fix upload size limits</source>
         <target>So beheben Sie die Grössenbeschränkungen beim Hochladen</target>
       </segment>
     </unit>
     <unit id="ed3bcecc81cdaa19">
-      <segment state="translated">
+      <segment state="final">
         <source>If it was you, sign in with your email address and password. If you have forgotten your password, choose “Forgot your password?” on the sign-in page.</source>
         <target>Wenn Sie es waren, melden Sie sich mit Ihrer E-Mail-Adresse und Ihrem Passwort an. Wenn Sie Ihr Passwort vergessen haben, wählen Sie auf der Anmeldeseite «Passwort vergessen?».</target>
       </segment>
     </unit>
     <unit id="e11be7652d5e4f28">
-      <segment state="translated">
+      <segment state="final">
         <source>If you need to send something larger, ask the person who looks after this website.</source>
         <target>Wenn Sie etwas Grösseres senden müssen, wenden Sie sich an die Person, die diese Website betreut.</target>
       </segment>
     </unit>
     <unit id="5432a31676f46b9e">
-      <segment state="translated">
+      <segment state="final">
         <source>Large files go straight from the browser to the bucket.</source>
         <target>Grosse Dateien gehen direkt vom Browser in den Bucket.</target>
       </segment>
     </unit>
     <unit id="b6e1a4cce648c1df">
-      <segment state="translated">
+      <segment state="final">
         <source>Large files go through this server, because the bucket can’t be reached to check its upload rules.</source>
         <target>Grosse Dateien gehen über diesen Server, weil der Bucket nicht erreicht werden konnte, um seine Regeln für das Hochladen zu prüfen.</target>
       </segment>
     </unit>
     <unit id="af344a468f59ee3e">
-      <segment state="translated">
+      <segment state="final">
         <source>Large files go through this server, because the bucket doesn’t allow uploads from this site’s address (its CORS rules).</source>
         <target>Grosse Dateien gehen über diesen Server, weil der Bucket das Hochladen von der Adresse dieser Website nicht erlaubt (seine CORS-Regeln).</target>
       </segment>
     </unit>
     <unit id="00e85dfb8c3a8f10">
-      <segment state="translated">
+      <segment state="final">
         <source>Large files go through this server, because the site doesn’t keep its files in a bucket.</source>
         <target>Grosse Dateien gehen über diesen Server, weil die Website ihre Dateien nicht in einem Bucket aufbewahrt.</target>
       </segment>
     </unit>
     <unit id="13b3946395824ca9">
-      <segment state="translated">
+      <segment state="final">
         <source>Larger text</source>
         <target>Grösserer Text</target>
       </segment>
     </unit>
     <unit id="599cee907358d69e">
-      <segment state="translated">
+      <segment state="final">
         <source>Largest file you can upload: {sizes}.</source>
         <target>Grösste Datei, die Sie hochladen können: {sizes}.</target>
       </segment>
     </unit>
     <unit id="49f63147cb65f3e0">
-      <segment state="translated">
+      <segment state="final">
         <source>Largest file: {max}.</source>
         <target>Grösste Datei: {max}.</target>
       </segment>
     </unit>
     <unit id="5cfb3d2a700d02b3">
-      <segment state="translated">
+      <segment state="final">
         <source>Leave this page out of the site’s own search</source>
         <target>Diese Seite aus der Suche der Website ausschliessen</target>
       </segment>
     </unit>
     <unit id="3d26cf6faa936b42">
-      <segment state="translated">
+      <segment state="final">
         <source>Models of the chosen service. Bigger models write better and cost more.</source>
         <target>Modelle des gewählten Dienstes. Grössere Modelle schreiben besser und kosten mehr.</target>
       </segment>
     </unit>
     <unit id="2220c3e766f66512">
-      <segment state="translated">
+      <segment state="final">
         <source>Must include a capital letter</source>
         <target>Muss einen Grossbuchstaben enthalten</target>
       </segment>
     </unit>
     <unit id="27f5f1fa7f855ce8">
-      <segment state="translated">
+      <segment state="final">
         <source>No results for “{query}”</source>
         <target>Keine Ergebnisse für «{query}»</target>
       </segment>
     </unit>
     <unit id="cc54070c82dbba3a">
-      <segment state="translated">
+      <segment state="final">
         <source>Only roles that are safe to give to people you don’t know are listed. “Member” can read members-only pages and nothing more.</source>
         <target>Aufgeführt sind nur Rollen, die Sie unbekannten Personen gefahrlos geben können. «Mitglied» kann Seiten nur für Mitglieder lesen, sonst nichts.</target>
       </segment>
     </unit>
     <unit id="5339be84531e8ddf">
-      <segment state="translated">
+      <segment state="final">
         <source>People searching this site won’t find it. Search engines still can, unless you also ask them not to list it.</source>
         <target>Wer auf dieser Website sucht, findet sie nicht. Suchmaschinen finden sie weiterhin, ausser Sie bitten auch diese, sie nicht aufzuführen.</target>
       </segment>
     </unit>
     <unit id="403976066d8cb25c">
-      <segment state="translated">
+      <segment state="final">
         <source>Please review "{title}" on {site}</source>
         <target>Bitte prüfen Sie «{title}» auf {site}</target>
       </segment>
     </unit>
     <unit id="6683c9229ab2464d">
-      <segment state="translated">
+      <segment state="final">
         <source>Read it and change what needs changing. Saving the page, or choosing “I checked this translation”, says a person checked it; until then it can’t be published.</source>
         <target>Lesen Sie sie und ändern Sie, was nötig ist. Wenn Sie die Seite speichern oder «Ich habe diese Übersetzung geprüft» wählen, gilt sie als von einer Person geprüft; vorher kann sie nicht veröffentlicht werden.</target>
       </segment>
     </unit>
     <unit id="fb5d97c6c68ea744">
-      <segment state="translated">
+      <segment state="final">
         <source>Removed the redirect from {from}. That address now answers “not found”.</source>
         <target>Die Weiterleitung von {from} wurde entfernt. Diese Adresse antwortet jetzt «nicht gefunden».</target>
       </segment>
     </unit>
     <unit id="cb39572f09f71897">
-      <segment state="translated">
+      <segment state="final">
         <source>Review "{title}"</source>
         <target>«{title}» prüfen</target>
       </segment>
     </unit>
     <unit id="275d9bcb5e334ece">
-      <segment state="translated">
+      <segment state="final">
         <source>Saved “{title}”.</source>
         <target>«{title}» wurde gespeichert.</target>
       </segment>
     </unit>
     <unit id="4361504419a49e5d">
-      <segment state="translated">
+      <segment state="final">
         <source>Saved “{title}”. The changes are on the site now.</source>
         <target>«{title}» wurde gespeichert. Die Änderungen sind jetzt auf der Website.</target>
       </segment>
     </unit>
     <unit id="43de072bcdc4b364">
-      <segment state="translated">
+      <segment state="final">
         <source>Say what happens, for example "Book a visit".</source>
         <target>Sagen Sie, was passiert, zum Beispiel «Besuch buchen».</target>
       </segment>
     </unit>
     <unit id="918de73b4a19f19a">
-      <segment state="translated">
+      <segment state="final">
         <source>Say where the link goes, for example "Opening hours".</source>
         <target>Sagen Sie, wohin der Link führt, zum Beispiel «Öffnungszeiten».</target>
       </segment>
     </unit>
     <unit id="0ad5d30940debe95">
-      <segment state="translated">
+      <segment state="final">
         <source>Say where the link goes, for example "Read the annual report" instead of "Read more".</source>
         <target>Sagen Sie, wohin der Link führt, zum Beispiel «Jahresbericht lesen» statt «Weiterlesen».</target>
       </segment>
     </unit>
     <unit id="1dffc51a4f01f54b">
-      <segment state="translated">
+      <segment state="final">
         <source>Say where the link goes, for example “Opening hours”.</source>
         <target>Sagen Sie, wohin der Link führt, zum Beispiel «Öffnungszeiten».</target>
       </segment>
     </unit>
     <unit id="1c7ccd3071e432af">
-      <segment state="translated">
+      <segment state="final">
         <source>Select one of the options for “{field}”</source>
         <target>Wählen Sie eine der Optionen für «{field}»</target>
       </segment>
     </unit>
     <unit id="87dd4440d822305c">
-      <segment state="translated">
+      <segment state="final">
         <source>Select only the options shown for “{field}”</source>
         <target>Wählen Sie nur die für «{field}» angezeigten Optionen</target>
       </segment>
     </unit>
     <unit id="d9e5584e729a852c">
-      <segment state="translated">
+      <segment state="final">
         <source>Shown next to your work and in emails. Shown as “{first_name}” if left empty.</source>
         <target>Wird neben Ihrer Arbeit und in E-Mails angezeigt. Wenn das Feld leer ist, wird «{first_name}» angezeigt.</target>
       </segment>
     </unit>
     <unit id="be5017eb55081750">
-      <segment state="translated">
+      <segment state="final">
         <source>Shown when someone shares a page of the site. At least {share_width} × {share_height} pixels: JPEG, PNG or WebP. A larger picture is cropped from the middle.</source>
         <target>Wird angezeigt, wenn jemand eine Seite der Website teilt. Mindestens {share_width} × {share_height} Pixel: JPEG, PNG oder WebP. Ein grösseres Bild wird von der Mitte aus zugeschnitten.</target>
       </segment>
     </unit>
     <unit id="1af851907331c0ed">
-      <segment state="translated">
+      <segment state="final">
         <source>Size</source>
         <target>Grösse</target>
       </segment>
     </unit>
     <unit id="b88b435f3a4f318e">
-      <segment state="translated">
+      <segment state="final">
         <source>Some links don’t say where they go, such as “click here” or “read more”. Say where each link goes.</source>
         <target>Einige Links sagen nicht, wohin sie führen, wie «hier klicken» oder «weiterlesen». Sagen Sie, wohin jeder Link führt.</target>
       </segment>
     </unit>
     <unit id="74d3c4b8d2a5e5de">
-      <segment state="translated">
+      <segment state="final">
         <source>Suggestion for “{field}”</source>
         <target>Vorschlag für «{field}»</target>
       </segment>
     </unit>
     <unit id="48633c28dfe16424">
-      <segment state="translated">
+      <segment state="final">
         <source>Text in the admin panel is a quarter larger. Your browser’s zoom still works on top of it.</source>
         <target>Der Text in der Verwaltung ist um ein Viertel grösser. Der Zoom Ihres Browsers funktioniert zusätzlich.</target>
       </segment>
     </unit>
     <unit id="5a2235ded2686a2f">
-      <segment state="translated">
+      <segment state="final">
         <source>The AI assistant drafted the {language} translation. Read it and change what needs changing, then save it or choose “I checked this translation”. It can’t be published before.</source>
         <target>Der KI-Assistent hat die Übersetzung auf {language} entworfen. Lesen Sie sie und ändern Sie, was nötig ist. Speichern Sie sie dann oder wählen Sie «Ich habe diese Übersetzung geprüft». Vorher kann sie nicht veröffentlicht werden.</target>
       </segment>
     </unit>
     <unit id="de1c898409ab8362">
-      <segment state="translated">
+      <segment state="final">
         <source>The AI service didn’t accept the API key. An admin can replace it on the AI assistant screen.</source>
         <target>Der KI-Dienst hat den API-Schlüssel nicht angenommen. Ein Administrator kann ihn auf der Seite «KI-Assistent» ersetzen.</target>
       </segment>
     </unit>
     <unit id="585eda6b577aedb7">
-      <segment state="translated">
+      <segment state="final">
         <source>The AI service doesn’t offer the chosen model any more. An admin can choose another one on the AI assistant screen.</source>
         <target>Der KI-Dienst bietet das gewählte Modell nicht mehr an. Ein Administrator kann auf der Seite «KI-Assistent» ein anderes wählen.</target>
       </segment>
     </unit>
     <unit id="ce58ee2f8cb35bdd">
-      <segment state="translated">
+      <segment state="final">
         <source>The address "/{path}" is already used by the page "{title}". Choose another one.</source>
         <target>Die Adresse «/{path}» wird bereits von der Seite «{title}» verwendet. Wählen Sie eine andere.</target>
       </segment>
     </unit>
     <unit id="8ae28d5e67ba4400">
-      <segment state="translated">
+      <segment state="final">
         <source>The address "{path}" is not below "{old_prefix}".</source>
         <target>Die Adresse «{path}» liegt nicht unter «{old_prefix}».</target>
       </segment>
     </unit>
     <unit id="ea05c3b9f2d95de1">
-      <segment state="translated">
+      <segment state="final">
         <source>The address "{path}" must end with the slug "{slug}".</source>
         <target>Die Adresse «{path}» muss mit dem Slug «{slug}» enden.</target>
       </segment>
     </unit>
     <unit id="d02f1c8d1b1e75f2">
-      <segment state="translated">
+      <segment state="final">
         <source>The address "{slug}" can only use lower-case letters a to z, digits and single hyphens between them, and be {max} characters or fewer.</source>
         <target>Die Adresse «{slug}» darf nur Kleinbuchstaben von a bis z, Ziffern und einzelne Bindestriche dazwischen enthalten und höchstens {max} Zeichen haben.</target>
       </segment>
     </unit>
     <unit id="5e01ff3c31b4e842">
-      <segment state="translated">
+      <segment state="final">
         <source>The address "{slug}" is used by the system. Choose another one for a top-level page.</source>
         <target>Die Adresse «{slug}» wird vom System verwendet. Wählen Sie für eine Seite der obersten Ebene eine andere.</target>
       </segment>
     </unit>
     <unit id="d92ed9fbba7cd81a">
-      <segment state="translated">
+      <segment state="final">
         <source>The chosen model can’t look at pictures. An admin can choose one that can on the AI assistant screen.</source>
         <target>Das gewählte Modell kann keine Bilder ansehen. Ein Administrator kann auf der Seite «KI-Assistent» eines wählen, das es kann.</target>
       </segment>
     </unit>
     <unit id="ffd9b5df0adaef26">
-      <segment state="translated">
+      <segment state="final">
         <source>The file is larger than this server accepts. Make it smaller and try again.</source>
         <target>Die Datei ist grösser, als dieser Server annimmt. Verkleinern Sie sie und versuchen Sie es noch einmal.</target>
       </segment>
     </unit>
     <unit id="7886fea4db50de0a">
-      <segment state="translated">
+      <segment state="final">
         <source>The file is larger than this server accepts. Make it smaller or ask your site administrator to raise the limit.</source>
         <target>Die Datei ist grösser, als dieser Server annimmt. Verkleinern Sie sie oder bitten Sie den Administrator der Website, die Grenze zu erhöhen.</target>
       </segment>
     </unit>
     <unit id="be5654e05712ce8f">
-      <segment state="translated">
+      <segment state="final">
         <source>The file is larger than {max}. Make it smaller and try again.</source>
         <target>Die Datei ist grösser als {max}. Verkleinern Sie sie und versuchen Sie es noch einmal.</target>
       </segment>
     </unit>
     <unit id="4db21f29735d71d5">
-      <segment state="translated">
+      <segment state="final">
         <source>The file is {size}; files of this type can be at most {max}.</source>
         <target>Die Datei ist {size} gross; Dateien dieses Typs dürfen höchstens {max} gross sein.</target>
       </segment>
     </unit>
     <unit id="367a935d13f4e06c">
-      <segment state="translated">
+      <segment state="final">
         <source>The file is {size}; the largest file this server accepts is {max}.</source>
         <target>Die Datei ist {size} gross; die grösste Datei, die dieser Server annimmt, ist {max}.</target>
       </segment>
     </unit>
     <unit id="0cd06ab592105d45">
-      <segment state="translated">
+      <segment state="final">
         <source>The file is {size}; {kind} can be at most {max}.</source>
         <target>Die Datei ist {size} gross; die Grenze für diese Art ({kind}) ist {max}.</target>
       </segment>
     </unit>
     <unit id="baeee79188e5817c">
-      <segment state="translated">
+      <segment state="final">
         <source>The folder for files being uploaded ({folder}) has only {free} free, so large files can fail. Free some space, or set upload_tmp_dir to a folder with more room.</source>
         <target>Der Ordner für Dateien, die gerade hochgeladen werden ({folder}), hat nur {free} frei. Grosse Dateien können deshalb fehlschlagen. Schaffen Sie Platz oder setzen Sie upload_tmp_dir auf einen Ordner mit mehr Platz.</target>
       </segment>
     </unit>
     <unit id="18c50df70566f41a">
-      <segment state="translated">
+      <segment state="final">
         <source>The logo must be at least as wide as it is high, and at most 8 times as wide. This one is {width} × {height}.</source>
         <target>Das Logo muss mindestens so breit wie hoch sein und höchstens 8-mal so breit. Dieses ist {width} × {height} gross.</target>
       </segment>
     </unit>
     <unit id="c8d0b6156b5fc67c">
-      <segment state="translated">
+      <segment state="final">
         <source>The main menu is at the top of every page of the site, the footer menu at the bottom. Menus can be three levels deep; visitors open the levels below with a button.</source>
         <target>Das Hauptmenü steht oben auf jeder Seite der Website, das Menü in der Fusszeile unten. Menüs können drei Ebenen haben; Besucher öffnen die unteren Ebenen mit einer Schaltfläche.</target>
       </segment>
     </unit>
     <unit id="499824c7ae9bdc86">
-      <segment state="translated">
+      <segment state="final">
         <source>The page "{title}" uses the address /{path}. Only addresses no page uses can be redirected.</source>
         <target>Die Seite «{title}» verwendet die Adresse /{path}. Nur Adressen, die keine Seite verwendet, können weitergeleitet werden.</target>
       </segment>
     </unit>
     <unit id="7a555406af0e0878">
-      <segment state="translated">
+      <segment state="final">
         <source>The page above this one isn't written in "{locale}" yet. Translate it first.</source>
         <target>Die Seite über dieser ist noch nicht auf «{locale}» geschrieben. Übersetzen Sie sie zuerst.</target>
       </segment>
     </unit>
     <unit id="71e431c30ab7ac7c">
-      <segment state="translated">
+      <segment state="final">
         <source>The page is already written in "{locale}". Change that translation instead.</source>
         <target>Die Seite ist bereits auf «{locale}» geschrieben. Ändern Sie stattdessen diese Übersetzung.</target>
       </segment>
     </unit>
     <unit id="7027209938c80db2">
-      <segment state="translated">
+      <segment state="final">
         <source>The page isn't written in "{from}", so it can't be copied from it.</source>
         <target>Die Seite ist nicht auf «{from}» geschrieben und kann deshalb nicht davon kopiert werden.</target>
       </segment>
     </unit>
     <unit id="c9a608144864be9d">
-      <segment state="translated">
+      <segment state="final">
         <source>The page isn't written in "{locale}" yet.</source>
         <target>Die Seite ist noch nicht auf «{locale}» geschrieben.</target>
       </segment>
     </unit>
     <unit id="8151bac7046619d7">
-      <segment state="translated">
+      <segment state="final">
         <source>The picture can be at most {max}.</source>
         <target>Das Bild darf höchstens {max} gross sein.</target>
       </segment>
     </unit>
     <unit id="82471aa3707f336a">
-      <segment state="translated">
+      <segment state="final">
         <source>The schema of block type "{block_type}" uses {what} at "{at}", which SightPress doesn't support.</source>
         <target>Das Schema des Blocktyps «{block_type}» verwendet {what} bei «{at}», was SightPress nicht unterstützt.</target>
       </segment>
     </unit>
     <unit id="09a6ab07ca1d16c1">
-      <segment state="translated">
+      <segment state="final">
         <source>The server didn’t accept something this large, so nothing was saved.</source>
         <target>Der Server hat etwas so Grosses nicht angenommen. Deshalb wurde nichts gespeichert.</target>
       </segment>
     </unit>
     <unit id="ee475d3ad652b523">
-      <segment state="translated">
+      <segment state="final">
         <source>The server setting post_max_size ({post}) is smaller than upload_max_filesize ({upload}), so large files fail with a confusing error. Set post_max_size to at least {needed}.</source>
         <target>Die Servereinstellung post_max_size ({post}) ist kleiner als upload_max_filesize ({upload}). Grosse Dateien scheitern deshalb mit einer verwirrenden Fehlermeldung. Setzen Sie post_max_size auf mindestens {needed}.</target>
       </segment>
     </unit>
     <unit id="aefee67ba05d5c39">
-      <segment state="translated">
+      <segment state="final">
         <source>The share image must be {share_width} × {share_height} pixels, or larger in the same proportions. This one is {width} × {height} pixels.</source>
         <target>Das Vorschaubild muss {share_width} × {share_height} Pixel gross sein oder grösser im selben Verhältnis. Dieses hat {width} × {height} Pixel.</target>
       </segment>
     </unit>
     <unit id="9bc6068c8f4511f0">
-      <segment state="translated">
+      <segment state="final">
         <source>The site accepts {kind} up to {limit}, but the server’s settings limit them to {max}. Larger ones will be possible once files can be sent in parts.</source>
         <target>Die Website nimmt diese Art ({kind}) bis {limit} an, aber die Servereinstellungen begrenzen sie auf {max}. Grössere sind möglich, sobald Dateien in Teilen gesendet werden können.</target>
       </segment>
     </unit>
     <unit id="084c9d28e93bf657">
-      <segment state="translated">
+      <segment state="final">
         <source>The site isn't written in "{locale}" any more. Remove this language from the page, or add it to the site.</source>
         <target>Die Website ist nicht mehr auf «{locale}» geschrieben. Entfernen Sie diese Sprache von der Seite oder fügen Sie sie der Website hinzu.</target>
       </segment>
     </unit>
     <unit id="a70e2fa293919d31">
-      <segment state="translated">
+      <segment state="final">
         <source>The site isn't written in "{locale}".</source>
         <target>Die Website ist nicht auf «{locale}» geschrieben.</target>
       </segment>
     </unit>
     <unit id="e6b8b587893a250c">
-      <segment state="translated">
+      <segment state="final">
         <source>The site isn’t written in “{locale}”. Its languages are: {locales}.</source>
         <target>Die Website ist nicht auf «{locale}» geschrieben. Ihre Sprachen sind: {locales}.</target>
       </segment>
     </unit>
     <unit id="f631f232668330d4">
-      <segment state="translated">
+      <segment state="final">
         <source>The suggestion is in “{field}”. Check it, then save.</source>
         <target>Der Vorschlag steht in «{field}». Prüfen Sie ihn und speichern Sie dann.</target>
       </segment>
     </unit>
     <unit id="f7fc50d1d0318e0d">
-      <segment state="translated">
+      <segment state="final">
         <source>The upload stopped because the connection was lost. Choose Resume to go on.</source>
         <target>Das Hochladen wurde angehalten, weil die Verbindung abgebrochen ist. Wählen Sie «Fortsetzen», um weiterzumachen.</target>
       </segment>
     </unit>
     <unit id="e5dca7495b786c4e">
-      <segment state="translated">
+      <segment state="final">
         <source>The web server’s request body limit isn’t stated (uploads.proxy_body_limit in config/tenant.php), so it couldn’t be checked.</source>
         <target>Die Grenze des Webservers für die Grösse von Anfragen ist nicht angegeben (uploads.proxy_body_limit in config/tenant.php) und konnte deshalb nicht geprüft werden.</target>
       </segment>
     </unit>
     <unit id="6940e4bfb7fd2bea">
-      <segment state="translated">
+      <segment state="final">
         <source>The {label} is {size} × {size2} pixels, which is too large. Make it smaller than 40 million pixels.</source>
         <target>Das Bild ({label}) hat {size} × {size2} Pixel und ist damit zu gross. Verkleinern Sie es auf unter 40 Millionen Pixel.</target>
       </segment>
     </unit>
     <unit id="6afe05ea387cc5f6">
-      <segment state="translated">
+      <segment state="final">
         <source>The {label} must be 5 MB or smaller.</source>
         <target>Das Bild ({label}) darf höchstens 5 MB gross sein.</target>
       </segment>
     </unit>
     <unit id="6c10ed12e5bf4e46">
-      <segment state="translated">
+      <segment state="final">
         <source>There is no block type "{type}" on this site. Remove the block or turn on the module that adds it.</source>
         <target>Auf dieser Website gibt es keinen Blocktyp «{type}». Entfernen Sie den Block oder schalten Sie das Modul ein, das ihn hinzufügt.</target>
       </segment>
     </unit>
     <unit id="abcc061706d883df">
-      <segment state="translated">
+      <segment state="final">
         <source>There is no optional feature “{id}”.</source>
         <target>Es gibt keine optionale Funktion «{id}».</target>
       </segment>
     </unit>
     <unit id="31d2f6047a73b98b">
-      <segment state="translated">
+      <segment state="final">
         <source>This SVG file has no size: give it a viewBox, or a width and a height, and upload it again.</source>
         <target>Diese SVG-Datei hat keine Grösse: Geben Sie ihr eine viewBox oder eine Breite und Höhe und laden Sie sie noch einmal hoch.</target>
       </segment>
     </unit>
     <unit id="e7ca5d58fa6f183e">
-      <segment state="translated">
+      <segment state="final">
         <source>This block was saved by a newer version of the "{label}" block. Update the module that adds it.</source>
         <target>Dieser Block wurde mit einer neueren Version des Blocks «{label}» gespeichert. Aktualisieren Sie das Modul, das ihn hinzufügt.</target>
       </segment>
     </unit>
     <unit id="0dffe2ad9a531303">
-      <segment state="translated">
+      <segment state="final">
         <source>This captions file isn't in WebVTT format: its first line must be "WEBVTT".</source>
         <target>Diese Untertiteldatei hat nicht das Format WebVTT: Ihre erste Zeile muss «WEBVTT» sein.</target>
       </segment>
     </unit>
     <unit id="ff381797f091ec15">
-      <segment state="translated">
+      <segment state="final">
         <source>This is too large to send</source>
         <target>Das ist zu gross zum Senden</target>
       </segment>
     </unit>
     <unit id="878b2fc4d54a52c7">
-      <segment state="translated">
+      <segment state="final">
         <source>This page is too long for the assistant to translate in one go. Start the translation with “Translate”, then ask for parts of it with “Rewrite text”.</source>
         <target>Diese Seite ist zu lang, um vom Assistenten auf einmal übersetzt zu werden. Beginnen Sie die Übersetzung mit «Übersetzen» und lassen Sie Teile davon mit «Text umschreiben» übersetzen.</target>
       </segment>
     </unit>
     <unit id="ab36abdaa1c7409c">
-      <segment state="translated">
+      <segment state="final">
         <source>This part is larger than the server expected.</source>
         <target>Dieser Teil ist grösser, als der Server erwartet hat.</target>
       </segment>
     </unit>
     <unit id="2ee7a41edf141f30">
-      <segment state="translated">
+      <segment state="final">
         <source>This site has used all of its AI assistant budget for this month. It starts again on the 1st, or an admin can raise it on the AI assistant screen.</source>
         <target>Diese Website hat ihr Budget für den KI-Assistenten in diesem Monat aufgebraucht. Es beginnt am 1. neu, oder ein Administrator kann es auf der Seite «KI-Assistent» erhöhen.</target>
       </segment>
     </unit>
     <unit id="0b94084e8f539269">
-      <segment state="translated">
+      <segment state="final">
         <source>This site isn't written in "{locale}". Its languages are: {locales}.</source>
         <target>Diese Website ist nicht auf «{locale}» geschrieben. Ihre Sprachen sind: {locales}.</target>
       </segment>
     </unit>
     <unit id="6a204b3de85a373e">
-      <segment state="translated">
+      <segment state="final">
         <source>To accept, go to the sign-in page of {site}, choose “Accept an invitation”, and type your email address and this invitation code:</source>
         <target>Um anzunehmen, gehen Sie zur Anmeldeseite von {site}, wählen Sie «Einladung annehmen» und geben Sie Ihre E-Mail-Adresse und diesen Einladungscode ein:</target>
       </segment>
     </unit>
     <unit id="8d0d125ec978ffe3">
-      <segment state="translated">
+      <segment state="final">
         <source>Turn the AI assistant off on the Features screen</source>
         <target>KI-Assistenten auf der Seite «Funktionen» ausschalten</target>
       </segment>
     </unit>
     <unit id="f2c58c086d34f3df">
-      <segment state="translated">
+      <segment state="final">
         <source>Type one or more words, then choose Search.</source>
         <target>Geben Sie ein oder mehrere Wörter ein und wählen Sie «Suchen».</target>
       </segment>
     </unit>
     <unit id="e49f108da64a7341">
-      <segment state="translated">
+      <segment state="final">
         <source>Under “{title}” ({url})</source>
         <target>Unter «{title}» ({url})</target>
       </segment>
     </unit>
     <unit id="613c19e780c6293b">
-      <segment state="translated">
+      <segment state="final">
         <source>Unknown block "{name}"</source>
         <target>Unbekannter Block «{name}»</target>
       </segment>
     </unit>
     <unit id="9428920d570cde8c">
-      <segment state="translated">
+      <segment state="final">
         <source>Version {number} of the page isn't written in "{locale}".</source>
         <target>Version {number} der Seite ist nicht auf «{locale}» geschrieben.</target>
       </segment>
     </unit>
     <unit id="5a84a07b0a994edf">
-      <segment state="translated">
+      <segment state="final">
         <source>Version {number} of “{title}”</source>
         <target>Version {number} von «{title}»</target>
       </segment>
     </unit>
     <unit id="65c734ffb6c02ca4">
-      <segment state="translated">
+      <segment state="final">
         <source>Versions of “{title}”</source>
         <target>Versionen von «{title}»</target>
       </segment>
     </unit>
     <unit id="28602b4f6b83ba6d">
-      <segment state="translated">
+      <segment state="final">
         <source>Versions of “{title}” in {language}</source>
         <target>Versionen von «{title}» auf {language}</target>
       </segment>
     </unit>
     <unit id="5d6b2c9ef1ef2a01">
-      <segment state="translated">
+      <segment state="final">
         <source>We email them a 6-digit invitation code, never a link. They type it on this site’s sign-in page, under “Accept an invitation”. The code works for 7 days and only once.</source>
         <target>Wir senden der Person per E-Mail einen 6-stelligen Einladungscode, nie einen Link. Sie gibt ihn auf der Anmeldeseite dieser Website unter «Einladung annehmen» ein. Der Code gilt 7 Tage und nur einmal.</target>
       </segment>
     </unit>
     <unit id="af38f6a1030c016d">
-      <segment state="translated">
+      <segment state="final">
         <source>What the file is, for example "Annual report 2026". Its type and size are added for you.</source>
         <target>Was die Datei ist, zum Beispiel «Jahresbericht 2026». Typ und Grösse werden automatisch ergänzt.</target>
       </segment>
     </unit>
     <unit id="acf02ada6cba251b">
-      <segment state="translated">
+      <segment state="final">
         <source>When this is off, only people you invite can join. When it is on, the sign-in page has a “Create an account” link, and people confirm their email address with a code before they can sign in.</source>
         <target>Ist dies ausgeschaltet, können nur Personen beitreten, die Sie einladen. Ist es eingeschaltet, hat die Anmeldeseite einen Link «Konto erstellen», und Personen bestätigen ihre E-Mail-Adresse mit einem Code, bevor sie sich anmelden können.</target>
       </segment>
     </unit>
     <unit id="ea66a754cf1cc732">
-      <segment state="translated">
+      <segment state="final">
         <source>With the country code, for example +44 20 7946 0000. Leave it empty to keep it private.</source>
         <target>Mit Ländervorwahl, zum Beispiel +41 44 668 18 00. Lassen Sie das Feld leer, damit sie privat bleibt.</target>
       </segment>
     </unit>
     <unit id="12491c890ef4e92f">
-      <segment state="translated">
+      <segment state="final">
         <source>Words that were taken out are shown as “[removed: …]” and crossed out; words that were put in are shown as “[added: …]” and underlined.</source>
         <target>Entfernte Wörter werden als «[entfernt: …]» angezeigt und durchgestrichen; hinzugefügte Wörter werden als «[hinzugefügt: …]» angezeigt und unterstrichen.</target>
       </segment>
     </unit>
     <unit id="5710417f4dafd80a">
-      <segment state="translated">
+      <segment state="final">
         <source>You already have {count} uploads in progress. Finish or cancel one first.</source>
         <target>Sie laden bereits {count} Dateien hoch. Schliessen Sie eine ab oder brechen Sie eine ab.</target>
       </segment>
     </unit>
     <unit id="4da00046f3053ff8">
-      <segment state="translated">
+      <segment state="final">
         <source>You can type the start of the last word: “librar” also finds “library”.</source>
         <target>Sie können den Anfang des letzten Wortes eingeben: «Biblio» findet auch «Bibliothek».</target>
       </segment>
     </unit>
     <unit id="280913c915eb9a08">
-      <segment state="translated">
+      <segment state="final">
         <source>You don't have permission to do "{label}" on this page.</source>
         <target>Sie haben keine Berechtigung für «{label}» auf dieser Seite.</target>
       </segment>
     </unit>
     <unit id="86a135ff23acad25">
-      <segment state="translated">
+      <segment state="final">
         <source>You stay signed in here. Everywhere else, including devices where you chose “Keep me signed in”, you are signed out.</source>
         <target>Sie bleiben hier angemeldet. Überall sonst, auch auf Geräten, auf denen Sie «Angemeldet bleiben» gewählt haben, werden Sie abgemeldet.</target>
       </segment>
     </unit>
     <unit id="01e3016818f3072d">
-      <segment state="translated">
+      <segment state="final">
         <source>Your uploads in progress are too large together. Finish or cancel one first.</source>
         <target>Die Dateien, die Sie gerade hochladen, sind zusammen zu gross. Schliessen Sie eine ab oder brechen Sie eine ab.</target>
       </segment>
     </unit>
     <unit id="c94b294ced7192b9">
-      <segment state="translated">
+      <segment state="final">
         <source>a capital letter</source>
         <target>ein Grossbuchstabe</target>
       </segment>
     </unit>
     <unit id="f2296abaf5cba502">
-      <segment state="translated">
+      <segment state="final">
         <source>{author} submitted the page "{title}" on {site} for review.</source>
         <target>{author} hat die Seite «{title}» auf {site} zur Prüfung eingereicht.</target>
       </segment>
     </unit>
     <unit id="a3aa1735e3536b13">
-      <segment state="translated">
+      <segment state="final">
         <source>{author} submitted the page "{title}" on {site} for review. To check it and approve it or send it back, open this link:</source>
         <target>{author} hat die Seite «{title}» auf {site} zur Prüfung eingereicht. Öffnen Sie diesen Link, um sie zu prüfen und freizugeben oder zurückzugeben:</target>
       </segment>
     </unit>
     <unit id="a929ed33cd715967">
-      <segment state="translated">
+      <segment state="final">
         <source>{count, plural, one {# result} other {# results}} for “{query}”</source>
         <target>{count, plural, one {# Ergebnis} other {# Ergebnisse}} für «{query}»</target>
       </segment>
     </unit>
     <unit id="183b4ba002fd8422">
-      <segment state="translated">
+      <segment state="final">
         <source>{count, plural, one {# upload was} other {# uploads were}} refused by the web server in the last 7 days because the file was too large. Check the limits, or tell the people uploading how large a file can be.</source>
         <target>{count, plural, one {# Upload wurde} other {# Uploads wurden}} in den letzten 7 Tagen vom Webserver abgelehnt, weil die Datei zu gross war. Prüfen Sie die Grenzen oder sagen Sie den Personen, die hochladen, wie gross eine Datei sein darf.</target>
       </segment>
     </unit>
     <unit id="5283c10e150f1789">
-      <segment state="translated">
+      <segment state="final">
         <source>{name} is too large ({size}). Files of this type can be at most {max}.</source>
         <target>{name} ist zu gross ({size}). Dateien dieses Typs dürfen höchstens {max} gross sein.</target>
       </segment>
     </unit>
     <unit id="2fd65f207c10d95e">
-      <segment state="translated">
+      <segment state="final">
         <source>{name} saved “{title}”</source>
         <target>{name} hat «{title}» gespeichert</target>
       </segment>
     </unit>
     <unit id="27332a01d77c6b2f">
-      <segment state="translated">
+      <segment state="final">
         <source>“Create the starter pages” writes the home page, About, Contact, Privacy, Terms and Accessibility pages in that language as drafts. Nothing is published until you publish each translation.</source>
         <target>«Startseiten erstellen» schreibt die Startseite und die Seiten Über uns, Kontakt, Datenschutz, Nutzungsbedingungen und Barrierefreiheit in dieser Sprache als Entwürfe. Nichts wird veröffentlicht, bis Sie die jeweilige Übersetzung veröffentlichen.</target>
       </segment>
     </unit>
     <unit id="459e174b936e0a80">
-      <segment state="translated">
+      <segment state="final">
         <source>“Translate” copies the page’s text and blocks into a new draft translation, for you to translate. The page in the other language doesn’t change. A new translation stays a draft until it is published on its own.</source>
         <target>«Übersetzen» kopiert Text und Blöcke der Seite in einen neuen Übersetzungsentwurf, den Sie übersetzen. Die Seite in der anderen Sprache ändert sich nicht. Eine neue Übersetzung bleibt ein Entwurf, bis sie selbst veröffentlicht wird.</target>
       </segment>
     </unit>
     <unit id="f9a7925449efef54">
-      <segment state="translated">
+      <segment state="final">
         <source>“{id}” is not an optional module. Choose from: {modules}.</source>
         <target>«{id}» ist kein optionales Modul. Wählen Sie aus: {modules}.</target>
       </segment>
     </unit>
     <unit id="fbb4d4c61d86a14d">
-      <segment state="translated">
+      <segment state="final">
         <source>“{id}” is not an optional module. This install has none: every module is always on.</source>
         <target>«{id}» ist kein optionales Modul. Diese Installation hat keine: Alle Module sind immer eingeschaltet.</target>
       </segment>
     </unit>
     <unit id="84da3b0ff4e57f2b">
-      <segment state="translated">
+      <segment state="final">
         <source>“{id}” is set by your organisation to be on for every site.</source>
         <target>«{id}» ist von Ihrer Organisation für alle Websites eingeschaltet.</target>
       </segment>
     </unit>
     <unit id="36d747060c7fe568">
-      <segment state="translated">
+      <segment state="final">
         <source>“{title}” has been started as a draft. Add its content, then save it.</source>
         <target>«{title}» wurde als Entwurf begonnen. Fügen Sie Inhalt hinzu und speichern Sie dann.</target>
       </segment>
     </unit>
     <unit id="f0dbda94d9980153">
-      <segment state="translated">
+      <segment state="final">
         <source>“{title}” was saved</source>
         <target>«{title}» wurde gespeichert</target>
       </segment>
     </unit>
     <unit id="59d372831f77b917">
-      <segment state="translated">
+      <segment state="final">
         <source>“{{ line }}” is not a full web address starting with https://. Put one address on each line.</source>
         <target>«{{ line }}» ist keine vollständige Webadresse, die mit https:// beginnt. Schreiben Sie eine Adresse pro Zeile.</target>
       </segment>
     </unit>
     <unit id="0322ecc42375d6cc">
-      <segment state="translated">
+      <segment state="final">
         <source>A private R2 bucket “{bucket}” in the {region} jurisdiction</source>
         <target>Ein privater R2-Bucket «{bucket}» in der Jurisdiktion {region}</target>
       </segment>
     </unit>
     <unit id="5036b6a6b251c094">
-      <segment state="translated">
+      <segment state="final">
         <source>A private S3 bucket “{bucket}” in {region}, with all public access blocked</source>
         <target>Ein privater S3-Bucket «{bucket}» in {region}, für den jeder öffentliche Zugriff gesperrt ist</target>
       </segment>
     </unit>
     <unit id="4073ea45312c94b0">
-      <segment state="translated">
+      <segment state="final">
         <source>A separate public bucket “{bucket}” at {domain}. Private files are never put in it</source>
         <target>Ein getrennter öffentlicher Bucket «{bucket}» unter {domain}. Private Dateien kommen nie hinein</target>
       </segment>
     </unit>
     <unit id="5d31b376def6f550">
-      <segment state="translated">
+      <segment state="final">
         <source>a timing line such as "00:01.000 --&gt; 00:04.000" is missing</source>
         <target>Eine Zeitzeile wie «00:01.000 --&gt; 00:04.000» fehlt</target>
       </segment>
     </unit>
     <unit id="6d1dd3d1b18b6496">
-      <segment state="translated">
+      <segment state="final">
         <source>the first line must be "WEBVTT"</source>
         <target>Die erste Zeile muss «WEBVTT» sein</target>
       </segment>
     </unit>
     <unit id="e3b7587eccebc505">
-      <segment state="translated">
+      <segment state="final">
         <source>the timing must look like "00:01.000 --&gt; 00:04.000"</source>
         <target>Die Zeitangabe muss wie «00:01.000 --&gt; 00:04.000» aussehen</target>
       </segment>
     </unit>
     <unit id="dbaf2035e46ffbd2">
-      <segment state="translated">
+      <segment state="final">
         <source>A role name is 1 to 50 lower-case letters, digits and “_”, starting with a letter, for example shop_staff.</source>
         <target>Ein Rollenname besteht aus 1 bis 50 Kleinbuchstaben, Ziffern und «_» und beginnt mit einem Buchstaben, zum Beispiel shop_staff.</target>
       </segment>
     </unit>
     <unit id="d0a153c13e756c67">
-      <segment state="translated">
+      <segment state="final">
         <source>Created the role “{role}”. Give it to people on their page in People.</source>
         <target>Die Rolle «{role}» wurde erstellt. Geben Sie sie Personen auf deren Seite unter Personen.</target>
       </segment>
     </unit>
     <unit id="128ca9a7e4d71503">
-      <segment state="translated">
+      <segment state="final">
         <source>Delete the role “{role}”?</source>
         <target>Rolle «{role}» löschen?</target>
       </segment>
     </unit>
     <unit id="79deaae9cc906957">
-      <segment state="translated">
+      <segment state="final">
         <source>Deleted the role “{role}”.</source>
         <target>Die Rolle «{role}» wurde gelöscht.</target>
       </segment>
     </unit>
     <unit id="51f43c9f2e9e3ef4">
-      <segment state="translated">
+      <segment state="final">
         <source>For example “Shop staff”. It is shown next to each person who has it.</source>
         <target>Zum Beispiel «Ladenteam». Der Name wird neben jeder Person mit dieser Rolle angezeigt.</target>
       </segment>
     </unit>
     <unit id="18b2ce1dafe6ff93">
-      <segment state="translated">
+      <segment state="final">
         <source>On the command line it is called {name}.</source>
         <target>Auf der Kommandozeile heisst sie {name}.</target>
       </segment>
     </unit>
     <unit id="6bc76a59dc267534">
-      <segment state="translated">
+      <segment state="final">
         <source>Saved the role “{role}”.</source>
         <target>Die Rolle «{role}» wurde gespeichert.</target>
       </segment>
     </unit>
     <unit id="9b268861b605448a">
-      <segment state="translated">
+      <segment state="final">
         <source>There is already a role called “{label}”. Choose another name.</source>
         <target>Es gibt bereits eine Rolle namens «{label}». Wählen Sie einen anderen Namen.</target>
       </segment>
     </unit>
     <unit id="497ad551de16255a">
-      <segment state="translated">
+      <segment state="final">
         <source>There is already a role called “{name}”.</source>
         <target>Es gibt bereits eine Rolle namens «{name}».</target>
       </segment>
     </unit>
     <unit id="0c2de29548df81c5">
-      <segment state="translated">
+      <segment state="final">
         <source>There is no permission called “{permission}” that this site can use.</source>
         <target>Es gibt keine Berechtigung namens «{permission}», die diese Website verwenden kann.</target>
       </segment>
     </unit>
     <unit id="0988c20751297f8b">
-      <segment state="translated">
+      <segment state="final">
         <source>There is no role called “{name}”. See the roles with site:role:list.</source>
         <target>Es gibt keine Rolle namens «{name}». Die Rollen zeigt site:role:list.</target>
       </segment>
     </unit>
     <unit id="caddf330ce278d7e">
-      <segment state="translated">
+      <segment state="final">
         <source>You manage roles through the “{role}” role, so you can’t take “Manage roles” away from it. Ask another admin to do it.</source>
         <target>Sie verwalten Rollen über die Rolle «{role}». Deshalb können Sie ihr «Rollen verwalten» nicht entziehen. Bitten Sie einen anderen Administrator darum.</target>
       </segment>
     </unit>
     <unit id="f44b7d28822e34a3">
-      <segment state="translated">
+      <segment state="final">
         <source>{count, plural, one {# person has} other {# people have}} the “{role}” role. Give them another role first.</source>
         <target>{count, plural, one {# Person hat} other {# Personen haben}} die Rolle «{role}». Geben Sie ihnen zuerst eine andere Rolle.</target>
       </segment>
     </unit>
     <unit id="15d9b2a6f95a74a3">
-      <segment state="translated">
+      <segment state="final">
         <source>“{role}” is built in, so it can’t be deleted.</source>
         <target>«{role}» ist eingebaut und kann deshalb nicht gelöscht werden.</target>
       </segment>
     </unit>
     <unit id="13b6afa6893c2461">
-      <segment state="translated">
+      <segment state="final">
         <source>“{role}” is the role of people who sign up, and they can’t get “{permission}”: it isn’t safe for people you don’t know. Choose another sign-up role first.</source>
         <target>«{role}» ist die Rolle der Personen, die sich registrieren, und sie können «{permission}» nicht bekommen: Das ist für unbekannte Personen nicht unbedenklich. Wählen Sie zuerst eine andere Rolle für die Registrierung.</target>
       </segment>
     </unit>
     <unit id="bd7acfcc48e7a450">
-      <segment state="translated">
+      <segment state="final">
         <source>“{role}” is the role of people who sign up. Choose another sign-up role in the sign-up settings first.</source>
         <target>«{role}» ist die Rolle der Personen, die sich registrieren. Wählen Sie zuerst in den Einstellungen zur Registrierung eine andere Rolle.</target>
       </segment>
     </unit>
     <unit id="5ce253d53811d94c">
-      <segment state="translated">
+      <segment state="final">
         <source>“{role}” keeps “Use the admin panel” while it has other permissions. Take those away first.</source>
         <target>«{role}» behält «Verwaltung verwenden», solange sie andere Berechtigungen hat. Entziehen Sie diese zuerst.</target>
       </segment>
     </unit>
     <unit id="84f43fde984101fa">
-      <segment state="translated">
+      <segment state="final">
         <source>A phone number must be in E.164 form, for example +447700900123.</source>
         <target>Eine Telefonnummer muss das Format E.164 haben, zum Beispiel +41781234567.</target>
       </segment>
     </unit>
     <unit id="0fca31f7da2cfb58">
-      <segment state="translated">
+      <segment state="final">
         <source>Enter a mobile number, like 07700 900123, or with the country code, like +44 7700 900123</source>
         <target>Geben Sie eine Handynummer ein, wie 078 123 45 67, oder mit Ländervorwahl, wie +41 78 123 45 67</target>
       </segment>
     </unit>
     <unit id="16480e93b2730d1e">
-      <segment state="translated">
+      <segment state="final">
         <source>For example 07700 900123. We send a 6-digit code to it by text message to check it is yours.</source>
         <target>Zum Beispiel 078 123 45 67. Wir senden ihr per SMS einen 6-stelligen Code, um zu prüfen, ob sie Ihnen gehört.</target>
       </segment>
     </unit>
     <unit id="60553e7618f3e137">
-      <segment state="translated">
+      <segment state="final">
         <source>This site can send you text messages, if you want them. A mobile number also lets you sign in with it instead of your email address.</source>
         <target>Diese Website kann Ihnen SMS senden, wenn Sie das möchten. Mit einer Handynummer können Sie sich ausserdem anstelle Ihrer E-Mail-Adresse anmelden.</target>
       </segment>
     </unit>
     <unit id="5c28c3f802c75a66">
-      <segment state="translated">
+      <segment state="final">
         <source>For example 07700 900123, or with the country code. The test message counts towards the budget.</source>
         <target>Zum Beispiel 078 123 45 67 oder mit Ländervorwahl. Die Testnachricht zählt zum Budget.</target>
       </segment>
     </unit>
     <unit id="60a0157d2f087975">
-      <segment state="translated">
+      <segment state="final">
         <source>Most of the budget is used.</source>
         <target>Der grösste Teil des Budgets ist verbraucht.</target>
       </segment>
     </unit>
     <unit id="2532965439f33708">
-      <segment state="translated">
+      <segment state="final">
         <source>If you didn’t, choose “Forgot your password?” on the sign-in page of {site} to choose a new one, and contact the people who run it straight away.</source>
         <target>Falls nicht, wählen Sie auf der Anmeldeseite von {site} «Passwort vergessen?», um ein neues zu wählen, und wenden Sie sich sofort an die Betreiber.</target>
       </segment>
     </unit>
     <unit id="946a027ae45fb800">
-      <segment state="translated">
+      <segment state="final">
         <source>Form size</source>
         <target>Grösse des Formulars</target>
       </segment>
     </unit>
     <unit id="b798b2cfd1f55d5b">
-      <segment state="translated">
+      <segment state="final">
         <source>Labels beside the fields go back above them on narrow screens and when zoomed in.</source>
         <target>Beschriftungen neben den Feldern rutschen auf schmalen Bildschirmen und beim Vergrössern wieder darüber.</target>
       </segment>
     </unit>
     <unit id="ab80540d98d27456">
-      <segment state="translated">
+      <segment state="final">
         <source>Large</source>
         <target>Gross</target>
       </segment>
     </unit>
     <unit id="96dc4aef06bfa103">
-      <segment state="translated">
+      <segment state="final">
         <source>This block has no "{choice}" choice.</source>
         <target>Dieser Block hat keine Auswahl «{choice}».</target>
       </segment>
     </unit>
     <unit id="9c05878f62d320cd">
-      <segment state="translated">
+      <segment state="final">
         <source>Names the video, for example "This page in British Sign Language".</source>
         <target>Benennt das Video, zum Beispiel «Diese Seite in Deutschschweizer Gebärdensprache».</target>
       </segment>
     </unit>
     <unit id="d25de6874043c353">
-      <segment state="translated">
+      <segment state="final">
         <source>Says what it shows, for screen readers and for the link, for example "Map of the library".</source>
         <target>Sagt, was zu sehen ist, für Screenreader und für den Link, zum Beispiel «Plan der Bibliothek».</target>
       </segment>
     </unit>
     <unit id="a252d3c8ac31f492">
-      <segment state="translated">
+      <segment state="final">
         <source>Shown after the word, for example "Warning: The lift is closed".</source>
         <target>Wird nach dem Wort angezeigt, zum Beispiel «Warnung: Der Aufzug ist ausser Betrieb».</target>
       </segment>
     </unit>
     <unit id="ac766d58e0062193">
-      <segment state="translated">
+      <segment state="final">
         <source>One line for each day or group of days, for example "Monday to Friday, 10:00 to 18:00".</source>
         <target>Eine Zeile für jeden Tag oder jede Gruppe von Tagen, zum Beispiel «Montag bis Freitag, 10:00 bis 18:00 Uhr».</target>
       </segment>
     </unit>
     <unit id="0337bd6a9e8eb46c">
-      <segment state="translated">
+      <segment state="final">
         <source>{detail} isn’t a known detail. Choose one with “Insert detail”, or write it in another way.</source>
         <target>{detail} ist keine bekannte Angabe. Wählen Sie eine mit «Angabe einfügen» oder schreiben Sie es anders.</target>
       </segment>
     </unit>
     <unit id="dd26901adb2427c2">
-      <segment state="translated">
+      <segment state="final">
         <source>{{ detail }} isn’t a detail that can be used here. Choose one with “Insert detail”, or write it in another way.</source>
         <target>{{ detail }} ist keine Angabe, die hier verwendet werden kann. Wählen Sie eine mit «Angabe einfügen» oder schreiben Sie es anders.</target>
       </segment>
     </unit>
     <unit id="6c1bdcad31715c85">
-      <segment state="translated">
+      <segment state="final">
         <source>“{label}” is only shown on pages for members only, so here the text will show nothing. Add a fallback, such as {example}.</source>
         <target>«{label}» wird nur auf Seiten nur für Mitglieder angezeigt. Hier zeigt der Text deshalb nichts an. Fügen Sie einen Ersatztext hinzu, wie {example}.</target>
       </segment>
     </unit>
     <unit id="5bfff0ea97922414">
-      <segment state="translated">
+      <segment state="final">
         <source>“{label}” isn’t set, so the text will show nothing.</source>
         <target>«{label}» ist nicht festgelegt. Der Text zeigt deshalb nichts an.</target>
       </segment>
     </unit>
     <unit id="88a464d944469eed">
-      <segment state="translated">
+      <segment state="final">
         <source>Two versions have the same name. Give each its own, for example "PHP 8" and "PHP 7".</source>
         <target>Zwei Versionen haben denselben Namen. Geben Sie jeder einen eigenen, zum Beispiel «PHP 8» und «PHP 7».</target>
       </segment>
     </unit>
     <unit id="df992f6e9aebb8eb">
-      <segment state="translated">
+      <segment state="final">
         <source>The links come from the site settings (“Profiles on other sites”).</source>
         <target>Die Links kommen aus den Website-Einstellungen («Profile auf anderen Websites»).</target>
       </segment>
     </unit>
     <unit id="ea9e31005f2198a8">
-      <segment state="translated">
+      <segment state="final">
         <source>The name of an icon, for example "mastodon", when the address doesn't say which network it is. "link" is the plain one.</source>
         <target>Der Name eines Symbols, zum Beispiel «mastodon», wenn die Adresse nicht sagt, welches Netzwerk es ist. «link» ist das einfache Symbol.</target>
       </segment>
     </unit>
     <unit id="0ed96f2003c7b218">
-      <segment state="translated">
+      <segment state="final">
         <source>Keeps you signed in and protects the forms you send. It is only set once you sign in or fill in a form, and ends when you close the browser.</source>
         <target>Hält Sie angemeldet und schützt die von Ihnen gesendeten Formulare. Wird erst gesetzt, wenn Sie sich anmelden oder ein Formular ausfüllen, und endet, wenn Sie den Browser schliessen.</target>
       </segment>
     </unit>
     <unit id="03efc406f4265033">
-      <segment state="translated">
+      <segment state="final">
         <source>Keeps you signed in on this device, only if you ticked “Keep me signed in”.</source>
         <target>Hält Sie auf diesem Gerät angemeldet, nur wenn Sie «Angemeldet bleiben» angehakt haben.</target>
       </segment>
     </unit>
     <unit id="b00191aff147971f">
-      <segment state="translated">
+      <segment state="final">
         <source>Pages belong to the site, so they stay when an account is deleted and show “Former user” as who wrote or changed them.</source>
         <target>Seiten gehören der Website. Sie bleiben deshalb, wenn ein Konto gelöscht wird, und zeigen «Ehemaliger Benutzer» als Person, die sie geschrieben oder geändert hat.</target>
       </segment>
     </unit>
     <unit id="2ca30214f0fe2de6">
-      <segment state="translated">
+      <segment state="final">
         <source>The files belong to the site, so they stay when an account is deleted and show “Former user” as who added them. Uploads that never finished are removed.</source>
         <target>Die Dateien gehören der Website. Sie bleiben deshalb, wenn ein Konto gelöscht wird, und zeigen «Ehemaliger Benutzer» als Person, die sie hinzugefügt hat. Nie abgeschlossene Uploads werden entfernt.</target>
       </segment>
     </unit>
     <unit id="cd63ccb7e2c2cf19">
-      <segment state="translated">
+      <segment state="final">
         <source>The site keeps the choice when an account is deleted, under “Former user”.</source>
         <target>Die Website behält die Wahl, wenn ein Konto gelöscht wird, unter «Ehemaliger Benutzer».</target>
       </segment>
     </unit>
     <unit id="b011677910c3e338">
-      <segment state="translated">
+      <segment state="final">
         <source>To show who added a file to the media library, and to finish an upload that arrives in parts.</source>
         <target>Um zu zeigen, wer eine Datei zur Mediathek hinzugefügt hat, und um das Hochladen in Teilen abzuschliessen.</target>
       </segment>
     </unit>
     <unit id="d8e8ea90d1528dfb">
-      <segment state="translated">
+      <segment state="final">
         <source>To sign you in again on a device where you ticked “Keep me signed in”.</source>
         <target>Um Sie auf einem Gerät wieder anzumelden, auf dem Sie «Angemeldet bleiben» angehakt haben.</target>
       </segment>
     </unit>
     <unit id="470f5d35cc9dfde1">
-      <segment state="translated">
+      <segment state="final">
         <source>When an account is deleted, its email address, names, password, time zone and language are removed. What the person wrote stays on the site under “Former user”. Accounts that were never confirmed are removed after 7 days.</source>
         <target>Wenn ein Konto gelöscht wird, werden E-Mail-Adresse, Namen, Passwort, Zeitzone und Sprache entfernt. Was die Person geschrieben hat, bleibt unter «Ehemaliger Benutzer» auf der Website. Nie bestätigte Konten werden nach 7 Tagen entfernt.</target>
       </segment>
     </unit>
     <unit id="4c581f94055ca435">
-      <segment state="translated">
+      <segment state="final">
         <source>When an account is deleted, its entries stay under “Former user”, without the person’s name or contact details.</source>
         <target>Wenn ein Konto gelöscht wird, bleiben seine Einträge unter «Ehemaliger Benutzer», ohne Namen und Kontaktdaten der Person.</target>
       </segment>
     </unit>
     <unit id="edc9b99d74f660c2">
-      <segment state="translated">
+      <segment state="final">
         <source>The account is deleted. What the person wrote stays, under “Former user”.</source>
         <target>Das Konto ist gelöscht. Was die Person geschrieben hat, bleibt unter «Ehemaliger Benutzer».</target>
       </segment>
     </unit>
     <unit id="a21f382138507d04">
-      <segment state="translated">
+      <segment state="final">
         <source>A name and an address. Only if the owner is outside the EU and offers something to people in it.</source>
         <target>Ein Name und eine Anschrift. Nur wenn der Inhaber ausserhalb der EU ist und Personen in der EU etwas anbietet.</target>
       </segment>
     </unit>
     <unit id="8e1918f40798adc7">
-      <segment state="translated">
+      <segment state="final">
         <source>A name and an address. Only if the owner is outside the UK and offers something to people in it.</source>
         <target>Ein Name und eine Anschrift. Nur wenn der Inhaber ausserhalb des Vereinigten Königreichs ist und Personen dort etwas anbietet.</target>
       </segment>
     </unit>
     <unit id="2fafe51480419779">
-      <segment state="translated">
+      <segment state="final">
         <source>No other company gets personal data from this website, apart from the one that hosts it.</source>
         <target>Kein anderes Unternehmen erhält personenbezogene Daten von dieser Website, ausser dem, das sie hostet.</target>
       </segment>
     </unit>
     <unit id="cf43bee1411c94db">
-      <segment state="translated">
+      <segment state="final">
         <source>No other company gets your personal information from this website, apart from the one that hosts it.</source>
         <target>Kein anderes Unternehmen erhält Ihre persönlichen Daten von dieser Website, ausser dem, das sie hostet.</target>
       </segment>
     </unit>
     <unit id="1c8e6dadaac31f3f">
-      <segment state="translated">
+      <segment state="final">
         <source>Outside the UK, the EEA and Switzerland</source>
         <target>Ausserhalb des Vereinigten Königreichs, des EWR und der Schweiz</target>
       </segment>
     </unit>
     <unit id="4bd84943b3ca892c">
-      <segment state="translated">
+      <segment state="final">
         <source>The page is yours and never changes by itself. It also doesn’t know what you do outside this website, such as mailing lists or paper forms: add that yourself. This isn’t legal advice.</source>
         <target>Die Seite gehört Ihnen und ändert sich nie von selbst. Sie weiss auch nicht, was Sie ausserhalb dieser Website tun, zum Beispiel Verteilerlisten oder Papierformulare: Ergänzen Sie das selbst. Dies ist keine Rechtsberatung.</target>
       </segment>
     </unit>
     <unit id="c7b6981ddd579f66">
-      <segment state="translated">
+      <segment state="final">
         <source>This can be outside the United Kingdom, the European Economic Area and Switzerland.</source>
         <target>Das kann ausserhalb des Vereinigten Königreichs, des Europäischen Wirtschaftsraums und der Schweiz sein.</target>
       </segment>
     </unit>
     <unit id="b3ff62421664c025">
-      <segment state="translated">
+      <segment state="final">
         <source>This can be outside the United Kingdom, the European Economic Area and Switzerland. It is protected by: {safeguards}</source>
         <target>Das kann ausserhalb des Vereinigten Königreichs, des Europäischen Wirtschaftsraums und der Schweiz sein. Geschützt durch: {safeguards}</target>
       </segment>
     </unit>
     <unit id="d01eb249f0e1b185">
-      <segment state="translated">
+      <segment state="final">
         <source>What this site keeps about people, why, for how long, and who else gets it, from the features that are on now. Add what you do outside this website yourself. This isn’t legal advice.</source>
         <target>Was diese Website über Personen aufbewahrt, warum, wie lange und wer es sonst erhält, ausgehend von den jetzt eingeschalteten Funktionen. Ergänzen Sie selbst, was Sie ausserhalb dieser Website tun. Dies ist keine Rechtsberatung.</target>
       </segment>
     </unit>
     <unit id="af8f758829c2120c">
-      <segment state="translated">
+      <segment state="final">
         <source>until you close the browser</source>
         <target>bis Sie den Browser schliessen</target>
       </segment>

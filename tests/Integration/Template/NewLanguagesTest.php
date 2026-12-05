@@ -53,7 +53,9 @@ final class NewLanguagesTest extends TestCase
         sort($locales);
 
         self::assertSame(['de-AT', 'de-CH', 'de-DE', 'en-AU', 'en-CA', 'en-GB', 'en-IE', 'en-NZ', 'en-US', 'es-419', 'es-AR', 'es-ES', 'es-MX', 'es-US', 'fr-BE', 'fr-CA', 'fr-CH', 'fr-FR', 'it-CH', 'it-IT', 'pt-BR', 'pt-PT'], $locales);
-        self::assertSame(['en-GB', 'es-ES', 'pt-PT'], Translations::fromDirectories([self::folder()])->locales(), 'what is reviewed');
+        $reviewed = Translations::fromDirectories([self::folder()])->locales();
+        sort($reviewed);
+        self::assertSame($locales, $reviewed, 'every one is reviewed, so offered without draft_languages');
     }
 
     public function testTextMessagesFitTheGsmAlphabet(): void

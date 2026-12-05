@@ -1,6 +1,6 @@
 # 0083 — Consent records, privacy notices on forms and the age confirmation
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-30
 
 ## Context

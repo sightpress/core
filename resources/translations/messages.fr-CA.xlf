@@ -2,1189 +2,1189 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en-GB" trgLang="fr-CA">
   <file id="messages">
     <unit id="007f12925f863798">
-      <segment state="translated">
+      <segment state="final">
         <source>"{email}" is not a valid email address.</source>
         <target>« {email} » n’est pas une adresse courriel valide.</target>
       </segment>
     </unit>
     <unit id="bff8bb82dc963fb1">
-      <segment state="translated">
+      <segment state="final">
         <source>"{timezone}" is not a time zone. Use an IANA time zone such as "Europe/London".</source>
         <target>« {timezone} » n’est pas un fuseau horaire. Utilisez un fuseau horaire IANA comme « America/Toronto ».</target>
       </segment>
     </unit>
     <unit id="29171dd79e243fe5">
-      <segment state="translated">
+      <segment state="final">
         <source>A language tag such as en-GB. Leave it empty for the page's language.</source>
         <target>Un code de langue comme fr-CA. Laissez ce champ vide pour la langue de la page.</target>
       </segment>
     </unit>
     <unit id="1c8f1ef3aa6c5c32">
-      <segment state="translated">
+      <segment state="final">
         <source>All fields are needed unless they say “optional”. After this, we email you a 6-digit code to type on the next page.</source>
         <target>Tous les champs sont obligatoires, sauf ceux marqués « facultatif ». Nous vous enverrons ensuite par courriel un code à 6 chiffres à saisir sur la page suivante.</target>
       </segment>
     </unit>
     <unit id="45205edbabe40b0c">
-      <segment state="translated">
+      <segment state="final">
         <source>An account without a password can't wait for its email address to be confirmed; set a password first.</source>
         <target>Un compte sans mot de passe ne peut pas attendre la confirmation de son adresse courriel ; définissez d’abord un mot de passe.</target>
       </segment>
     </unit>
     <unit id="8c4122da16487ec0">
-      <segment state="translated">
+      <segment state="final">
         <source>Anyone can create an account. New accounts get the “{role}” role once they confirm their email address.</source>
         <target>Tout le monde peut créer un compte. Les nouveaux comptes reçoivent le rôle « {role} » une fois leur adresse courriel confirmée.</target>
       </segment>
     </unit>
     <unit id="326d9c957d5a6cd9">
-      <segment state="translated">
+      <segment state="final">
         <source>Cancel upload</source>
         <target>Annuler le téléversement</target>
       </segment>
     </unit>
     <unit id="36c0a5cff6831c23">
-      <segment state="translated">
+      <segment state="final">
         <source>Change your email address</source>
         <target>Changer votre adresse courriel</target>
       </segment>
     </unit>
     <unit id="e38bc21697727c9a">
-      <segment state="translated">
+      <segment state="final">
         <source>Choose a file to upload.</source>
         <target>Choisissez un fichier à téléverser.</target>
       </segment>
     </unit>
     <unit id="e8c63d0348a38ba2">
-      <segment state="translated">
+      <segment state="final">
         <source>Choose a picture to upload.</source>
         <target>Choisissez une image à téléverser.</target>
       </segment>
     </unit>
     <unit id="2a6df3aac68bec4c">
-      <segment state="translated">
+      <segment state="final">
         <source>Confirm my email address</source>
         <target>Confirmer mon adresse courriel</target>
       </segment>
     </unit>
     <unit id="00ba842307fb745d">
-      <segment state="translated">
+      <segment state="final">
         <source>Confirm my new email address</source>
         <target>Confirmer ma nouvelle adresse courriel</target>
       </segment>
     </unit>
     <unit id="b835b7d6ded7051e">
-      <segment state="translated">
+      <segment state="final">
         <source>Confirm your email address</source>
         <target>Confirmez votre adresse courriel</target>
       </segment>
     </unit>
     <unit id="d80097d086dd7512">
-      <segment state="translated">
+      <segment state="final">
         <source>Contact email address</source>
         <target>Adresse courriel de contact</target>
       </segment>
     </unit>
     <unit id="da5e97d033f7b483">
-      <segment state="translated">
+      <segment state="final">
         <source>Counted on this site’s own server, without cookies or anything that identifies a visitor. Days run from midnight to midnight in the site’s time zone ({zone}).</source>
         <target>Comptées sur le serveur de ce site, sans témoins ni rien qui identifie les visiteurs. Les jours vont de minuit à minuit dans le fuseau horaire du site ({zone}).</target>
       </segment>
     </unit>
     <unit id="f2488fd4ef4adbc6">
-      <segment state="translated">
+      <segment state="final">
         <source>Email address</source>
         <target>Adresse courriel</target>
       </segment>
     </unit>
     <unit id="1b00d2ac8cb22b85">
-      <segment state="translated">
+      <segment state="final">
         <source>Email address:</source>
         <target>Adresse courriel :</target>
       </segment>
     </unit>
     <unit id="848f0ca2c125e4dc">
-      <segment state="translated">
+      <segment state="final">
         <source>Email subject</source>
         <target>Objet du courriel</target>
       </segment>
     </unit>
     <unit id="96ac7e5ca168b001">
-      <segment state="translated">
+      <segment state="final">
         <source>Emails from the site are written in this language.</source>
         <target>Les courriels du site sont écrits dans cette langue.</target>
       </segment>
     </unit>
     <unit id="84a6bb7491d2cac7">
-      <segment state="translated">
+      <segment state="final">
         <source>Enter an email address in the right format, like name@example.com</source>
         <target>Saisissez une adresse courriel au bon format, comme nom@example.com</target>
       </segment>
     </unit>
     <unit id="d92d082ed49ad1e4">
-      <segment state="translated">
+      <segment state="final">
         <source>Enter an email address such as name@example.org.</source>
         <target>Saisissez une adresse courriel, comme nom@example.org.</target>
       </segment>
     </unit>
     <unit id="2b10ccd5ca679294">
-      <segment state="translated">
+      <segment state="final">
         <source>Enter the email address you sign in with. We will email you a 6-digit code to type on the next page.</source>
         <target>Saisissez l’adresse courriel avec laquelle vous vous connectez. Nous vous enverrons par courriel un code à 6 chiffres à saisir sur la page suivante.</target>
       </segment>
     </unit>
     <unit id="ce2925d1572cce2b">
-      <segment state="translated">
+      <segment state="final">
         <source>File to upload</source>
         <target>Fichier à téléverser</target>
       </segment>
     </unit>
     <unit id="ed3bcecc81cdaa19">
-      <segment state="translated">
+      <segment state="final">
         <source>If it was you, sign in with your email address and password. If you have forgotten your password, choose “Forgot your password?” on the sign-in page.</source>
         <target>Si c’était vous, connectez-vous avec votre adresse courriel et votre mot de passe. Si vous avez oublié votre mot de passe, choisissez « Mot de passe oublié ? » sur la page de connexion.</target>
       </segment>
     </unit>
     <unit id="1646ec7e94017f5b">
-      <segment state="translated">
+      <segment state="final">
         <source>If it wasn’t you, you can ignore this email. Your account and your password stay as they are.</source>
         <target>Si ce n’était pas vous, vous pouvez ignorer ce courriel. Votre compte et votre mot de passe restent inchangés.</target>
       </segment>
     </unit>
     <unit id="6bc71647ef1c73a3">
-      <segment state="translated">
+      <segment state="final">
         <source>If it wasn’t you, you can ignore this email: nothing changes until the code is typed.</source>
         <target>Si ce n’était pas vous, vous pouvez ignorer ce courriel : rien ne change tant que le code n’est pas saisi.</target>
       </segment>
     </unit>
     <unit id="7945af1636674d68">
-      <segment state="translated">
+      <segment state="final">
         <source>If it wasn’t you, you can ignore this email: the account can’t be used until the code is typed, and it is removed after a week.</source>
         <target>Si ce n’était pas vous, vous pouvez ignorer ce courriel : le compte ne peut pas être utilisé tant que le code n’est pas saisi, et il est supprimé au bout d’une semaine.</target>
       </segment>
     </unit>
     <unit id="8f86a232bbd2f5eb">
-      <segment state="translated">
+      <segment state="final">
         <source>If there is an account for that address, we have emailed it a 6-digit code. The code works for {duration}, and only once.</source>
         <target>S’il existe un compte pour cette adresse, nous lui avons envoyé par courriel un code à 6 chiffres. Le code est valable {duration}, et une seule fois.</target>
       </segment>
     </unit>
     <unit id="0541782fa7b744b8">
-      <segment state="translated">
+      <segment state="final">
         <source>If this address can be used for a new account, we have emailed it a 6-digit code. The code works for {duration}, and only once.</source>
         <target>Si cette adresse peut servir à un nouveau compte, nous lui avons envoyé par courriel un code à 6 chiffres. Le code est valable {duration}, et une seule fois.</target>
       </segment>
     </unit>
     <unit id="6c70099fd49f4f16">
-      <segment state="translated">
+      <segment state="final">
         <source>If this address can be used, we have emailed it a 6-digit code. The code works for {duration}, and only once.</source>
         <target>Si cette adresse peut être utilisée, nous lui avons envoyé par courriel un code à 6 chiffres. Le code est valable {duration}, et une seule fois.</target>
       </segment>
     </unit>
     <unit id="5833a166f25ae09d">
-      <segment state="translated">
+      <segment state="final">
         <source>If you did not ask for this, you can ignore this email: nothing changes until the code is used.</source>
         <target>Si vous n’avez rien demandé, vous pouvez ignorer ce courriel : rien ne change tant que le code n’est pas utilisé.</target>
       </segment>
     </unit>
     <unit id="f286776611ef7068">
-      <segment state="translated">
+      <segment state="final">
         <source>If you weren’t expecting this, you can ignore this email: no account is made until the code is used.</source>
         <target>Si vous ne vous y attendiez pas, vous pouvez ignorer ce courriel : aucun compte n’est créé tant que le code n’est pas utilisé.</target>
       </segment>
     </unit>
     <unit id="bb0d06f56708ee27">
-      <segment state="translated">
+      <segment state="final">
         <source>New email address</source>
         <target>Nouvelle adresse courriel</target>
       </segment>
     </unit>
     <unit id="335099e7833025d4">
-      <segment state="translated">
+      <segment state="final">
         <source>No email after a few minutes? Check your spam folder. You can ask for a new code once a minute.</source>
         <target>Pas de courriel au bout de quelques minutes ? Vérifiez vos courriers indésirables. Vous pouvez demander un nouveau code une fois par minute.</target>
       </segment>
     </unit>
     <unit id="738aa17fbf8f0e7b">
-      <segment state="translated">
+      <segment state="final">
         <source>People who chose {language} for their emails and the admin panel get {main} instead.</source>
         <target>Les personnes qui ont choisi {language} pour leurs courriels et l’administration passent à {main}.</target>
       </segment>
     </unit>
     <unit id="b672347e4f6fe1ba">
-      <segment state="translated">
+      <segment state="final">
         <source>Reply to this email to answer them at {email}.</source>
         <target>Répondez à ce courriel pour écrire à la personne à l’adresse {email}.</target>
       </segment>
     </unit>
     <unit id="82cdf25cce6eee23">
-      <segment state="translated">
+      <segment state="final">
         <source>SVG pictures can't be used as a profile picture. Upload a JPEG, PNG or WebP picture.</source>
         <target>Les images SVG ne peuvent pas servir de photo de profil. Téléversez une image JPEG, PNG ou WebP.</target>
       </segment>
     </unit>
     <unit id="d97dc28ae34eab97">
-      <segment state="translated">
+      <segment state="final">
         <source>Sent for review. The editors have been told by email.</source>
         <target>Envoyée en relecture. Les éditeurs ont été prévenus par courriel.</target>
       </segment>
     </unit>
     <unit id="6af9519745928e76">
-      <segment state="translated">
+      <segment state="final">
         <source>Sent: the question, and the page the person chooses to share or asks a suggestion for. Never lists of people, email addresses, the audit log or other pages.</source>
         <target>Envoyé : la question, et la page que la personne choisit de partager ou pour laquelle elle demande une suggestion. Jamais de listes de personnes, d’adresses courriel, le journal d’audit ni d’autres pages.</target>
       </segment>
     </unit>
     <unit id="b054b0d3f1e537b3">
-      <segment state="translated">
+      <segment state="final">
         <source>Shown next to your name on the site and in emails. Your first name is shown if you leave it empty.</source>
         <target>Affiché à côté de votre nom sur le site et dans les courriels. Votre prénom est affiché si vous laissez ce champ vide.</target>
       </segment>
     </unit>
     <unit id="d9e5584e729a852c">
-      <segment state="translated">
+      <segment state="final">
         <source>Shown next to your work and in emails. Shown as “{first_name}” if left empty.</source>
         <target>Affiché à côté de votre travail et dans les courriels. « {first_name} » est affiché si vous laissez ce champ vide.</target>
       </segment>
     </unit>
     <unit id="daa72fc1cb16f30e">
-      <segment state="translated">
+      <segment state="final">
         <source>Shown next to your work and in emails. Your first name is shown if you leave it empty.</source>
         <target>Affiché à côté de votre travail et dans les courriels. Votre prénom est affiché si vous laissez ce champ vide.</target>
       </segment>
     </unit>
     <unit id="9bcf81a23f915e32">
-      <segment state="translated">
+      <segment state="final">
         <source>Someone signed up for {site} with this email address. To confirm it is yours, type this code on the page that asks for it:</source>
         <target>Quelqu’un s’est inscrit sur {site} avec cette adresse courriel. Pour confirmer qu’elle est bien à vous, saisissez ce code sur la page qui le demande :</target>
       </segment>
     </unit>
     <unit id="c0bded503c093617">
-      <segment state="translated">
+      <segment state="final">
         <source>Someone tried to sign up for {site} with your email address</source>
         <target>Quelqu’un a essayé de s’inscrire sur {site} avec votre adresse courriel</target>
       </segment>
     </unit>
     <unit id="13a56e80ed2cf51d">
-      <segment state="translated">
+      <segment state="final">
         <source>Someone tried to sign up for {site} with your email address. You already have an account there, so nothing was changed and no new account was made.</source>
         <target>Quelqu’un a essayé de s’inscrire sur {site} avec votre adresse courriel. Vous y avez déjà un compte : rien n’a donc été modifié et aucun nouveau compte n’a été créé.</target>
       </segment>
     </unit>
     <unit id="94b96b695999790e">
-      <segment state="translated">
+      <segment state="final">
         <source>The email address of your account on {site} has changed</source>
         <target>L’adresse courriel de votre compte sur {site} a changé</target>
       </segment>
     </unit>
     <unit id="f1c4c6c380315cc7">
-      <segment state="translated">
+      <segment state="final">
         <source>The email address of your account on {site} is now {email}. From now on you sign in with that address, and our emails go there.</source>
         <target>L’adresse courriel de votre compte sur {site} est désormais {email}. À partir de maintenant, vous vous connectez avec cette adresse et nos courriels y sont envoyés.</target>
       </segment>
     </unit>
     <unit id="2304168ff1f66751">
-      <segment state="translated">
+      <segment state="final">
         <source>The email address that gets the messages. It is never shown on the page.</source>
         <target>L’adresse courriel qui reçoit les messages. Elle n’est jamais affichée sur la page.</target>
       </segment>
     </unit>
     <unit id="a96528eea05da871">
-      <segment state="translated">
+      <segment state="final">
         <source>The language of your emails and of the admin panel, where it has been translated.</source>
         <target>La langue de vos courriels et de l’administration, là où elle est traduite.</target>
       </segment>
     </unit>
     <unit id="3cf090fd18937ed9">
-      <segment state="translated">
+      <segment state="final">
         <source>The subject of the emails you get.</source>
         <target>L’objet des courriels que vous recevez.</target>
       </segment>
     </unit>
     <unit id="223b82dc84300cc2">
-      <segment state="translated">
+      <segment state="final">
         <source>This SVG file has nothing left to show once it is made safe. Upload a PNG instead.</source>
         <target>Ce fichier SVG n’a plus rien à afficher une fois sécurisé. Téléversez plutôt un PNG.</target>
       </segment>
     </unit>
     <unit id="6a204b3de85a373e">
-      <segment state="translated">
+      <segment state="final">
         <source>To accept, go to the sign-in page of {site}, choose “Accept an invitation”, and type your email address and this invitation code:</source>
         <target>Pour accepter, allez sur la page de connexion de {site}, choisissez « Accepter une invitation », puis saisissez votre adresse courriel et ce code d’invitation :</target>
       </segment>
     </unit>
     <unit id="ac60345e79847ef3">
-      <segment state="translated">
+      <segment state="final">
         <source>Type the email address of your account and the setup code you were given. Then you choose your password.</source>
         <target>Saisissez l’adresse courriel de votre compte et le code de configuration qui vous a été donné. Vous choisirez ensuite votre mot de passe.</target>
       </segment>
     </unit>
     <unit id="c54839f88a5fdf73">
-      <segment state="translated">
+      <segment state="final">
         <source>Type the email address the invitation was sent to and the 6-digit invitation code from the email. Then you set up your account.</source>
         <target>Saisissez l’adresse courriel à laquelle l’invitation a été envoyée et le code d’invitation à 6 chiffres du courriel. Vous configurerez ensuite votre compte.</target>
       </segment>
     </unit>
     <unit id="e44f3a85acf5fb04">
-      <segment state="translated">
+      <segment state="final">
         <source>Upload a file</source>
         <target>Téléverser un fichier</target>
       </segment>
     </unit>
     <unit id="3ea5f2ab32440769">
-      <segment state="translated">
+      <segment state="final">
         <source>Upload media</source>
         <target>Téléverser des médias</target>
       </segment>
     </unit>
     <unit id="0aa62f7898f3c61b">
-      <segment state="translated">
+      <segment state="final">
         <source>Upload picture</source>
         <target>Téléverser l’image</target>
       </segment>
     </unit>
     <unit id="81a53c5aaa74430d">
-      <segment state="translated">
+      <segment state="final">
         <source>Upload them in the media library</source>
         <target>Téléversez-les dans la médiathèque</target>
       </segment>
     </unit>
     <unit id="3b768aa3ef4800ff">
-      <segment state="translated">
+      <segment state="final">
         <source>Use another email address</source>
         <target>Utiliser une autre adresse courriel</target>
       </segment>
     </unit>
     <unit id="40bf29c01cc69791">
-      <segment state="translated">
+      <segment state="final">
         <source>We email a 6-digit code to the new address. Your address changes only once you type that code here. Then we tell your old address about the change.</source>
         <target>Nous envoyons par courriel un code à 6 chiffres à la nouvelle adresse. Votre adresse ne change qu’une fois ce code saisi ici. Nous prévenons ensuite votre ancienne adresse du changement.</target>
       </segment>
     </unit>
     <unit id="caa17f04b5a52473">
-      <segment state="translated">
+      <segment state="final">
         <source>We email a code to this address to check it is yours.</source>
         <target>Nous envoyons un code par courriel à cette adresse pour vérifier qu’elle est bien à vous.</target>
       </segment>
     </unit>
     <unit id="5d6b2c9ef1ef2a01">
-      <segment state="translated">
+      <segment state="final">
         <source>We email them a 6-digit invitation code, never a link. They type it on this site’s sign-in page, under “Accept an invitation”. The code works for 7 days and only once.</source>
         <target>Nous lui envoyons par courriel un code d’invitation à 6 chiffres, jamais un lien. La personne le saisit sur la page de connexion de ce site, sous « Accepter une invitation ». Le code est valable 7 jours et une seule fois.</target>
       </segment>
     </unit>
     <unit id="abc36c9c6eee7a79">
-      <segment state="translated">
+      <segment state="final">
         <source>We email you a code to check it is yours. You sign in with it.</source>
         <target>Nous vous envoyons un code par courriel pour vérifier qu’elle est bien à vous. Elle vous sert à vous connecter.</target>
       </segment>
     </unit>
     <unit id="f69eeb77697b4aa4">
-      <segment state="translated">
+      <segment state="final">
         <source>We never send links in our emails.</source>
         <target>Nous n’envoyons jamais de liens dans nos courriels.</target>
       </segment>
     </unit>
     <unit id="ac44260169ab69f6">
-      <segment state="translated">
+      <segment state="final">
         <source>We sent it by email to {email}. You can type it with or without spaces.</source>
         <target>Nous l’avons envoyé par courriel à {email}. Vous pouvez le saisir avec ou sans espaces.</target>
       </segment>
     </unit>
     <unit id="acf02ada6cba251b">
-      <segment state="translated">
+      <segment state="final">
         <source>When this is off, only people you invite can join. When it is on, the sign-in page has a “Create an account” link, and people confirm their email address with a code before they can sign in.</source>
         <target>Si cette option est désactivée, seules les personnes que vous invitez peuvent s’inscrire. Si elle est activée, la page de connexion affiche un lien « Créer un compte », et les personnes confirment leur adresse courriel avec un code avant de pouvoir se connecter.</target>
       </segment>
     </unit>
     <unit id="ea66a754cf1cc732">
-      <segment state="translated">
+      <segment state="final">
         <source>With the country code, for example +44 20 7946 0000. Leave it empty to keep it private.</source>
         <target>Avec l’indicatif du pays, par exemple +1 514 555 0123. Laissez vide pour qu’il reste privé.</target>
       </segment>
     </unit>
     <unit id="974211c59013dad1">
-      <segment state="translated">
+      <segment state="final">
         <source>You asked to sign in to {site} with this email address from now on. To confirm it is yours, type this code on the page that asks for it:</source>
         <target>Vous avez demandé à vous connecter désormais à {site} avec cette adresse courriel. Pour confirmer qu’elle est bien à vous, saisissez ce code sur la page qui le demande :</target>
       </segment>
     </unit>
     <unit id="c40382596d108085">
-      <segment state="translated">
+      <segment state="final">
         <source>You haven’t confirmed your email address yet. Type the code we emailed you, or send a new one.</source>
         <target>Vous n’avez pas encore confirmé votre adresse courriel. Saisissez le code que nous vous avons envoyé par courriel, ou demandez-en un nouveau.</target>
       </segment>
     </unit>
     <unit id="a4fd093adf609451">
-      <segment state="translated">
+      <segment state="final">
         <source>Your code to confirm your email address for {site}</source>
         <target>Votre code pour confirmer votre adresse courriel sur {site}</target>
       </segment>
     </unit>
     <unit id="b45f372ddff20381">
-      <segment state="translated">
+      <segment state="final">
         <source>Your code to confirm your new email address for {site}</source>
         <target>Votre code pour confirmer votre nouvelle adresse courriel sur {site}</target>
       </segment>
     </unit>
     <unit id="3fa7c5ef191f6fdd">
-      <segment state="translated">
+      <segment state="final">
         <source>Your email address</source>
         <target>Votre adresse courriel</target>
       </segment>
     </unit>
     <unit id="3c449814eee4b6dd">
-      <segment state="translated">
+      <segment state="final">
         <source>Your email address is confirmed and your account is ready. Sign in with {email} and your password.</source>
         <target>Votre adresse courriel est confirmée et votre compte est prêt. Connectez-vous avec {email} et votre mot de passe.</target>
       </segment>
     </unit>
     <unit id="7d1073a221c2dc46">
-      <segment state="translated">
+      <segment state="final">
         <source>Your email address is now {email}. Sign in with it from now on.</source>
         <target>Votre adresse courriel est désormais {email}. Utilisez-la dorénavant pour vous connecter.</target>
       </segment>
     </unit>
     <unit id="f7d63dbf426b241d">
-      <segment state="translated">
+      <segment state="final">
         <source>{effective_name} hasn’t confirmed their email address yet, so they can’t sign in anyway.</source>
         <target>{effective_name} n’a pas encore confirmé son adresse courriel et ne peut donc de toute façon pas se connecter.</target>
       </segment>
     </unit>
     <unit id="7afd507c0009cd50">
-      <segment state="translated">
+      <segment state="final">
         <source>{name} signed up but hasn’t typed the code we emailed them yet, so they can’t sign in. If they don’t, the account is removed a week after they signed up.</source>
         <target>{name} s’est inscrit, mais n’a pas encore saisi le code que nous lui avons envoyé par courriel, et ne peut donc pas se connecter. Sans cela, le compte est supprimé une semaine après l’inscription.</target>
       </segment>
     </unit>
     <unit id="3638ad9db582fed6">
-      <segment state="translated">
+      <segment state="final">
         <source>Upload captions in {language}</source>
         <target>Téléverser des sous-titres en {language}</target>
       </segment>
     </unit>
     <unit id="00d07bcf7be10f76">
-      <segment state="translated">
+      <segment state="final">
         <source>Only email addresses at {domains} can join this site. Use an address there.</source>
         <target>Seules les adresses courriel en {domains} peuvent rejoindre ce site. Utilisez une telle adresse.</target>
       </segment>
     </unit>
     <unit id="bb9d1aaff9947693">
-      <segment state="translated">
+      <segment state="final">
         <source>Only people with an email address at {domains} can create an account here. Use your address there.</source>
         <target>Seules les personnes ayant une adresse courriel en {domains} peuvent créer un compte ici. Utilisez cette adresse.</target>
       </segment>
     </unit>
     <unit id="117a23fc08475b88">
-      <segment state="translated">
+      <segment state="final">
         <source>Register with your organisation email</source>
         <target>Inscrivez-vous avec l’adresse courriel de votre organisation</target>
       </segment>
     </unit>
     <unit id="6596bdbaf3e01ea8">
-      <segment state="translated">
+      <segment state="final">
         <source>Registration with an organisation email address</source>
         <target>Inscription avec une adresse courriel de l’organisation</target>
       </segment>
     </unit>
     <unit id="0fb575293eefaeb3">
-      <segment state="translated">
+      <segment state="final">
         <source>Use your email address at {domains}. Only people with an address there can create an account on this site.</source>
         <target>Utilisez votre adresse courriel en {domains}. Seules les personnes ayant une telle adresse peuvent créer un compte sur ce site.</target>
       </segment>
     </unit>
     <unit id="a63eeec25c99fee3">
-      <segment state="translated">
+      <segment state="final">
         <source>Your organisation lets people with an email address at {domains} create an account on members-only sites, even when anyone else can’t. They confirm their address with a code and get the role above.</source>
         <target>Votre organisation permet aux personnes ayant une adresse courriel en {domains} de créer un compte sur les sites réservés aux membres, même si les autres ne le peuvent pas. Elles confirment leur adresse avec un code et reçoivent le rôle ci-dessus.</target>
       </segment>
     </unit>
     <unit id="e4bb7053d27c23fe">
-      <segment state="translated">
+      <segment state="final">
         <source>Manage text messages</source>
         <target>Gérer les textos</target>
       </segment>
     </unit>
     <unit id="00b53252cd97c7f9">
-      <segment state="translated">
+      <segment state="final">
         <source>No text message provider is set up for this site yet.</source>
         <target>Aucun fournisseur de textos n’est encore configuré pour ce site.</target>
       </segment>
     </unit>
     <unit id="9003cc956719549a">
-      <segment state="translated">
+      <segment state="final">
         <source>See the text messages the site sent and its monthly budget, and send a test message.</source>
         <target>Voir les textos envoyés par le site et son budget mensuel, et envoyer un message de test.</target>
       </segment>
     </unit>
     <unit id="cc8915c21047b3fb">
-      <segment state="translated">
+      <segment state="final">
         <source>Text messages aren’t set up for this site.</source>
         <target>Les textos ne sont pas configurés pour ce site.</target>
       </segment>
     </unit>
     <unit id="7a8e8ab8ef5db165">
-      <segment state="translated">
+      <segment state="final">
         <source>Text messages can’t be sent to numbers in this country from this site.</source>
         <target>Ce site ne peut pas envoyer de textos aux numéros de ce pays.</target>
       </segment>
     </unit>
     <unit id="d3193f68506439c8">
-      <segment state="translated">
+      <segment state="final">
         <source>Text messages can’t be sent to this number. Check it, or use another mobile number.</source>
         <target>Impossible d’envoyer des textos à ce numéro. Vérifiez-le ou utilisez un autre numéro de cellulaire.</target>
       </segment>
     </unit>
     <unit id="04d6780ea5107e42">
-      <segment state="translated">
+      <segment state="final">
         <source>Text messages can’t be turned on yet: {problem} Ask whoever runs your sites to set up a provider.</source>
         <target>Les textos ne peuvent pas encore être activés : {problem} Demandez à la personne qui gère vos sites de configurer un fournisseur.</target>
       </segment>
     </unit>
     <unit id="9b4edabca3ddeae2">
-      <segment state="translated">
+      <segment state="final">
         <source>The report didn’t come from the text message provider.</source>
         <target>Le rapport ne provient pas du fournisseur de textos.</target>
       </segment>
     </unit>
     <unit id="1a50a7437682039a">
-      <segment state="translated">
+      <segment state="final">
         <source>The text message account has no credit left. Ask whoever runs your sites to top it up.</source>
         <target>Le compte texto n’a plus de crédit. Demandez à la personne qui gère vos sites de le recharger.</target>
       </segment>
     </unit>
     <unit id="849fab424b636517">
-      <segment state="translated">
+      <segment state="final">
         <source>The text message provider ({provider}) isn’t available any more.</source>
         <target>Le fournisseur de textos ({provider}) n’est plus disponible.</target>
       </segment>
     </unit>
     <unit id="b688029a7c30df46">
-      <segment state="translated">
+      <segment state="final">
         <source>The text message provider can’t do this.</source>
         <target>Le fournisseur de textos ne peut pas faire cela.</target>
       </segment>
     </unit>
     <unit id="6bd3676549724209">
-      <segment state="translated">
+      <segment state="final">
         <source>The text message provider couldn’t be reached. Try again later.</source>
         <target>Le fournisseur de textos est injoignable. Réessayez plus tard.</target>
       </segment>
     </unit>
     <unit id="da3bffaa4d1cb552">
-      <segment state="translated">
+      <segment state="final">
         <source>The text message provider didn’t answer in time. Try again.</source>
         <target>Le fournisseur de textos n’a pas répondu à temps. Réessayez.</target>
       </segment>
     </unit>
     <unit id="f0cb9a785ab22bd3">
-      <segment state="translated">
+      <segment state="final">
         <source>The text message provider is busy. Try again in a few minutes.</source>
         <target>Le fournisseur de textos est occupé. Réessayez dans quelques minutes.</target>
       </segment>
     </unit>
     <unit id="d255fb89ec205030">
-      <segment state="translated">
+      <segment state="final">
         <source>The text message provider refused the site’s key. Ask whoever runs your sites to check it.</source>
         <target>Le fournisseur de textos a refusé la clé du site. Demandez à la personne qui gère vos sites de la vérifier.</target>
       </segment>
     </unit>
     <unit id="c94f2548555b803c">
-      <segment state="translated">
+      <segment state="final">
         <source>The text message sender or region isn’t valid. Set the provider up again.</source>
         <target>L’expéditeur ou la région des textos n’est pas valide. Configurez de nouveau le fournisseur.</target>
       </segment>
     </unit>
     <unit id="dd2afb3ce9a805cf">
-      <segment state="translated">
+      <segment state="final">
         <source>This isn’t a mobile number, so it can’t get text messages. Use a mobile number.</source>
         <target>Ce n’est pas un numéro de cellulaire : il ne peut donc pas recevoir de textos. Utilisez un numéro de cellulaire.</target>
       </segment>
     </unit>
     <unit id="963e82faf8598a8d">
-      <segment state="translated">
+      <segment state="final">
         <source>This site has used its text message budget for this month. Ask whoever runs your sites to raise it.</source>
         <target>Ce site a utilisé son budget de textos pour ce mois. Demandez à la personne qui gère vos sites de l’augmenter.</target>
       </segment>
     </unit>
     <unit id="0869cc3462d227ff">
-      <segment state="translated">
+      <segment state="final">
         <source>Too many text messages were asked for. Try again in {minutes, plural, one {# minute} other {# minutes}}.</source>
         <target>Trop de textos ont été demandés. Réessayez dans {minutes, plural, one {# minute} many {# de minutes} other {# minutes}}.</target>
       </segment>
     </unit>
     <unit id="84f43fde984101fa">
-      <segment state="translated">
+      <segment state="final">
         <source>A phone number must be in E.164 form, for example +447700900123.</source>
         <target>Un numéro de téléphone doit être au format E.164, par exemple +15145550123.</target>
       </segment>
     </unit>
     <unit id="0d6c19077352e7d7">
-      <segment state="translated">
+      <segment state="final">
         <source>Add a mobile number</source>
         <target>Ajouter un numéro de cellulaire</target>
       </segment>
     </unit>
     <unit id="2437591f77d77707">
-      <segment state="translated">
+      <segment state="final">
         <source>Add your mobile number</source>
         <target>Ajoutez votre numéro de cellulaire</target>
       </segment>
     </unit>
     <unit id="aadce5ee2650bce4">
-      <segment state="translated">
+      <segment state="final">
         <source>Add your mobile number first, then choose the text messages you want.</source>
         <target>Ajoutez d’abord votre numéro de cellulaire, puis choisissez les textos que vous voulez recevoir.</target>
       </segment>
     </unit>
     <unit id="8948baa783b01b32">
-      <segment state="translated">
+      <segment state="final">
         <source>Change your number or your text messages</source>
         <target>Changer votre numéro ou vos textos</target>
       </segment>
     </unit>
     <unit id="f212bb06f2d0b74b">
-      <segment state="translated">
+      <segment state="final">
         <source>Confirm your mobile number</source>
         <target>Confirmez votre numéro de cellulaire</target>
       </segment>
     </unit>
     <unit id="0fca31f7da2cfb58">
-      <segment state="translated">
+      <segment state="final">
         <source>Enter a mobile number, like 07700 900123, or with the country code, like +44 7700 900123</source>
         <target>Saisissez un numéro de cellulaire, comme 514 555 0123, ou avec l’indicatif du pays, comme +1 514 555 0123</target>
       </segment>
     </unit>
     <unit id="3d3e0b4c3786383c">
-      <segment state="translated">
+      <segment state="final">
         <source>Enter your mobile number</source>
         <target>Saisissez votre numéro de cellulaire</target>
       </segment>
     </unit>
     <unit id="16480e93b2730d1e">
-      <segment state="translated">
+      <segment state="final">
         <source>For example 07700 900123. We send a 6-digit code to it by text message to check it is yours.</source>
         <target>Par exemple 514 555 0123. Nous lui envoyons un code à 6 chiffres par texto pour vérifier qu’il est bien à vous.</target>
       </segment>
     </unit>
     <unit id="7867ce08806de74d">
-      <segment state="translated">
+      <segment state="final">
         <source>If this number can be used, we have sent it a 6-digit code by text message. The code works for {duration}, and only once.</source>
         <target>Si ce numéro peut être utilisé, nous lui avons envoyé un code à 6 chiffres par texto. Le code est valable {duration}, et une seule fois.</target>
       </segment>
     </unit>
     <unit id="187e80ba4d8a22bb">
-      <segment state="translated">
+      <segment state="final">
         <source>Mobile number</source>
         <target>Numéro de cellulaire</target>
       </segment>
     </unit>
     <unit id="939a13f3a05eee33">
-      <segment state="translated">
+      <segment state="final">
         <source>Mobile number and text messages</source>
         <target>Numéro de cellulaire et textos</target>
       </segment>
     </unit>
     <unit id="a14070de1b22a860">
-      <segment state="translated">
+      <segment state="final">
         <source>Mobile number:</source>
         <target>Numéro de cellulaire :</target>
       </segment>
     </unit>
     <unit id="754d6c9de308acfa">
-      <segment state="translated">
+      <segment state="final">
         <source>No text message after a few minutes? Check the number. You can ask for a new code once a minute.</source>
         <target>Pas de textos au bout de quelques minutes ? Vérifiez le numéro. Vous pouvez demander un nouveau code une fois par minute.</target>
       </segment>
     </unit>
     <unit id="5b4ed22eb77f1fe9">
-      <segment state="translated">
+      <segment state="final">
         <source>Send me text messages</source>
         <target>M’envoyer des textos</target>
       </segment>
     </unit>
     <unit id="512662ed82c09f1d">
-      <segment state="translated">
+      <segment state="final">
         <source>Text messages</source>
         <target>Textos</target>
       </segment>
     </unit>
     <unit id="d7e8e1074d405f1c">
-      <segment state="translated">
+      <segment state="final">
         <source>That is already your mobile number.</source>
         <target>C’est déjà votre numéro de cellulaire.</target>
       </segment>
     </unit>
     <unit id="b6042aa6d90d9b00">
-      <segment state="translated">
+      <segment state="final">
         <source>The site forgets your number and sends you no more text messages. You can add a number again at any time.</source>
         <target>Le site oublie votre numéro et ne vous envoie plus de textos. Vous pouvez de nouveau ajouter un numéro à tout moment.</target>
       </segment>
     </unit>
     <unit id="60553e7618f3e137">
-      <segment state="translated">
+      <segment state="final">
         <source>This site can send you text messages, if you want them. A mobile number also lets you sign in with it instead of your email address.</source>
         <target>Ce site peut vous envoyer des textos, si vous le souhaitez. Un numéro de cellulaire vous permet aussi de vous connecter avec lui au lieu de votre adresse courriel.</target>
       </segment>
     </unit>
     <unit id="92743ee7ea3d3ec1">
-      <segment state="translated">
+      <segment state="final">
         <source>We send a 6-digit code to the number by text message. It becomes your number only once you type that code on the next page. We never send links.</source>
         <target>Nous envoyons un code à 6 chiffres au numéro par texto. Il ne devient votre numéro qu’une fois ce code saisi sur la page suivante. Nous n’envoyons jamais de liens.</target>
       </segment>
     </unit>
     <unit id="cf4e11d55ef13f74">
-      <segment state="translated">
+      <segment state="final">
         <source>We sent it by text message to {phone}. You can type it with or without spaces.</source>
         <target>Nous l’avons envoyé par texto au {phone}. Vous pouvez le saisir avec ou sans espaces.</target>
       </segment>
     </unit>
     <unit id="93a473219fddfc96">
-      <segment state="translated">
+      <segment state="final">
         <source>Which text messages</source>
         <target>Quels textos</target>
       </segment>
     </unit>
     <unit id="3f2d4f795433852b">
-      <segment state="translated">
+      <segment state="final">
         <source>You get no text messages.</source>
         <target>Vous ne recevez aucun texto.</target>
       </segment>
     </unit>
     <unit id="2f27d71bc665afb5">
-      <segment state="translated">
+      <segment state="final">
         <source>You get the text messages you chose.</source>
         <target>Vous recevez les textos que vous avez choisis.</target>
       </segment>
     </unit>
     <unit id="200c89e15c2784a7">
-      <segment state="translated">
+      <segment state="final">
         <source>You haven’t added a mobile number.</source>
         <target>Vous n’avez pas ajouté de numéro de cellulaire.</target>
       </segment>
     </unit>
     <unit id="34baa810b1b9d328">
-      <segment state="translated">
+      <segment state="final">
         <source>You will get no text messages from this site.</source>
         <target>Vous ne recevrez aucun texto de ce site.</target>
       </segment>
     </unit>
     <unit id="87e84eb7fb28dcf5">
-      <segment state="translated">
+      <segment state="final">
         <source>You will get the text messages you chose.</source>
         <target>Vous recevrez les textos que vous avez choisis.</target>
       </segment>
     </unit>
     <unit id="f53a87b6a601d7d4">
-      <segment state="translated">
+      <segment state="final">
         <source>Your mobile number</source>
         <target>Votre numéro de cellulaire</target>
       </segment>
     </unit>
     <unit id="dc9e00669b8a5d1e">
-      <segment state="translated">
+      <segment state="final">
         <source>Your mobile number is now {phone}.</source>
         <target>Votre numéro de cellulaire est désormais le {phone}.</target>
       </segment>
     </unit>
     <unit id="af38ed86f5d5b2d7">
-      <segment state="translated">
+      <segment state="final">
         <source>Your mobile number is removed. You get no more text messages from this site.</source>
         <target>Votre numéro de cellulaire est retiré. Vous ne recevrez plus de textos de ce site.</target>
       </segment>
     </unit>
     <unit id="f9affc8784546ade">
-      <segment state="translated">
+      <segment state="final">
         <source>Your mobile number is {phone}.</source>
         <target>Votre numéro de cellulaire est le {phone}.</target>
       </segment>
     </unit>
     <unit id="5c28c3f802c75a66">
-      <segment state="translated">
+      <segment state="final">
         <source>For example 07700 900123, or with the country code. The test message counts towards the budget.</source>
         <target>Par exemple 514 555 0123, ou avec l’indicatif du pays. Le message de test compte dans le budget.</target>
       </segment>
     </unit>
     <unit id="0e1df050cc0f2816">
-      <segment state="translated">
+      <segment state="final">
         <source>No text messages have been sent yet.</source>
         <target>Aucun texto n’a encore été envoyé.</target>
       </segment>
     </unit>
     <unit id="327f0f7c44e29215">
-      <segment state="translated">
+      <segment state="final">
         <source>This site sends security codes and the notifications people choose by text message (SMS). Whoever runs your sites sets up the provider.</source>
         <target>Ce site envoie par texto des codes de sécurité et les notifications que les personnes choisissent. La personne qui gère vos sites configure le fournisseur.</target>
       </segment>
     </unit>
     <unit id="d71bbd85bc383410">
-      <segment state="translated">
+      <segment state="final">
         <source>Email address or mobile number</source>
         <target>Adresse courriel ou numéro de cellulaire</target>
       </segment>
     </unit>
     <unit id="4ea5e8ceaa84fb5e">
-      <segment state="translated">
+      <segment state="final">
         <source>Enter a correct email address or mobile number, and password.</source>
         <target>Saisissez une adresse courriel ou un numéro de cellulaire et un mot de passe corrects.</target>
       </segment>
     </unit>
     <unit id="55d635a5bb1b3916">
-      <segment state="translated">
+      <segment state="final">
         <source>Enter the email address or the confirmed mobile number you sign in with. We will send you a 6-digit code to type on the next page: by text to a number, by email to an address.</source>
         <target>Saisissez l’adresse courriel ou le numéro de cellulaire confirmé avec lequel vous vous connectez. Nous vous enverrons un code à 6 chiffres à saisir sur la page suivante : par texto à un numéro, par courriel à une adresse.</target>
       </segment>
     </unit>
     <unit id="7d7f90f5fc555470">
-      <segment state="translated">
+      <segment state="final">
         <source>Enter your email address or mobile number</source>
         <target>Saisissez votre adresse courriel ou votre numéro de cellulaire</target>
       </segment>
     </unit>
     <unit id="1424e6471439b90b">
-      <segment state="translated">
+      <segment state="final">
         <source>If that number belongs to an account that may reset its password by text, we have sent it a 6-digit code. The code works for {duration}, and only once. If nothing comes, reset with your email address instead.</source>
         <target>Si ce numéro appartient à un compte dont le mot de passe peut être réinitialisé par texto, nous lui avons envoyé un code à 6 chiffres. Le code est valable {duration}, et une seule fois. Si rien n’arrive, utilisez plutôt votre adresse courriel.</target>
       </segment>
     </unit>
     <unit id="623578e78c5daefd">
-      <segment state="translated">
+      <segment state="final">
         <source>Mobile numbers can start with + and the country code.</source>
         <target>Les numéros de cellulaire peuvent commencer par + et l’indicatif du pays.</target>
       </segment>
     </unit>
     <unit id="717764dc74737504">
-      <segment state="translated">
+      <segment state="final">
         <source>People who manage the site reset their password by email only, to keep it safe.</source>
         <target>Les personnes qui gèrent le site ne réinitialisent leur mot de passe que par courriel, pour plus de sécurité.</target>
       </segment>
     </unit>
     <unit id="1dabed4f6fae709f">
-      <segment state="translated">
+      <segment state="final">
         <source>The address or confirmed number you sign in with. Mobile numbers can start with + and the country code.</source>
         <target>L’adresse ou le numéro confirmé avec lequel vous vous connectez. Les numéros de cellulaire peuvent commencer par + et l’indicatif du pays.</target>
       </segment>
     </unit>
     <unit id="f8e89d0d77a65070">
-      <segment state="translated">
+      <segment state="final">
         <source>The password of your account on {site} was just changed, after a code we sent to your mobile number.</source>
         <target>Le mot de passe de votre compte sur {site} vient d’être changé, après un code envoyé à votre numéro de cellulaire.</target>
       </segment>
     </unit>
     <unit id="15bfe031fcee8b0f">
-      <segment state="translated">
+      <segment state="final">
         <source>Use your email address or another number</source>
         <target>Utiliser votre adresse courriel ou un autre numéro</target>
       </segment>
     </unit>
     <unit id="9c05878f62d320cd">
-      <segment state="translated">
+      <segment state="final">
         <source>Names the video, for example "This page in British Sign Language".</source>
         <target>Nomme la vidéo, par exemple « Cette page en langue des signes québécoise ».</target>
       </segment>
     </unit>
     <unit id="17507dcf845793fa">
-      <segment state="translated">
+      <segment state="final">
         <source>Email:</source>
         <target>Courriel :</target>
       </segment>
     </unit>
     <unit id="859b7996b8d6fe5f">
-      <segment state="translated">
+      <segment state="final">
         <source>Leave out the email address</source>
         <target>Omettre l’adresse courriel</target>
       </segment>
     </unit>
     <unit id="26960779d067433f">
-      <segment state="translated">
+      <segment state="final">
         <source>The contact email address, from the site settings.</source>
         <target>L’adresse courriel de contact, issue des paramètres du site.</target>
       </segment>
     </unit>
     <unit id="f603b4589483df2a">
-      <segment state="translated">
+      <segment state="final">
         <source>The name, address, phone number and email address come from the site settings.</source>
         <target>Le nom, l’adresse, le numéro de téléphone et l’adresse courriel viennent des paramètres du site.</target>
       </segment>
     </unit>
     <unit id="50f340d761aca5fb">
-      <segment state="translated">
+      <segment state="final">
         <source>Add your own mobile number first, on My account: you need it to confirm changes once this is on.</source>
         <target>Ajoutez d’abord votre propre numéro de cellulaire, dans Mon compte : vous en aurez besoin pour confirmer les modifications une fois cette option activée.</target>
       </segment>
     </unit>
     <unit id="e9c667a0b5a57e3e">
-      <segment state="translated">
+      <segment state="final">
         <source>Everyone who makes such changes needs a confirmed mobile number. There is no way round it by email. Someone who lost their phone asks a person who manages people to remove their number, and then adds the new one.</source>
         <target>Toute personne qui fait de telles modifications doit avoir un numéro de cellulaire confirmé. Le courriel ne permet pas de s’en passer. Une personne qui a perdu son téléphone demande à quelqu’un qui gère les personnes de retirer son numéro, puis ajoute le nouveau.</target>
       </segment>
     </unit>
     <unit id="7d325bd14049d38b">
-      <segment state="translated">
+      <segment state="final">
         <source>First add your mobile number. We send the code to it, and no other way.</source>
         <target>Ajoutez d’abord votre numéro de cellulaire. Nous y envoyons le code, et nulle part ailleurs.</target>
       </segment>
     </unit>
     <unit id="fec03e6adc82675a">
-      <segment state="translated">
+      <segment state="final">
         <source>If it keeps happening, ask whoever runs your sites. They can make this change for you from the console, or check the text message provider.</source>
         <target>Si cela se reproduit, demandez à la personne qui gère vos sites. Elle peut faire cette modification pour vous depuis la console, ou vérifier le fournisseur de textos.</target>
       </segment>
     </unit>
     <unit id="b57904b95e3216aa">
-      <segment state="translated">
+      <segment state="final">
         <source>It needs text messages, which are off for this site. Ask whoever runs your sites to set them up.</source>
         <target>Elle nécessite les textos, qui sont désactivés pour ce site. Demandez à la personne qui gère vos sites de les configurer.</target>
       </segment>
     </unit>
     <unit id="6e1d523f57dc586c">
-      <segment state="translated">
+      <segment state="final">
         <source>No text message after a few minutes? You can ask for a new code once a minute. If your number has stopped our texts, reply START to our last message.</source>
         <target>Pas de textos au bout de quelques minutes ? Vous pouvez demander un nouveau code une fois par minute. Si votre numéro a arrêté nos textos, répondez START à notre dernier message.</target>
       </segment>
     </unit>
     <unit id="4209b043a8d9cdf6">
-      <segment state="translated">
+      <segment state="final">
         <source>On: important changes need a code sent by text message</source>
         <target>Activée : les modifications importantes nécessitent un code envoyé par texto</target>
       </segment>
     </unit>
     <unit id="d03d69e5946dc07f">
-      <segment state="translated">
+      <segment state="final">
         <source>Remove mobile number</source>
         <target>Retirer le numéro de cellulaire</target>
       </segment>
     </unit>
     <unit id="a08d0bba7e9de1d9">
-      <segment state="translated">
+      <segment state="final">
         <source>Remove the mobile number of {name}</source>
         <target>Retirer le numéro de cellulaire de {name}</target>
       </segment>
     </unit>
     <unit id="2f3ac2e4fcf4376b">
-      <segment state="translated">
+      <segment state="final">
         <source>Text messages are off for this site, so no code can be sent. Ask whoever runs your sites.</source>
         <target>Les textos sont désactivés pour ce site : aucun code ne peut donc être envoyé. Demandez à la personne qui gère vos sites.</target>
       </segment>
     </unit>
     <unit id="002296d0132d762d">
-      <segment state="translated">
+      <segment state="final">
         <source>The mobile number of {effective_name} is removed. They can add a new one on My account.</source>
         <target>Le numéro de cellulaire de {effective_name} est retiré. Cette personne peut en ajouter un nouveau dans Mon compte.</target>
       </segment>
     </unit>
     <unit id="62a96174770d5a09">
-      <segment state="translated">
+      <segment state="final">
         <source>This site asks for a code by text message before important changes, such as your password, who can read the site or who manages it. Nothing has changed yet.</source>
         <target>Ce site demande un code par texto avant les modifications importantes, comme votre mot de passe, qui peut lire le site ou qui le gère. Rien n’a encore changé.</target>
       </segment>
     </unit>
     <unit id="4d371e46e31613a8">
-      <segment state="translated">
+      <segment state="final">
         <source>Two-step confirmation is on. Important changes now need a code sent to your mobile number.</source>
         <target>La confirmation en deux étapes est activée. Les modifications importantes nécessitent désormais un code envoyé à votre numéro de cellulaire.</target>
       </segment>
     </unit>
     <unit id="ed0c86e372afa6c8">
-      <segment state="translated">
+      <segment state="final">
         <source>We will send a 6-digit code to your mobile number {phone}. It works for {duration}, and only once.</source>
         <target>Nous enverrons un code à 6 chiffres à votre numéro de cellulaire {phone}. Il est valable {duration}, et une seule fois.</target>
       </segment>
     </unit>
     <unit id="2d63ef5e9df81393">
-      <segment state="translated">
+      <segment state="final">
         <source>With two-step confirmation, a password alone can’t make important changes: changing a password, email address or mobile number, inviting an admin or editor, changing roles, turning features on or off, changing keys, who can read the site and who may sign up. Each time, the person types a 6-digit code we send to their mobile number, which then counts for 10 minutes.</source>
         <target>Avec la confirmation en deux étapes, un mot de passe seul ne suffit pas pour les modifications importantes : changer un mot de passe, une adresse courriel ou un numéro de cellulaire, inviter un administrateur ou un éditeur, changer des rôles, activer ou désactiver des fonctionnalités, changer des clés, qui peut lire le site et qui peut s’inscrire. À chaque fois, la personne saisit un code à 6 chiffres envoyé à son cellulaire, qui vaut ensuite pendant 10 minutes.</target>
       </segment>
     </unit>
     <unit id="e2276089d1eadff8">
-      <segment state="translated">
+      <segment state="final">
         <source>{effective_name} has no mobile number.</source>
         <target>{effective_name} n’a pas de numéro de cellulaire.</target>
       </segment>
     </unit>
     <unit id="4b1e834ed7e1e647">
-      <segment state="translated">
+      <segment state="final">
         <source>Email addresses and the text of the emails the site sends: codes, invitations, notifications and contact form messages.</source>
         <target>Les adresses courriel et le texte des courriels envoyés par le site : codes, invitations, notifications et messages du formulaire de contact.</target>
       </segment>
     </unit>
     <unit id="d0fa95636f03f1ab">
-      <segment state="translated">
+      <segment state="final">
         <source>Kept for 90 days. If you replied STOP, a scrambled form of the number is kept so it gets no more texts.</source>
         <target>Conservés pendant 90 jours. Si vous avez répondu STOP, une forme brouillée du numéro est conservée pour qu’il ne reçoive plus de textos.</target>
       </segment>
     </unit>
     <unit id="f02d93c70a62ae5f">
-      <segment state="translated">
+      <segment state="final">
         <source>Messages sent with a contact form are sent by email and never stored on the site.</source>
         <target>Les messages envoyés par un formulaire de contact partent par courriel et ne sont jamais stockés sur le site.</target>
       </segment>
     </unit>
     <unit id="a795ab7a94a128de">
-      <segment state="translated">
+      <segment state="final">
         <source>Mobile numbers and the text of the messages the site sends (sign-in codes and the notifications people chose), to deliver them and to check that a number is a real mobile number.</source>
         <target>Les numéros de cellulaire et le texte des messages envoyés par le site (codes de connexion et notifications choisies par les personnes), pour les remettre et vérifier qu’un numéro est bien celui d’un cellulaire.</target>
       </segment>
     </unit>
     <unit id="954968f3d7485f05">
-      <segment state="translated">
+      <segment state="final">
         <source>Only counts are kept, under a scrambled form of the email address or account and the internet address that tried, so they can’t be linked back to you or listed. They end by themselves within a day.</source>
         <target>Seuls des compteurs sont conservés, sous une forme brouillée de l’adresse courriel ou du compte et de l’adresse internet à l’origine de la tentative : ils ne peuvent donc être ni reliés à vous ni listés. Ils disparaissent d’eux-mêmes en un jour au plus.</target>
       </segment>
     </unit>
     <unit id="1949ccefe27916d3">
-      <segment state="translated">
+      <segment state="final">
         <source>Only if you added a number. Text notifications are sent only while you agree to them, and you can stop them at any time.</source>
         <target>Seulement si vous avez ajouté un numéro. Les notifications par texto ne sont envoyées que tant que vous les acceptez, et vous pouvez les arrêter à tout moment.</target>
       </segment>
     </unit>
     <unit id="a2832775e8a3b5d6">
-      <segment state="translated">
+      <segment state="final">
         <source>Text messages we sent you</source>
         <target>Textos que nous vous avons envoyés</target>
       </segment>
     </unit>
     <unit id="64d99f52eb742dd5">
-      <segment state="translated">
+      <segment state="final">
         <source>To check the 6-digit codes we send by email or text when you sign up, sign in or change something important.</source>
         <target>Pour vérifier les codes à 6 chiffres que nous envoyons par courriel ou texto quand vous vous inscrivez, vous connectez ou modifiez quelque chose d’important.</target>
       </segment>
     </unit>
     <unit id="dc930f3db7638555">
-      <segment state="translated">
+      <segment state="final">
         <source>To send texts, try again when sending fails and show that they arrived.</source>
         <target>Pour envoyer des textos, réessayer en cas d’échec et montrer qu’ils sont arrivés.</target>
       </segment>
     </unit>
     <unit id="0865c8446f7a9c8e">
-      <segment state="translated">
+      <segment state="final">
         <source>To sign you in with a code by text, to confirm important changes and to send you the text notifications you chose.</source>
         <target>Pour vous connecter avec un code par texto, confirmer les modifications importantes et vous envoyer les notifications par texto que vous avez choisies.</target>
       </segment>
     </unit>
     <unit id="470f5d35cc9dfde1">
-      <segment state="translated">
+      <segment state="final">
         <source>When an account is deleted, its email address, names, password, time zone and language are removed. What the person wrote stays on the site under “Former user”. Accounts that were never confirmed are removed after 7 days.</source>
         <target>Quand un compte est supprimé, son adresse courriel, ses noms, son mot de passe, son fuseau horaire et sa langue sont effacés. Ce que la personne a écrit reste sur le site sous « Ancien utilisateur ». Les comptes jamais confirmés sont supprimés après 7 jours.</target>
       </segment>
     </unit>
     <unit id="3bded39f8706118e">
-      <segment state="translated">
+      <segment state="final">
         <source>Accounts whose email address was never confirmed are deleted this long after they were made.</source>
         <target>Les comptes dont l’adresse courriel n’a jamais été confirmée sont supprimés après ce délai suivant leur création.</target>
       </segment>
     </unit>
     <unit id="e84bbd73240f186f">
-      <segment state="translated">
+      <segment state="final">
         <source>Invitations are deleted this long after they expired or were accepted, with the name and email address in them.</source>
         <target>Les invitations sont supprimées après ce délai suivant leur expiration ou leur acceptation, avec le nom et l’adresse courriel qu’elles contiennent.</target>
       </segment>
     </unit>
     <unit id="df343c30ae2190da">
-      <segment state="translated">
+      <segment state="final">
         <source>Text messages sent</source>
         <target>Textos envoyés</target>
       </segment>
     </unit>
     <unit id="da18965058af7c51">
-      <segment state="translated">
+      <segment state="final">
         <source>The record of each text message, with its text and the masked number, is deleted after this.</source>
         <target>La trace de chaque texto, avec son texte et le numéro masqué, est supprimée après ce délai.</target>
       </segment>
     </unit>
     <unit id="ee0cbb760d769bf3">
-      <segment state="translated">
+      <segment state="final">
         <source>This email has no link on purpose: type the site’s address yourself.</source>
         <target>Ce courriel ne contient volontairement aucun lien : saisissez vous-même l’adresse du site.</target>
       </segment>
     </unit>
     <unit id="4d5fed04fbbfd891">
-      <segment state="translated">
+      <segment state="final">
         <source>We are preparing it. We’ll email you when it is ready, usually within a few minutes.</source>
         <target>Nous le préparons. Nous vous enverrons un courriel quand il sera prêt, généralement en quelques minutes.</target>
       </segment>
     </unit>
     <unit id="cc4a42bf358fd85d">
-      <segment state="translated">
+      <segment state="final">
         <source>We are preparing the download of the data of {name}. We’ll email you when it is ready, usually within a few minutes.</source>
         <target>Nous préparons le téléchargement des données de {name}. Nous vous enverrons un courriel quand il sera prêt, généralement en quelques minutes.</target>
       </segment>
     </unit>
     <unit id="ffa0e79fce9ac6eb">
-      <segment state="translated">
+      <segment state="final">
         <source>We are preparing your download. We’ll email you when it is ready, usually within a few minutes.</source>
         <target>Nous préparons votre téléchargement. Nous vous enverrons un courriel quand il sera prêt, généralement en quelques minutes.</target>
       </segment>
     </unit>
     <unit id="5db9883d734ec5c2">
-      <segment state="translated">
+      <segment state="final">
         <source>Text notifications</source>
         <target>Notifications par texto</target>
       </segment>
     </unit>
     <unit id="ef839e3b4b081bce">
-      <segment state="translated">
+      <segment state="final">
         <source>The site sends the notifications you chose to your mobile number by text message. Codes you ask for don’t need this.</source>
         <target>Le site envoie par texto à votre numéro de cellulaire les notifications que vous avez choisies. Les codes que vous demandez n’en dépendent pas.</target>
       </segment>
     </unit>
     <unit id="10c01414745ee249">
-      <segment state="translated">
+      <segment state="final">
         <source>We use your name, email address and message only to answer you. They are sent by email and aren’t kept on this site.</source>
         <target>Nous utilisons votre nom, votre adresse courriel et votre message uniquement pour vous répondre. Ils sont envoyés par courriel et ne sont pas conservés sur ce site.</target>
       </segment>
     </unit>
     <unit id="12ed8bbdc38691eb">
-      <segment state="translated">
+      <segment state="final">
         <source>We use your number to check that it is yours, to sign you in, to confirm important changes and to send you the text messages you choose. The company that sends our text messages gets it too.</source>
         <target>Nous utilisons votre numéro pour vérifier qu’il est à vous, vous connecter, confirmer les modifications importantes et vous envoyer les textos que vous choisissez. L’entreprise qui envoie nos textos le reçoit aussi.</target>
       </segment>
     </unit>
     <unit id="b8da0d41ec07bdb1">
-      <segment state="translated">
+      <segment state="final">
         <source>Contact forms that send their messages to this email address. Change the address on those pages first.</source>
         <target>Les formulaires de contact qui envoient leurs messages à cette adresse courriel. Changez d’abord l’adresse sur ces pages.</target>
       </segment>
     </unit>
     <unit id="af584dfbc4c39945">
-      <segment state="translated">
+      <segment state="final">
         <source>Only the account’s number and a scrambled form of its email address, which nobody can read back, and only once the account is deleted. It is kept after that.</source>
         <target>Uniquement le numéro du compte et une forme brouillée de son adresse courriel, que personne ne peut relire, et seulement une fois le compte supprimé. Ils sont conservés ensuite.</target>
       </segment>
     </unit>
     <unit id="dc4b4b4a25db7b30">
-      <segment state="translated">
+      <segment state="final">
         <source>The text of pages and the files in the media library, because they belong to the site. A name or email address written in them stays until someone edits them.</source>
         <target>Le texte des pages et les fichiers de la médiathèque, car ils appartiennent au site. Un nom ou une adresse courriel qui y figure reste jusqu’à ce que quelqu’un le modifie.</target>
       </segment>
     </unit>
     <unit id="0c2acb3aff7be8c3">
-      <segment state="translated">
+      <segment state="final">
         <source>Your account on {site} has been deleted, with your name, email address and other details. What you wrote stays on the site, without your name.</source>
         <target>Votre compte sur {site} a été supprimé, avec votre nom, votre adresse courriel et vos autres informations. Ce que vous avez écrit reste sur le site, sans votre nom.</target>
       </segment>
     </unit>
     <unit id="141395eb35564fe5">
-      <segment state="translated">
+      <segment state="final">
         <source>Cookies</source>
         <target>Témoins (cookies)</target>
       </segment>
     </unit>
     <unit id="4e1be212d78807b9">
-      <segment state="translated">
+      <segment state="final">
         <source>How to reach them, for example a name and an email address. Only some organisations need one.</source>
         <target>Comment le joindre, par exemple un nom et une adresse courriel. Seules certaines organisations doivent en avoir un.</target>
       </segment>
     </unit>
     <unit id="5de34af7f72d56f8">
-      <segment state="translated">
+      <segment state="final">
         <source>The owner’s name, email address, phone number and postal address are in the site settings.</source>
         <target>Le nom, l’adresse courriel, le numéro de téléphone et l’adresse postale du propriétaire sont dans les paramètres du site.</target>
       </segment>
     </unit>
     <unit id="ba337b263df49ffb">
-      <segment state="translated">
+      <segment state="final">
         <source>This website sets no cookie while you only read it, and no advertising or tracking cookies. It sets these, each only when you do something that needs it:</source>
         <target>Ce site ne dépose aucun témoin tant que vous ne faites que le lire, et aucun témoin publicitaire ou de suivi. Il dépose ceux-ci, chacun uniquement quand vous faites quelque chose qui le nécessite :</target>
       </segment>

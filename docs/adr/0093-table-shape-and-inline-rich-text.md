@@ -1,6 +1,6 @@
 # 0093 — The table's shape, inline rich text and cut-off forms
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-03
 
 ## Context

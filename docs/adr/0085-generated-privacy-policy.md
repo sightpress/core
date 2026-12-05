@@ -1,6 +1,6 @@
 # 0085 — The generated Privacy Policy, its review and the record of processing
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-30
 
 ## Context

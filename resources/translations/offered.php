@@ -9,4 +9,27 @@
 
 declare(strict_types=1);
 
-return ['en-GB', 'es-ES', 'pt-PT'];
+return [
+    'de-AT',
+    'de-CH',
+    'de-DE',
+    'en-AU',
+    'en-CA',
+    'en-GB',
+    'en-IE',
+    'en-NZ',
+    'en-US',
+    'es-419',
+    'es-AR',
+    'es-ES',
+    'es-MX',
+    'es-US',
+    'fr-BE',
+    'fr-CA',
+    'fr-CH',
+    'fr-FR',
+    'it-CH',
+    'it-IT',
+    'pt-BR',
+    'pt-PT',
+];

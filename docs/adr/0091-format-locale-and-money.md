@@ -1,6 +1,6 @@
 # 0091 — The format locale and money formats
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-02
 
 ## Context

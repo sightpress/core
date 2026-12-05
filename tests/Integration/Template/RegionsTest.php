@@ -17,8 +17,8 @@ use SightPress\Core\User\Entity\User;
 use SightPress\Core\User\UserRepository;
 
 /**
- * The admin panel in a region's wording (I-6), with the drafts shown as a reviewer sees them. Without
- * `admin.draft_languages` a region nobody has reviewed isn't offered, and its people get the language's own wording.
+ * The admin panel in a region's wording (I-6). Every region is reviewed and offered; how drafts are hidden is unit
+ * tested in TranslationsTest with a folder of its own.
  */
 #[CoversNothing]
 final class RegionsTest extends TestCase
@@ -52,7 +52,7 @@ final class RegionsTest extends TestCase
     #[DataProvider('regions')]
     public function testTheScreensUseTheRegionsWording(string $locale, string $path, array $texts): void
     {
-        $html = (string) $this->signedIn($locale, true)->request('GET', $path)->getBody();
+        $html = (string) $this->signedIn($locale)->request('GET', $path)->getBody();
 
         foreach ($texts as $text) {
             self::assertStringContainsString($text, html_entity_decode($html, ENT_QUOTES | ENT_HTML5));
@@ -61,27 +61,24 @@ final class RegionsTest extends TestCase
 
     public function testTheLanguagesAreGroupedAndEachIsInItsOwnLanguage(): void
     {
-        $html = (string) $this->signedIn('pt-BR', true)->request('GET', '/admin')->getBody();
+        $html = (string) $this->signedIn('pt-BR')->request('GET', '/admin')->getBody();
 
         self::assertStringContainsString('<optgroup label="Português" lang="pt">', $html);
         self::assertStringContainsString('<option value="pt-BR" lang="pt-BR" selected>Português (Brasil)</option>', $html);
         self::assertStringContainsString('<option value="es-419" lang="es-419">Español latinoamericano</option>', $html);
     }
 
-    public function testDraftsAreNotOffered(): void
+    public function testALanguageNobodyHasTranslatedGetsBritishEnglish(): void
     {
-        $browser = $this->signedIn('pt-BR', false);
-        $html = (string) $browser->request('GET', '/admin')->getBody();
+        $html = (string) $this->signedIn('nl-NL')->request('GET', '/admin')->getBody();
 
-        self::assertStringContainsString('<option value="pt-PT" lang="pt-PT" selected>', $html);
-        self::assertStringNotContainsString('value="pt-BR"', $html);
-        self::assertStringNotContainsString('<optgroup', $html);
-        self::assertStringContainsString('ficheiro', (string) $browser->request('GET', '/admin/media')->getBody());
+        self::assertStringContainsString('<h2 id="dashboard-activity">Recent activity</h2>', $html);
+        self::assertStringContainsString('<option value="en-GB" lang="en-GB" selected>', $html);
     }
 
-    private function signedIn(string $locale, bool $drafts): Browser
+    private function signedIn(string $locale): Browser
     {
-        $this->site = new KernelSite('regions', tenant: ['admin' => ['default_locale' => 'en-GB', 'draft_languages' => $drafts]]);
+        $this->site = new KernelSite('regions', tenant: ['admin' => ['default_locale' => 'en-GB', 'draft_languages' => false]]);
         $container = $this->site->container();
         $now = new DateTimeImmutable();
         $user = new User('ada@example.org', 'Ada', 'Lovelace', 'Europe/London', $now, locale: $locale);

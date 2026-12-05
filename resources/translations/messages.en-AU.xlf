@@ -2,37 +2,37 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en-GB" trgLang="en-AU">
   <file id="messages">
     <unit id="bff8bb82dc963fb1">
-      <segment state="translated">
+      <segment state="final">
         <source>"{timezone}" is not a time zone. Use an IANA time zone such as "Europe/London".</source>
         <target>"{timezone}" is not a time zone. Use an IANA time zone such as "Australia/Sydney".</target>
       </segment>
     </unit>
     <unit id="ea66a754cf1cc732">
-      <segment state="translated">
+      <segment state="final">
         <source>With the country code, for example +44 20 7946 0000. Leave it empty to keep it private.</source>
         <target>With the country code, for example +61 2 5550 0000. Leave it empty to keep it private.</target>
       </segment>
     </unit>
     <unit id="84f43fde984101fa">
-      <segment state="translated">
+      <segment state="final">
         <source>A phone number must be in E.164 form, for example +447700900123.</source>
         <target>A phone number must be in E.164 form, for example +61491570156.</target>
       </segment>
     </unit>
     <unit id="0fca31f7da2cfb58">
-      <segment state="translated">
+      <segment state="final">
         <source>Enter a mobile number, like 07700 900123, or with the country code, like +44 7700 900123</source>
         <target>Enter a mobile number, like 0491 570 156, or with the country code, like +61 491 570 156</target>
       </segment>
     </unit>
     <unit id="16480e93b2730d1e">
-      <segment state="translated">
+      <segment state="final">
         <source>For example 07700 900123. We send a 6-digit code to it by text message to check it is yours.</source>
         <target>For example 0491 570 156. We send a 6-digit code to it by text message to check it is yours.</target>
       </segment>
     </unit>
     <unit id="5c28c3f802c75a66">
-      <segment state="translated">
+      <segment state="final">
         <source>For example 07700 900123, or with the country code. The test message counts towards the budget.</source>
         <target>For example 0491 570 156, or with the country code. The test message counts towards the budget.</target>
       </segment>

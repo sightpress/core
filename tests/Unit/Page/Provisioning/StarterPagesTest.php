@@ -15,6 +15,7 @@ use SightPress\Core\Rbac\Contract\PageState;
 use SightPress\Core\Site\Contract\FirstAdmin;
 use SightPress\Core\Site\Contract\SiteProvisioning;
 use SightPress\Core\Tenant\OwnerType;
+use SightPress\Core\Template\Translations;
 use SightPress\Core\Tenant\Site;
 use SightPress\Core\Tests\Support\ArrayContainer;
 use SightPress\Core\Tests\Support\ContactFixture;
@@ -130,9 +131,9 @@ final class StarterPagesTest extends TestCase
     public function testTheStarterPagesOfALanguageNobodyHasReviewedAreNotUsed(): void
     {
         $fixture = new ContactFixture(['en-GB', 'fr', 'de-DE', 'it-IT']);
-        $starter = $this->starter($fixture, $fixture->pages->site);
 
-        self::assertSame(['en-GB', 'en-GB', 'en-GB'], [$starter->fallback('fr'), $starter->fallback('de-DE'), $starter->fallback('it-IT')]);
+        self::assertSame([null, 'de', 'it'], array_map($this->starter($fixture, $fixture->pages->site)->fallback(...), ['fr', 'de-DE', 'it-IT']), 'reviewed: their own pages');
+        self::assertSame(['en-GB', 'en-GB', 'en-GB'], array_map($this->starter($fixture, $fixture->pages->site, Translations::fromDirectories([]))->fallback(...), ['fr', 'de-DE', 'it-IT']), 'not offered: English');
     }
 
     public function testASiteWithoutStarterPagesHasNothingToWrite(): void
@@ -154,14 +155,14 @@ final class StarterPagesTest extends TestCase
         return is_string($data['html'] ?? null) ? $data['html'] : '';
     }
 
-    private function starter(ContactFixture $fixture, Site $site): StarterContent
+    private function starter(ContactFixture $fixture, Site $site, ?Translations $translations = null): StarterContent
     {
         return new StarterContent(
             $fixture->pages->editor(),
             $fixture->pages->repository(),
             $fixture->pages->addresses(),
             $fixture->pages->database->settings(),
-            $fixture->auth->translations,
+            $translations ?? $fixture->auth->translations,
             $fixture->auth->twig,
             $fixture->pages->clock,
             $site,
