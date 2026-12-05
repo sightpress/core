@@ -72,8 +72,9 @@ final class SiteLocaleCommandsTest extends TestCase
         );
         self::assertSame(['en-GB', 'pt-PT'], $this->site()->locales);
         self::assertSame(['en-GB', 'pt-PT'], $this->inside()->locales);
-        $entry = Services::get($this->services(), AuditLog::class)->find(new AuditFilter(), 1)[0];
-        self::assertSame(['settings.changed', null], [$entry->action, $entry->actorId]);
+        // Only the settings entries: newest-first goes by time, and the wall clock can step back after setUp's entries.
+        $entries = Services::get($this->services(), AuditLog::class)->find(new AuditFilter(entityType: 'settings'), 10);
+        self::assertSame([['settings.changed', null]], array_map(static fn ($entry): array => [$entry->action, $entry->actorId], $entries));
 
         self::assertSame(Command::FAILURE, $this->console(['command' => 'site:locale:add', 'slug' => 'demo', 'locale' => 'pt-PT']));
         self::assertStringContainsString('The site is already written in European Portuguese (pt-PT).', $this->stderr);
