@@ -45,10 +45,17 @@ final class PageAdminModuleTest extends TestCase
             \SightPress\Core\Page\Admin\Http\PagePurgeHandler::class, \SightPress\Core\Page\Admin\Http\RedirectsHandler::class,
             \SightPress\Core\Page\Revision\RevisionHistory::class, \SightPress\Core\Page\Revision\RevisionDiff::class,
             \SightPress\Core\Page\Admin\Http\PageRevisionsHandler::class, \SightPress\Core\Page\Admin\Http\PageRevisionHandler::class,
-            \SightPress\Core\Page\Admin\Http\PageScheduleHandler::class,
+            \SightPress\Core\Page\Admin\Http\PageScheduleHandler::class, \SightPress\Core\Page\Admin\Editor\PageSaving::class,
+            \SightPress\Core\Page\Admin\Document\DocumentAssembler::class, \SightPress\Core\Page\Admin\Http\PageDocumentHandler::class,
+            \SightPress\Core\Page\Admin\Document\PageEditors::class,
         ] as $class) {
             self::assertArrayHasKey($class, $registry->services());
         }
+        $factory = $registry->services()[\SightPress\Core\Page\Admin\Document\PageEditors::class]->item->factory;
+        self::assertNotNull($factory);
+        $editors = $factory(new \SightPress\Core\Tests\Support\ArrayContainer([\SightPress\Core\Site\Contract\SiteSettings::class => new \SightPress\Core\Tests\Support\ArraySiteSettings()]));
+        self::assertInstanceOf(\SightPress\Core\Page\Admin\Document\PageEditors::class, $editors);
+        self::assertSame([], $editors->enabled(), 'the editors come with their codecs (PE-1 … PE-3)');
         $routes = [];
         foreach (array_filter($registry->routes(), static fn ($r) => $r->module === 'page_admin') as $route) {
             $routes[$route->item->name] = [$route->item->path, $route->item->handler, $route->item->methods, $route->item->middleware];
@@ -58,6 +65,7 @@ final class PageAdminModuleTest extends TestCase
             'page_admin.list' => ['/admin/pages', PageListHandler::class, ['GET'], $admin],
             'page_admin.new' => ['/admin/pages/new', NewPageHandler::class, ['GET', 'POST'], $admin],
             'page_admin.edit' => ['/admin/pages/{id:[0-9]+}', PageEditorHandler::class, ['GET', 'POST'], $admin],
+            'page_admin.document' => ['/admin/pages/{id:[0-9]+}/as/{editor:[a-z]+}', \SightPress\Core\Page\Admin\Http\PageDocumentHandler::class, ['GET', 'POST'], $admin],
             'page_admin.translations' => ['/admin/pages/{id:[0-9]+}/translations', \SightPress\Core\Page\Admin\Http\PageTranslationHandler::class, ['POST'], $admin],
             'page_admin.workflow' => ['/admin/pages/{id:[0-9]+}/workflow', PageWorkflowHandler::class, ['POST'], $admin],
             'page_admin.operations' => ['/admin/pages/{id:[0-9]+}/operations', \SightPress\Core\Page\Admin\Http\PageOperationsHandler::class, ['POST'], $admin],

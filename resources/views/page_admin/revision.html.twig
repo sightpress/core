@@ -52,7 +52,7 @@
 
 {% macro section(section, index) %}
     {%- import _self as d %}
-    {%- set status = {same: t('No changes'), changed: t('Changed'), added: t('Added'), removed: t('Removed')}[section.status] %}
+    {%- set status = {same: t('No changes'), changed: t('Changed'), moved: t('Moved'), added: t('Added'), removed: t('Removed')}[section.status] %}
     <section class="diff diff--{{ section.status }}" aria-labelledby="diff-{{ index }}">
         <h3 id="diff-{{ index }}">{{ t(section.heading) }} <span class="diff__status">({{ status }})</span></h3>
         {%- if section.rows is not empty %}

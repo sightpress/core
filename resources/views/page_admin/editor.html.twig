@@ -171,9 +171,19 @@
     </fieldset>
     <section class="admin-panel page-editor__blocks" aria-labelledby="blocks-title">
         <h2 id="blocks-title">{{ t('Content') }}</h2>
+        {%- if edit_as is not empty %}
+        {{ e.edit_as(edit_as) }}
+        {%- endif %}
+        {%- if switch %}
+        {{ e.switch(switch) }}
+        {%- endif %}
+        {%- if document %}
+        {{ e.document(document, focus) }}
+        {%- else %}
         <p>{{ t('The page is made of blocks, shown one after another. Each block below is a group of fields with buttons to move or remove it.') }}</p>
         {{ e.block_list(blocks, focus) }}
         {{ e.details(details, form) }}
+        {%- endif %}
     </section>
     <div class="page-editor__save">
         <button type="submit" name="op" value="save">{{ t('Save page') }}</button>
@@ -295,6 +305,110 @@
 {%- endif %}
 {% endblock %}
 {% block scripts %}{{ parent() }}<script src="{{ asset('js/page-admin.js') }}" defer></script><script src="{{ asset('js/details.js') }}" defer></script>{% if assistant %}<script src="{{ asset('js/assistant.js') }}" defer></script>{% endif %}{% endblock %}
+
+{#
+    "Edit as": the block view and the document editors that are on, as buttons that send the form, so a form with
+    changes asks first (e.switch). The current editor is text, marked with aria-current.
+#}
+{% macro edit_as(items) %}
+    <div class="edit-as" role="group" aria-labelledby="edit-as-title">
+        <p class="edit-as__title" id="edit-as-title">{{ t('Edit as') }}</p>
+        <ul class="edit-as__list">
+            {%- for item in items %}
+            {%- if item.current %}
+            <li><strong aria-current="true">{{ t(item.label) }}</strong></li>
+            {%- else %}
+            <li><button type="submit" name="op" value="switch:{{ item.name }}" class="button button--secondary">{{ t(item.label) }}</button></li>
+            {%- endif %}
+            {%- endfor %}
+        </ul>
+    </div>
+{% endmacro %}
+
+{# The question asked when "Edit as" is chosen with changes that aren't saved yet. #}
+{% macro switch(switch) %}
+    <div class="editor-switch" id="editor-switch" role="group" aria-labelledby="editor-switch-title" tabindex="-1" autofocus>
+        <p id="editor-switch-title"><strong>{{ t('You have changes that aren’t saved yet.') }}</strong> {{ t('Save them before you edit the page as {editor}, or leave them out.', {editor: t(switch.label)}) }}</p>
+        <div class="page-editor__workflow">
+            <button type="submit" name="then" value="{{ switch.name }}">{{ t('Save, then edit as {editor}', {editor: t(switch.label)}) }}</button>
+            <a href="{{ switch.url }}">{{ t('Edit as {editor} without saving: your changes are lost', {editor: t(switch.label)}) }}</a>
+        </div>
+    </div>
+{% endmacro %}
+
+{#
+    The page as one document: an optional notice that can't be dismissed (tied to the text area), the hint about the
+    notation, the problems with their lines, the text area itself (Tab leaves it), what reading it took out, the
+    question asked before blocks are removed or replaced, and the preview.
+#}
+{% macro document(document, focus) %}
+    {%- set described = (document.editor.notice ? 'page-document-notice ' : '') ~ 'page-document-hint' ~ (document.problems is not empty ? ' page-document-problems' : '') %}
+    {%- if document.confirm %}
+    <div class="document-confirm" id="document-confirm" role="group" aria-labelledby="document-confirm-title" tabindex="-1" autofocus>
+        {%- if document.confirm.replaced %}
+        <h3 id="document-confirm-title">{{ t('Replace every block of the page?') }}</h3>
+        <p>{{ document.text|trim is empty ? t('The document is empty, so saving it removes every block of the page in this language.') : t('The document has no block notation, so saving it replaces every block of the page in this language with new blocks made from the document. Nothing is matched with the blocks there now.') }}</p>
+        {%- else %}
+        <h3 id="document-confirm-title">{{ t('Remove blocks from the page?') }}</h3>
+        <p>{{ t('These blocks aren’t in the document any more, so saving it removes them from the page.') }}</p>
+        {%- endif %}
+        <p>{{ t('These blocks go:') }}</p>
+        <ul>
+            {%- for removed in document.confirm.removed %}
+            <li>{{ t(removed) }}</li>
+            {%- endfor %}
+        </ul>
+        <p>{{ t('The page as it is now stays in its older versions, so it can be restored.') }}</p>
+        <div class="page-editor__workflow">
+            <button type="submit" name="confirm" value="{{ document.confirm.token }}" class="button button--danger">{{ document.confirm.replaced ? t('Replace the blocks and save') : t('Remove them and save') }}</button>
+            <a href="#page-document">{{ t('Keep editing: nothing is saved yet') }}</a>
+        </div>
+    </div>
+    {%- endif %}
+    <div class="field document-editor">
+        <label for="page-document">{{ t('The page as {editor}', {editor: t(document.editor.label)}) }}</label>
+        {%- if document.editor.notice %}
+        <p class="document-editor__notice" id="page-document-notice"><strong>{{ t(document.editor.notice) }}</strong></p>
+        {%- endif %}
+        <p class="field-hint" id="page-document-hint">{{ t(document.editor.hint) }}</p>
+        {%- if document.problems is not empty %}
+        <div class="field-error" id="page-document-problems">
+            <p>{{ t('The document has {count, plural, one {# problem} other {# problems}}:', {count: document.problems|length}) }}</p>
+            <ul>
+                {%- for problem in document.problems %}
+                <li>{{ t(problem.text) }}</li>
+                {%- endfor %}
+            </ul>
+        </div>
+        {%- endif %}
+        <textarea class="document-editor__text" id="page-document" name="document" rows="30" spellcheck="true" aria-describedby="{{ described }}"{% if document.problems is not empty %} aria-invalid="true"{% endif %}{% if document.refused %} readonly{% endif %}>{{ document.text }}</textarea>
+        <input type="hidden" name="basis" value="{{ document.basis }}">
+    </div>
+    {%- if document.removed is not empty %}
+    <div class="document-editor__removed">
+        <p>{{ t('Reading the document took these out. Check that you don’t need them:') }}</p>
+        <ul>
+            {%- for removed in document.removed %}
+            <li>{{ t(removed) }}</li>
+            {%- endfor %}
+        </ul>
+    </div>
+    {%- endif %}
+    {%- if not document.refused %}
+    <section class="document-editor__preview" id="document-preview" aria-labelledby="document-preview-title" tabindex="-1"{% if focus == 'document-preview' %} autofocus{% endif %}>
+        <h3 id="document-preview-title">{{ t('Preview') }}</h3>
+        <button type="submit" name="op" value="preview" class="button button--secondary">{{ t('Update the preview') }}</button>
+        {%- if document.preview is not null %}
+        <details class="block-editor__preview" open>
+            <summary>{{ t('The page’s blocks as they will look') }}</summary>
+            <div class="block-editor__preview-content">{{ document.preview|raw }}</div>
+        </details>
+        {%- else %}
+        <p>{{ t('There is no preview while the page’s blocks have problems. The publish checks and the errors above say what to fix.') }}</p>
+        {%- endif %}
+    </section>
+    {%- endif %}
+{% endmacro %}
 
 {% macro block_list(list, focus) %}
     {%- import _self as e %}

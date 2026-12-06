@@ -1,0 +1,42 @@
+# Page editors (PE-0 … PE-4)
+
+## What it does
+
+Besides the block view, a page can be written as **one document** in an optional editor: HTML, Markdown or text only.
+The editor opens the whole page in one language from its blocks and saves it back to blocks, so nothing about how
+pages are stored, shown or found changes. The block view is always there.
+
+- **Edit as** (in the page editor's *Content* section): Blocks and every editor that is on. With changes that aren't
+  saved, it asks first: save, then switch, or switch without saving. The editor you used last opens next time.
+- **Open and save changes nothing.** Every block has a number (its ref, `b4`). A block you didn't change, even one you
+  moved, is kept exactly as it was, with all its formatting.
+- **Moving blocks**: move a block's text with its markers. Nothing to confirm; the message says how many moved.
+- **Removing blocks** asks first and lists each block that goes. **A document without any block notation** (just typed
+  or pasted text) replaces every block of the page after the same question; the page's older versions keep the old one.
+- **Blocks that can't be written as text** (a module that is off, a block with nested lists) are *locked*: only their
+  marker is shown. They can be moved or removed; their content always comes from the saved page.
+- **Mistakes save nothing**: an unclosed or misspelt marker, a block number used twice, a field the block doesn't have.
+  The text comes back as typed, with each problem's line and block, listed at the top.
+- A save against a page whose blocks changed since you opened it is refused, with your text kept to copy.
+- **Preview**: "Update the preview" shows the blocks as they will look, without saving.
+
+## Who uses it
+
+Anyone who may edit the page (no new permission). Site admins turn each editor on or off in **Settings → Page editors**
+(needs `settings.manage`; audited like every setting). Turning one off changes no page.
+
+## For developers
+
+- ADR-0095. Namespace `SightPress\Core\Page\Admin\Document`: `BlockDocument` (refs, fingerprint), `DocumentCodec`,
+  `DocumentAssembler` (the shared rules), `FieldLines` (`name: value` fields), `BlockPlaces` (`columns.2`), `PageEditors`
+  (which editors are on, the remembered one), `EditorSwitch`.
+- Route `page_admin.document`: `/admin/pages/{id}/as/{editor}` (`PageDocumentHandler`). Saving is shared with the block
+  view (`Editor\PageSaving`).
+- `RevisionDiff` shows blocks that only moved as moved, in the block view too.
+- Tests: every codec extends `tests/Support/Document/DocumentCodecTestCase` (the round-trip properties on every
+  fixture page).
+
+## Still to write in the docs
+
+- How-tos for non-developers (PE-4): edit a page as HTML, as Markdown, as text; turn page editors on or off.
+- Reference: the notation of each editor, with tables (ADR-0095).

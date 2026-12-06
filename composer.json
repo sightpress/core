@@ -55,6 +55,7 @@
     "enshrined/svg-sanitize": "^1",
     "giggsey/libphonenumber-for-php": "^9",
     "intervention/image": "^4",
+    "league/commonmark": "^2",
     "league/flysystem": "^3",
     "league/flysystem-local": "^3",
     "monolog/monolog": "^3",

@@ -985,5 +985,23 @@
         <target>Qué guarda este sitio sobre las personas, por qué, durante cuánto tiempo y quién más lo recibe, según las funciones activas ahora. Agrega tú lo que haces fuera de este sitio. Esto no es asesoramiento jurídico.</target>
       </segment>
     </unit>
+    <unit id="ba52c80e75b2560f">
+      <segment state="translated">
+        <source>A {label} block can only be added in the block view.</source>
+        <target>Un bloque «{label}» solo se puede agregar en la vista de bloques.</target>
+      </segment>
+    </unit>
+    <unit id="abc300ead75ec386">
+      <segment state="translated">
+        <source>Block {ref} is a {label} block: its type can’t be changed here. Remove it and add a new block instead.</source>
+        <target>El bloque {ref} es un bloque «{label}»: aquí no se puede cambiar su tipo. Quítalo y agrega un bloque nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="d0be458a13f45302">
+      <segment state="translated">
+        <source>There is no block {ref} on this page. To add a new block, leave its number out.</source>
+        <target>No hay ningún bloque {ref} en esta página. Para agregar un bloque nuevo, quita su número.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

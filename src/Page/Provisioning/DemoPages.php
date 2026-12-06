@@ -43,87 +43,7 @@ final readonly class DemoPages
             'every-block',
             'A demo page with one block of every kind, to try the site out.',
             'A demo page that shows every kind of block: text, quotes, lists, callouts, questions, pictures, a gallery, a video with captions, a recording with its transcript, a file, a table, a contact form, a list of pages, a map and a sign language video.',
-            [
-                $heading('Text'),
-                $text('<p>A paragraph with <strong>strong</strong> and <em>emphasised</em> words, and <a href="/">a link to the home page</a>.</p><ul><li>A list</li><li>with two items</li></ul>'),
-                $heading('A picture'),
-                ['type' => 'image', 'version' => 1, 'data' => ['media' => $media('picture'), 'alt' => 'A test pattern: coloured bars, a gradient and circles.', 'caption' => 'The demo picture.']],
-                $heading('A button'),
-                ['type' => 'call_to_action', 'version' => 1, 'data' => ['text' => 'Go to the home page', 'url' => '/', 'style' => 'primary']],
-                $heading('Buttons in a row'),
-                ['type' => 'button_group', 'version' => 1, 'data' => ['buttons' => [['text' => 'Contact the demo office', 'url' => '/contact', 'style' => 'primary'], ['text' => 'About the demo', 'url' => '/about', 'style' => 'secondary']]]],
-                ['type' => 'hero', 'version' => 1, 'data' => ['heading' => 'A picture beside a heading', 'lead' => 'It moves under the text when there isn’t room.', 'layout' => 'image_end', 'media' => $media('picture'), 'alt' => 'The test pattern, beside the text.']],
-                ['type' => 'hero', 'version' => 1, 'data' => ['heading' => 'A picture behind a heading', 'lead' => 'The text is readable on any picture.', 'layout' => 'image_background', 'media' => $media('picture'), 'buttons' => [['text' => 'Go to the home page', 'url' => '/', 'style' => 'primary']]], 'styles' => ['width' => 'wide']],
-                $heading('Contact details'),
-                ['type' => 'contact_details', 'version' => 1, 'data' => ['opening_hours' => "Monday to Friday, 10:00 to 18:00\nSaturday, 10:00 to 16:00"]],
-                ['type' => 'social_links', 'version' => 1, 'data' => ['colour' => 'brand', 'text' => 'hidden']],
-                ['type' => 'social_links', 'version' => 1, 'data' => ['colour' => 'brand_badge', 'text' => 'visible'], 'styles' => ['background' => 'accent']],
-                $heading('A quote'),
-                ['type' => 'quote', 'version' => 1, 'data' => ['text' => 'I came in from the rain and stayed for the whole afternoon.', 'name' => 'Amina Yusuf', 'role' => 'Reader', 'source_text' => 'The visitors’ book', 'source_url' => '/about']],
-                $heading('Lists'),
-                ['type' => 'list', 'version' => 1, 'data' => ['style' => 'numbered', 'start' => 3, 'items' => [['text' => 'The third step'], ['text' => 'The fourth step']]]],
-                ['type' => 'list', 'version' => 1, 'data' => ['style' => 'checklist', 'items' => [['text' => 'Open the site', 'done' => true], ['text' => 'Write the first page']]]],
-                $heading('Callouts'),
-                ['type' => 'callout', 'version' => 1, 'data' => ['kind' => 'info', 'html' => '<p>The demo content can be deleted at any time.</p>']],
-                ['type' => 'callout', 'version' => 1, 'data' => ['kind' => 'tip', 'html' => '<p>Press <kbd>Tab</kbd> to reach <a href="/about">the next link</a>.</p>']],
-                ['type' => 'callout', 'version' => 1, 'data' => ['kind' => 'warning', 'title' => 'The lift is closed', 'html' => '<p>Use the ramp by the car park.</p>']],
-                ['type' => 'callout', 'version' => 1, 'data' => ['kind' => 'success', 'html' => '<p>Everything works.</p>']],
-                $heading('An accordion'),
-                ['type' => 'accordion', 'version' => 1, 'data' => ['items' => [
-                    ['title' => 'Getting here by bus', 'html' => '<p>Route 17 stops outside. See <a href="/contact">how to find us</a>.</p>'],
-                    ['title' => 'Getting here by car', 'html' => '<p>There are two wide parking spaces.</p>'],
-                ]], 'styles' => ['background' => 'accent']],
-                ['type' => 'divider', 'version' => 1, 'data' => []],
-                $heading('Questions and answers'),
-                ['type' => 'faq', 'version' => 1, 'data' => ['items' => [['question' => 'Can I bring my guide dog?', 'answer' => '<p>Yes, and there is a water bowl by the door.</p>']]]],
-                ['type' => 'spacer', 'version' => 1, 'data' => ['size' => 'small']],
-                $heading('Code'),
-                ['type' => 'code', 'version' => 1, 'data' => ['caption' => 'Ask the site for a page as text.', 'line_numbers' => true, 'variants' => [
-                    ['language' => 'javascript', 'code' => "const page = await fetch('/every-block.md');\nconsole.log(await page.text()); // <style> is only text here", 'highlight_lines' => '2'],
-                    ['language' => 'php', 'code' => "<?php\n\necho file_get_contents('https://example.org/every-block.md');"],
-                    ['language' => 'bash', 'label' => 'cURL', 'code' => 'curl https://example.org/every-block.md'],
-                ]]],
-                ['type' => 'code', 'version' => 1, 'data' => ['variants' => [
-                    ['language' => 'shell-session', 'label' => 'Terminal', 'code' => "$ bin/sightpress site:list\ndemo  enabled\n$ bin/sightpress schedule:run", 'filename' => 'Terminal'],
-                    ['language' => 'php', 'code' => '$sites = $repository->all();'],
-                ]]],
-                $heading('Tables'),
-                ['type' => 'table', 'version' => 1, 'data' => ['caption' => 'Opening hours', 'row_headings' => true, 'columns' => [['heading' => 'Day'], ['heading' => 'Opens', 'align' => 'end'], ['heading' => 'Closes', 'align' => 'end']], 'rows' => [
-                    ['cells' => [['html' => 'Monday to Friday'], ['html' => '10:00'], ['html' => '18:00']]],
-                    ['cells' => [['html' => 'Saturday'], ['html' => '10:00'], ['html' => '16:00']]],
-                    ['cells' => [['html' => 'Sunday'], ['html' => '<strong>Closed</strong>'], []]],
-                ]], 'styles' => ['variant' => 'striped']],
-                ['type' => 'table', 'version' => 1, 'data' => ['caption' => 'Rooms and what is in them', 'columns' => [['heading' => 'Room'], ['heading' => 'Floor', 'align' => 'center'], ['heading' => 'Seats', 'align' => 'end'], ['heading' => 'Step-free'], ['heading' => 'Hearing loop'], ['heading' => 'Screen'], ['heading' => 'Book it']], 'rows' => [
-                    ['cells' => [['html' => 'Reading room'], ['html' => 'Ground'], ['html' => '40'], ['html' => 'Yes'], ['html' => 'Yes'], ['html' => 'No'], ['html' => '<a href="/contact">Book the reading room</a>']]],
-                    ['cells' => [['html' => 'Study room'], ['html' => 'First'], ['html' => '8'], ['html' => 'Yes, by the lift'], ['html' => 'No'], ['html' => 'Yes'], ['html' => '<a href="/contact">Book the study room</a>']]],
-                ]], 'styles' => ['variant' => 'compact']],
-                $heading('Two columns'),
-                ['type' => 'columns', 'version' => 1, 'data' => ['columns' => [
-                    ['blocks' => [$text('<p>The first column.</p>')]],
-                    ['blocks' => [$text('<p>The second column.</p>'), ['type' => 'table', 'version' => 1, 'data' => ['caption' => 'Prices', 'columns' => [['heading' => 'Ticket'], ['heading' => 'Price', 'align' => 'end']], 'rows' => [['cells' => [['html' => 'Adult'], ['html' => '£4']]], ['cells' => [['html' => 'Child'], ['html' => 'Free']]]]]]]],
-                ]]],
-                $heading('A gallery'),
-                ['type' => 'gallery', 'version' => 1, 'data' => ['images' => [
-                    ['media' => $media('picture'), 'alt' => 'The test pattern again.'],
-                    ['media' => $media('picture'), 'decorative' => true],
-                ], 'caption' => 'A gallery of two pictures.']],
-                $heading('A video'),
-                ['type' => 'video', 'version' => 1, 'data' => ['media' => $media('video'), 'title' => 'Test pattern with a tone', 'captions' => $media('captions')]],
-                $heading('A recording'),
-                ['type' => 'audio', 'version' => 1, 'data' => ['media' => $media('audio'), 'title' => 'A tone', 'transcript' => 'A single tone plays for two seconds. Nobody speaks.']],
-                $heading('A file'),
-                ['type' => 'file_download', 'version' => 1, 'data' => ['media' => $media('document'), 'text' => 'Opening hours']],
-                $heading('A contact form'),
-                ['type' => 'contact_form', 'version' => 1, 'data' => ['recipient' => $event->admin->email, 'subject' => 'Message from the demo page']],
-                $heading('A list of pages'),
-                ['type' => 'page_list', 'version' => 1, 'data' => ['source' => 'pages_under_a_page', 'count' => 12, 'show_summaries' => true], 'styles' => ['variant' => 'cards']],
-                $heading('A map'),
-                ['type' => 'embed', 'version' => 1, 'data' => ['url' => 'https://www.openstreetmap.org/?mlat=51.5072&mlon=-0.1276#map=17/51.5072/-0.1276', 'title' => 'Map of the streets around the demo office']],
-                $heading('Details that fill themselves in'),
-                $text('<p>This page is “{{ page.title }}” on {{ site.name }}. Call {{ site.phone | "the number on the contact page" }} or write to {{ site.email | "the address on the contact page" }}: when the site’s details change, this text changes with them.</p>'),
-                $heading('A sign language video'),
-                ['type' => 'sign_language_video', 'version' => 1, 'data' => ['media' => $media('video'), 'title' => 'Test pattern, signed', 'sign_language' => 'british', 'captions' => $media('captions'), 'transcript' => 'A test pattern plays for two seconds. Nobody signs yet: this is where a signed version of the page would go.']],
-            ],
+            self::everyBlock($media, $event->admin->email),
         ), null, $event->adminId());
         $page->changeState(PageState::Published, $now);
         $subpage = $editor->create($locale, new PageContent(
@@ -185,5 +105,99 @@ final readonly class DemoPages
         if ($translated !== []) {
             $event->report(sprintf('Copied the demo pages into %s and published them there, to translate.', implode(', ', $translated)));
         }
+    }
+    /**
+     * The blocks of the demo page with one block of every kind core has (also the page editors' round-trip fixture).
+     *
+     * @param \Closure(string): int $media the id of the demo media file with the name
+     *
+     * @return list<array{type: string, version: int, data: array<string, mixed>, styles?: array<string, string>}>
+     */
+    public static function everyBlock(\Closure $media, string $recipient): array
+    {
+        $text = static fn (string $html): array => ['type' => 'rich_text', 'version' => 1, 'data' => ['html' => $html]];
+        $heading = static fn (string $title): array => ['type' => 'heading', 'version' => 1, 'data' => ['text' => $title, 'level' => 2]];
+
+        return [
+            $heading('Text'),
+            $text('<p>A paragraph with <strong>strong</strong> and <em>emphasised</em> words, and <a href="/">a link to the home page</a>.</p><ul><li>A list</li><li>with two items</li></ul>'),
+            $heading('A picture'),
+            ['type' => 'image', 'version' => 1, 'data' => ['media' => $media('picture'), 'alt' => 'A test pattern: coloured bars, a gradient and circles.', 'caption' => 'The demo picture.']],
+            $heading('A button'),
+            ['type' => 'call_to_action', 'version' => 1, 'data' => ['text' => 'Go to the home page', 'url' => '/', 'style' => 'primary']],
+            $heading('Buttons in a row'),
+            ['type' => 'button_group', 'version' => 1, 'data' => ['buttons' => [['text' => 'Contact the demo office', 'url' => '/contact', 'style' => 'primary'], ['text' => 'About the demo', 'url' => '/about', 'style' => 'secondary']]]],
+            ['type' => 'hero', 'version' => 1, 'data' => ['heading' => 'A picture beside a heading', 'lead' => 'It moves under the text when there isn’t room.', 'layout' => 'image_end', 'media' => $media('picture'), 'alt' => 'The test pattern, beside the text.']],
+            ['type' => 'hero', 'version' => 1, 'data' => ['heading' => 'A picture behind a heading', 'lead' => 'The text is readable on any picture.', 'layout' => 'image_background', 'media' => $media('picture'), 'buttons' => [['text' => 'Go to the home page', 'url' => '/', 'style' => 'primary']]], 'styles' => ['width' => 'wide']],
+            $heading('Contact details'),
+            ['type' => 'contact_details', 'version' => 1, 'data' => ['opening_hours' => "Monday to Friday, 10:00 to 18:00\nSaturday, 10:00 to 16:00"]],
+            ['type' => 'social_links', 'version' => 1, 'data' => ['colour' => 'brand', 'text' => 'hidden']],
+            ['type' => 'social_links', 'version' => 1, 'data' => ['colour' => 'brand_badge', 'text' => 'visible'], 'styles' => ['background' => 'accent']],
+            $heading('A quote'),
+            ['type' => 'quote', 'version' => 1, 'data' => ['text' => 'I came in from the rain and stayed for the whole afternoon.', 'name' => 'Amina Yusuf', 'role' => 'Reader', 'source_text' => 'The visitors’ book', 'source_url' => '/about']],
+            $heading('Lists'),
+            ['type' => 'list', 'version' => 1, 'data' => ['style' => 'numbered', 'start' => 3, 'items' => [['text' => 'The third step'], ['text' => 'The fourth step']]]],
+            ['type' => 'list', 'version' => 1, 'data' => ['style' => 'checklist', 'items' => [['text' => 'Open the site', 'done' => true], ['text' => 'Write the first page']]]],
+            $heading('Callouts'),
+            ['type' => 'callout', 'version' => 1, 'data' => ['kind' => 'info', 'html' => '<p>The demo content can be deleted at any time.</p>']],
+            ['type' => 'callout', 'version' => 1, 'data' => ['kind' => 'tip', 'html' => '<p>Press <kbd>Tab</kbd> to reach <a href="/about">the next link</a>.</p>']],
+            ['type' => 'callout', 'version' => 1, 'data' => ['kind' => 'warning', 'title' => 'The lift is closed', 'html' => '<p>Use the ramp by the car park.</p>']],
+            ['type' => 'callout', 'version' => 1, 'data' => ['kind' => 'success', 'html' => '<p>Everything works.</p>']],
+            $heading('An accordion'),
+            ['type' => 'accordion', 'version' => 1, 'data' => ['items' => [
+                ['title' => 'Getting here by bus', 'html' => '<p>Route 17 stops outside. See <a href="/contact">how to find us</a>.</p>'],
+                ['title' => 'Getting here by car', 'html' => '<p>There are two wide parking spaces.</p>'],
+            ]], 'styles' => ['background' => 'accent']],
+            ['type' => 'divider', 'version' => 1, 'data' => []],
+            $heading('Questions and answers'),
+            ['type' => 'faq', 'version' => 1, 'data' => ['items' => [['question' => 'Can I bring my guide dog?', 'answer' => '<p>Yes, and there is a water bowl by the door.</p>']]]],
+            ['type' => 'spacer', 'version' => 1, 'data' => ['size' => 'small']],
+            $heading('Code'),
+            ['type' => 'code', 'version' => 1, 'data' => ['caption' => 'Ask the site for a page as text.', 'line_numbers' => true, 'variants' => [
+                ['language' => 'javascript', 'code' => "const page = await fetch('/every-block.md');\nconsole.log(await page.text()); // <style> is only text here", 'highlight_lines' => '2'],
+                ['language' => 'php', 'code' => "<?php\n\necho file_get_contents('https://example.org/every-block.md');"],
+                ['language' => 'bash', 'label' => 'cURL', 'code' => 'curl https://example.org/every-block.md'],
+            ]]],
+            ['type' => 'code', 'version' => 1, 'data' => ['variants' => [
+                ['language' => 'shell-session', 'label' => 'Terminal', 'code' => "$ bin/sightpress site:list\ndemo  enabled\n$ bin/sightpress schedule:run", 'filename' => 'Terminal'],
+                ['language' => 'php', 'code' => '$sites = $repository->all();'],
+            ]]],
+            $heading('Tables'),
+            ['type' => 'table', 'version' => 1, 'data' => ['caption' => 'Opening hours', 'row_headings' => true, 'columns' => [['heading' => 'Day'], ['heading' => 'Opens', 'align' => 'end'], ['heading' => 'Closes', 'align' => 'end']], 'rows' => [
+                ['cells' => [['html' => 'Monday to Friday'], ['html' => '10:00'], ['html' => '18:00']]],
+                ['cells' => [['html' => 'Saturday'], ['html' => '10:00'], ['html' => '16:00']]],
+                ['cells' => [['html' => 'Sunday'], ['html' => '<strong>Closed</strong>'], []]],
+            ]], 'styles' => ['variant' => 'striped']],
+            ['type' => 'table', 'version' => 1, 'data' => ['caption' => 'Rooms and what is in them', 'columns' => [['heading' => 'Room'], ['heading' => 'Floor', 'align' => 'center'], ['heading' => 'Seats', 'align' => 'end'], ['heading' => 'Step-free'], ['heading' => 'Hearing loop'], ['heading' => 'Screen'], ['heading' => 'Book it']], 'rows' => [
+                ['cells' => [['html' => 'Reading room'], ['html' => 'Ground'], ['html' => '40'], ['html' => 'Yes'], ['html' => 'Yes'], ['html' => 'No'], ['html' => '<a href="/contact">Book the reading room</a>']]],
+                ['cells' => [['html' => 'Study room'], ['html' => 'First'], ['html' => '8'], ['html' => 'Yes, by the lift'], ['html' => 'No'], ['html' => 'Yes'], ['html' => '<a href="/contact">Book the study room</a>']]],
+            ]], 'styles' => ['variant' => 'compact']],
+            $heading('Two columns'),
+            ['type' => 'columns', 'version' => 1, 'data' => ['columns' => [
+                ['blocks' => [$text('<p>The first column.</p>')]],
+                ['blocks' => [$text('<p>The second column.</p>'), ['type' => 'table', 'version' => 1, 'data' => ['caption' => 'Prices', 'columns' => [['heading' => 'Ticket'], ['heading' => 'Price', 'align' => 'end']], 'rows' => [['cells' => [['html' => 'Adult'], ['html' => '£4']]], ['cells' => [['html' => 'Child'], ['html' => 'Free']]]]]]]],
+            ]]],
+            $heading('A gallery'),
+            ['type' => 'gallery', 'version' => 1, 'data' => ['images' => [
+                ['media' => $media('picture'), 'alt' => 'The test pattern again.'],
+                ['media' => $media('picture'), 'decorative' => true],
+            ], 'caption' => 'A gallery of two pictures.']],
+            $heading('A video'),
+            ['type' => 'video', 'version' => 1, 'data' => ['media' => $media('video'), 'title' => 'Test pattern with a tone', 'captions' => $media('captions')]],
+            $heading('A recording'),
+            ['type' => 'audio', 'version' => 1, 'data' => ['media' => $media('audio'), 'title' => 'A tone', 'transcript' => 'A single tone plays for two seconds. Nobody speaks.']],
+            $heading('A file'),
+            ['type' => 'file_download', 'version' => 1, 'data' => ['media' => $media('document'), 'text' => 'Opening hours']],
+            $heading('A contact form'),
+            ['type' => 'contact_form', 'version' => 1, 'data' => ['recipient' => $recipient, 'subject' => 'Message from the demo page']],
+            $heading('A list of pages'),
+            ['type' => 'page_list', 'version' => 1, 'data' => ['source' => 'pages_under_a_page', 'count' => 12, 'show_summaries' => true], 'styles' => ['variant' => 'cards']],
+            $heading('A map'),
+            ['type' => 'embed', 'version' => 1, 'data' => ['url' => 'https://www.openstreetmap.org/?mlat=51.5072&mlon=-0.1276#map=17/51.5072/-0.1276', 'title' => 'Map of the streets around the demo office']],
+            $heading('Details that fill themselves in'),
+            $text('<p>This page is “{{ page.title }}” on {{ site.name }}. Call {{ site.phone | "the number on the contact page" }} or write to {{ site.email | "the address on the contact page" }}: when the site’s details change, this text changes with them.</p>'),
+            $heading('A sign language video'),
+            ['type' => 'sign_language_video', 'version' => 1, 'data' => ['media' => $media('video'), 'title' => 'Test pattern, signed', 'sign_language' => 'british', 'captions' => $media('captions'), 'transcript' => 'A test pattern plays for two seconds. Nobody signs yet: this is where a signed version of the page would go.']],
+        ];
     }
 }

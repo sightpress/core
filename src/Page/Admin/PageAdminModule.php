@@ -4,7 +4,14 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Page\Admin;
 
+use Psr\Container\ContainerInterface;
+use SightPress\Core\Infrastructure\Container\Services;
+use SightPress\Core\Page\Admin\Document\DocumentAssembler;
+use SightPress\Core\Page\Admin\Document\PageEditors;
 use SightPress\Core\Page\Admin\Editor\BlockData;
+use SightPress\Core\Page\Admin\Editor\PageSaving;
+use SightPress\Core\Page\Admin\Http\PageDocumentHandler;
+use SightPress\Core\Site\Contract\SiteSettings;
 use SightPress\Core\Page\Admin\Editor\BlockFormView;
 use SightPress\Core\Page\Admin\Editor\BlockOperation;
 use SightPress\Core\Page\Admin\Editor\MediaChoices;
@@ -33,7 +40,7 @@ use SightPress\Module\Routing\Route;
 /**
  * The page screens of the admin panel: the list of pages (a tree, with filters), starting a page, the page editor
  * with its block editor, search & AI fields, publish checks, workflow buttons (archive and trash too), copying and
- * moving the page; its older versions, compared word by word and restored as a new version; deleting a page in
+ * moving the page, or writing it as one document in an optional editor ({@see PageEditors}); its older versions, compared word by word and restored as a new version; deleting a page in
  * the trash for good; and the redirects. Always on.
  */
 final class PageAdminModule implements ModuleInterface
@@ -68,16 +75,20 @@ final class PageAdminModule implements ModuleInterface
             PageEditorScreen::class, PageListHandler::class, NewPageHandler::class, PageEditorHandler::class,
             PageWorkflowHandler::class, PageTranslationHandler::class, PageOperationsHandler::class, PagePurgeHandler::class,
             RedirectsHandler::class, RevisionHistory::class, RevisionDiff::class, PageRevisionsHandler::class,
-            PageRevisionHandler::class, PageScheduleHandler::class,
+            PageRevisionHandler::class, PageScheduleHandler::class, PageSaving::class, DocumentAssembler::class,
+            PageDocumentHandler::class,
         ] as $class) {
             $services->autowire($class);
         }
+        // The document editors (ADR-0095) come with their codecs and settings in PE-1 … PE-3.
+        $services->factory(PageEditors::class, static fn (ContainerInterface $container): PageEditors => new PageEditors(Services::get($container, SiteSettings::class)));
 
         $page = PageAdmin::PATH . '/{' . PageAdmin::ID_ATTRIBUTE . ':[0-9]+}';
         $routes = $registrar->routes();
         $routes->add(new Route('page_admin.list', PageAdmin::PATH, PageListHandler::class, middleware: [AdminAccessMiddleware::class]));
         $routes->add(new Route('page_admin.new', NewPageHandler::PATH, NewPageHandler::class, ['GET', 'POST'], [AdminAccessMiddleware::class]));
         $routes->add(new Route('page_admin.edit', $page, PageEditorHandler::class, ['GET', 'POST'], [AdminAccessMiddleware::class]));
+        $routes->add(new Route('page_admin.document', $page . '/as/{' . PageDocumentHandler::EDITOR_ATTRIBUTE . ':[a-z]+}', PageDocumentHandler::class, ['GET', 'POST'], [AdminAccessMiddleware::class]));
         $routes->add(new Route('page_admin.translations', $page . '/translations', PageTranslationHandler::class, ['POST'], [AdminAccessMiddleware::class]));
         $routes->add(new Route('page_admin.workflow', $page . '/workflow', PageWorkflowHandler::class, ['POST'], [AdminAccessMiddleware::class]));
         $routes->add(new Route('page_admin.operations', $page . '/operations', PageOperationsHandler::class, ['POST'], [AdminAccessMiddleware::class]));

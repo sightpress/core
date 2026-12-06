@@ -2455,5 +2455,107 @@
         <target>{basis} (sugerida: vos decidís)</target>
       </segment>
     </unit>
+    <unit id="abc300ead75ec386">
+      <segment state="translated">
+        <source>Block {ref} is a {label} block: its type can’t be changed here. Remove it and add a new block instead.</source>
+        <target>El bloque {ref} es un bloque «{label}»: acá no se puede cambiar su tipo. Quitalo y agregá un bloque nuevo.</target>
+      </segment>
+    </unit>
+    <unit id="d55e53b5b580197b">
+      <segment state="translated">
+        <source>Block {ref} is in the document twice. To copy a block, leave the number out of the copy.</source>
+        <target>El bloque {ref} está dos veces en el documento. Para copiar un bloque, quitá el número de la copia.</target>
+      </segment>
+    </unit>
+    <unit id="79aff135354cef06">
+      <segment state="translated">
+        <source>Nothing was saved: the page’s blocks were changed after you opened this document, here or in another window. Your text is still in the box below: copy what you need, then open the page again to see the latest version.</source>
+        <target>No se guardó nada: los bloques de la página cambiaron después de que abrieras este documento, acá o en otra ventana. Tu texto sigue en el cuadro de abajo: copiá lo que necesites y volvé a abrir la página para ver la última versión.</target>
+      </segment>
+    </unit>
+    <unit id="b3a8cdb16f55d742">
+      <segment state="translated">
+        <source>Nothing was saved: the server received only part of the page, because it takes at most {vars} fields from a form (the server setting max_input_vars). Ask whoever runs the server to raise max_input_vars to at least {needed}.</source>
+        <target>No se guardó nada: el servidor recibió solo una parte de la página, porque acepta como mucho {vars} campos de un formulario (el ajuste max_input_vars del servidor). Pedile a quien gestiona el servidor que suba max_input_vars a {needed} como mínimo.</target>
+      </segment>
+    </unit>
+    <unit id="82632116af9df4fa">
+      <segment state="translated">
+        <source>Nothing was saved: this editor was turned off while you were writing. Copy your text from the box below, then open the page in another editor.</source>
+        <target>No se guardó nada: este editor se desactivó mientras escribías. Copiá tu texto del cuadro de abajo y abrí la página en otro editor.</target>
+      </segment>
+    </unit>
+    <unit id="66807564eb4ae264">
+      <segment state="translated">
+        <source>Reading the document took these out. Check that you don’t need them:</source>
+        <target>Al leer el documento se quitó lo siguiente. Comprobá que no lo necesitás:</target>
+      </segment>
+    </unit>
+    <unit id="72ed30e29a74a4d3">
+      <segment state="translated">
+        <source>Save them before you edit the page as {editor}, or leave them out.</source>
+        <target>Guardalos antes de editar la página como {editor}, o descartalos.</target>
+      </segment>
+    </unit>
+    <unit id="9f41255c8dacda7f">
+      <segment state="translated">
+        <source>The document has {count} blocks, more than the {max} a page can have. Split it into more pages.</source>
+        <target>El documento tiene {count} bloques, más de los {max} que puede tener una página. Dividilo en más páginas.</target>
+      </segment>
+    </unit>
+    <unit id="cf9e77018bdd8410">
+      <segment state="translated">
+        <source>The document is longer than the {max} characters a page can have. Split it into more pages.</source>
+        <target>El documento es más largo que los {max} caracteres que puede tener una página. Dividilo en más páginas.</target>
+      </segment>
+    </unit>
+    <unit id="43bdeea8503b03d1">
+      <segment state="translated">
+        <source>The preview shows your changes. Save the page to keep them.</source>
+        <target>La vista previa muestra tus cambios. Guardá la página para conservarlos.</target>
+      </segment>
+    </unit>
+    <unit id="d0be458a13f45302">
+      <segment state="translated">
+        <source>There is no block {ref} on this page. To add a new block, leave its number out.</source>
+        <target>No hay ningún bloque {ref} en esta página. Para agregar un bloque nuevo, quitá su número.</target>
+      </segment>
+    </unit>
+    <unit id="b9ecabe5b480d008">
+      <segment state="translated">
+        <source>This block can only be changed in the block view. Here it can be moved or removed, so leave its marker empty.</source>
+        <target>Este bloque solo se puede cambiar en la vista de bloques. Acá se puede mover o quitar, así que dejá su marca vacía.</target>
+      </segment>
+    </unit>
+    <unit id="cfa4d17b1cb9c0bb">
+      <segment state="translated">
+        <source>Write yes or no here, not “{value}”.</source>
+        <target>Escribí acá yes o no, no «{value}».</target>
+      </segment>
+    </unit>
+    <unit id="b09980aaf6cfb083">
+      <segment state="translated">
+        <source>You have changes that aren’t saved yet.</source>
+        <target>Tenés cambios que todavía no se guardaron.</target>
+      </segment>
+    </unit>
+    <unit id="13c35b72c3ee4b8a">
+      <segment state="translated">
+        <source>“{field}” only marks an empty item and can’t have a value. Write its fields as “{field}.name: value”.</source>
+        <target>«{field}» solo marca un elemento vacío y no puede tener valor. Escribí sus campos como «{field}.name: value».</target>
+      </segment>
+    </unit>
+    <unit id="87c89e7a9e74add7">
+      <segment state="translated">
+        <source>Keep editing: nothing is saved yet</source>
+        <target>Seguir editando: todavía no se guardó nada</target>
+      </segment>
+    </unit>
+    <unit id="09af9c8fdd1e25c9">
+      <segment state="translated">
+        <source>That editor is turned off on this site. Nothing was changed.</source>
+        <target>Ese editor está desactivado en este sitio. No se cambió nada.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

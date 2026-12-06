@@ -13891,5 +13891,317 @@
         <target>{columns, plural, one {1 column} other {# columns}} and {rows, plural, one {1 row} other {# rows}}</target>
       </segment>
     </unit>
+    <unit id="ba52c80e75b2560f">
+      <segment>
+        <source>A {label} block can only be added in the block view.</source>
+        <target>A {label} block can only be added in the block view.</target>
+      </segment>
+    </unit>
+    <unit id="abc300ead75ec386">
+      <segment>
+        <source>Block {ref} is a {label} block: its type can’t be changed here. Remove it and add a new block instead.</source>
+        <target>Block {ref} is a {label} block: its type can’t be changed here. Remove it and add a new block instead.</target>
+      </segment>
+    </unit>
+    <unit id="d55e53b5b580197b">
+      <segment>
+        <source>Block {ref} is in the document twice. To copy a block, leave the number out of the copy.</source>
+        <target>Block {ref} is in the document twice. To copy a block, leave the number out of the copy.</target>
+      </segment>
+    </unit>
+    <unit id="5120fd7004f0bfc1">
+      <segment>
+        <source>Blocks can be at most {max} deep inside other blocks.</source>
+        <target>Blocks can be at most {max} deep inside other blocks.</target>
+      </segment>
+    </unit>
+    <unit id="0ea26364820b87a8">
+      <segment>
+        <source>Edit as</source>
+        <target>Edit as</target>
+      </segment>
+    </unit>
+    <unit id="c295a3092850ecbe">
+      <segment>
+        <source>Edit as {editor} without saving: your changes are lost</source>
+        <target>Edit as {editor} without saving: your changes are lost</target>
+      </segment>
+    </unit>
+    <unit id="87c89e7a9e74add7">
+      <segment>
+        <source>Keep editing: nothing is saved yet</source>
+        <target>Keep editing: nothing is saved yet</target>
+      </segment>
+    </unit>
+    <unit id="04083f6c9ce0afa2">
+      <segment>
+        <source>Line {line}, {block}: {problem}</source>
+        <target>Line {line}, {block}: {problem}</target>
+      </segment>
+    </unit>
+    <unit id="f9b901d333410d51">
+      <segment>
+        <source>Line {line}: {problem}</source>
+        <target>Line {line}: {problem}</target>
+      </segment>
+    </unit>
+    <unit id="b11c9047f3512271">
+      <segment>
+        <source>Moved</source>
+        <target>Moved</target>
+      </segment>
+    </unit>
+    <unit id="57c599dc597666b0">
+      <segment>
+        <source>Moved here from block {from}.</source>
+        <target>Moved here from block {from}.</target>
+      </segment>
+    </unit>
+    <unit id="79aff135354cef06">
+      <segment>
+        <source>Nothing was saved: the page’s blocks were changed after you opened this document, here or in another window. Your text is still in the box below: copy what you need, then open the page again to see the latest version.</source>
+        <target>Nothing was saved: the page’s blocks were changed after you opened this document, here or in another window. Your text is still in the box below: copy what you need, then open the page again to see the latest version.</target>
+      </segment>
+    </unit>
+    <unit id="b3a8cdb16f55d742">
+      <segment>
+        <source>Nothing was saved: the server received only part of the page, because it takes at most {vars} fields from a form (the server setting max_input_vars). Ask whoever runs the server to raise max_input_vars to at least {needed}.</source>
+        <target>Nothing was saved: the server received only part of the page, because it takes at most {vars} fields from a form (the server setting max_input_vars). Ask whoever runs the server to raise max_input_vars to at least {needed}.</target>
+      </segment>
+    </unit>
+    <unit id="82632116af9df4fa">
+      <segment>
+        <source>Nothing was saved: this editor was turned off while you were writing. Copy your text from the box below, then open the page in another editor.</source>
+        <target>Nothing was saved: this editor was turned off while you were writing. Copy your text from the box below, then open the page in another editor.</target>
+      </segment>
+    </unit>
+    <unit id="e9204e5ac37c968a">
+      <segment>
+        <source>Place on the page</source>
+        <target>Place on the page</target>
+      </segment>
+    </unit>
+    <unit id="324b134f57c70c72">
+      <segment>
+        <source>Preview</source>
+        <target>Preview</target>
+      </segment>
+    </unit>
+    <unit id="66807564eb4ae264">
+      <segment>
+        <source>Reading the document took these out. Check that you don’t need them:</source>
+        <target>Reading the document took these out. Check that you don’t need them:</target>
+      </segment>
+    </unit>
+    <unit id="583f4702320db648">
+      <segment>
+        <source>Remove blocks from the page?</source>
+        <target>Remove blocks from the page?</target>
+      </segment>
+    </unit>
+    <unit id="216b5cfb3877dcb3">
+      <segment>
+        <source>Remove them and save</source>
+        <target>Remove them and save</target>
+      </segment>
+    </unit>
+    <unit id="1f16d1c24ecbe7fa">
+      <segment>
+        <source>Replace every block of the page?</source>
+        <target>Replace every block of the page?</target>
+      </segment>
+    </unit>
+    <unit id="e3d89952cce3f692">
+      <segment>
+        <source>Replace the blocks and save</source>
+        <target>Replace the blocks and save</target>
+      </segment>
+    </unit>
+    <unit id="72ed30e29a74a4d3">
+      <segment>
+        <source>Save them before you edit the page as {editor}, or leave them out.</source>
+        <target>Save them before you edit the page as {editor}, or leave them out.</target>
+      </segment>
+    </unit>
+    <unit id="f7d244d0c85c4e8a">
+      <segment>
+        <source>Save, then edit as {editor}</source>
+        <target>Save, then edit as {editor}</target>
+      </segment>
+    </unit>
+    <unit id="e773c3271f26bfb1">
+      <segment>
+        <source>That editor is turned off on this site, so the page is shown as blocks.</source>
+        <target>That editor is turned off on this site, so the page is shown as blocks.</target>
+      </segment>
+    </unit>
+    <unit id="09af9c8fdd1e25c9">
+      <segment>
+        <source>That editor is turned off on this site. Nothing was changed.</source>
+        <target>That editor is turned off on this site. Nothing was changed.</target>
+      </segment>
+    </unit>
+    <unit id="5140831efab5aed5">
+      <segment>
+        <source>The document has no block notation, so saving it replaces every block of the page in this language with new blocks made from the document. Nothing is matched with the blocks there now.</source>
+        <target>The document has no block notation, so saving it replaces every block of the page in this language with new blocks made from the document. Nothing is matched with the blocks there now.</target>
+      </segment>
+    </unit>
+    <unit id="630df203d2e7fd4e">
+      <segment>
+        <source>The document has {count, plural, one {# problem} other {# problems}}:</source>
+        <target>The document has {count, plural, one {# problem} other {# problems}}:</target>
+      </segment>
+    </unit>
+    <unit id="9f41255c8dacda7f">
+      <segment>
+        <source>The document has {count} blocks, more than the {max} a page can have. Split it into more pages.</source>
+        <target>The document has {count} blocks, more than the {max} a page can have. Split it into more pages.</target>
+      </segment>
+    </unit>
+    <unit id="568b283ae102fb27">
+      <segment>
+        <source>The document is empty, so saving it removes every block of the page in this language.</source>
+        <target>The document is empty, so saving it removes every block of the page in this language.</target>
+      </segment>
+    </unit>
+    <unit id="cf9e77018bdd8410">
+      <segment>
+        <source>The document is longer than the {max} characters a page can have. Split it into more pages.</source>
+        <target>The document is longer than the {max} characters a page can have. Split it into more pages.</target>
+      </segment>
+    </unit>
+    <unit id="99fe725cfe2c71ee">
+      <segment>
+        <source>The field “{field}” is written twice.</source>
+        <target>The field “{field}” is written twice.</target>
+      </segment>
+    </unit>
+    <unit id="b3e57ff83982b4bb">
+      <segment>
+        <source>The page as it is now stays in its older versions, so it can be restored.</source>
+        <target>The page as it is now stays in its older versions, so it can be restored.</target>
+      </segment>
+    </unit>
+    <unit id="ed4b9d233f9fa823">
+      <segment>
+        <source>The page as {editor}</source>
+        <target>The page as {editor}</target>
+      </segment>
+    </unit>
+    <unit id="9714e29454e1522a">
+      <segment>
+        <source>The page’s blocks as they will look</source>
+        <target>The page’s blocks as they will look</target>
+      </segment>
+    </unit>
+    <unit id="43bdeea8503b03d1">
+      <segment>
+        <source>The preview shows your changes. Save the page to keep them.</source>
+        <target>The preview shows your changes. Save the page to keep them.</target>
+      </segment>
+    </unit>
+    <unit id="d0be458a13f45302">
+      <segment>
+        <source>There is no block {ref} on this page. To add a new block, leave its number out.</source>
+        <target>There is no block {ref} on this page. To add a new block, leave its number out.</target>
+      </segment>
+    </unit>
+    <unit id="3841a79e76b49c59">
+      <segment>
+        <source>There is no preview while the page’s blocks have problems. The publish checks and the errors above say what to fix.</source>
+        <target>There is no preview while the page’s blocks have problems. The publish checks and the errors above say what to fix.</target>
+      </segment>
+    </unit>
+    <unit id="088a29e9fb7615fd">
+      <segment>
+        <source>There is no type of block called “{type}” on this site.</source>
+        <target>There is no type of block called “{type}” on this site.</target>
+      </segment>
+    </unit>
+    <unit id="23e807ab1210e7ea">
+      <segment>
+        <source>These blocks aren’t in the document any more, so saving it removes them from the page.</source>
+        <target>These blocks aren’t in the document any more, so saving it removes them from the page.</target>
+      </segment>
+    </unit>
+    <unit id="74b3ee35f3118d2b">
+      <segment>
+        <source>These blocks go:</source>
+        <target>These blocks go:</target>
+      </segment>
+    </unit>
+    <unit id="b9ecabe5b480d008">
+      <segment>
+        <source>This block can only be changed in the block view. Here it can be moved or removed, so leave its marker empty.</source>
+        <target>This block can only be changed in the block view. Here it can be moved or removed, so leave its marker empty.</target>
+      </segment>
+    </unit>
+    <unit id="b44b665fb5d6a7d6">
+      <segment>
+        <source>This block has no field called “{field}”.</source>
+        <target>This block has no field called “{field}”.</target>
+      </segment>
+    </unit>
+    <unit id="66242f13eb937a18">
+      <segment>
+        <source>This block has no place for blocks called “{place}”.</source>
+        <target>This block has no place for blocks called “{place}”.</target>
+      </segment>
+    </unit>
+    <unit id="b3409cca5e90848d">
+      <segment>
+        <source>Update the preview</source>
+        <target>Update the preview</target>
+      </segment>
+    </unit>
+    <unit id="cfa4d17b1cb9c0bb">
+      <segment>
+        <source>Write yes or no here, not “{value}”.</source>
+        <target>Write yes or no here, not “{value}”.</target>
+      </segment>
+    </unit>
+    <unit id="b09980aaf6cfb083">
+      <segment>
+        <source>You have changes that aren’t saved yet.</source>
+        <target>You have changes that aren’t saved yet.</target>
+      </segment>
+    </unit>
+    <unit id="cf5ae74c8466b484">
+      <segment>
+        <source>block {number} ({label})</source>
+        <target>block {number} ({label})</target>
+      </segment>
+    </unit>
+    <unit id="e59998aa15f0bf6d">
+      <segment>
+        <source>the new {label} block</source>
+        <target>the new {label} block</target>
+      </segment>
+    </unit>
+    <unit id="7f170eae196e763f">
+      <segment>
+        <source>{block}: “{words}”</source>
+        <target>{block}: “{words}”</target>
+      </segment>
+    </unit>
+    <unit id="abeec695b899d344">
+      <segment>
+        <source>{saved} {moved, plural, one {# block was moved.} other {# blocks were moved.}}</source>
+        <target>{saved} {moved, plural, one {# block was moved.} other {# blocks were moved.}}</target>
+      </segment>
+    </unit>
+    <unit id="13c35b72c3ee4b8a">
+      <segment>
+        <source>“{field}” only marks an empty item and can’t have a value. Write its fields as “{field}.name: value”.</source>
+        <target>“{field}” only marks an empty item and can’t have a value. Write its fields as “{field}.name: value”.</target>
+      </segment>
+    </unit>
+    <unit id="bd0ab7e96db87a7f">
+      <segment>
+        <source>“{key}={value}” isn’t a look this block can have.</source>
+        <target>“{key}={value}” isn’t a look this block can have.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

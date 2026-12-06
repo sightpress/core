@@ -167,6 +167,33 @@ final class RevisionDiffTest extends TestCase
         self::assertSame('same', $this->diff->compare($old, $old)[1]->status);
     }
 
+    public function testBlocksThatOnlyMovedAreShownAsMoved(): void
+    {
+        $heading = static fn (string $text): array => ['type' => 'heading', 'version' => 1, 'data' => ['text' => $text, 'level' => 2]];
+        $text = static fn (string $html): array => ['type' => 'rich_text', 'version' => 1, 'data' => ['html' => $html]];
+        $old = self::translation(['blocks' => [$heading('One'), $text('<p>Two</p>'), $heading('Three'), $text('<p>Four</p>'), $text('<p>Five</p>')]]);
+        $new = self::translation(['blocks' => [$text('<p>Five</p>'), $heading('One'), $text('<p>Two, changed</p>'), $text('<p>Four</p>'), $heading('Three')]]);
+
+        $sections = array_slice($this->diff->compare($old, $new), 1);
+
+        self::assertSame([
+            ['Block 1 of 5: Text', 'moved', [['Place on the page', 'moved', [['same', 'Moved here from block {from}.']]]]],
+            ['Block 2 of 5: Heading', 'same', []],
+            ['Block 3 of 5: Text', 'changed', [['Text', 'changed', [['removed', 'Two'], ['added', 'Two, changed']]]]],
+            ['Block 4 of 5: Text', 'same', []],
+            ['Block 5 of 5: Heading', 'moved', [['Place on the page', 'moved', [['same', 'Moved here from block {from}.']]]]],
+        ], array_map(static fn (DiffSection $section): array => [(string) $section->heading, $section->status, self::rows($section)], $sections));
+        self::assertFalse(RevisionDiff::isUnchanged($sections));
+
+        $old = self::translation(['blocks' => [$text('<p>P</p>'), $heading('Q'), $heading('R'), $text('<p>M</p>')]]);
+        $new = self::translation(['blocks' => [$text('<p>M</p>'), $text('<p>P, changed</p>'), $heading('Q'), $heading('R')]]);
+        self::assertSame(
+            [['Block 1 of 4: Text', 'moved'], ['Block 2 of 4: Text', 'changed'], ['Block 3 of 4: Heading', 'same'], ['Block 4 of 4: Heading', 'same']],
+            array_map(static fn (DiffSection $section): array => [(string) $section->heading, $section->status], array_slice($this->diff->compare($old, $new), 1)),
+            'a moved block before a changed one between the same blocks',
+        );
+    }
+
     /**
      * @param array<string, mixed> $fields
      *

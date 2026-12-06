@@ -119,4 +119,23 @@ final class BlockDataTest extends TestCase
             ['cells' => [['html' => 'Sunday'], []]],
         ], $blocks[0]['data']['rows']);
     }
+
+    public function testWritesBlocksAsTheFormSendsThem(): void
+    {
+        $blocks = [
+            ['type' => 'acme.every_field', 'version' => 1, 'data' => ['agreed' => true, 'size' => 2, 'ratio' => 1.5, 'rows' => [['cells' => [['text' => 'a']]]]], 'styles' => ['x' => 'y']],
+            ['type' => 'columns', 'version' => 1, 'data' => ['columns' => [['blocks' => [['type' => 'heading', 'version' => 2, 'data' => ['text' => 'A', 'level' => 2]]]], 'not a column']]],
+            ['type' => 'gone', 'data' => ['kept' => true]],
+            'not a block',
+        ];
+
+        $form = $this->data->form($blocks);
+
+        self::assertSame([
+            ['type' => 'acme.every_field', 'version' => '1', 'data' => ['agreed' => '1', 'count' => '', 'size' => '2', 'ratio' => '1.5', 'colour' => '', 'contact' => '', 'rows' => [['cells' => [['text' => 'a']]]]], 'styles' => ['x' => 'y']],
+            ['type' => 'columns', 'version' => '1', 'data' => ['columns' => [['blocks' => [['type' => 'heading', 'version' => '2', 'data' => ['text' => 'A', 'level' => '2']]]], ['blocks' => []]]]],
+            ['type' => 'gone', 'version' => '', BlockData::KEPT => '{"kept":true}'],
+        ], $form);
+        self::assertSame($this->data->read($form), $this->data->read($this->data->form($this->data->read($form))), 'reading the form of read blocks gives the same blocks');
+    }
 }

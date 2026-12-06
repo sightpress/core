@@ -24,6 +24,11 @@ use SightPress\Core\Http\Form\Field;
 use SightPress\Core\Infrastructure\Assistant\AssistantAccess;
 use SightPress\Core\Http\Form\FieldType;
 use SightPress\Core\Http\Form\Form;
+use SightPress\Core\Page\Admin\Document\DocumentProblem;
+use SightPress\Core\Page\Admin\Document\DocumentView;
+use SightPress\Core\Page\Admin\Document\EditorSwitch;
+use SightPress\Core\Page\Admin\Document\PageEditors;
+use SightPress\Core\Page\Admin\Http\PageDocumentHandler;
 use SightPress\Core\Page\Admin\Http\PageOperationsHandler;
 use SightPress\Core\Page\Admin\Http\PagePurgeHandler;
 use SightPress\Core\Page\Admin\Http\PageRevisionsHandler;
@@ -102,6 +107,7 @@ final readonly class PageEditorScreen
         private EnabledModules $modules,
         private AssistantAccess $assistant,
         private TextDetails $details,
+        private PageEditors $editors,
     ) {
     }
 
@@ -189,15 +195,20 @@ final readonly class PageEditorScreen
         ?PublishReport $refused = null,
         int $status = 200,
         ?TableConfirmation $confirm = null,
+        ?DocumentView $document = null,
+        ?EditorSwitch $switch = null,
     ): ResponseInterface {
         $actor = Actor::fromRequest($request);
         $editable = $this->authorizer->can($actor, PageAction::Edit->value, $page);
         $uri = $request->getUri();
         $baseUrl = $uri->getScheme() . '://' . $uri->getAuthority();
-        $editor = $this->view->build($locale, $blocks, $blockErrors, $editable ? $this->previews($locale, $blocks, $baseUrl, $request) : [], $confirm);
+        $editor = $document === null
+            ? $this->view->build($locale, $blocks, $blockErrors, $editable ? $this->previews($locale, $blocks, $baseUrl, $request) : [], $confirm)
+            : new EditorBlocks([], array_map(static fn (DocumentProblem $problem): array => ['id' => DocumentView::ID, 'message' => $problem->text()], $document->problems));
         $translation = $page->translation($locale);
         $title = $translation?->title() ?? new Message('Page {id}', ['id' => (string) (int) $page->id()]);
         $errorCount = count($form->errors()) + count($editor->errors);
+        $action = PageAdmin::editPath((int) $page->id()) . ($locale === $this->site->defaultLocale ? '' : '?locale=' . rawurlencode($locale));
 
         return $this->screens->render($request, '@page_admin/editor.html.twig', [
             'page' => $page,
@@ -211,7 +222,6 @@ final readonly class PageEditorScreen
             'block_errors' => $editor->errors,
             'error_count' => $errorCount,
             'focus' => $errorCount > 0 ? null : $focus,
-            'action' => PageAdmin::editPath((int) $page->id()) . ($locale === $this->site->defaultLocale ? '' : '?locale=' . rawurlencode($locale)),
             'workflow_action' => PageAdmin::workflowPath((int) $page->id()),
             'transitions' => array_map(static fn (PageTransition $transition): array => ['value' => $transition->value, 'label' => Message::of($transition->label()), 'backwards' => $transition->isBackwards(), 'danger' => $transition === PageTransition::Trash], $this->workflow->available($page, $actor)),
             'url' => $translation === null ? null : $this->addresses->url($translation),
@@ -236,7 +246,49 @@ final readonly class PageEditorScreen
             'delete_url' => $this->authorizer->can($actor, PageAction::Purge->value, $page) ? PagePurgeHandler::path((int) $page->id()) : null,
             'assistant' => $editable ? $this->assistant->panel($actor, PageAdmin::editPath((int) $page->id()) . ($locale === $this->site->defaultLocale ? '' : '?locale=' . rawurlencode($locale)), (int) $page->id(), $locale, self::SUGGESTED_FIELDS) : null,
             'assistant_screen' => 'page_editor',
+            'document' => $document,
+            'switch' => $switch,
+            'edit_as' => $editable ? $this->editAs((int) $page->id(), $locale, $document?->editor->name ?? PageEditors::BLOCKS) : [],
+            'action' => $document === null ? $action : PageDocumentHandler::path((int) $page->id(), $document->editor->name, $locale, $this->site->defaultLocale),
         ], $status);
+    }
+
+    /**
+     * The *Edit as* group: the block view and every document editor that is on, the current one marked. Empty when
+     * every document editor is off.
+     *
+     * @return list<array{name: string, label: string, current: bool}>
+     */
+    private function editAs(int $page, string $locale, string $current): array
+    {
+        $enabled = $this->editors->enabled();
+        if ($enabled === []) {
+            return [];
+        }
+        $items = [['name' => PageEditors::BLOCKS, 'label' => 'Blocks', 'current' => $current === PageEditors::BLOCKS]];
+        foreach ($enabled as $editor) {
+            $items[] = ['name' => $editor->name, 'label' => $editor->label, 'current' => $current === $editor->name];
+        }
+
+        return $items;
+    }
+
+    /**
+     * The page's blocks as they would be shown on the site, for the document editors' preview; null when the blocks
+     * can't be saved as they are (the errors say why).
+     *
+     * @param list<array<array-key, mixed>> $blocks
+     */
+    public function preview(string $locale, array $blocks, ServerRequestInterface $request): ?string
+    {
+        $uri = $request->getUri();
+        try {
+            $clean = $this->validator->validate($blocks);
+        } catch (InvalidBlocks) {
+            return null;
+        }
+
+        return $this->renderer->html($clean->blocks, $this->contexts->create($locale, $uri->getScheme() . '://' . $uri->getAuthority(), $request));
     }
 
     /**

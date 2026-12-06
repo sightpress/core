@@ -14,7 +14,12 @@ use SightPress\Core\Module\ModuleLoader;
 use SightPress\Core\Module\ModuleRegistry;
 use SightPress\Core\Module\ModuleSelection;
 use SightPress\Core\Media\MediaTypes;
+use SightPress\Core\Page\Admin\Document\DocumentAssembler;
+use SightPress\Core\Page\Admin\Document\DocumentEditor;
+use SightPress\Core\Page\Admin\Document\PageEditors;
 use SightPress\Core\Page\Admin\Editor\BlockData;
+use SightPress\Core\Page\Admin\Editor\PageSaving;
+use SightPress\Core\Page\Admin\Http\PageDocumentHandler;
 use SightPress\Core\Page\Admin\Editor\BlockFormView;
 use SightPress\Core\Page\Admin\Editor\BlockOperation;
 use SightPress\Core\Page\Admin\Editor\MediaChoices;
@@ -57,6 +62,13 @@ final class PageAdminFixture
     public readonly BlockFixture $blocks;
 
     public readonly Session $session;
+
+    /**
+     * The document editors the site has (ADR-0095); tests add theirs before building the screens.
+     *
+     * @var list<DocumentEditor>
+     */
+    public array $documentEditors = [];
 
     /**
      * @param list<string> $locales the site's languages, the default first
@@ -129,6 +141,32 @@ final class PageAdminFixture
             self::modules(...$this->modules),
             NoAssistant::access(),
             $this->blocks->details(),
+            $this->editors(),
+        );
+    }
+
+    public function editors(): PageEditors
+    {
+        return new PageEditors($this->pages->database->settings(), $this->documentEditors);
+    }
+
+    public function saving(): PageSaving
+    {
+        return new PageSaving($this->admin->auth->validator(), $this->screen(), $this->pages->editor(), $this->pages->clock);
+    }
+
+    public function documentHandler(): PageDocumentHandler
+    {
+        return new PageDocumentHandler(
+            $this->admin->shell(),
+            $this->pageAdmin(),
+            $this->screen(),
+            $this->editors(),
+            new DocumentAssembler($this->blocks->types),
+            $this->saving(),
+            $this->blocks->types,
+            $this->authorizer(),
+            $this->pages->site,
         );
     }
 
@@ -158,14 +196,13 @@ final class PageAdminFixture
             $this->admin->shell(),
             $this->pageAdmin(),
             $this->screen(),
-            $this->admin->auth->validator(),
-            $this->pages->editor(),
             new BlockData($this->blocks->types),
             new BlockOperation($this->blocks->types),
             $this->authorizer(),
-            $this->pages->clock,
             $this->pages->site,
             new \SightPress\Core\Page\Revision\RevisionHistory($this->pages->repository()),
+            $this->saving(),
+            $this->editors(),
         );
     }
 

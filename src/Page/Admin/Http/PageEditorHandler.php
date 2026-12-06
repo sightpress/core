@@ -5,15 +5,15 @@ declare(strict_types=1);
 namespace SightPress\Core\Page\Admin\Http;
 
 use SightPress\Core\Template\Message;
-use Psr\Clock\ClockInterface;
+use SightPress\Core\Page\Admin\Document\EditorSwitch;
+use SightPress\Core\Page\Admin\Document\PageEditors;
+use SightPress\Core\Page\Admin\Editor\PageSaving;
 use Psr\Http\Message\ResponseInterface;
 use SightPress\Core\Assistant\Contract\AssistantInsert;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use SightPress\Core\Admin\Contract\AdminScreens;
-use SightPress\Core\Block\Contract\InvalidBlocks;
 use SightPress\Core\Http\Form\Form;
-use SightPress\Core\Http\Form\FormValidator;
 use SightPress\Core\Http\Session\Flash;
 use SightPress\Core\Http\Session\Session;
 use SightPress\Core\Http\Upload\ServerLimitsCheck;
@@ -22,14 +22,10 @@ use SightPress\Core\Page\Admin\Editor\BlockOperation;
 use SightPress\Core\Page\Admin\Editor\PageEditorScreen;
 use SightPress\Core\Page\Admin\PageAdmin;
 use SightPress\Core\Page\Entity\Page;
-use SightPress\Core\Page\PageContent;
-use SightPress\Core\Page\PageEditor;
-use SightPress\Core\Page\PageException;
 use SightPress\Core\Page\Revision\RevisionHistory;
 use SightPress\Core\Rbac\Contract\Actor;
 use SightPress\Core\Rbac\Contract\Authorizer;
 use SightPress\Core\Rbac\Contract\PageAction;
-use SightPress\Core\Rbac\Contract\PageState;
 use SightPress\Core\Tenant\Site;
 use Slim\Exception\HttpForbiddenException;
 use Slim\Exception\HttpNotFoundException;
@@ -46,14 +42,13 @@ final readonly class PageEditorHandler implements RequestHandlerInterface
         private AdminScreens $screens,
         private PageAdmin $admin,
         private PageEditorScreen $screen,
-        private FormValidator $validator,
-        private PageEditor $editor,
         private BlockData $data,
         private BlockOperation $operations,
         private Authorizer $authorizer,
-        private ClockInterface $clock,
         private Site $site,
         private RevisionHistory $history,
+        private PageSaving $saving,
+        private PageEditors $editors,
     ) {
     }
 
@@ -71,7 +66,16 @@ final readonly class PageEditorHandler implements RequestHandlerInterface
         if (!is_string($locale) || !in_array($locale, $this->site->locales, true)) {
             throw new HttpNotFoundException($request, 'This site isn’t written in that language.');
         }
+        $session = Session::fromRequest($request);
         if ($request->getMethod() !== 'POST') {
+            $query = $request->getQueryParams();
+            if (($query['editor'] ?? null) === PageEditors::BLOCKS) {
+                $this->editors->remember($session, PageEditors::BLOCKS);
+            }
+            $remembered = $this->editors->remembered($session);
+            if ($remembered !== null && array_diff(array_keys($query), ['locale']) === [] && !$session->has(AssistantInsert::SESSION) && $this->authorizer->can($actor, PageAction::Edit->value, $page)) {
+                return $this->screens->redirect($request, PageDocumentHandler::path((int) $page->id(), $remembered->name, $locale, $this->site->defaultLocale));
+            }
             $form = $this->screen->saved($locale, $page);
             $blocks = $page->translation($locale)?->blocks() ?? [];
             $version = $this->version($request, $page, $locale);
@@ -97,54 +101,48 @@ final readonly class PageEditorHandler implements RequestHandlerInterface
         if (($body[PageEditorScreen::FORM_END] ?? null) !== '1') {
             return $this->cutOff($request, $page, $locale);
         }
+        $this->editors->remember($session, PageEditors::BLOCKS);
         $blocks = $this->data->read($body['blocks'] ?? []);
         $op = is_string($body['op'] ?? null) ? $body['op'] : 'save';
+        if (str_starts_with($op, EditorSwitch::OP)) {
+            $saved = $page->translation($locale)?->blocks() ?? [];
+            $changed = $this->saving->fieldsChanged($this->screen->saved($locale, $page), $body) || $blocks !== $this->data->read($this->data->form($saved));
+
+            return $this->switch($request, $page, $locale, $body, $blocks, substr($op, strlen(EditorSwitch::OP)), $changed);
+        }
         if ($op !== 'save') {
             return $this->change($request, $page, $locale, $body, $blocks, $op);
         }
 
-        $form = $this->validator->submit($this->screen->form($locale, $page, PageEditorScreen::mediaId($body['social_image'] ?? null)), $body);
-        if (!$form->isValid()) {
-            return $this->screen->render($request, $page, $locale, $form, $blocks, status: 422);
-        }
-        try {
-            $content = new PageContent(
-                $form->text('title'),
-                $form->text('slug'),
-                $form->text('summary'),
-                $form->text('description'),
-                $blocks,
-                $form->has('social_image') ? PageEditorScreen::mediaId($form->text('social_image')) : null,
-                $form->text('seo_title'),
-                $form->text('noindex') === '1',
-                $form->text('canonical_url'),
-                // While search is off the checkbox isn't on the form, and the page keeps its choice.
-                $form->has(PageEditorScreen::EXCLUDE_FROM_SEARCH) ? $form->text(PageEditorScreen::EXCLUDE_FROM_SEARCH) === '1' : ($page->translation($locale)?->isExcludedFromSiteSearch() ?? false),
-            );
-            if ($form->text('layout') !== $page->layout()) {
-                $page->setLayout($form->text('layout'), $this->clock->now());
-            }
-            $public = $form->text('visibility') === PageEditorScreen::EVERYONE;
-            if ($public !== $page->isPublic()) {
-                $page->setPublic($public, $this->clock->now());
-            }
-            $this->editor->save($page, $locale, $content, $actor->userId);
-        } catch (InvalidBlocks $exception) {
-            $errors = [];
-            foreach ($exception->violations as $violation) {
-                $errors['/blocks' . $violation->pointer] ??= $violation->message;
-            }
-
-            return $this->screen->render($request, $page, $locale, $form, $blocks, $errors, status: 422);
-        } catch (PageException $exception) {
-            // The form has checked the other fields already: what is left is about the address.
-            return $this->screen->render($request, $page, $locale, $form->withErrors(['slug' => $exception->text()]), $blocks, status: 422);
+        $outcome = $this->saving->save($actor, $page, $locale, $body, $blocks);
+        if ($outcome->saved === null) {
+            return $this->screen->render($request, $page, $locale, $outcome->form, $blocks, $outcome->blockErrors, status: 422);
         }
 
-        return $this->screens->redirect($request, PageAdmin::editPath((int) $page->id()) . ($locale === $this->site->defaultLocale ? '' : '?locale=' . rawurlencode($locale)), new Message(
-            $page->state() === PageState::Published ? 'Saved “{title}”. The changes are on the site now.' : 'Saved “{title}”.',
-            ['title' => $content->title],
-        ));
+        return $this->screens->redirect($request, EditorSwitch::after($this->editors, $body, (int) $page->id(), $locale, $this->site->defaultLocale) ?? PageAdmin::editPath((int) $page->id()) . ($locale === $this->site->defaultLocale ? '' : '?locale=' . rawurlencode($locale)), $outcome->saved);
+    }
+
+    /**
+     * "Edit as …": goes to the other editor when nothing was changed, and asks first when something was.
+     *
+     * @param array<array-key, mixed>                                             $body
+     * @param list<array{type: string, version: int, data: array<string, mixed>, styles?: array<string, string>}> $blocks
+     */
+    private function switch(ServerRequestInterface $request, Page $page, string $locale, array $body, array $blocks, string $target, bool $changed): ResponseInterface
+    {
+        $switch = EditorSwitch::to($this->editors, $target, (int) $page->id(), $locale, $this->site->defaultLocale);
+        $form = $this->screen->form($locale, $page, PageEditorScreen::mediaId($body['social_image'] ?? null));
+        $form = $form->withValues(self::values($form, $body));
+        if ($switch === null) {
+            Flash::add(Session::fromRequest($request), 'That editor is turned off on this site. Nothing was changed.');
+
+            return $this->screen->render($request, $page, $locale, $form, $blocks);
+        }
+        if (!$changed) {
+            return $this->screens->redirect($request, $switch->url);
+        }
+
+        return $this->screen->render($request, $page, $locale, $form, $blocks, focus: EditorSwitch::ID, switch: $switch);
     }
 
     /**
@@ -216,7 +214,7 @@ final readonly class PageEditorHandler implements RequestHandlerInterface
      *
      * @return array<string, string>
      */
-    private static function values(Form $form, array $body): array
+    public static function values(Form $form, array $body): array
     {
         $values = [];
         foreach ($form->fields() as $field) {

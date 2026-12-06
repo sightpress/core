@@ -54,6 +54,68 @@ final readonly class BlockData
     }
 
     /**
+     * The blocks as the block view's form sends them, so that reading that again ({@see read()}) gives what the form
+     * would: used to tell whether a form differs from the saved page.
+     *
+     * @param list<mixed> $blocks
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function form(array $blocks): array
+    {
+        $posted = [];
+        foreach ($blocks as $block) {
+            if (!is_array($block) || !is_string($block['type'] ?? null)) {
+                continue;
+            }
+            $type = $this->types->get($block['type']);
+            $data = is_array($block['data'] ?? null) ? $block['data'] : [];
+            $entry = ['type' => $block['type'], 'version' => is_int($block['version'] ?? null) ? (string) $block['version'] : ''];
+            $entry += $type === null ? [self::KEPT => (string) json_encode($data)] : ['data' => self::fields($type->schema(), $data, $this)];
+            $posted[] = $entry + (is_array($block['styles'] ?? null) ? ['styles' => $block['styles']] : []);
+        }
+
+        return $posted;
+    }
+
+    /**
+     * @param array<string, mixed>    $schema
+     * @param array<array-key, mixed> $data
+     *
+     * @return array<string, mixed>
+     */
+    private static function fields(array $schema, array $data, self $reader): array
+    {
+        $fields = [];
+        foreach (self::properties($schema) as $name => $property) {
+            $value = $data[$name] ?? null;
+            $kind = ControlKind::of($property);
+            $fields[$name] = match (true) {
+                $kind === ControlKind::Blocks => $reader->form(is_array($value) ? array_values($value) : []),
+                $kind === ControlKind::Items => array_map(static fn (mixed $item): array => self::fields(self::itemSchema($property), is_array($item) ? $item : [], $reader), is_array($value) ? array_values($value) : []),
+                $value === true => '1',
+                is_int($value), is_float($value), is_string($value) => (string) $value,
+                default => '',
+            };
+        }
+
+        return $fields;
+    }
+
+    /**
+     * @param array<string, mixed> $property
+     *
+     * @return array<string, mixed>
+     */
+    private static function itemSchema(array $property): array
+    {
+        /** @var array<string, mixed> $items */
+        $items = is_array($property['items'] ?? null) ? $property['items'] : [];
+
+        return $items;
+    }
+
+    /**
      * A new, empty block of the type: lists that need items (the two columns of a columns block, the first
      * picture of a gallery) get empty ones, and a table 2 columns and 2 rows.
      *

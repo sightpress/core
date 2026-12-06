@@ -142,6 +142,15 @@
 .block-editor__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
 .block-editor textarea { width: 100%; }
 .block-editor__preview { margin-top: var(--space-2); }
+/* Page editors (PE-0): "Edit as", the question before switching, and the page as one document in a plain text area. */
+.edit-as { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-block: var(--space-3); }
+.edit-as__title { margin: 0; font-weight: 700; }
+.edit-as__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.edit-as__list strong { display: inline-block; padding: var(--space-1) var(--space-2); border: 2px solid currentColor; border-radius: var(--radius, 0.25rem); }
+.editor-switch, .document-confirm { margin-block: var(--space-3); padding: var(--space-3); border: 3px solid var(--color-focus); }
+.editor-switch:focus, .document-confirm:focus, .document-editor__preview:focus { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.document-editor__text { width: 100%; max-width: 100%; min-height: 20rem; font-family: var(--font-mono, ui-monospace, monospace); line-height: 1.5; }
+.document-editor__notice { padding: var(--space-2) var(--space-3); border-inline-start: 0.25rem solid var(--color-focus); }
 .table-grid:focus, .table-grid__scroll:focus-visible, .table-grid__confirm:focus, .table-grid tr:focus { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 /* The table grid (BL-7.3): columns side by side while there is room; the grid scrolls in its own region, never the page. */
 .table-grid__columns { display: flex; flex-wrap: wrap; gap: var(--space-3); }

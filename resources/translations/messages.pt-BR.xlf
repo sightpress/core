@@ -5689,5 +5689,149 @@
         <target>A {what} tem texto: “{text}”. Remover a linha?</target>
       </segment>
     </unit>
+    <unit id="c295a3092850ecbe">
+      <segment state="translated">
+        <source>Edit as {editor} without saving: your changes are lost</source>
+        <target>Editar como {editor} sem salvar: suas alterações serão perdidas</target>
+      </segment>
+    </unit>
+    <unit id="87c89e7a9e74add7">
+      <segment state="translated">
+        <source>Keep editing: nothing is saved yet</source>
+        <target>Continuar editando: nada foi salvo ainda</target>
+      </segment>
+    </unit>
+    <unit id="79aff135354cef06">
+      <segment state="translated">
+        <source>Nothing was saved: the page’s blocks were changed after you opened this document, here or in another window. Your text is still in the box below: copy what you need, then open the page again to see the latest version.</source>
+        <target>Nada foi salvo: os blocos da página foram alterados depois que você abriu este documento, aqui ou em outra janela. Seu texto continua na caixa abaixo: copie o que precisar e abra a página de novo para ver a versão mais recente.</target>
+      </segment>
+    </unit>
+    <unit id="b3a8cdb16f55d742">
+      <segment state="translated">
+        <source>Nothing was saved: the server received only part of the page, because it takes at most {vars} fields from a form (the server setting max_input_vars). Ask whoever runs the server to raise max_input_vars to at least {needed}.</source>
+        <target>Nada foi salvo: o servidor recebeu só uma parte da página, porque aceita no máximo {vars} campos de um formulário (a configuração max_input_vars do servidor). Peça a quem administra o servidor para aumentar max_input_vars para pelo menos {needed}.</target>
+      </segment>
+    </unit>
+    <unit id="82632116af9df4fa">
+      <segment state="translated">
+        <source>Nothing was saved: this editor was turned off while you were writing. Copy your text from the box below, then open the page in another editor.</source>
+        <target>Nada foi salvo: este editor foi desativado enquanto você escrevia. Copie seu texto da caixa abaixo e abra a página em outro editor.</target>
+      </segment>
+    </unit>
+    <unit id="324b134f57c70c72">
+      <segment state="translated">
+        <source>Preview</source>
+        <target>Visualização</target>
+      </segment>
+    </unit>
+    <unit id="216b5cfb3877dcb3">
+      <segment state="translated">
+        <source>Remove them and save</source>
+        <target>Removê-los e salvar</target>
+      </segment>
+    </unit>
+    <unit id="e3d89952cce3f692">
+      <segment state="translated">
+        <source>Replace the blocks and save</source>
+        <target>Substituir os blocos e salvar</target>
+      </segment>
+    </unit>
+    <unit id="72ed30e29a74a4d3">
+      <segment state="translated">
+        <source>Save them before you edit the page as {editor}, or leave them out.</source>
+        <target>Salve-as antes de editar a página como {editor}, ou descarte-as.</target>
+      </segment>
+    </unit>
+    <unit id="f7d244d0c85c4e8a">
+      <segment state="translated">
+        <source>Save, then edit as {editor}</source>
+        <target>Salvar e editar como {editor}</target>
+      </segment>
+    </unit>
+    <unit id="e773c3271f26bfb1">
+      <segment state="translated">
+        <source>That editor is turned off on this site, so the page is shown as blocks.</source>
+        <target>Esse editor está desativado neste site, por isso a página é mostrada em blocos.</target>
+      </segment>
+    </unit>
+    <unit id="09af9c8fdd1e25c9">
+      <segment state="translated">
+        <source>That editor is turned off on this site. Nothing was changed.</source>
+        <target>Esse editor está desativado neste site. Nada foi alterado.</target>
+      </segment>
+    </unit>
+    <unit id="5140831efab5aed5">
+      <segment state="translated">
+        <source>The document has no block notation, so saving it replaces every block of the page in this language with new blocks made from the document. Nothing is matched with the blocks there now.</source>
+        <target>O documento não tem notação de blocos, por isso salvá-lo substitui todos os blocos da página neste idioma por blocos novos feitos a partir do documento. Nada é comparado com os blocos que estão lá agora.</target>
+      </segment>
+    </unit>
+    <unit id="568b283ae102fb27">
+      <segment state="translated">
+        <source>The document is empty, so saving it removes every block of the page in this language.</source>
+        <target>O documento está vazio, por isso salvá-lo remove todos os blocos da página neste idioma.</target>
+      </segment>
+    </unit>
+    <unit id="b3e57ff83982b4bb">
+      <segment state="translated">
+        <source>The page as it is now stays in its older versions, so it can be restored.</source>
+        <target>A página como está agora fica nas versões anteriores, por isso pode ser restaurada.</target>
+      </segment>
+    </unit>
+    <unit id="43bdeea8503b03d1">
+      <segment state="translated">
+        <source>The preview shows your changes. Save the page to keep them.</source>
+        <target>A visualização mostra suas alterações. Salve a página para mantê-las.</target>
+      </segment>
+    </unit>
+    <unit id="3841a79e76b49c59">
+      <segment state="translated">
+        <source>There is no preview while the page’s blocks have problems. The publish checks and the errors above say what to fix.</source>
+        <target>Não há visualização enquanto os blocos da página tiverem problemas. As verificações de publicação e os erros acima dizem o que corrigir.</target>
+      </segment>
+    </unit>
+    <unit id="23e807ab1210e7ea">
+      <segment state="translated">
+        <source>These blocks aren’t in the document any more, so saving it removes them from the page.</source>
+        <target>Estes blocos não estão mais no documento, por isso salvá-lo os remove da página.</target>
+      </segment>
+    </unit>
+    <unit id="b9ecabe5b480d008">
+      <segment state="translated">
+        <source>This block can only be changed in the block view. Here it can be moved or removed, so leave its marker empty.</source>
+        <target>Este bloco só pode ser alterado na visualização de blocos. Aqui ele pode ser movido ou removido, por isso deixe a marca vazia.</target>
+      </segment>
+    </unit>
+    <unit id="ba52c80e75b2560f">
+      <segment state="translated">
+        <source>A {label} block can only be added in the block view.</source>
+        <target>Um bloco “{label}” só pode ser adicionado na visualização de blocos.</target>
+      </segment>
+    </unit>
+    <unit id="b3409cca5e90848d">
+      <segment state="translated">
+        <source>Update the preview</source>
+        <target>Atualizar a visualização</target>
+      </segment>
+    </unit>
+    <unit id="b09980aaf6cfb083">
+      <segment state="translated">
+        <source>You have changes that aren’t saved yet.</source>
+        <target>Você tem alterações que ainda não foram salvas.</target>
+      </segment>
+    </unit>
+    <unit id="66807564eb4ae264">
+      <segment state="translated">
+        <source>Reading the document took these out. Check that you don’t need them:</source>
+        <target>Ao ler o documento, isto foi retirado. Confira se você não precisa disso:</target>
+      </segment>
+    </unit>
+    <unit id="bd0ab7e96db87a7f">
+      <segment state="translated">
+        <source>“{key}={value}” isn’t a look this block can have.</source>
+        <target>“{key}={value}” não é um aspecto que este bloco possa ter.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

@@ -14,7 +14,15 @@ use SightPress\Core\Http\Session\Flash;
 use SightPress\Core\Media\Contract\MediaKind;
 use SightPress\Core\Media\Entity\Media;
 use SightPress\Core\Media\MediaFormat;
+use SightPress\Core\Assistant\Contract\AssistantInsert;
+use SightPress\Core\Page\Admin\Document\DocumentEditor;
+use SightPress\Core\Page\Admin\Document\EditorSwitch;
+use SightPress\Core\Page\Admin\Document\PageEditors;
+use SightPress\Core\Page\Admin\Editor\BlockData;
 use SightPress\Core\Page\Admin\Editor\PageEditorScreen;
+use SightPress\Core\Page\Admin\Editor\PageSaving;
+use SightPress\Core\Page\Admin\Editor\SaveOutcome;
+use SightPress\Core\Tests\Support\Document\JsonDocumentCodec;
 use SightPress\Core\Page\Admin\Http\PageEditorHandler;
 use SightPress\Core\Page\Admin\PageAdmin;
 use SightPress\Core\Page\Contract\PageTransition;
@@ -29,6 +37,11 @@ use Slim\Exception\HttpNotFoundException;
 #[CoversClass(PageEditorHandler::class)]
 #[CoversClass(PageEditorScreen::class)]
 #[CoversClass(PageAdmin::class)]
+#[CoversClass(PageSaving::class)]
+#[CoversClass(SaveOutcome::class)]
+#[CoversClass(EditorSwitch::class)]
+#[CoversClass(PageEditors::class)]
+#[CoversClass(BlockData::class)]
 #[UsesNamespace('SightPress\Core')]
 final class PageEditorHandlerTest extends TestCase
 {
@@ -367,6 +380,70 @@ final class PageEditorHandlerTest extends TestCase
 
         self::assertStringContainsString('<h1>Edit “About”</h1>', $html);
         self::assertStringNotContainsString('translations-title', $html);
+    }
+
+    public function testEditAsIsShownOnlyWhileADocumentEditorIsOn(): void
+    {
+        self::assertStringNotContainsString('class="edit-as"', $this->get($this->editor), 'no document editor yet');
+
+        $this->withTestEditor();
+        $html = $this->get($this->editor);
+        self::assertStringContainsString('<div class="edit-as" role="group" aria-labelledby="edit-as-title">', $html);
+        self::assertStringContainsString('<li><strong aria-current="true">Blocks</strong></li>', $html);
+        self::assertStringContainsString('<li><button type="submit" name="op" value="switch:test" class="button button--secondary">Test notation</button></li>', $html);
+
+        $this->fixture->pages->database->settings()->set('page.editor_test', '0');
+        self::assertStringNotContainsString('class="edit-as"', $this->get($this->editor), 'with every editor off');
+    }
+
+    public function testOpensTheEditorThePersonUsedLast(): void
+    {
+        $this->withTestEditor();
+        $this->fixture->session->set(PageEditors::SESSION, 'test');
+
+        $response = $this->fixture->handle($this->fixture->editorHandler(), $this->editor, 'GET', '/admin/pages/x?locale=pt-PT', id: (int) $this->page->id());
+        self::assertSame('/admin/pages/' . $this->page->id() . '/as/test?locale=pt-PT', $response->getHeaderLine('Location'));
+
+        foreach (['/admin/pages/x?version=1', '/admin/pages/x?editor=other'] as $path) {
+            self::assertSame(200, $this->fixture->handle($this->fixture->editorHandler(), $this->editor, 'GET', $path, id: (int) $this->page->id())->getStatusCode(), $path);
+        }
+        $this->fixture->session->set(AssistantInsert::SESSION, ['path' => '/elsewhere', 'field' => 'summary', 'text' => 'x']);
+        self::assertSame(200, $this->fixture->handle($this->fixture->editorHandler(), $this->editor, 'GET', '/admin/pages/x', id: (int) $this->page->id())->getStatusCode(), 'a suggestion on its way in');
+        $this->fixture->session->remove(AssistantInsert::SESSION);
+        $this->page->changeState(\SightPress\Core\Rbac\Contract\PageState::InReview, new DateTimeImmutable());
+        self::assertSame(200, $this->fixture->handle($this->fixture->editorHandler(), $this->contributor, 'GET', '/admin/pages/x', id: (int) $this->page->id())->getStatusCode(), 'people who can’t change it now');
+        $this->page->changeState(\SightPress\Core\Rbac\Contract\PageState::Draft, new DateTimeImmutable());
+
+        self::assertSame(200, $this->fixture->handle($this->fixture->editorHandler(), $this->editor, 'GET', '/admin/pages/x?editor=blocks', id: (int) $this->page->id())->getStatusCode());
+        self::assertSame(PageEditors::BLOCKS, $this->fixture->session->get(PageEditors::SESSION));
+        self::assertSame(200, $this->fixture->handle($this->fixture->editorHandler(), $this->editor, 'GET', '/admin/pages/x', id: (int) $this->page->id())->getStatusCode());
+    }
+
+    public function testSwitchingToAnotherEditorAsksFirstWhenSomethingChanged(): void
+    {
+        $this->withTestEditor();
+        $saved = $this->body(['title' => 'Opening hours', 'slug' => $this->page->translation('en-GB')?->slug() ?? '', 'blocks' => new BlockData($this->fixture->blocks->types)->form($this->page->translation('en-GB')?->blocks() ?? [])]);
+
+        $response = $this->post($this->editor, ['op' => 'switch:test'] + $saved);
+        self::assertSame('/admin/pages/' . $this->page->id() . '/as/test', $response->getHeaderLine('Location'));
+        self::assertSame(PageEditors::BLOCKS, $this->fixture->session->get(PageEditors::SESSION), 'the editor it opens remembers itself');
+
+        $html = (string) $this->post($this->editor, ['op' => 'switch:test'] + $this->body())->getBody();
+        self::assertStringContainsString('Save them before you edit the page as Test notation, or leave them out.', $html);
+        self::assertStringContainsString('<button type="submit" name="then" value="test">Save, then edit as Test notation</button>', $html);
+        $changedBlocks = ['blocks' => new BlockData($this->fixture->blocks->types)->form([['type' => 'heading', 'version' => 1, 'data' => ['text' => 'Other', 'level' => 2]], ...array_slice($this->page->translation('en-GB')?->blocks() ?? [], 1)])] + $saved;
+        self::assertStringContainsString('You have changes that aren’t saved yet.', (string) $this->post($this->editor, ['op' => 'switch:test'] + $changedBlocks)->getBody(), 'a changed block');
+
+        self::assertStringContainsString('That editor is turned off on this site. Nothing was changed.', (string) $this->post($this->editor, ['op' => 'switch:nothing'] + $saved)->getBody());
+
+        $response = $this->post($this->editor, ['then' => 'test'] + $this->body());
+        self::assertSame('/admin/pages/' . $this->page->id() . '/as/test', $response->getHeaderLine('Location'));
+        self::assertSame('A changed title', $this->page->translation('en-GB')?->title());
+    }
+
+    private function withTestEditor(): void
+    {
+        $this->fixture->documentEditors = [new DocumentEditor('test', 'Test notation', 'page.editor_test', new JsonDocumentCodec($this->fixture->blocks->types), 'JSON.')];
     }
 
     private function image(): int

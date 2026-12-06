@@ -55,6 +55,7 @@ final readonly class SettingsHandler implements RequestHandlerInterface
         'site' => ['Who runs the site', 'Search engines and AI search engines show these details with the site. Leave a field empty to keep it private.'],
         'seo' => ['Search & AI', 'How search engines and AI services may use the site.'],
         'auth' => ['Passwords', 'What every new password on this site must have. People keep their current password until they next change it.'],
+        'page_admin' => ['Page editors', 'Besides blocks, people can write a whole page as one document in these editors. Pages are always kept as blocks, so turning an editor off changes no page, and the block view is always there.'],
     ];
 
     public function __construct(

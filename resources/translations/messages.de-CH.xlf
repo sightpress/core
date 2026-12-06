@@ -1249,5 +1249,71 @@
         <target>bis Sie den Browser schliessen</target>
       </segment>
     </unit>
+    <unit id="ba52c80e75b2560f">
+      <segment state="translated">
+        <source>A {label} block can only be added in the block view.</source>
+        <target>Ein Block «{label}» kann nur in der Blockansicht hinzugefügt werden.</target>
+      </segment>
+    </unit>
+    <unit id="abc300ead75ec386">
+      <segment state="translated">
+        <source>Block {ref} is a {label} block: its type can’t be changed here. Remove it and add a new block instead.</source>
+        <target>Block {ref} ist ein Block «{label}»: Sein Typ kann hier nicht geändert werden. Entfernen Sie ihn und fügen Sie stattdessen einen neuen Block hinzu.</target>
+      </segment>
+    </unit>
+    <unit id="99fe725cfe2c71ee">
+      <segment state="translated">
+        <source>The field “{field}” is written twice.</source>
+        <target>Das Feld «{field}» steht zweimal da.</target>
+      </segment>
+    </unit>
+    <unit id="088a29e9fb7615fd">
+      <segment state="translated">
+        <source>There is no type of block called “{type}” on this site.</source>
+        <target>Auf dieser Website gibt es keinen Blocktyp «{type}».</target>
+      </segment>
+    </unit>
+    <unit id="b44b665fb5d6a7d6">
+      <segment state="translated">
+        <source>This block has no field called “{field}”.</source>
+        <target>Dieser Block hat kein Feld «{field}».</target>
+      </segment>
+    </unit>
+    <unit id="66242f13eb937a18">
+      <segment state="translated">
+        <source>This block has no place for blocks called “{place}”.</source>
+        <target>Dieser Block hat keine Stelle für Blöcke namens «{place}».</target>
+      </segment>
+    </unit>
+    <unit id="cfa4d17b1cb9c0bb">
+      <segment state="translated">
+        <source>Write yes or no here, not “{value}”.</source>
+        <target>Schreiben Sie hier yes oder no, nicht «{value}».</target>
+      </segment>
+    </unit>
+    <unit id="e59998aa15f0bf6d">
+      <segment state="translated">
+        <source>the new {label} block</source>
+        <target>der neue Block «{label}»</target>
+      </segment>
+    </unit>
+    <unit id="7f170eae196e763f">
+      <segment state="translated">
+        <source>{block}: “{words}”</source>
+        <target>{block}: «{words}»</target>
+      </segment>
+    </unit>
+    <unit id="13c35b72c3ee4b8a">
+      <segment state="translated">
+        <source>“{field}” only marks an empty item and can’t have a value. Write its fields as “{field}.name: value”.</source>
+        <target>«{field}» markiert nur einen leeren Eintrag und kann keinen Wert haben. Schreiben Sie seine Felder als «{field}.name: value».</target>
+      </segment>
+    </unit>
+    <unit id="bd0ab7e96db87a7f">
+      <segment state="translated">
+        <source>“{key}={value}” isn’t a look this block can have.</source>
+        <target>«{key}={value}» ist kein Aussehen, das dieser Block haben kann.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

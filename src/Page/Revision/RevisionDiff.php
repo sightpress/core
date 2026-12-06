@@ -11,8 +11,9 @@ use SightPress\Core\Template\Message;
 /**
  * Compares a page in one language as two revisions kept it ({@see \SightPress\Core\Page\Entity\PageTranslation::snapshot()}):
  * first the details of the page (title, address, summary, search fields, whether the translation is a draft), then
- * each block. Blocks that are the same in both stay paired up; between them, blocks of the same type in the same
- * place count as changed and the rest as removed or added. Each changed field is compared word by word
+ * each block. Blocks that are the same in both stay paired up, also when they were moved (shown as moved, with the
+ * place they had); between them, blocks of the same type in the same place count as changed and the rest as removed
+ * or added. Each changed field is compared word by word
  * ({@see TextDiff}); rich text is compared as the words a reader sees.
  */
 final readonly class RevisionDiff
@@ -34,7 +35,16 @@ final readonly class RevisionDiff
         $newBlocks = self::blocks($new);
         $count = count($newBlocks);
         $index = 0;
-        foreach (self::align($oldBlocks, $newBlocks) as [$before, $after]) {
+        foreach (self::align($oldBlocks, $newBlocks) as [$before, $after, $from]) {
+            if ($from !== null && $after !== null) {
+                ++$index;
+                $sections[] = new DiffSection(
+                    new Message('Block {index} of {count}: {label}', ['index' => $index, 'count' => $count, 'label' => $this->label($after['type'])]),
+                    DiffRow::MOVED,
+                    [new DiffRow([new Message('Place on the page')], DiffRow::MOVED, [[TextDiff::SAME, new Message('Moved here from block {from}.', ['from' => $from])]])],
+                );
+                continue;
+            }
             if ($after === null) {
                 /** @var array{type: string, data: array<array-key, mixed>} $before */
                 $sections[] = $this->section(new Message('Removed block: {label}', ['label' => $this->label($before['type'])]), $this->fields($before), [], false, true, $this->table($before, null));
@@ -153,42 +163,90 @@ final readonly class RevisionDiff
     }
 
     /**
-     * Pairs up the blocks of two versions: `[old, new]` for blocks in both (the same or changed), `[old, null]` for
-     * removed ones and `[null, new]` for added ones, in the order of the newer version (removed ones where they
-     * were). Blocks that are exactly the same are paired first; between them, blocks of the same type.
+     * Pairs up the blocks of two versions: `[old, new, null]` for blocks in both (the same or changed), `[old, null,
+     * null]` for removed ones and `[null, new, null]` for added ones, in the order of the newer version (removed ones
+     * where they were). Blocks that are exactly the same are paired first, in order; a block that is exactly the same
+     * but out of order with those is moved: `[old, new, number]`, with its number in the older version. Between the
+     * rest, blocks of the same type are paired.
      *
      * @param list<array{type: string, data: array<array-key, mixed>}> $old
      * @param list<array{type: string, data: array<array-key, mixed>}> $new
      *
-     * @return list<array{?array{type: string, data: array<array-key, mixed>}, ?array{type: string, data: array<array-key, mixed>}}>
+     * @return list<array{?array{type: string, data: array<array-key, mixed>}, ?array{type: string, data: array<array-key, mixed>}, ?int}>
      */
     private static function align(array $old, array $new): array
     {
-        $key = static fn (array $block): string => (string) json_encode($block);
+        $keys = static fn (array $blocks): array => array_values(array_map(static fn (mixed $block): string => (string) json_encode($block), $blocks));
         $type = static fn (array $block): string => is_string($block['type'] ?? null) ? $block['type'] : '';
+        $common = self::common($keys($old), $keys($new));
+        $moved = self::moved($common, $keys($old), $keys($new));
         $pairs = [];
-        /** @var list<array{type: string, data: array<array-key, mixed>}> $gapOld */
+        /** @var list<int> $gapOld */
         $gapOld = [];
-        /** @var list<array{type: string, data: array<array-key, mixed>}> $gapNew */
+        /** @var list<int> $gapNew */
         $gapNew = [];
-        foreach ([...self::common(array_map($key, $old), array_map($key, $new)), [-1, -1]] as [$i, $j]) {
+        foreach ([...$common, [-1, -1]] as [$i, $j]) {
             if ($i !== null && $j !== null) {
-                foreach (self::common(array_map($type, $gapOld), array_map($type, $gapNew)) as [$k, $l]) {
-                    $pairs[] = [$k === null ? null : $gapOld[$k], $l === null ? null : $gapNew[$l]];
+                $gapOld = array_values(array_filter($gapOld, static fn (int $k): bool => !in_array($k, $moved, true)));
+                $gapRest = array_values(array_filter($gapNew, static fn (int $l): bool => !isset($moved[$l])));
+                $waiting = array_values(array_filter($gapNew, static fn (int $l): bool => isset($moved[$l])));
+                foreach (self::common(array_map(static fn (int $k): string => $type($old[$k]), $gapOld), array_map(static fn (int $l): string => $type($new[$l]), $gapRest)) as [$k, $l]) {
+                    while ($l !== null && $waiting !== [] && $waiting[0] < $gapRest[$l]) {
+                        $m = (int) array_shift($waiting);
+                        $pairs[] = [$old[$moved[$m]], $new[$m], $moved[$m] + 1];
+                    }
+                    $pairs[] = [$k === null ? null : $old[$gapOld[$k]], $l === null ? null : $new[$gapRest[$l]], null];
+                }
+                foreach ($waiting as $m) {
+                    $pairs[] = [$old[$moved[$m]], $new[$m], $moved[$m] + 1];
                 }
                 $gapOld = [];
                 $gapNew = [];
                 if ($i >= 0) {
-                    $pairs[] = [$old[$i], $new[(int) $j]];
+                    $pairs[] = [$old[$i], $new[(int) $j], null];
                 }
             } elseif ($i !== null) {
-                $gapOld[] = $old[$i];
+                $gapOld[] = $i;
             } else {
-                $gapNew[] = $new[(int) $j];
+                $gapNew[] = (int) $j;
             }
         }
 
         return $pairs;
+    }
+
+    /**
+     * The blocks that are exactly the same in both versions but weren't paired in order: new index => old index.
+     *
+     * @param list<array{?int, ?int}> $common
+     * @param list<string>            $old
+     * @param list<string>            $new
+     *
+     * @return array<int, int>
+     */
+    private static function moved(array $common, array $old, array $new): array
+    {
+        $leftOld = [];
+        $leftNew = [];
+        foreach ($common as [$i, $j]) {
+            if ($j === null) {
+                $leftOld[] = (int) $i;
+            } elseif ($i === null) {
+                $leftNew[] = $j;
+            }
+        }
+        $moved = [];
+        foreach ($leftNew as $j) {
+            foreach ($leftOld as $index => $i) {
+                if ($old[$i] === $new[$j]) {
+                    $moved[$j] = $i;
+                    unset($leftOld[$index]);
+                    break;
+                }
+            }
+        }
+
+        return $moved;
     }
 
     /**
