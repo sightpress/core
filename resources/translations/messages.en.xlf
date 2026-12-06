@@ -14593,5 +14593,287 @@
         <target>Take them out and save</target>
       </segment>
     </unit>
+    <unit id="ae5bb6a939eae04b">
+      <segment>
+        <source>A convenience editor for quick plain writing. It doesn’t support text formats such as bold, colours or the language of a phrase: a text block or table changed in it loses its formatting, and people are warned before they write and again before they save. Pages are always kept as blocks, so turning this off changes no page.</source>
+        <target>A convenience editor for quick plain writing. It doesn’t support text formats such as bold, colours or the language of a phrase: a text block or table changed in it loses its formatting, and people are warned before they write and again before they save. Pages are always kept as blocks, so turning this off changes no page.</target>
+      </segment>
+    </unit>
+    <unit id="9d597870c4b3f76d">
+      <segment>
+        <source>Alignment</source>
+        <target>Alignment</target>
+      </segment>
+    </unit>
+    <unit id="a9a586350be0759e">
+      <segment>
+        <source>Block {number}, {place}, block {index}: {type}</source>
+        <target>Block {number}, {place}, block {index}: {type}</target>
+      </segment>
+    </unit>
+    <unit id="54790cf514c8b1b7">
+      <segment>
+        <source>Block {number}: {type}</source>
+        <target>Block {number}: {type}</target>
+      </segment>
+    </unit>
+    <unit id="165f6c91faad8a87">
+      <segment>
+        <source>Each block starts with a line such as “[Block 4: Picture]” and ends with “[End of block 4]”. Keep a block’s number to keep the block; a new block starts with “[New block: Text]” and ends with “[End of new block]”. Fields are “Label: value” lines, a table is its Columns: and Row: lines with the cells split by |, and text is paragraphs, “- ” lists and links written as their words followed by the address in angle brackets, such as “Contact us &lt;https://example.org/contact&gt;”. Text outside the markers becomes text blocks. Tab leaves the text box.</source>
+        <target>Each block starts with a line such as “[Block 4: Picture]” and ends with “[End of block 4]”. Keep a block’s number to keep the block; a new block starts with “[New block: Text]” and ends with “[End of new block]”. Fields are “Label: value” lines, a table is its Columns: and Row: lines with the cells split by |, and text is paragraphs, “- ” lists and links written as their words followed by the address in angle brackets, such as “Contact us &lt;https://example.org/contact&gt;”. Text outside the markers becomes text blocks. Tab leaves the text box.</target>
+      </segment>
+    </unit>
+    <unit id="ba693ccd9197a96a">
+      <segment>
+        <source>End of block {number}</source>
+        <target>End of block {number}</target>
+      </segment>
+    </unit>
+    <unit id="ac45ee15ae815d61">
+      <segment>
+        <source>End of new block</source>
+        <target>End of new block</target>
+      </segment>
+    </unit>
+    <unit id="cfc0f22c9dfe3fd3">
+      <segment>
+        <source>First column is headings</source>
+        <target>First column is headings</target>
+      </segment>
+    </unit>
+    <unit id="24050a5bc744e326">
+      <segment>
+        <source>Let people edit pages as text only</source>
+        <target>Let people edit pages as text only</target>
+      </segment>
+    </unit>
+    <unit id="98fa630e4ed7099e">
+      <segment>
+        <source>Level: {level}</source>
+        <target>Level: {level}</target>
+      </segment>
+    </unit>
+    <unit id="4857524bc1f07dfe">
+      <segment>
+        <source>Look, {option}</source>
+        <target>Look, {option}</target>
+      </segment>
+    </unit>
+    <unit id="d81db932a0170dc4">
+      <segment>
+        <source>New block: {type}</source>
+        <target>New block: {type}</target>
+      </segment>
+    </unit>
+    <unit id="8ff5f3742491a8c9">
+      <segment>
+        <source>Save without the formatting</source>
+        <target>Save without the formatting</target>
+      </segment>
+    </unit>
+    <unit id="5b66654324fbb1a7">
+      <segment>
+        <source>Save without the formatting?</source>
+        <target>Save without the formatting?</target>
+      </segment>
+    </unit>
+    <unit id="c6e59e9ab02ed25f">
+      <segment>
+        <source>Say where this block goes in the block around it, with a line such as “[{place}]” before it.</source>
+        <target>Say where this block goes in the block around it, with a line such as “[{place}]” before it.</target>
+      </segment>
+    </unit>
+    <unit id="4f0064b6769a7986">
+      <segment>
+        <source>Text only (no formatting)</source>
+        <target>Text only (no formatting)</target>
+      </segment>
+    </unit>
+    <unit id="1101660c4dab56c7">
+      <segment>
+        <source>The Alignment: line has {aligns, plural, one {# column} other {# columns}}, but the table has {count}. Write start, center or end for each column.</source>
+        <target>The Alignment: line has {aligns, plural, one {# column} other {# columns}}, but the table has {count}. Write start, center or end for each column.</target>
+      </segment>
+    </unit>
+    <unit id="31513bc1b82a011e">
+      <segment>
+        <source>The level of a heading is a number from 2 to 6.</source>
+        <target>The level of a heading is a number from 2 to 6.</target>
+      </segment>
+    </unit>
+    <unit id="88686fed14d1fef6">
+      <segment>
+        <source>The text-only editor doesn’t keep text formats, so these blocks lose theirs:</source>
+        <target>The text-only editor doesn’t keep text formats, so these blocks lose theirs:</target>
+      </segment>
+    </unit>
+    <unit id="f35618ba2f3fdf59">
+      <segment>
+        <source>The text-only editor doesn’t support text formats such as bold, colours or the language of a phrase. Any text block or table you change here loses its formatting. To keep it, use Blocks, HTML or Markdown.</source>
+        <target>The text-only editor doesn’t support text formats such as bold, colours or the language of a phrase. Any text block or table you change here loses its formatting. To keep it, use Blocks, HTML or Markdown.</target>
+      </segment>
+    </unit>
+    <unit id="43095535ccc383fd">
+      <segment>
+        <source>These blocks also lose the language of a phrase (lang), so screen readers may read those words in the wrong voice:</source>
+        <target>These blocks also lose the language of a phrase (lang), so screen readers may read those words in the wrong voice:</target>
+      </segment>
+    </unit>
+    <unit id="918a0ca8d0e3536f">
+      <segment>
+        <source>This block has no end marker. Add a line such as “[{end}]” where it ends.</source>
+        <target>This block has no end marker. Add a line such as “[{end}]” where it ends.</target>
+      </segment>
+    </unit>
+    <unit id="45c1a62a5025db48">
+      <segment>
+        <source>This end marker doesn’t match the block that is open here, which starts on line {line}.</source>
+        <target>This end marker doesn’t match the block that is open here, which starts on line {line}.</target>
+      </segment>
+    </unit>
+    <unit id="85363eb49b6f80d6">
+      <segment>
+        <source>This end marker has no block to end. To write a line in square brackets as text, start it with \[.</source>
+        <target>This end marker has no block to end. To write a line in square brackets as text, start it with \[.</target>
+      </segment>
+    </unit>
+    <unit id="afecd5e08b4a0f75">
+      <segment>
+        <source>This line isn’t a field of the block. Write fields as “Label: value”, one on each line.</source>
+        <target>This line isn’t a field of the block. Write fields as “Label: value”, one on each line.</target>
+      </segment>
+    </unit>
+    <unit id="a4efb61a8a2a7ac0">
+      <segment>
+        <source>This line isn’t part of a table. A table is written with Caption:, First column is headings:, Alignment:, Columns: and Row: lines.</source>
+        <target>This line isn’t part of a table. A table is written with Caption:, First column is headings:, Alignment:, Columns: and Row: lines.</target>
+      </segment>
+    </unit>
+    <unit id="4e7d54c32f53cc5e">
+      <segment>
+        <source>This line looks like a block marker but can’t be read. A block starts with a line such as “[Block 4: Picture]” or “[New block: Text]” and ends with “[End of block 4]” or “[End of new block]”. To write a line in square brackets as text, start it with \[.</source>
+        <target>This line looks like a block marker but can’t be read. A block starts with a line such as “[Block 4: Picture]” or “[New block: Text]” and ends with “[End of block 4]” or “[End of new block]”. To write a line in square brackets as text, start it with \[.</target>
+      </segment>
+    </unit>
+    <unit id="d9fb81f1494965f6">
+      <segment>
+        <source>This look can’t be read. Write it as “{example}”, with a look the block view offers for this block.</source>
+        <target>This look can’t be read. Write it as “{example}”, with a look the block view offers for this block.</target>
+      </segment>
+    </unit>
+    <unit id="cd900d275670c6c6">
+      <segment>
+        <source>This row has {cells, plural, one {# cell} other {# cells}}, but the table has {count, plural, one {# column} other {# columns}}. Split the cells with |, an empty one between two bars.</source>
+        <target>This row has {cells, plural, one {# cell} other {# cells}}, but the table has {count, plural, one {# column} other {# columns}}. Split the cells with |, an empty one between two bars.</target>
+      </segment>
+    </unit>
+    <unit id="323beb81f41e5b48">
+      <segment>
+        <source>Write the table’s column headings on a Columns: line before its rows.</source>
+        <target>Write the table’s column headings on a Columns: line before its rows.</target>
+      </segment>
+    </unit>
+    <unit id="2805f92820dee1b3">
+      <segment>
+        <source>abbreviations</source>
+        <target>abbreviations</target>
+      </segment>
+    </unit>
+    <unit id="e0007a5bca8d9158">
+      <segment>
+        <source>bold</source>
+        <target>bold</target>
+      </segment>
+    </unit>
+    <unit id="5694d08a2e53ffca">
+      <segment>
+        <source>code</source>
+        <target>code</target>
+      </segment>
+    </unit>
+    <unit id="9a1ee26aaed43b39">
+      <segment>
+        <source>colours</source>
+        <target>colours</target>
+      </segment>
+    </unit>
+    <unit id="e79693b8f070b472">
+      <segment>
+        <source>crossing out</source>
+        <target>crossing out</target>
+      </segment>
+    </unit>
+    <unit id="b7441952ebe95ade">
+      <segment>
+        <source>headings in the text</source>
+        <target>headings in the text</target>
+      </segment>
+    </unit>
+    <unit id="9a828f88cdb69f57">
+      <segment>
+        <source>highlighting</source>
+        <target>highlighting</target>
+      </segment>
+    </unit>
+    <unit id="d5b4f5ebbccbf44a">
+      <segment>
+        <source>italics</source>
+        <target>italics</target>
+      </segment>
+    </unit>
+    <unit id="37a6482867683ee3">
+      <segment>
+        <source>quotes</source>
+        <target>quotes</target>
+      </segment>
+    </unit>
+    <unit id="c727d843effd6af2">
+      <segment>
+        <source>small print</source>
+        <target>small print</target>
+      </segment>
+    </unit>
+    <unit id="364aabc2d0becca6">
+      <segment>
+        <source>subscript and superscript</source>
+        <target>subscript and superscript</target>
+      </segment>
+    </unit>
+    <unit id="dd98923c53ac335b">
+      <segment>
+        <source>text kept as typed (pre)</source>
+        <target>text kept as typed (pre)</target>
+      </segment>
+    </unit>
+    <unit id="8d6e486cc4ca42d8">
+      <segment>
+        <source>the direction of a phrase (dir)</source>
+        <target>the direction of a phrase (dir)</target>
+      </segment>
+    </unit>
+    <unit id="4d6e4112e12892e3">
+      <segment>
+        <source>the language of a phrase (lang)</source>
+        <target>the language of a phrase (lang)</target>
+      </segment>
+    </unit>
+    <unit id="88907049b2f4676a">
+      <segment>
+        <source>underlining</source>
+        <target>underlining</target>
+      </segment>
+    </unit>
+    <unit id="ab6b750fa03d9434">
+      <segment>
+        <source>{block} loses: {formats}</source>
+        <target>{block} loses: {formats}</target>
+      </segment>
+    </unit>
+    <unit id="d583057e5e9c8095">
+      <segment>
+        <source>“{type}” isn’t a kind of block on this site. Write the block’s kind as the block view names it, such as Text or Picture.</source>
+        <target>“{type}” isn’t a kind of block on this site. Write the block’s kind as the block view names it, such as Text or Picture.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

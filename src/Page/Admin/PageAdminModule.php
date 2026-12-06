@@ -13,6 +13,7 @@ use SightPress\Core\Page\Admin\Editor\PageSaving;
 use SightPress\Core\Page\Admin\Http\PageDocumentHandler;
 use SightPress\Core\Content\BlockTypeCatalogue;
 use SightPress\Core\Site\Contract\SiteSettings;
+use SightPress\Core\Template\Translations;
 use SightPress\Core\Page\Admin\Editor\BlockFormView;
 use SightPress\Core\Page\Admin\Editor\BlockOperation;
 use SightPress\Core\Page\Admin\Editor\MediaChoices;
@@ -81,7 +82,7 @@ final class PageAdminModule implements ModuleInterface
         ] as $class) {
             $services->autowire($class);
         }
-        $services->factory(PageEditors::class, static fn (ContainerInterface $container): PageEditors => new PageEditors(Services::get($container, SiteSettings::class), PageEditors::core(Services::get($container, BlockTypeCatalogue::class))));
+        $services->factory(PageEditors::class, static fn (ContainerInterface $container): PageEditors => new PageEditors(Services::get($container, SiteSettings::class), PageEditors::core(Services::get($container, BlockTypeCatalogue::class), Services::get($container, Translations::class))));
         foreach (PageEditors::settings() as $setting) {
             $registrar->settings()->add($setting);
         }

@@ -20,6 +20,9 @@ use SightPress\Core\Page\Admin\Document\DocumentProblem;
 use SightPress\Core\Page\Admin\Document\DocumentText;
 use SightPress\Core\Page\Admin\Document\DocumentView;
 use SightPress\Core\Page\Admin\Document\EditorSwitch;
+use SightPress\Core\Page\Admin\Document\LabelledCodec;
+use SightPress\Core\Page\Admin\Document\LossyCodec;
+use SightPress\Core\Template\Viewer;
 use SightPress\Core\Page\Admin\Document\PageEditors;
 use SightPress\Core\Page\Admin\Editor\PageEditorScreen;
 use SightPress\Core\Page\Admin\Editor\PageSaving;
@@ -87,6 +90,8 @@ final readonly class PageDocumentHandler implements RequestHandlerInterface
             return $this->screens->redirect($request, $blockView);
         }
         $editor = $this->editors->get($name);
+        $labels = self::labels($request);
+        $codec = $editor === null ? null : ($editor->codec instanceof LabelledCodec ? $editor->codec->inLanguage($labels) : $editor->codec);
         $saved = $page->translation($locale)?->blocks() ?? [];
         $opened = BlockDocument::open($saved, $this->types);
         if ($request->getMethod() !== 'POST') {
@@ -95,7 +100,7 @@ final readonly class PageDocumentHandler implements RequestHandlerInterface
             }
             $this->editors->remember(Session::fromRequest($request), $editor->name);
 
-            return $this->screen->render($request, $page, $locale, $this->screen->saved($locale, $page), $saved, document: new DocumentView($editor, $editor->codec->write($opened), $opened->basis, preview: $this->screen->preview($locale, $saved, $request)));
+            return $this->screen->render($request, $page, $locale, $this->screen->saved($locale, $page), $saved, document: new DocumentView($editor, ($codec ?? $editor->codec)->write($opened), $opened->basis, preview: $this->screen->preview($locale, $saved, $request), labels: $editor->codec instanceof LabelledCodec ? $labels : null));
         }
 
         $body = $request->getParsedBody();
@@ -108,7 +113,9 @@ final readonly class PageDocumentHandler implements RequestHandlerInterface
         }
         $this->editors->remember(Session::fromRequest($request), $editor->name);
         $basis = is_string($body[DocumentView::BASIS] ?? null) ? $body[DocumentView::BASIS] : $opened->basis;
-        $view = static fn (array $problems = [], array $removed = [], ?DocumentConfirmation $confirm = null, ?string $preview = null): DocumentView => self::view($editor, $text, $basis, $problems, $removed, $confirm, $preview);
+        $codec = $codec ?? $editor->codec;
+        $written = $editor->codec instanceof LabelledCodec ? $labels : null;
+        $view = static fn (array $problems = [], array $removed = [], ?DocumentConfirmation $confirm = null, ?string $preview = null): DocumentView => self::view($editor, $text, $basis, $problems, $removed, $confirm, $preview, $written);
         if (($body[PageEditorScreen::FORM_END] ?? null) !== '1') {
             return $this->screen->render($request, $page, $locale, $form, $saved, status: 422, document: $view([new DocumentProblem(0, new Message(
                 'Nothing was saved: the server received only part of the page, because it takes at most {vars} fields from a form (the server setting max_input_vars). Ask whoever runs the server to raise max_input_vars to at least {needed}.',
@@ -118,7 +125,7 @@ final readonly class PageDocumentHandler implements RequestHandlerInterface
         $op = is_string($body['op'] ?? null) ? $body['op'] : 'save';
         $normalised = DocumentText::normalise($text);
         if (str_starts_with($op, EditorSwitch::OP)) {
-            $changed = $this->saving->fieldsChanged($this->screen->saved($locale, $page), $body) || $normalised !== DocumentText::normalise($editor->codec->write($opened));
+            $changed = $this->saving->fieldsChanged($this->screen->saved($locale, $page), $body) || $normalised !== DocumentText::normalise($codec->write($opened));
             $switch = EditorSwitch::to($this->editors, substr($op, strlen(EditorSwitch::OP)), (int) $page->id(), $locale, $this->site->defaultLocale);
             if ($switch === null) {
                 Flash::add(Session::fromRequest($request), 'That editor is turned off on this site. Nothing was changed.');
@@ -136,8 +143,8 @@ final readonly class PageDocumentHandler implements RequestHandlerInterface
         if (mb_strlen($normalised) > BlockDocument::MAX_LENGTH) {
             return $this->screen->render($request, $page, $locale, $form, $saved, status: 422, document: $view([new DocumentProblem(0, new Message('The document is longer than the {max} characters a page can have. Split it into more pages.', ['max' => BlockDocument::MAX_LENGTH]))]));
         }
-        $read = $editor->codec->read($normalised, $opened);
-        $assembly = $this->assembler->assemble($read, $opened, $editor->codec);
+        $read = $codec->read($normalised, $opened);
+        $assembly = $this->assembler->assemble($read, $opened, $codec);
         if (!$assembly->isValid()) {
             return $this->screen->render($request, $page, $locale, $form, $saved, status: 422, document: $view($assembly->problems, $read->removed));
         }
@@ -147,8 +154,9 @@ final readonly class PageDocumentHandler implements RequestHandlerInterface
             return $this->screen->render($request, $page, $locale, $form, $saved, focus: 'document-preview', document: $view([], $read->removed, null, $this->screen->preview($locale, $assembly->blocks, $request)));
         }
         $token = DocumentConfirmation::token($opened->basis, $text);
-        if (($assembly->needsConfirmation() || $read->removed !== []) && ($body[DocumentView::CONFIRM] ?? null) !== $token) {
-            return $this->screen->render($request, $page, $locale, $form, $saved, focus: DocumentConfirmation::ID, document: $view([], [], new DocumentConfirmation($assembly->removed, $assembly->replaced, $token, $read->removed)));
+        [$lost, $lang] = $codec instanceof LossyCodec ? $codec->losses($opened, $assembly) : [[], []];
+        if (($assembly->needsConfirmation() || $read->removed !== [] || $lost !== [] || $lang !== []) && ($body[DocumentView::CONFIRM] ?? null) !== $token) {
+            return $this->screen->render($request, $page, $locale, $form, $saved, focus: DocumentConfirmation::ID, document: $view([], [], new DocumentConfirmation($assembly->removed, $assembly->replaced, $token, $read->removed, $lost, $lang)));
         }
         $outcome = $this->saving->save($actor, $page, $locale, $body, $assembly->blocks);
         if ($outcome->saved === null) {
@@ -168,10 +176,24 @@ final readonly class PageDocumentHandler implements RequestHandlerInterface
      * @param array<array-key, mixed> $problems
      * @param array<array-key, mixed> $removed
      */
-    private static function view(DocumentEditor $editor, string $text, string $basis, array $problems, array $removed, ?DocumentConfirmation $confirm, ?string $preview): DocumentView
+    private static function view(DocumentEditor $editor, string $text, string $basis, array $problems, array $removed, ?DocumentConfirmation $confirm, ?string $preview, ?string $labels): DocumentView
     {
         /** @var list<DocumentProblem> $problems */
         /** @var list<Message> $removed */
-        return new DocumentView($editor, $text, $basis, $problems, $removed, $confirm, $preview);
+        return new DocumentView($editor, $text, $basis, $problems, $removed, $confirm, $preview, labels: $labels);
+    }
+
+    /**
+     * The language of the words in the document: the one the form carries, or the person's admin language.
+     */
+    private static function labels(ServerRequestInterface $request): string
+    {
+        $body = $request->getParsedBody();
+        $posted = is_array($body) ? ($body[DocumentView::LABELS] ?? null) : null;
+        if (is_string($posted) && preg_match('/^[a-z]{2,3}(?:-[A-Z]{2}|-\d{3})?$/', $posted) === 1) {
+            return $posted;
+        }
+
+        return Viewer::fromRequest($request, new Viewer('en-GB', 'UTC'))->locale;
     }
 }

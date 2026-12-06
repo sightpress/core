@@ -47,6 +47,7 @@ final class CoreBlockTypes
             $types[] = ['module' => 'core', 'type' => $constructor === null || $constructor->getNumberOfParameters() === 0 ? $reflection->newInstance() : $reflection->newInstanceWithoutConstructor()];
         }
         $types[] = ['module' => 'acme', 'type' => new NoteBlockType()];
+        $types[] = ['module' => 'acme', 'type' => new StackBlockType()];
         $types[] = ['module' => 'acme', 'type' => new ExampleBlockType()];
         $types[] = ['module' => 'acme', 'type' => new EveryFieldBlockType()];
 

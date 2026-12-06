@@ -210,6 +210,7 @@ final class SettingsHandlerTest extends TestCase
             'setting__auth__password_symbol' => '1',
             'setting__page__editor_html' => '1',
             'setting__page__editor_markdown' => '1',
+            'setting__page__editor_text' => '1',
         ];
     }
 

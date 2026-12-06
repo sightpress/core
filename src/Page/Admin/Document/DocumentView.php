@@ -26,6 +26,9 @@ final readonly class DocumentView
     /** Form field that says the person confirmed what saving removes. */
     public const string CONFIRM = 'confirm';
 
+    /** Form field of the language the document's words are in (the text-only editor's labels). */
+    public const string LABELS = 'labels';
+
     /**
      * @param list<DocumentProblem> $problems
      * @param list<Message>         $removed  what reading the document took out
@@ -39,6 +42,7 @@ final readonly class DocumentView
         public ?DocumentConfirmation $confirm = null,
         public ?string $preview = null,
         public bool $refused = false,
+        public ?string $labels = null,
     ) {
     }
 }

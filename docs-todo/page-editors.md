@@ -44,6 +44,18 @@ pages are stored, shown or found changes. The block view is always there.
 - What cleaning will take out (scripts, event handlers, `javascript:` links, pictures, unknown elements) is listed
   before saving and has to be confirmed: nothing is dropped silently.
 
+## The text-only editor (PE-3)
+
+- **Edit as → Text only (no formatting)** (setting `page.editor_text`, on by default: *Let people edit pages as text
+  only*). A convenience editor for quick plain writing.
+- `[Block 4: Picture]` … `[End of block 4]`, `[New block: Table]` … `[End of new block]`, fields as `Label: value` with
+  the labels of the block view, in the person's admin language. Looks as `Look, Width: Wide`. Inside columns, a
+  `[Column 2]` line before the blocks of that column. Tables as `Caption:`, `First column is headings:`, `Alignment:`,
+  `Columns:` and `Row:` lines, cells split by `|`.
+- **Both warnings**: the notice above the text area (always there, read with it by screen readers) and, before saving,
+  the list of each block and the formats it loses, with *the language of a phrase* named on its own.
+- Blocks you don't change, or only move, keep all their formatting.
+
 ## Who uses it
 
 Anyone who may edit the page (no new permission). Site admins turn each editor on or off in **Settings → Page editors**

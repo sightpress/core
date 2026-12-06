@@ -75,8 +75,9 @@ The same rules hold in each; only the notation differs. Each has **one escaping 
 | Block | `<sp-block ref="b4" type="image" spacing="large">` … `</sp-block>` | `::: block image b4 spacing=large` … `:::` | `[Block 4: Picture]` … `[End of block 4]` |
 | New block | `<sp-block type="image">` | `::: block image` | `[New block: Picture]` … `[End of new block]` |
 | Field | `<sp-field name="alt">…</sp-field>` | `alt: …` | `Alternative text: …` (labels in the admin language the form carries) |
-| Nested | `<sp-place name="columns.2">` with nested `<sp-block>` | `@ columns.2` inside, longer fences outside (`::::`) | `[Block 5, column 2, block 1: Text]`, where it is written deciding its place |
-| Text, headings | the sanitiser's elements as they are, `<h2>`–`<h6>` | Markdown; HTML only for `lang`, `abbr` and colours | plain paragraphs, `- ` and `1. ` lists, links as `words <address>`; a heading block with a `Level:` line |
+| Nested | `<sp-place name="columns.2">` with nested `<sp-block>` | `@ columns.2` inside, longer fences outside (`::::`) | a `[Column 2]` line, then `[Block 5, Column 2, block 1: Text]`: the line it comes after decides its place, the marker only says where it was |
+| Looks | attributes of `<sp-block>` | `key=value` in the marker | `Look, Space above and below: Large` lines right after the marker |
+| Text, headings | the sanitiser's elements as they are, `<h2>`–`<h6>` | Markdown; HTML only for `lang`, `abbr` and colours | plain paragraphs, `- ` and `1. ` lists, links as `words <address>` (read back, the link's words are those since the last `.` `,` `;` `:` `!` `?` or bracket); a heading block with a `Level:` line |
 | Table | a real `<table>` with `<caption>`, `<thead>`, `align` on heading cells | `caption:` / `row_headings:` lines, then a pipe table, one space each side of a cell | `Caption:`, `First column is headings:`, `Alignment:`, `Columns:`, `Row:` lines, cells split by ` \| ` |
 | Escaping | HTML entities: `&lt;sp-block` is text, field values are entity-escaped | a content line that would read as a marker (`:::`, `@ `) starts with `\`; in field values and cells `\n` is a line break, `\|` a bar, `\\` a backslash | a line that would read as a marker starts with `\`; in values and cells `\n` is a line break, `\|` a bar, `\\` a backslash |
 
@@ -117,6 +118,14 @@ our own code first.
   changed goes straight there; with changes it asks first: "Save, then edit as …" or go without saving.
 - **The remembered editor** is kept in the session (`page_admin.editor`): the block view's address opens it while it
   is on and the person may edit the page (not for an older version, a suggestion on its way in, or `?editor=blocks`).
+- **Text only** (`LabelledCodec`, `LossyCodec`): its markers, labels and yes/no are in the person's admin language,
+  which the form carries (`labels`), and the British English words are always read too. A label two fields share is
+  written by the field's name. It writes no formats, so a changed block loses them (unchanged and moved blocks are
+  kept exactly, rule 1): the notice above the text area says so and can't be dismissed, and saving asks first with
+  each block and the formats it loses, `lang` named on its own (WCAG 3.1.2). A text block over 50,000 characters
+  written without markers becomes several.
+- **Cleaning** is never silent: what reading or the sanitiser will take out (a script, an event handler, a picture
+  in text, a horizontal line in Markdown) is listed in the same confirmation as removed blocks and lost formats.
 - **Turned-off editors** redirect to the block view with a message; a save after the editor was turned off is refused
   (409) with the text shown read-only to be copied.
 - **History.** `RevisionDiff` now pairs blocks that are exactly the same but out of order and shows them as moved

@@ -53,11 +53,11 @@ final class PageAdminModuleTest extends TestCase
         }
         $factory = $registry->services()[\SightPress\Core\Page\Admin\Document\PageEditors::class]->item->factory;
         self::assertNotNull($factory);
-        $editors = $factory(new \SightPress\Core\Tests\Support\ArrayContainer([\SightPress\Core\Site\Contract\SiteSettings::class => new \SightPress\Core\Tests\Support\ArraySiteSettings(), \SightPress\Core\Content\BlockTypeCatalogue::class => new \SightPress\Core\Content\BlockTypeCatalogue()]));
+        $editors = $factory(new \SightPress\Core\Tests\Support\ArrayContainer([\SightPress\Core\Site\Contract\SiteSettings::class => new \SightPress\Core\Tests\Support\ArraySiteSettings(), \SightPress\Core\Content\BlockTypeCatalogue::class => new \SightPress\Core\Content\BlockTypeCatalogue(), \SightPress\Core\Template\Translations::class => new \SightPress\Core\Template\Translations(new \Symfony\Component\Translation\Translator('en-GB'))]));
         self::assertInstanceOf(\SightPress\Core\Page\Admin\Document\PageEditors::class, $editors);
-        self::assertSame(['html', 'markdown'], array_map(static fn ($editor): string => $editor->name, $editors->enabled()));
+        self::assertSame(['html', 'markdown', 'text'], array_map(static fn ($editor): string => $editor->name, $editors->enabled()));
         $settings = array_values(array_filter($registry->settings(), static fn ($s) => $s->module === 'page_admin'));
-        self::assertSame([['page.editor_html', 'Let people edit pages as HTML', true], ['page.editor_markdown', 'Let people edit pages as Markdown', true]], array_map(static fn ($s): array => [$s->item->key, $s->item->label, $s->item->default], $settings));
+        self::assertSame([['page.editor_html', 'Let people edit pages as HTML', true], ['page.editor_markdown', 'Let people edit pages as Markdown', true], ['page.editor_text', 'Let people edit pages as text only', true]], array_map(static fn ($s): array => [$s->item->key, $s->item->label, $s->item->default], $settings));
         $routes = [];
         foreach (array_filter($registry->routes(), static fn ($r) => $r->module === 'page_admin') as $route) {
             $routes[$route->item->name] = [$route->item->path, $route->item->handler, $route->item->methods, $route->item->middleware];

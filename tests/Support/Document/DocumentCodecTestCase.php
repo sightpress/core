@@ -167,7 +167,7 @@ abstract class DocumentCodecTestCase extends TestCase
     {
         $blocks = DocumentFixtures::pages()['module and locked blocks'];
         $document = BlockDocument::open($blocks, $this->types);
-        self::assertSame([false, true, true, true, true, false], array_map(static fn (DocumentBlock $block): bool => $block->locked, $document->blocks));
+        self::assertSame([false, true, true, true, true, false, false], array_map(static fn (DocumentBlock $block): bool => $block->locked, $document->blocks));
         $assembly = $this->save($this->codec->write($document->withBlocks(array_reverse($document->blocks))), $document);
 
         self::assertSame(array_reverse($blocks), $assembly->blocks);
@@ -329,10 +329,19 @@ abstract class DocumentCodecTestCase extends TestCase
 
             return array_values($blocks);
         }
-        [$field, $item] = explode('.', (string) $pointer[1]);
-        /** @var array{data: array<string, list<array{blocks: list<array<array-key, mixed>>}>>} $container */
+        $parts = explode('.', (string) $pointer[1]);
+        /** @var array{data: array<string, mixed>} $container */
         $container = $blocks[$at];
-        $container['data'][$field][(int) $item - 1]['blocks'] = self::without($container['data'][$field][(int) $item - 1]['blocks'], array_slice($pointer, 2));
+        if (count($parts) === 1) {
+            /** @var list<array<array-key, mixed>> $inside */
+            $inside = $container['data'][$parts[0]];
+            $container['data'][$parts[0]] = self::without($inside, array_slice($pointer, 2));
+        } else {
+            /** @var list<array{blocks: list<array<array-key, mixed>>}> $items */
+            $items = $container['data'][$parts[0]];
+            $items[(int) $parts[1] - 1]['blocks'] = self::without($items[(int) $parts[1] - 1]['blocks'], array_slice($pointer, 2));
+            $container['data'][$parts[0]] = $items;
+        }
         $blocks[$at] = $container;
 
         return $blocks;

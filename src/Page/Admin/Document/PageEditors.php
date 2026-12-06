@@ -8,6 +8,8 @@ use SightPress\Core\Content\BlockTypeCatalogue;
 use SightPress\Core\Http\Session\Session;
 use SightPress\Core\Page\Admin\Document\Html\HtmlCodec;
 use SightPress\Core\Page\Admin\Document\Markdown\MarkdownCodec;
+use SightPress\Core\Page\Admin\Document\Text\TextCodec;
+use SightPress\Core\Template\Translations;
 use SightPress\Module\Setting\Setting;
 use SightPress\Module\Setting\SettingType;
 use SightPress\Core\Site\Contract\SiteSettings;
@@ -29,6 +31,8 @@ final readonly class PageEditors
 
     public const string MARKDOWN = 'page.editor_markdown';
 
+    public const string TEXT = 'page.editor_text';
+
     /**
      * @param list<DocumentEditor> $editors
      */
@@ -41,11 +45,12 @@ final readonly class PageEditors
      *
      * @return list<DocumentEditor>
      */
-    public static function core(BlockTypeCatalogue $types): array
+    public static function core(BlockTypeCatalogue $types, ?Translations $translations = null): array
     {
         return [
             new DocumentEditor('html', 'HTML', self::HTML, new HtmlCodec($types), 'Each block is an <sp-block> element. Keep a block’s ref to keep the block, and leave it out for a new one. Text blocks are HTML, a heading block is one <h2> to <h6>, a table block is a <table> with its <caption>, other blocks have one <sp-field> for each field, and blocks inside a block are in <sp-place> elements. HTML outside the blocks becomes new blocks. What isn’t allowed in text is taken out when you save, and listed first. Tab leaves the text box.'),
             new DocumentEditor('markdown', 'Markdown', self::MARKDOWN, new MarkdownCodec($types), 'Each block is between a start marker such as “::: block image b4” and an end marker “:::”. Keep a block’s number to keep the block, and leave it out for a new one. Text is Markdown, a heading block is one line such as “## Opening hours”, a table block is its caption and a pipe table, and other blocks are “name: value” lines. Text outside the markers becomes new blocks. Tab leaves the text box.'),
+            new DocumentEditor('text', 'Text only (no formatting)', self::TEXT, new TextCodec($types, $translations), 'Each block starts with a line such as “[Block 4: Picture]” and ends with “[End of block 4]”. Keep a block’s number to keep the block; a new block starts with “[New block: Text]” and ends with “[End of new block]”. Fields are “Label: value” lines, a table is its Columns: and Row: lines with the cells split by |, and text is paragraphs, “- ” lists and links written as their words followed by the address in angle brackets, such as “Contact us <https://example.org/contact>”. Text outside the markers becomes text blocks. Tab leaves the text box.', 'The text-only editor doesn’t support text formats such as bold, colours or the language of a phrase. Any text block or table you change here loses its formatting. To keep it, use Blocks, HTML or Markdown.'),
         ];
     }
 
@@ -59,6 +64,7 @@ final readonly class PageEditors
         return [
             new Setting(self::HTML, 'Let people edit pages as HTML', SettingType::Boolean, true, help: 'People who may edit a page can also write it as HTML, with <sp-block> elements for its blocks. What isn’t allowed in text is taken out when the page is saved, and listed first. Pages are always kept as blocks, so turning this off changes no page.'),
             new Setting(self::MARKDOWN, 'Let people edit pages as Markdown', SettingType::Boolean, true, help: 'People who may edit a page can also write it as Markdown, with a short notation for blocks that aren’t text. Pages are always kept as blocks, so turning this off changes no page.'),
+            new Setting(self::TEXT, 'Let people edit pages as text only', SettingType::Boolean, true, help: 'A convenience editor for quick plain writing. It doesn’t support text formats such as bold, colours or the language of a phrase: a text block or table changed in it loses its formatting, and people are warned before they write and again before they save. Pages are always kept as blocks, so turning this off changes no page.'),
         ];
     }
 

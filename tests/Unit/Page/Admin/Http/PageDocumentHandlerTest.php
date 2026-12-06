@@ -15,6 +15,7 @@ use SightPress\Core\Page\Admin\Document\DocumentEditor;
 use SightPress\Core\Page\Admin\Document\DocumentView;
 use SightPress\Core\Page\Admin\Document\EditorSwitch;
 use SightPress\Core\Page\Admin\Document\PageEditors;
+use SightPress\Core\Page\Admin\Document\Text\TextCodec;
 use SightPress\Core\Page\Admin\Editor\PageEditorScreen;
 use SightPress\Core\Page\Admin\Editor\PageSaving;
 use SightPress\Core\Page\Admin\Editor\SaveOutcome;
@@ -275,6 +276,37 @@ final class PageDocumentHandlerTest extends TestCase
         $response = $this->post($this->body(['then' => 'blocks', 'title' => 'Saved first']));
         self::assertSame('/admin/pages/' . $this->page->id() . '?editor=blocks', $response->getHeaderLine('Location'));
         self::assertSame('Saved first', $this->page->translation('en-GB')?->title());
+    }
+
+    public function testTheTextOnlyEditorWarnsBeforeWritingAndAgainBeforeLosingFormatting(): void
+    {
+        $this->fixture->documentEditors = PageEditors::core($this->fixture->blocks->types);
+        $this->fixture->pages->editor()->save($this->page, 'en-GB', new PageContent('Opening hours', summary: 'When we are open.', blocks: [
+            ...$this->blocks,
+            ['type' => 'rich_text', 'version' => 1, 'data' => ['html' => '<p>Say <span lang="fr">bonjour</span>.</p>']],
+        ]));
+        $saved = $this->page->translation('en-GB')?->blocks() ?? [];
+        $html = (string) $this->handle($this->editor, 'GET', '/x', [], 'text')->getBody();
+
+        self::assertStringContainsString('<p class="document-editor__notice" id="page-document-notice"><strong>The text-only editor doesn’t support text formats such as bold, colours or the language of a phrase. Any text block or table you change here loses its formatting. To keep it, use Blocks, HTML or Markdown.</strong></p>', $html);
+        self::assertStringContainsString('aria-describedby="page-document-notice page-document-hint"', $html);
+        self::assertStringContainsString('<input type="hidden" name="labels" value="en-GB">', $html);
+        self::assertStringContainsString('<li><strong aria-current="true">Text only (no formatting)</strong></li>', $html);
+
+        $codec = new TextCodec($this->fixture->blocks->types);
+        $written = $codec->write(BlockDocument::open($saved, $this->fixture->blocks->types));
+        $text = str_replace(['From 9.', 'Say bonjour.'], ['From 10.', 'Say hello.'], $written);
+        $html = (string) $this->handle($this->editor, 'POST', '/x', $this->body(['document' => $text, 'basis' => BlockDocument::basis($saved), 'labels' => 'en-GB']) + [PageEditorScreen::FORM_END => '1'], 'text')->getBody();
+
+        self::assertStringContainsString('<h3 id="document-confirm-title">Save without the formatting?</h3>', $html);
+        self::assertStringContainsString('<li>block 2 (Text) loses: bold</li>', $html);
+        self::assertStringContainsString('These blocks also lose the language of a phrase (lang), so screen readers may read those words in the wrong voice:</strong></p>', $html);
+        self::assertStringContainsString('<li>block 3 (Text)</li>', $html);
+        self::assertStringContainsString('>Save without the formatting</button>', $html);
+
+        $unchanged = $this->handle($this->editor, 'POST', '/x', $this->body(['document' => $written, 'basis' => BlockDocument::basis($saved), 'labels' => 'en-GB']) + [PageEditorScreen::FORM_END => '1'], 'text')->getHeaderLine('Location');
+        self::assertSame('/admin/pages/' . $this->page->id() . '/as/text', $unchanged, 'an unchanged document asks nothing');
+        self::assertSame($saved, $this->page->translation('en-GB')?->blocks(), 'and keeps every block’s formatting');
     }
 
     public function testWorksInTheSitesOtherLanguages(): void

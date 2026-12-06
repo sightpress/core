@@ -5923,5 +5923,83 @@
         <target>Retirar e salvar</target>
       </segment>
     </unit>
+    <unit id="ae5bb6a939eae04b">
+      <segment state="translated">
+        <source>A convenience editor for quick plain writing. It doesn’t support text formats such as bold, colours or the language of a phrase: a text block or table changed in it loses its formatting, and people are warned before they write and again before they save. Pages are always kept as blocks, so turning this off changes no page.</source>
+        <target>Um editor prático para escrever rápido e sem formatação. Não suporta formatos de texto como o negrito, as cores ou o idioma de uma frase: um bloco de texto ou uma tabela alterados nele perdem a formatação, e você é avisado antes de escrever e de novo antes de salvar. As páginas são sempre salvas como blocos, por isso desativar isto não altera nenhuma página.</target>
+      </segment>
+    </unit>
+    <unit id="165f6c91faad8a87">
+      <segment state="translated">
+        <source>Each block starts with a line such as “[Block 4: Picture]” and ends with “[End of block 4]”. Keep a block’s number to keep the block; a new block starts with “[New block: Text]” and ends with “[End of new block]”. Fields are “Label: value” lines, a table is its Columns: and Row: lines with the cells split by |, and text is paragraphs, “- ” lists and links written as their words followed by the address in angle brackets, such as “Contact us &lt;https://example.org/contact&gt;”. Text outside the markers becomes text blocks. Tab leaves the text box.</source>
+        <target>Cada bloco começa com uma linha como “[Bloco 4: Imagem]” e termina com “[Fim do bloco 4]”. Mantenha o número de um bloco para manter o bloco; um bloco novo começa com “[Bloco novo: Texto]” e termina com “[Fim do bloco novo]”. Os campos são linhas “Rótulo: valor”, uma tabela são as linhas Colunas: e Linha: com as células separadas por |, e o texto são parágrafos, listas com “- ” e links escritos com as palavras seguidas do endereço entre colchetes angulares, como “Fale conosco &lt;https://example.org/contact&gt;”. O texto fora das marcas vira blocos de texto. Tab sai da caixa de texto.</target>
+      </segment>
+    </unit>
+    <unit id="f35618ba2f3fdf59">
+      <segment state="translated">
+        <source>The text-only editor doesn’t support text formats such as bold, colours or the language of a phrase. Any text block or table you change here loses its formatting. To keep it, use Blocks, HTML or Markdown.</source>
+        <target>O editor só de texto não suporta formatos de texto como o negrito, as cores ou o idioma de uma frase. Qualquer bloco de texto ou tabela que você alterar aqui perde a formatação. Para mantê-la, use Blocos, HTML ou Markdown.</target>
+      </segment>
+    </unit>
+    <unit id="8ff5f3742491a8c9">
+      <segment state="translated">
+        <source>Save without the formatting</source>
+        <target>Salvar sem a formatação</target>
+      </segment>
+    </unit>
+    <unit id="5b66654324fbb1a7">
+      <segment state="translated">
+        <source>Save without the formatting?</source>
+        <target>Salvar sem a formatação?</target>
+      </segment>
+    </unit>
+    <unit id="43095535ccc383fd">
+      <segment state="translated">
+        <source>These blocks also lose the language of a phrase (lang), so screen readers may read those words in the wrong voice:</source>
+        <target>Estes blocos também perdem o idioma de uma frase (lang), por isso os leitores de tela podem ler essas palavras com a voz errada:</target>
+      </segment>
+    </unit>
+    <unit id="afecd5e08b4a0f75">
+      <segment state="translated">
+        <source>This line isn’t a field of the block. Write fields as “Label: value”, one on each line.</source>
+        <target>Esta linha não é um campo do bloco. Escreva os campos como “Rótulo: valor”, um por linha.</target>
+      </segment>
+    </unit>
+    <unit id="d9fb81f1494965f6">
+      <segment state="translated">
+        <source>This look can’t be read. Write it as “{example}”, with a look the block view offers for this block.</source>
+        <target>Este aspecto não pode ser lido. Escreva-o como “{example}”, com um aspecto que a visualização de blocos ofereça para este bloco.</target>
+      </segment>
+    </unit>
+    <unit id="4857524bc1f07dfe">
+      <segment state="translated">
+        <source>Look, {option}</source>
+        <target>Aspecto, {option}</target>
+      </segment>
+    </unit>
+    <unit id="85363eb49b6f80d6">
+      <segment state="translated">
+        <source>This end marker has no block to end. To write a line in square brackets as text, start it with \[.</source>
+        <target>Esta marca de fim não tem nenhum bloco para terminar. Para escrever uma linha entre colchetes como texto, comece-a com \[.</target>
+      </segment>
+    </unit>
+    <unit id="4e7d54c32f53cc5e">
+      <segment state="translated">
+        <source>This line looks like a block marker but can’t be read. A block starts with a line such as “[Block 4: Picture]” or “[New block: Text]” and ends with “[End of block 4]” or “[End of new block]”. To write a line in square brackets as text, start it with \[.</source>
+        <target>Esta linha parece uma marca de bloco, mas não pode ser lida. Um bloco começa com uma linha como “[Bloco 4: Imagem]” ou “[Bloco novo: Texto]” e termina com “[Fim do bloco 4]” ou “[Fim do bloco novo]”. Para escrever uma linha entre colchetes como texto, comece-a com \[.</target>
+      </segment>
+    </unit>
+    <unit id="d583057e5e9c8095">
+      <segment state="translated">
+        <source>“{type}” isn’t a kind of block on this site. Write the block’s kind as the block view names it, such as Text or Picture.</source>
+        <target>“{type}” não é um tipo de bloco deste site. Escreva o tipo do bloco como a visualização de blocos o chama, por exemplo Texto ou Imagem.</target>
+      </segment>
+    </unit>
+    <unit id="9a828f88cdb69f57">
+      <segment state="translated">
+        <source>highlighting</source>
+        <target>realce</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

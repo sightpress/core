@@ -1,4 +1,4 @@
-// Page editors (PE-1, PE-2 …): a page written as one document. With the keyboard, "Edit as" opens the Markdown editor; a
+// Page editors (PE-1 to PE-3): a page written as one document. With the keyboard, "Edit as" opens the Markdown editor; a
 // document with a mistake saves nothing and the error summary names the line and the block, linked to the text area;
 // fixed, it saves as blocks and opens again with their markers. Tab leaves the text area. Removing a block asks first.
 // No axe violations in light and dark mode, with errors, in forced colours, at 320px and at 200% zoom; it works
@@ -130,6 +130,41 @@ test('a page is written as HTML by keyboard: a pasted table is taken apart and w
   await page.emulateMedia({ forcedColors: 'active' });
   const forced = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   expect(forced.violations, 'forced colours').toEqual([]);
+});
+
+test('the text-only editor warns before writing and again before formatting is lost, naming lang separately', async ({ page }) => {
+  await signIn(page, SITE, 'bea@example.org', '/admin/pages');
+  await page.getByRole('link', { name: 'Volunteer with us' }).click();
+  await page.getByRole('group', { name: 'Edit as' }).getByRole('button', { name: 'HTML' }).click();
+  await page.getByRole('textbox', { name: 'The page as HTML' }).fill('<p>Say <strong>hello</strong> and <span lang="fr">bonjour</span>.</p>');
+  await page.getByRole('button', { name: 'Save page' }).first().click();
+  await expect(page.getByRole('status')).toHaveText('Saved “Volunteer with us”.');
+
+  await page.getByRole('group', { name: 'Edit as' }).getByRole('button', { name: 'Text only (no formatting)' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/as\/text$/);
+  const text = page.getByRole('textbox', { name: 'The page as Text only (no formatting)' });
+  await expect(text).toHaveAccessibleDescription(/^The text-only editor doesn’t support text formats such as bold, colours or the language of a phrase\./);
+  await expect(text).toHaveValue('[Block 1: Text]\nSay hello and bonjour.\n[End of block 1]');
+  await expectNoViolations(page);
+
+  await text.focus();
+  await page.keyboard.press('Control+End');
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('End');
+  await page.keyboard.press('Backspace');
+  await page.keyboard.type('!');
+  await page.getByRole('button', { name: 'Save page' }).first().focus();
+  await page.keyboard.press('Enter');
+  const question = page.getByRole('group', { name: 'Save without the formatting?' });
+  await expect(question).toBeFocused();
+  await expect(question.getByRole('listitem')).toHaveText(['block 1 (Text) loses: bold', 'block 1 (Text)']);
+  await expect(question).toContainText('These blocks also lose the language of a phrase (lang), so screen readers may read those words in the wrong voice:');
+  await expectNoViolations(page);
+  await question.getByRole('button', { name: 'Save without the formatting' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('status')).toHaveText('Saved “Volunteer with us”.');
+  await expect(text).toHaveValue('[Block 1: Text]\nSay hello and bonjour!\n[End of block 1]');
 });
 
 test.describe('without JavaScript', () => {

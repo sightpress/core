@@ -352,6 +352,8 @@
         {%- elseif confirm.removed is not empty %}
         <h3 id="document-confirm-title">{{ t('Remove blocks from the page?') }}</h3>
         <p>{{ t('These blocks aren’t in the document any more, so saving it removes them from the page.') }}</p>
+        {%- elseif confirm.lost is not empty or confirm.lang is not empty %}
+        <h3 id="document-confirm-title">{{ t('Save without the formatting?') }}</h3>
         {%- else %}
         <h3 id="document-confirm-title">{{ t('Save without what can’t be kept?') }}</h3>
         {%- endif %}
@@ -372,8 +374,24 @@
             {%- endfor %}
         </ul>
         {%- endif %}
+        {%- if confirm.lost is not empty %}
+        <p>{{ t('The text-only editor doesn’t keep text formats, so these blocks lose theirs:') }}</p>
+        <ul>
+            {%- for lost in confirm.lost %}
+            <li>{{ t(lost) }}</li>
+            {%- endfor %}
+        </ul>
+        {%- endif %}
+        {%- if confirm.lang is not empty %}
+        <p><strong>{{ t('These blocks also lose the language of a phrase (lang), so screen readers may read those words in the wrong voice:') }}</strong></p>
+        <ul>
+            {%- for lang in confirm.lang %}
+            <li>{{ t(lang) }}</li>
+            {%- endfor %}
+        </ul>
+        {%- endif %}
         <div class="page-editor__workflow">
-            <button type="submit" name="confirm" value="{{ confirm.token }}" class="button button--danger">{{ confirm.replaced ? t('Replace the blocks and save') : (confirm.removed is not empty ? t('Remove them and save') : t('Take them out and save')) }}</button>
+            <button type="submit" name="confirm" value="{{ confirm.token }}" class="button button--danger">{{ confirm.replaced ? t('Replace the blocks and save') : (confirm.removed is not empty ? t('Remove them and save') : (confirm.lost is not empty or confirm.lang is not empty ? t('Save without the formatting') : t('Take them out and save'))) }}</button>
             <a href="#page-document">{{ t('Keep editing: nothing is saved yet') }}</a>
         </div>
     </div>
@@ -396,6 +414,9 @@
         {%- endif %}
         <textarea class="document-editor__text" id="page-document" name="document" rows="30" spellcheck="true" aria-describedby="{{ described }}"{% if document.problems is not empty %} aria-invalid="true"{% endif %}{% if document.refused %} readonly{% endif %}>{{ document.text }}</textarea>
         <input type="hidden" name="basis" value="{{ document.basis }}">
+        {%- if document.labels %}
+        <input type="hidden" name="labels" value="{{ document.labels }}">
+        {%- endif %}
     </div>
     {%- if document.removed is not empty %}
     <div class="document-editor__removed">

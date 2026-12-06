@@ -14593,5 +14593,287 @@
         <target>Quitarlos y guardar</target>
       </segment>
     </unit>
+    <unit id="ae5bb6a939eae04b">
+      <segment state="translated">
+        <source>A convenience editor for quick plain writing. It doesn’t support text formats such as bold, colours or the language of a phrase: a text block or table changed in it loses its formatting, and people are warned before they write and again before they save. Pages are always kept as blocks, so turning this off changes no page.</source>
+        <target>Un editor práctico para escribir rápido y sin formato. No admite formatos de texto como la negrita, los colores o el idioma de una frase: un bloque de texto o una tabla que se cambie en él pierde su formato, y se avisa antes de escribir y otra vez antes de guardar. Las páginas siempre se guardan como bloques, así que desactivarlo no cambia ninguna página.</target>
+      </segment>
+    </unit>
+    <unit id="9d597870c4b3f76d">
+      <segment state="translated">
+        <source>Alignment</source>
+        <target>Alineación</target>
+      </segment>
+    </unit>
+    <unit id="a9a586350be0759e">
+      <segment state="translated">
+        <source>Block {number}, {place}, block {index}: {type}</source>
+        <target>Bloque {number}, {place}, bloque {index}: {type}</target>
+      </segment>
+    </unit>
+    <unit id="54790cf514c8b1b7">
+      <segment state="translated">
+        <source>Block {number}: {type}</source>
+        <target>Bloque {number}: {type}</target>
+      </segment>
+    </unit>
+    <unit id="165f6c91faad8a87">
+      <segment state="translated">
+        <source>Each block starts with a line such as “[Block 4: Picture]” and ends with “[End of block 4]”. Keep a block’s number to keep the block; a new block starts with “[New block: Text]” and ends with “[End of new block]”. Fields are “Label: value” lines, a table is its Columns: and Row: lines with the cells split by |, and text is paragraphs, “- ” lists and links written as their words followed by the address in angle brackets, such as “Contact us &lt;https://example.org/contact&gt;”. Text outside the markers becomes text blocks. Tab leaves the text box.</source>
+        <target>Cada bloque empieza con una línea como «[Bloque 4: Imagen]» y termina con «[Fin del bloque 4]». Conserva el número de un bloque para conservar el bloque; un bloque nuevo empieza con «[Bloque nuevo: Texto]» y termina con «[Fin del bloque nuevo]». Los campos son líneas «Etiqueta: valor», una tabla son sus líneas Columnas: y Fila: con las celdas separadas por |, y el texto son párrafos, listas con «- » y enlaces escritos como sus palabras seguidas de la dirección entre ángulos, como «Contacto &lt;https://example.org/contact&gt;». El texto fuera de las marcas se convierte en bloques de texto. Tab sale del cuadro de texto.</target>
+      </segment>
+    </unit>
+    <unit id="ba693ccd9197a96a">
+      <segment state="translated">
+        <source>End of block {number}</source>
+        <target>Fin del bloque {number}</target>
+      </segment>
+    </unit>
+    <unit id="ac45ee15ae815d61">
+      <segment state="translated">
+        <source>End of new block</source>
+        <target>Fin del bloque nuevo</target>
+      </segment>
+    </unit>
+    <unit id="cfc0f22c9dfe3fd3">
+      <segment state="translated">
+        <source>First column is headings</source>
+        <target>La primera columna son títulos</target>
+      </segment>
+    </unit>
+    <unit id="24050a5bc744e326">
+      <segment state="translated">
+        <source>Let people edit pages as text only</source>
+        <target>Permitir editar páginas solo como texto</target>
+      </segment>
+    </unit>
+    <unit id="98fa630e4ed7099e">
+      <segment state="translated">
+        <source>Level: {level}</source>
+        <target>Nivel: {level}</target>
+      </segment>
+    </unit>
+    <unit id="4857524bc1f07dfe">
+      <segment state="translated">
+        <source>Look, {option}</source>
+        <target>Aspecto, {option}</target>
+      </segment>
+    </unit>
+    <unit id="d81db932a0170dc4">
+      <segment state="translated">
+        <source>New block: {type}</source>
+        <target>Bloque nuevo: {type}</target>
+      </segment>
+    </unit>
+    <unit id="8ff5f3742491a8c9">
+      <segment state="translated">
+        <source>Save without the formatting</source>
+        <target>Guardar sin el formato</target>
+      </segment>
+    </unit>
+    <unit id="5b66654324fbb1a7">
+      <segment state="translated">
+        <source>Save without the formatting?</source>
+        <target>¿Guardar sin el formato?</target>
+      </segment>
+    </unit>
+    <unit id="c6e59e9ab02ed25f">
+      <segment state="translated">
+        <source>Say where this block goes in the block around it, with a line such as “[{place}]” before it.</source>
+        <target>Indica dónde va este bloque dentro del bloque que lo rodea, con una línea como «[{place}]» antes.</target>
+      </segment>
+    </unit>
+    <unit id="4f0064b6769a7986">
+      <segment state="translated">
+        <source>Text only (no formatting)</source>
+        <target>Solo texto (sin formato)</target>
+      </segment>
+    </unit>
+    <unit id="1101660c4dab56c7">
+      <segment state="translated">
+        <source>The Alignment: line has {aligns, plural, one {# column} other {# columns}}, but the table has {count}. Write start, center or end for each column.</source>
+        <target>La línea Alineación: tiene {aligns, plural, one {# columna} other {# columnas}}, pero la tabla tiene {count}. Escribe start, center o end para cada columna.</target>
+      </segment>
+    </unit>
+    <unit id="31513bc1b82a011e">
+      <segment state="translated">
+        <source>The level of a heading is a number from 2 to 6.</source>
+        <target>El nivel de un título es un número del 2 al 6.</target>
+      </segment>
+    </unit>
+    <unit id="88686fed14d1fef6">
+      <segment state="translated">
+        <source>The text-only editor doesn’t keep text formats, so these blocks lose theirs:</source>
+        <target>El editor de solo texto no conserva los formatos de texto, así que estos bloques pierden los suyos:</target>
+      </segment>
+    </unit>
+    <unit id="f35618ba2f3fdf59">
+      <segment state="translated">
+        <source>The text-only editor doesn’t support text formats such as bold, colours or the language of a phrase. Any text block or table you change here loses its formatting. To keep it, use Blocks, HTML or Markdown.</source>
+        <target>El editor de solo texto no admite formatos de texto como la negrita, los colores o el idioma de una frase. Cualquier bloque de texto o tabla que cambies aquí pierde su formato. Para conservarlo, usa Bloques, HTML o Markdown.</target>
+      </segment>
+    </unit>
+    <unit id="43095535ccc383fd">
+      <segment state="translated">
+        <source>These blocks also lose the language of a phrase (lang), so screen readers may read those words in the wrong voice:</source>
+        <target>Estos bloques también pierden el idioma de una frase (lang), así que los lectores de pantalla pueden leer esas palabras con la voz equivocada:</target>
+      </segment>
+    </unit>
+    <unit id="918a0ca8d0e3536f">
+      <segment state="translated">
+        <source>This block has no end marker. Add a line such as “[{end}]” where it ends.</source>
+        <target>Este bloque no tiene marca de fin. Añade una línea como «[{end}]» donde termina.</target>
+      </segment>
+    </unit>
+    <unit id="45c1a62a5025db48">
+      <segment state="translated">
+        <source>This end marker doesn’t match the block that is open here, which starts on line {line}.</source>
+        <target>Esta marca de fin no corresponde al bloque abierto aquí, que empieza en la línea {line}.</target>
+      </segment>
+    </unit>
+    <unit id="85363eb49b6f80d6">
+      <segment state="translated">
+        <source>This end marker has no block to end. To write a line in square brackets as text, start it with \[.</source>
+        <target>Esta marca de fin no tiene ningún bloque que cerrar. Para escribir una línea entre corchetes como texto, empiézala con \[.</target>
+      </segment>
+    </unit>
+    <unit id="afecd5e08b4a0f75">
+      <segment state="translated">
+        <source>This line isn’t a field of the block. Write fields as “Label: value”, one on each line.</source>
+        <target>Esta línea no es un campo del bloque. Escribe los campos como «Etiqueta: valor», uno por línea.</target>
+      </segment>
+    </unit>
+    <unit id="a4efb61a8a2a7ac0">
+      <segment state="translated">
+        <source>This line isn’t part of a table. A table is written with Caption:, First column is headings:, Alignment:, Columns: and Row: lines.</source>
+        <target>Esta línea no es parte de una tabla. Una tabla se escribe con las líneas Leyenda:, La primera columna son títulos:, Alineación:, Columnas: y Fila:.</target>
+      </segment>
+    </unit>
+    <unit id="4e7d54c32f53cc5e">
+      <segment state="translated">
+        <source>This line looks like a block marker but can’t be read. A block starts with a line such as “[Block 4: Picture]” or “[New block: Text]” and ends with “[End of block 4]” or “[End of new block]”. To write a line in square brackets as text, start it with \[.</source>
+        <target>Esta línea parece una marca de bloque, pero no se puede leer. Un bloque empieza con una línea como «[Bloque 4: Imagen]» o «[Bloque nuevo: Texto]» y termina con «[Fin del bloque 4]» o «[Fin del bloque nuevo]». Para escribir una línea entre corchetes como texto, empiézala con \[.</target>
+      </segment>
+    </unit>
+    <unit id="d9fb81f1494965f6">
+      <segment state="translated">
+        <source>This look can’t be read. Write it as “{example}”, with a look the block view offers for this block.</source>
+        <target>Este aspecto no se puede leer. Escríbelo como «{example}», con un aspecto que la vista de bloques ofrezca para este bloque.</target>
+      </segment>
+    </unit>
+    <unit id="cd900d275670c6c6">
+      <segment state="translated">
+        <source>This row has {cells, plural, one {# cell} other {# cells}}, but the table has {count, plural, one {# column} other {# columns}}. Split the cells with |, an empty one between two bars.</source>
+        <target>Esta fila tiene {cells, plural, one {# celda} other {# celdas}}, pero la tabla tiene {count, plural, one {# columna} other {# columnas}}. Separa las celdas con |, una vacía entre dos barras.</target>
+      </segment>
+    </unit>
+    <unit id="323beb81f41e5b48">
+      <segment state="translated">
+        <source>Write the table’s column headings on a Columns: line before its rows.</source>
+        <target>Escribe los títulos de las columnas de la tabla en una línea Columnas: antes de sus filas.</target>
+      </segment>
+    </unit>
+    <unit id="2805f92820dee1b3">
+      <segment state="translated">
+        <source>abbreviations</source>
+        <target>abreviaturas</target>
+      </segment>
+    </unit>
+    <unit id="e0007a5bca8d9158">
+      <segment state="translated">
+        <source>bold</source>
+        <target>negrita</target>
+      </segment>
+    </unit>
+    <unit id="5694d08a2e53ffca">
+      <segment state="translated">
+        <source>code</source>
+        <target>código</target>
+      </segment>
+    </unit>
+    <unit id="9a1ee26aaed43b39">
+      <segment state="translated">
+        <source>colours</source>
+        <target>colores</target>
+      </segment>
+    </unit>
+    <unit id="e79693b8f070b472">
+      <segment state="translated">
+        <source>crossing out</source>
+        <target>tachado</target>
+      </segment>
+    </unit>
+    <unit id="b7441952ebe95ade">
+      <segment state="translated">
+        <source>headings in the text</source>
+        <target>títulos dentro del texto</target>
+      </segment>
+    </unit>
+    <unit id="9a828f88cdb69f57">
+      <segment state="translated">
+        <source>highlighting</source>
+        <target>resaltado</target>
+      </segment>
+    </unit>
+    <unit id="d5b4f5ebbccbf44a">
+      <segment state="translated">
+        <source>italics</source>
+        <target>cursiva</target>
+      </segment>
+    </unit>
+    <unit id="37a6482867683ee3">
+      <segment state="translated">
+        <source>quotes</source>
+        <target>citas</target>
+      </segment>
+    </unit>
+    <unit id="c727d843effd6af2">
+      <segment state="translated">
+        <source>small print</source>
+        <target>letra pequeña</target>
+      </segment>
+    </unit>
+    <unit id="364aabc2d0becca6">
+      <segment state="translated">
+        <source>subscript and superscript</source>
+        <target>subíndice y superíndice</target>
+      </segment>
+    </unit>
+    <unit id="dd98923c53ac335b">
+      <segment state="translated">
+        <source>text kept as typed (pre)</source>
+        <target>texto tal como se escribió (pre)</target>
+      </segment>
+    </unit>
+    <unit id="8d6e486cc4ca42d8">
+      <segment state="translated">
+        <source>the direction of a phrase (dir)</source>
+        <target>la dirección de una frase (dir)</target>
+      </segment>
+    </unit>
+    <unit id="4d6e4112e12892e3">
+      <segment state="translated">
+        <source>the language of a phrase (lang)</source>
+        <target>el idioma de una frase (lang)</target>
+      </segment>
+    </unit>
+    <unit id="88907049b2f4676a">
+      <segment state="translated">
+        <source>underlining</source>
+        <target>subrayado</target>
+      </segment>
+    </unit>
+    <unit id="ab6b750fa03d9434">
+      <segment state="translated">
+        <source>{block} loses: {formats}</source>
+        <target>{block} pierde: {formats}</target>
+      </segment>
+    </unit>
+    <unit id="d583057e5e9c8095">
+      <segment state="translated">
+        <source>“{type}” isn’t a kind of block on this site. Write the block’s kind as the block view names it, such as Text or Picture.</source>
+        <target>«{type}» no es un tipo de bloque de este sitio. Escribe el tipo de bloque como lo llama la vista de bloques, como Texto o Imagen.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

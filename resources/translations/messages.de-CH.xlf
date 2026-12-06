@@ -1381,5 +1381,47 @@
         <target>«{ref}» ist keine Blocknummer. Blocknummern werden wie b4 geschrieben; lassen Sie ref bei einem neuen Block weg.</target>
       </segment>
     </unit>
+    <unit id="165f6c91faad8a87">
+      <segment state="translated">
+        <source>Each block starts with a line such as “[Block 4: Picture]” and ends with “[End of block 4]”. Keep a block’s number to keep the block; a new block starts with “[New block: Text]” and ends with “[End of new block]”. Fields are “Label: value” lines, a table is its Columns: and Row: lines with the cells split by |, and text is paragraphs, “- ” lists and links written as their words followed by the address in angle brackets, such as “Contact us &lt;https://example.org/contact&gt;”. Text outside the markers becomes text blocks. Tab leaves the text box.</source>
+        <target>Jeder Block beginnt mit einer Zeile wie «[Block 4: Bild]» und endet mit «[Ende von Block 4]». Behalten Sie die Nummer eines Blocks, um den Block zu behalten; ein neuer Block beginnt mit «[Neuer Block: Text]» und endet mit «[Ende des neuen Blocks]». Felder sind Zeilen «Bezeichnung: Wert», eine Tabelle besteht aus ihren Zeilen Spalten: und Zeile: mit durch | getrennten Zellen, und Text besteht aus Absätzen, Listen mit «- » und Links als ihre Wörter, gefolgt von der Adresse in spitzen Klammern, etwa «Kontakt &lt;https://example.org/contact&gt;». Text ausserhalb der Markierungen wird zu Textblöcken. Mit der Tabulatortaste verlassen Sie das Textfeld.</target>
+      </segment>
+    </unit>
+    <unit id="c6e59e9ab02ed25f">
+      <segment state="translated">
+        <source>Say where this block goes in the block around it, with a line such as “[{place}]” before it.</source>
+        <target>Geben Sie an, wohin dieser Block im umgebenden Block gehört, mit einer Zeile wie «[{place}]» davor.</target>
+      </segment>
+    </unit>
+    <unit id="918a0ca8d0e3536f">
+      <segment state="translated">
+        <source>This block has no end marker. Add a line such as “[{end}]” where it ends.</source>
+        <target>Dieser Block hat keine Endmarkierung. Fügen Sie dort, wo er endet, eine Zeile wie «[{end}]» hinzu.</target>
+      </segment>
+    </unit>
+    <unit id="afecd5e08b4a0f75">
+      <segment state="translated">
+        <source>This line isn’t a field of the block. Write fields as “Label: value”, one on each line.</source>
+        <target>Diese Zeile ist kein Feld des Blocks. Schreiben Sie Felder als «Bezeichnung: Wert», eines pro Zeile.</target>
+      </segment>
+    </unit>
+    <unit id="4e7d54c32f53cc5e">
+      <segment state="translated">
+        <source>This line looks like a block marker but can’t be read. A block starts with a line such as “[Block 4: Picture]” or “[New block: Text]” and ends with “[End of block 4]” or “[End of new block]”. To write a line in square brackets as text, start it with \[.</source>
+        <target>Diese Zeile sieht wie eine Blockmarkierung aus, kann aber nicht gelesen werden. Ein Block beginnt mit einer Zeile wie «[Block 4: Bild]» oder «[Neuer Block: Text]» und endet mit «[Ende von Block 4]» oder «[Ende des neuen Blocks]». Um eine Zeile in eckigen Klammern als Text zu schreiben, beginnen Sie sie mit \[.</target>
+      </segment>
+    </unit>
+    <unit id="d9fb81f1494965f6">
+      <segment state="translated">
+        <source>This look can’t be read. Write it as “{example}”, with a look the block view offers for this block.</source>
+        <target>Dieses Aussehen kann nicht gelesen werden. Schreiben Sie es als «{example}», mit einem Aussehen, das die Blockansicht für diesen Block anbietet.</target>
+      </segment>
+    </unit>
+    <unit id="d583057e5e9c8095">
+      <segment state="translated">
+        <source>“{type}” isn’t a kind of block on this site. Write the block’s kind as the block view names it, such as Text or Picture.</source>
+        <target>«{type}» ist auf dieser Website keine Art von Block. Schreiben Sie die Art des Blocks so, wie die Blockansicht sie nennt, etwa Text oder Bild.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

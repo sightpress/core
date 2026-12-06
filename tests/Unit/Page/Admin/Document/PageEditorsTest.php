@@ -13,6 +13,7 @@ use SightPress\Core\Page\Admin\Document\DocumentEditor;
 use SightPress\Core\Page\Admin\Document\Html\HtmlCodec;
 use SightPress\Core\Page\Admin\Document\Markdown\MarkdownCodec;
 use SightPress\Core\Page\Admin\Document\PageEditors;
+use SightPress\Core\Page\Admin\Document\Text\TextCodec;
 use SightPress\Core\Tests\Support\ArraySiteSettings;
 use SightPress\Module\Setting\Setting;
 
@@ -26,14 +27,16 @@ final class PageEditorsTest extends TestCase
         $settings = new ArraySiteSettings();
         $editors = new PageEditors($settings, PageEditors::core(new BlockTypeCatalogue()));
 
-        self::assertSame([['html', 'HTML', PageEditors::HTML], ['markdown', 'Markdown', PageEditors::MARKDOWN]], array_map(static fn (DocumentEditor $editor): array => [$editor->name, $editor->label, $editor->setting], $editors->enabled()));
+        self::assertSame([['html', 'HTML', PageEditors::HTML], ['markdown', 'Markdown', PageEditors::MARKDOWN], ['text', 'Text only (no formatting)', PageEditors::TEXT]], array_map(static fn (DocumentEditor $editor): array => [$editor->name, $editor->label, $editor->setting], $editors->enabled()));
         self::assertInstanceOf(HtmlCodec::class, $editors->get('html')?->codec);
         self::assertInstanceOf(MarkdownCodec::class, $editors->get('markdown')?->codec);
         self::assertNull($editors->named('markdown')->notice ?? null);
-        self::assertSame([[PageEditors::HTML, true], [PageEditors::MARKDOWN, true]], array_map(static fn (Setting $setting): array => [$setting->key, $setting->default], PageEditors::settings()));
+        self::assertStringStartsWith('The text-only editor doesn’t support text formats', $editors->named('text')->notice ?? '');
+        self::assertInstanceOf(TextCodec::class, $editors->get('text')?->codec);
+        self::assertSame([[PageEditors::HTML, true], [PageEditors::MARKDOWN, true], [PageEditors::TEXT, true]], array_map(static fn (Setting $setting): array => [$setting->key, $setting->default], PageEditors::settings()));
 
         $settings->set(PageEditors::MARKDOWN, '0');
-        self::assertSame(['html'], array_map(static fn (DocumentEditor $editor): string => $editor->name, $editors->enabled()));
+        self::assertSame(['html', 'text'], array_map(static fn (DocumentEditor $editor): string => $editor->name, $editors->enabled()));
         self::assertNull($editors->get('markdown'));
         self::assertTrue($editors->exists('markdown'));
         self::assertSame('Markdown', $editors->named('markdown')?->label);

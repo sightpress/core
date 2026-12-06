@@ -58,6 +58,7 @@ final class DocumentFixtures
                 ['type' => CoreBlockTypes::LOCKED, 'version' => 1, 'data' => ['agreed' => true, 'size' => 2, 'rows' => [['cells' => [['text' => 'x']]]]]],
                 ['type' => 'image', 'version' => 1, 'data' => ['media' => 11, 'alt' => 'Kept', 'unknown_field' => 'makes it locked']],
                 $text('<p>Between the locked blocks.</p>'),
+                ['type' => 'acme.stack', 'version' => 1, 'data' => ['title' => 'A stack', 'blocks' => [$heading('In the stack'), ['type' => 'faq', 'version' => 1, 'data' => ['items' => [['question' => 'Why?', 'answer' => '<p>Because <em>yes</em>.</p>']]]]]]],
             ],
             'tables' => [
                 $table([['heading' => 'Day'], ['heading' => 'Opens', 'align' => 'end'], ['heading' => 'Note', 'align' => 'center']], [
