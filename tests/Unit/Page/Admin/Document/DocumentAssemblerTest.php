@@ -44,4 +44,14 @@ final class DocumentAssemblerTest extends DocumentCodecTestCase
     {
         return new JsonDocumentCodec($types);
     }
+
+    protected function brokenMarker(): string
+    {
+        return '[{"type": "rich_text"';
+    }
+
+    protected function escapedMarker(): string
+    {
+        return 'Plain [ words';
+    }
 }

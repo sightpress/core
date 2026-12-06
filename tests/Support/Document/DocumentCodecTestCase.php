@@ -39,6 +39,102 @@ abstract class DocumentCodecTestCase extends TestCase
     abstract protected function codec(BlockTypeCatalogue $types): DocumentCodec;
 
     /**
+     * A document with one block marker that can't be read (a typing mistake), around some text.
+     */
+    abstract protected function brokenMarker(): string;
+
+    /**
+     * A document whose only marker-like line is escaped, so it is text.
+     */
+    abstract protected function escapedMarker(): string;
+
+    /**
+     * @return iterable<string, array{list<array<string, mixed>>}>
+     */
+    public static function pagesWithAndWithoutBlocks(): iterable
+    {
+        yield 'a page with blocks' => [DocumentFixtures::pages()['formatting, lang and colours']];
+        yield 'a page without blocks' => [[]];
+    }
+
+    /**
+     * @param list<array<string, mixed>> $blocks
+     */
+    #[DataProvider('pagesWithAndWithoutBlocks')]
+    public function testADocumentWithoutMarkersReplacesThePageAfterTheQuestion(array $blocks): void
+    {
+        $document = BlockDocument::open($blocks, $this->types);
+        $assembly = $this->save("Plain words, typed or pasted.\n\nA second paragraph.", $document);
+
+        self::assertSame(['rich_text'], array_values(array_unique(array_column($assembly->blocks, 'type'))));
+        self::assertSame([$blocks !== [], count($blocks)], [$assembly->replaced, count($assembly->removed)], 'every block of the page goes, after the question');
+        self::assertSame($blocks !== [], $assembly->needsConfirmation());
+    }
+
+    /**
+     * @param list<array<string, mixed>> $blocks
+     */
+    #[DataProvider('pagesWithAndWithoutBlocks')]
+    public function testABrokenMarkerSavesNothingAndIsNeverTakenAsNoNotation(array $blocks): void
+    {
+        $document = BlockDocument::open($blocks, $this->types);
+        $read = $this->codec->read(DocumentText::normalise($this->brokenMarker()), $document);
+        $assembly = new DocumentAssembler($this->types)->assemble($read, $document, $this->codec);
+
+        self::assertTrue($read->marked, 'a broken marker is notation, so the page is never replaced by mistake');
+        self::assertNotSame([], $read->problems);
+        self::assertSame([[], false], [$assembly->blocks, $assembly->isValid()]);
+    }
+
+    /**
+     * @param list<array<string, mixed>> $blocks
+     */
+    #[DataProvider('pagesWithAndWithoutBlocks')]
+    public function testAnEscapedMarkerIsText(array $blocks): void
+    {
+        $document = BlockDocument::open($blocks, $this->types);
+        $assembly = $this->save($this->escapedMarker(), $document);
+
+        self::assertCount(1, $assembly->blocks);
+        self::assertSame('rich_text', $assembly->blocks[0]['type']);
+        $html = $assembly->blocks[0]['data']['html'] ?? '';
+        self::assertIsString($html);
+        self::assertStringNotContainsString('\\', $html, 'the escape is gone, the marker is words');
+        self::assertSame($blocks !== [], $assembly->replaced);
+    }
+
+    /**
+     * @param list<array<string, mixed>> $blocks
+     */
+    #[DataProvider('pagesWithAndWithoutBlocks')]
+    public function testAnEmptyDocumentRemovesEveryBlockAfterTheQuestion(array $blocks): void
+    {
+        $document = BlockDocument::open($blocks, $this->types);
+        $assembly = $this->save("  \n\n", $document);
+
+        self::assertSame([[], $blocks !== [], count($blocks)], [$assembly->blocks, $assembly->replaced, count($assembly->removed)]);
+    }
+
+    public function testA200BlockPageOpensAndSavesQuickly(): void
+    {
+        $page = [];
+        while (count($page) < 200) {
+            foreach (DocumentFixtures::pages()['every kind of block'] as $block) {
+                $page[] = $block;
+            }
+        }
+        $page = array_slice($page, 0, 200);
+        $start = hrtime(true);
+        $document = BlockDocument::open($page, $this->types);
+        $assembly = $this->save($this->codec->write($document), $document);
+        $milliseconds = (hrtime(true) - $start) / 1e6;
+
+        self::assertSame($page, $assembly->blocks);
+        // The admin budget for the editor (H-2.4, H-2.9) is checked end to end; this keeps the codec well inside it.
+        self::assertLessThan(5_000, $milliseconds, 'milliseconds to open and save a 200-block page');
+    }
+
+    /**
      * @return iterable<string, array{list<array<string, mixed>>}>
      */
     public static function pages(): iterable

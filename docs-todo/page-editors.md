@@ -72,7 +72,16 @@ Anyone who may edit the page (no new permission). Site admins turn each editor o
 - Tests: every codec extends `tests/Support/Document/DocumentCodecTestCase` (the round-trip properties on every
   fixture page).
 
-## Still to write in the docs
+## Checks (PE-4)
 
-- How-tos for non-developers (PE-4): edit a page as HTML, as Markdown, as text; turn page editors on or off.
-- Reference: the notation of each editor, with tables (ADR-0095).
+- Every codec runs the same tests (`DocumentCodecTestCase`): no markers, one broken marker, an escaped marker and an
+  empty document, each on a page with and without blocks; a 200-block page opens and saves in well under the admin
+  budget (H-2.4, H-2.9 measure it end to end).
+- Each setting needs `settings.manage`, is audited like every setting, and is enforced by the server: a turned-off
+  editor redirects to the block view, and a save after it was turned off is refused with the text shown back.
+
+## Docs
+
+- How-tos for non-developers are in the docs repo (docs #59): edit a page as Markdown, as HTML, as text only; turn
+  page editors on or off.
+- Still to write: a reference page with the notation of each editor, with tables (from ADR-0095).

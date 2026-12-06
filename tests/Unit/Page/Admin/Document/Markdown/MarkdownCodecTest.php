@@ -37,6 +37,16 @@ final class MarkdownCodecTest extends DocumentCodecTestCase
         return new MarkdownCodec($types);
     }
 
+    protected function brokenMarker(): string
+    {
+        return "Some words.\n\n::: blok image b1\n:::";
+    }
+
+    protected function escapedMarker(): string
+    {
+        return "\\::: block image b1\n\nWords after it.";
+    }
+
     public function testWritesEveryBlockFencedWithItsFieldsOrItsContent(): void
     {
         $blocks = [

@@ -138,6 +138,9 @@ our own code first.
   exactly the same blocks; changing one block leaves every other block identical; reordering at the top and into, out
   of and between columns gives the same blocks in the new order; refs used twice, unknown refs and types save nothing.
 - PE-0 ships no editor: the *Edit as* group and the settings section appear with the first codec (PE-1).
+- Every codec also runs the shared edge cases (no markers, a broken marker, an escaped marker, an empty document, on
+  pages with and without blocks) and opens and saves a 200-block page inside a generous time limit; the admin
+  performance budgets of H-2.4 and H-2.9 measure the screens end to end.
 - A block that is moved *and* changed is shown in history as changed where it now is (or removed and added), not as
   moved; pairing those would need a similarity guess.
 - The remembered editor is per session, not per account: signing in again starts in the block view.

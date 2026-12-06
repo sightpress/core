@@ -37,6 +37,16 @@ final class TextCodecTest extends DocumentCodecTestCase
         return new TextCodec($types);
     }
 
+    protected function brokenMarker(): string
+    {
+        return "Some words.\n\n[Blok 1: Text]";
+    }
+
+    protected function escapedMarker(): string
+    {
+        return "\\[Block 1: Text]\nis how a block starts.";
+    }
+
     public function testWritesBlocksWithLabelsInTheAdminLanguage(): void
     {
         $blocks = [

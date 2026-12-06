@@ -71,7 +71,7 @@ final class SiteSettingsFlowTest extends TestCase
             'setting__auth__password_digit' => '1',
             'setting__page__editor_html' => '1',
             'setting__page__editor_markdown' => '1',
-            'setting__page__editor_text' => '1',
+            'setting__page__editor_text' => '',
         ]);
         self::assertSame(303, $saved->getStatusCode(), (string) $saved->getBody());
         self::assertStringContainsString('The settings have been saved.', (string) $ada->request('GET', '/admin/settings')->getBody());
@@ -90,7 +90,7 @@ final class SiteSettingsFlowTest extends TestCase
 
         // C-7.4: the change is in the audit log, on screen and in the CSV file.
         $audit = (string) $ada->request('GET', '/admin/audit')->getBody();
-        self::assertStringContainsString('Changed the site settings: Site name, Time zone, About the site, Profiles on other sites, Shortest password allowed (number of characters), Must include a symbol (such as ! ? # or %), AI crawlers, Google Search Console verification code.', $audit);
+        self::assertStringContainsString('Changed the site settings: Site name, Time zone, About the site, Profiles on other sites, Shortest password allowed (number of characters), Must include a symbol (such as ! ? # or %), Let people edit pages as text only, AI crawlers, Google Search Console verification code.', $audit);
         self::assertMatchesRegularExpression('#<td>Ada</td>\s*<td>Changed the site settings#', $audit);
         $csv = $ada->request('GET', '/admin/audit.csv');
         self::assertSame('text/csv; charset=utf-8', $csv->getHeaderLine('Content-Type'));

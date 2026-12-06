@@ -309,6 +309,32 @@ final class PageDocumentHandlerTest extends TestCase
         self::assertSame($saved, $this->page->translation('en-GB')?->blocks(), 'and keeps every block’s formatting');
     }
 
+    public function testEachCoreEditorFollowsItsSettingAlsoWhileSomebodyIsWriting(): void
+    {
+        $this->fixture->documentEditors = PageEditors::core($this->fixture->blocks->types);
+        $settings = $this->fixture->pages->database->settings();
+        foreach (['html' => PageEditors::HTML, 'markdown' => PageEditors::MARKDOWN, 'text' => PageEditors::TEXT] as $name => $setting) {
+            $settings->set($setting, '1');
+            $html = (string) $this->handle($this->editor, 'GET', '/x', [], $name)->getBody();
+            self::assertStringContainsString('<textarea class="document-editor__text" id="page-document" name="document"', $html, $name . ' is on');
+            preg_match('~<textarea[^>]*>(.*?)</textarea>~s', $html, $text);
+            $written = html_entity_decode($text[1] ?? '', ENT_QUOTES | ENT_HTML5);
+
+            // Turned off while somebody writes in it: their save is refused and their text shown back to copy.
+            $settings->set($setting, '0');
+            $response = $this->handle($this->editor, 'POST', '/x', $this->body(['document' => $written . "\n\nMy new words.", 'labels' => 'en-GB']) + [PageEditorScreen::FORM_END => '1'], $name);
+            self::assertSame(409, $response->getStatusCode(), $name);
+            self::assertStringContainsString('My new words.</textarea>', (string) $response->getBody());
+            self::assertSame($this->blocks, $this->page->translation('en-GB')?->blocks(), 'nothing saved');
+
+            // Turned off: opening it goes to the blocks, and the Edit as group leaves it out.
+            $response = $this->handle($this->editor, 'GET', '/x', [], $name);
+            self::assertSame([303, '/admin/pages/' . $this->page->id()], [$response->getStatusCode(), $response->getHeaderLine('Location')], $name);
+            self::assertStringNotContainsString('value="switch:' . $name . '"', (string) $this->fixture->handle($this->fixture->editorHandler(), $this->editor, 'GET', '/admin/pages/x?editor=blocks', id: (int) $this->page->id())->getBody());
+            $settings->set($setting, '1');
+        }
+    }
+
     public function testWorksInTheSitesOtherLanguages(): void
     {
         $response = $this->handle($this->editor, 'POST', '/x?locale=pt-PT', ['document' => '', 'title' => 'Horário', 'basis' => BlockDocument::basis([])] + $this->body() + [PageEditorScreen::FORM_END => '1']);

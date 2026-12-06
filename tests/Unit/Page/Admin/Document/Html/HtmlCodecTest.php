@@ -35,6 +35,16 @@ final class HtmlCodecTest extends DocumentCodecTestCase
         return new HtmlCodec($types);
     }
 
+    protected function brokenMarker(): string
+    {
+        return '<p>Some words.</p><sp-block ref="b1">';
+    }
+
+    protected function escapedMarker(): string
+    {
+        return '<p>&lt;sp-block ref="b1" type="image"&gt; is how a block starts.</p>';
+    }
+
     public function testWritesEveryBlockAsAnSpBlockWithItsFieldsOrItsHtml(): void
     {
         $blocks = [
