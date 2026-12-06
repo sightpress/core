@@ -1,0 +1,108 @@
+// Page editors (PE-1 …): a page written as one document. With the keyboard, "Edit as" opens the Markdown editor; a
+// document with a mistake saves nothing and the error summary names the line and the block, linked to the text area;
+// fixed, it saves as blocks and opens again with their markers. Tab leaves the text area. Removing a block asks first.
+// No axe violations in light and dark mode, with errors, in forced colours, at 320px and at 200% zoom; it works
+// without JavaScript.
+import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { ADMIN_SITES, expectNoViolations, signIn } from './support/admin-site';
+
+const SITE = ADMIN_SITES.pageeditors;
+
+test.beforeEach(async ({ request }) => {
+  await request.get(`${SITE}/_test/reset`);
+});
+
+test('a page is written as Markdown by keyboard: mistakes are named by line, fixed and saved as blocks', async ({ page }) => {
+  await signIn(page, SITE, 'bea@example.org', '/admin/pages');
+  await page.getByRole('link', { name: 'Volunteer with us' }).click();
+  const editAs = page.getByRole('group', { name: 'Edit as' });
+  await expect(editAs.getByText('Blocks', { exact: true })).toHaveAttribute('aria-current', 'true');
+  await editAs.getByRole('button', { name: 'Markdown' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/as\/markdown$/);
+  const text = page.getByRole('textbox', { name: 'The page as Markdown' });
+  await expect(text).toHaveValue('');
+  await expectNoViolations(page);
+
+  await text.focus();
+  await page.keyboard.type('## Getting here\n\nTake bus **17** to the door.\n\n| Day | Opens |\n| --- | ---: |\n| Monday | 9:00 |\n| Tuesday |');
+  await page.keyboard.press('Tab');
+  await expect(text).not.toBeFocused();
+  await page.getByRole('button', { name: 'Save page' }).first().focus();
+  await page.keyboard.press('Enter');
+  const summary = page.getByRole('region', { name: 'There is a problem' });
+  await expect(summary).toBeFocused();
+  await expect(summary.getByRole('link')).toHaveText('Line 8, the new Table block: This row has 1 cell, but the table has 2 columns. Write one cell for each column, an empty one as | |.');
+  await expect(text).toHaveAttribute('aria-invalid', 'true');
+  await expectNoViolations(page);
+
+  await summary.getByRole('link').focus();
+  await page.keyboard.press('Enter');
+  await expect(text).toBeFocused();
+  await page.keyboard.press('Control+End');
+  await page.keyboard.type(' 10:00 |');
+  await page.getByRole('button', { name: 'Save page' }).first().focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('status')).toHaveText('Saved “Volunteer with us”.');
+  await expect(text).toHaveValue(/^::: block heading b1\n## Getting here\n:::\n\n::: block rich_text b2\nTake bus \*\*17\*\* to the door\.\n:::\n\n::: block table b3\n/);
+  await expectNoViolations(page);
+
+  // In forced colours, at 320px and at 200% zoom.
+  await page.emulateMedia({ forcedColors: 'active' });
+  const forced = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(forced.violations, 'forced colours').toEqual([]);
+  await page.emulateMedia({ forcedColors: 'none' });
+  for (const [width, zoom] of [[320, '100%'], [640, '200%']] as const) {
+    await page.setViewportSize({ width, height: 640 });
+    await page.evaluate((value) => { document.documentElement.style.zoom = value; }, zoom);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, `no sideways scrolling at ${width}px, ${zoom}`).toBeLessThanOrEqual(0);
+  }
+  await page.evaluate(() => { document.documentElement.style.zoom = ''; });
+  await page.setViewportSize({ width: 1280, height: 720 });
+
+  // Removing a block asks first, and says which.
+  await text.focus();
+  await text.press('Control+Home');
+  for (let line = 0; line < 4; ++line) {
+    await page.keyboard.press('Shift+ArrowDown');
+  }
+  await page.keyboard.press('Delete');
+  await page.getByRole('button', { name: 'Save page' }).first().focus();
+  await page.keyboard.press('Enter');
+  const question = page.getByRole('group', { name: 'Remove blocks from the page?' });
+  await expect(question).toBeFocused();
+  await expect(question.getByRole('listitem')).toHaveText(['block 1 (Heading): “Getting here”']);
+  await expectNoViolations(page);
+  await question.getByRole('button', { name: 'Remove them and save' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('status')).toHaveText('Saved “Volunteer with us”.');
+  await expect(text).toHaveValue(/^::: block rich_text b1\n/);
+
+  // Back to the blocks: the editor used last opens next time until then.
+  await page.getByRole('group', { name: 'Edit as' }).getByRole('button', { name: 'Blocks' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('group', { name: 'Block 1 of 2: Text' })).toBeVisible();
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('the Markdown editor saves and switches with plain forms', async ({ page }) => {
+    await signIn(page, SITE, 'bea@example.org', '/admin/pages');
+    await page.getByRole('link', { name: 'Volunteer with us' }).click();
+    await page.getByRole('group', { name: 'Edit as' }).getByRole('button', { name: 'Markdown' }).click();
+    await page.getByRole('textbox', { name: 'The page as Markdown' }).fill('Plain words, no notation.');
+    await page.getByRole('button', { name: 'Update the preview', exact: true }).click();
+    await expect(page.locator('.block-editor__preview-content')).toHaveText('Plain words, no notation.');
+    await page.getByRole('button', { name: 'Save page' }).first().click();
+    await expect(page.getByRole('status')).toHaveText('Saved “Volunteer with us”.');
+    await page.getByLabel('Title', { exact: true }).fill('Volunteer with us today');
+    await page.getByRole('group', { name: 'Edit as' }).getByRole('button', { name: 'Blocks' }).click();
+    await expect(page.getByText('You have changes that aren’t saved yet.')).toBeVisible();
+    await page.getByRole('button', { name: 'Save, then edit as Blocks' }).click();
+    await expect(page.getByRole('status')).toHaveText('Saved “Volunteer with us today”.');
+    await expect(page.getByRole('group', { name: 'Block 1 of 1: Text' })).toBeVisible();
+  });
+});

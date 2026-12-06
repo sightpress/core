@@ -20,6 +20,18 @@ pages are stored, shown or found changes. The block view is always there.
 - A save against a page whose blocks changed since you opened it is refused, with your text kept to copy.
 - **Preview**: "Update the preview" shows the blocks as they will look, without saving.
 
+## The Markdown editor (PE-1)
+
+- **Edit as → Markdown** (setting `page.editor_markdown`, on by default: *Let people edit pages as Markdown*).
+- Every block is fenced: `::: block image b4 spacing=large` … `:::`. Text blocks are Markdown, a heading block is one
+  `##` line, a table block is `caption:` / `row_headings:` and a pipe table, other blocks are `name: value` lines; a
+  columns block has a longer fence and `@ columns.2` before the blocks of each column.
+- Plain Markdown outside the markers (or a whole document without markers) becomes headings, tables and text blocks.
+- HTML only where Markdown can't say it (`lang`, `abbr`, colours); pictures, horizontal lines and link titles are
+  reported as taken out. A table with a row of the wrong length, a line without bars after it or a separator that
+  doesn't match its headings is an error with its line, marked or not.
+- To write `:::` as text, start the line with `\:::`.
+
 ## Who uses it
 
 Anyone who may edit the page (no new permission). Site admins turn each editor on or off in **Settings → Page editors**

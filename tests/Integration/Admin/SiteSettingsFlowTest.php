@@ -69,6 +69,7 @@ final class SiteSettingsFlowTest extends TestCase
             'setting__auth__password_upper' => '1',
             'setting__auth__password_lower' => '1',
             'setting__auth__password_digit' => '1',
+            'setting__page__editor_markdown' => '1',
         ]);
         self::assertSame(303, $saved->getStatusCode(), (string) $saved->getBody());
         self::assertStringContainsString('The settings have been saved.', (string) $ada->request('GET', '/admin/settings')->getBody());

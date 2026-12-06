@@ -65,6 +65,8 @@ final class SettingsHandlerTest extends TestCase
         self::assertStringContainsString('<legend>Who runs the site</legend>', $html);
         self::assertStringContainsString('<legend>Search &amp; AI</legend>', $html);
         self::assertStringContainsString('name="setting__site__contact_email"', $html);
+        self::assertStringContainsString('<legend>Page editors</legend>', $html);
+        self::assertStringContainsString('value="1" checked name="setting__page__editor_markdown"', $html);
         self::assertStringContainsString('value="allow_all" checked', $html);
         self::assertStringContainsString('Languages: British English (main language).', $html);
         self::assertStringContainsString('<a href="/admin/settings/languages">Change the languages</a>', $html);
@@ -206,6 +208,7 @@ final class SettingsHandlerTest extends TestCase
             'setting__auth__password_lower' => '1',
             'setting__auth__password_digit' => '1',
             'setting__auth__password_symbol' => '1',
+            'setting__page__editor_markdown' => '1',
         ];
     }
 

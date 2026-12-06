@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Page\Admin\Document;
 
+use SightPress\Core\Content\BlockTypeCatalogue;
 use SightPress\Core\Http\Session\Session;
+use SightPress\Core\Page\Admin\Document\Markdown\MarkdownCodec;
+use SightPress\Module\Setting\Setting;
+use SightPress\Module\Setting\SettingType;
 use SightPress\Core\Site\Contract\SiteSettings;
 
 /**
@@ -19,11 +23,38 @@ final readonly class PageEditors
     /** Where the editor last used is kept for the person. */
     public const string SESSION = 'page_admin.editor';
 
+    /** The setting that turns the Markdown editor on and off. */
+    public const string MARKDOWN = 'page.editor_markdown';
+
     /**
      * @param list<DocumentEditor> $editors
      */
     public function __construct(private SiteSettings $settings, private array $editors = [])
     {
+    }
+
+    /**
+     * Core's document editors, in the order of the *Edit as* group.
+     *
+     * @return list<DocumentEditor>
+     */
+    public static function core(BlockTypeCatalogue $types): array
+    {
+        return [
+            new DocumentEditor('markdown', 'Markdown', self::MARKDOWN, new MarkdownCodec($types), 'Each block is between a start marker such as “::: block image b4” and an end marker “:::”. Keep a block’s number to keep the block, and leave it out for a new one. Text is Markdown, a heading block is one line such as “## Opening hours”, a table block is its caption and a pipe table, and other blocks are “name: value” lines. Text outside the markers becomes new blocks. Tab leaves the text box.'),
+        ];
+    }
+
+    /**
+     * The settings that turn core's document editors on and off, all on by default.
+     *
+     * @return list<Setting>
+     */
+    public static function settings(): array
+    {
+        return [
+            new Setting(self::MARKDOWN, 'Let people edit pages as Markdown', SettingType::Boolean, true, help: 'People who may edit a page can also write it as Markdown, with a short notation for blocks that aren’t text. Pages are always kept as blocks, so turning this off changes no page.'),
+        ];
     }
 
     /**

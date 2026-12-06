@@ -1315,5 +1315,53 @@
         <target>«{key}={value}» ist kein Aussehen, das dieser Block haben kann.</target>
       </segment>
     </unit>
+    <unit id="53d2dfaffdb7544e">
+      <segment state="translated">
+        <source>A {type} block has no place called “{place}”.</source>
+        <target>Ein Block «{type}» hat keine Stelle namens «{place}».</target>
+      </segment>
+    </unit>
+    <unit id="6b777cdda206ac48">
+      <segment state="translated">
+        <source>Each block is between a start marker such as “::: block image b4” and an end marker “:::”. Keep a block’s number to keep the block, and leave it out for a new one. Text is Markdown, a heading block is one line such as “## Opening hours”, a table block is its caption and a pipe table, and other blocks are “name: value” lines. Text outside the markers becomes new blocks. Tab leaves the text box.</source>
+        <target>Jeder Block steht zwischen einer Startmarkierung wie «::: block image b4» und einer Endmarkierung «:::». Behalten Sie die Nummer eines Blocks, um den Block zu behalten, und lassen Sie sie bei einem neuen weg. Text ist Markdown, ein Überschriftenblock ist eine Zeile wie «## Öffnungszeiten», ein Tabellenblock ist seine Beschriftung und eine Pipe-Tabelle, und andere Blöcke sind Zeilen «name: value». Text ausserhalb der Markierungen wird zu neuen Blöcken. Mit der Tabulatortaste verlassen Sie das Textfeld.</target>
+      </segment>
+    </unit>
+    <unit id="407d1f7c8b1778d5">
+      <segment state="translated">
+        <source>Say where this block goes in the block around it, with a line such as “@ columns.1” before it.</source>
+        <target>Geben Sie an, wohin dieser Block im umgebenden Block gehört, mit einer Zeile wie «@ columns.1» davor.</target>
+      </segment>
+    </unit>
+    <unit id="5c8bd8a8bb9be594">
+      <segment state="translated">
+        <source>This line isn’t a field of the block. Write fields as “name: value”, one on each line.</source>
+        <target>Diese Zeile ist kein Feld des Blocks. Schreiben Sie Felder als «name: value», eines pro Zeile.</target>
+      </segment>
+    </unit>
+    <unit id="120ab1527b0a00f4">
+      <segment state="translated">
+        <source>This line looks like a block marker but can’t be read. Write “::: block type” to start a block (with its number to keep it, such as “::: block image b4”) and “:::” to end it. To write three colons as text, start the line with \:::.</source>
+        <target>Diese Zeile sieht wie eine Blockmarkierung aus, kann aber nicht gelesen werden. Schreiben Sie «::: block type», um einen Block zu beginnen (mit seiner Nummer, um ihn zu behalten, etwa «::: block image b4»), und «:::», um ihn zu beenden. Um drei Doppelpunkte als Text zu schreiben, beginnen Sie die Zeile mit \:::.</target>
+      </segment>
+    </unit>
+    <unit id="c7621a34780c00b6">
+      <segment state="translated">
+        <source>a horizontal line (---) was taken out: use a Divider block</source>
+        <target>eine waagerechte Linie (---) wurde entfernt: Verwenden Sie einen Block «Trennlinie»</target>
+      </segment>
+    </unit>
+    <unit id="a7bf3f312a9ee291">
+      <segment state="translated">
+        <source>“{word}” can’t be read in a block marker. After the type come the block’s number (such as b4) and its looks (such as spacing=large).</source>
+        <target>«{word}» kann in einer Blockmarkierung nicht gelesen werden. Nach dem Typ kommen die Nummer des Blocks (etwa b4) und sein Aussehen (etwa spacing=large).</target>
+      </segment>
+    </unit>
+    <unit id="d8b18012c3caa491">
+      <segment state="translated">
+        <source>a picture was taken out: pictures go in an Image block</source>
+        <target>ein Bild wurde entfernt: Bilder gehören in einen Block «Bild»</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

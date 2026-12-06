@@ -26,6 +26,9 @@ final class BlockPlacesTest extends TestCase
         self::assertFalse(BlockPlaces::writable(self::schema(['group' => ['type' => 'object', 'properties' => []]])), 'a group of fields');
         self::assertFalse(BlockPlaces::writable(self::schema(['list' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => ['inner' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => ['a' => ['type' => 'string']]]]]]]])), 'a list in a list');
         self::assertFalse(BlockPlaces::isScalar(['type' => 'array']));
+        self::assertTrue(BlockPlaces::holdsBlocks(self::schema(['blocks' => self::BLOCKS])));
+        self::assertTrue(BlockPlaces::holdsBlocks(self::schema(['columns' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => ['blocks' => self::BLOCKS]]]])));
+        self::assertFalse(BlockPlaces::holdsBlocks(self::schema(['links' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => ['url' => ['type' => 'string']]]], 'text' => ['type' => 'string']])));
         self::assertSame([], BlockPlaces::items(['type' => 'array']));
     }
 

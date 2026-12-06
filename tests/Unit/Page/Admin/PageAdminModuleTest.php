@@ -53,9 +53,11 @@ final class PageAdminModuleTest extends TestCase
         }
         $factory = $registry->services()[\SightPress\Core\Page\Admin\Document\PageEditors::class]->item->factory;
         self::assertNotNull($factory);
-        $editors = $factory(new \SightPress\Core\Tests\Support\ArrayContainer([\SightPress\Core\Site\Contract\SiteSettings::class => new \SightPress\Core\Tests\Support\ArraySiteSettings()]));
+        $editors = $factory(new \SightPress\Core\Tests\Support\ArrayContainer([\SightPress\Core\Site\Contract\SiteSettings::class => new \SightPress\Core\Tests\Support\ArraySiteSettings(), \SightPress\Core\Content\BlockTypeCatalogue::class => new \SightPress\Core\Content\BlockTypeCatalogue()]));
         self::assertInstanceOf(\SightPress\Core\Page\Admin\Document\PageEditors::class, $editors);
-        self::assertSame([], $editors->enabled(), 'the editors come with their codecs (PE-1 … PE-3)');
+        self::assertSame(['markdown'], array_map(static fn ($editor): string => $editor->name, $editors->enabled()));
+        $settings = array_values(array_filter($registry->settings(), static fn ($s) => $s->module === 'page_admin'));
+        self::assertSame([['page.editor_markdown', 'Let people edit pages as Markdown', true]], array_map(static fn ($s): array => [$s->item->key, $s->item->label, $s->item->default], $settings));
         $routes = [];
         foreach (array_filter($registry->routes(), static fn ($r) => $r->module === 'page_admin') as $route) {
             $routes[$route->item->name] = [$route->item->path, $route->item->handler, $route->item->methods, $route->item->middleware];

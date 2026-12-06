@@ -11,6 +11,7 @@ use SightPress\Core\Page\Admin\Document\PageEditors;
 use SightPress\Core\Page\Admin\Editor\BlockData;
 use SightPress\Core\Page\Admin\Editor\PageSaving;
 use SightPress\Core\Page\Admin\Http\PageDocumentHandler;
+use SightPress\Core\Content\BlockTypeCatalogue;
 use SightPress\Core\Site\Contract\SiteSettings;
 use SightPress\Core\Page\Admin\Editor\BlockFormView;
 use SightPress\Core\Page\Admin\Editor\BlockOperation;
@@ -80,8 +81,10 @@ final class PageAdminModule implements ModuleInterface
         ] as $class) {
             $services->autowire($class);
         }
-        // The document editors (ADR-0095) come with their codecs and settings in PE-1 … PE-3.
-        $services->factory(PageEditors::class, static fn (ContainerInterface $container): PageEditors => new PageEditors(Services::get($container, SiteSettings::class)));
+        $services->factory(PageEditors::class, static fn (ContainerInterface $container): PageEditors => new PageEditors(Services::get($container, SiteSettings::class), PageEditors::core(Services::get($container, BlockTypeCatalogue::class))));
+        foreach (PageEditors::settings() as $setting) {
+            $registrar->settings()->add($setting);
+        }
 
         $page = PageAdmin::PATH . '/{' . PageAdmin::ID_ATTRIBUTE . ':[0-9]+}';
         $routes = $registrar->routes();

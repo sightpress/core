@@ -69,6 +69,11 @@ final class DocumentFixtures
                 $table([['heading' => 'Item'], ['heading' => 'Value']], [$cells('', ''), $cells('A', 'B')]),
                 ['type' => 'table', 'version' => 1, 'data' => ['caption' => 'Twelve by a hundred', 'columns' => array_map(static fn (int $column): array => ['heading' => 'Column ' . $column], range(1, 12)), 'rows' => $big], 'styles' => ['variant' => 'striped']],
             ],
+            'markers and fences in text and code' => [
+                $text("<p>::: block image b1</p><p>:::</p><p>@ columns.2</p><p>\\::: an escaped marker, and {{ site.name }}</p><pre><code>::: block heading b9\n```\n:::\n</code></pre>"),
+                ['type' => 'code', 'version' => 1, 'data' => ['variants' => [['language' => 'markdown', 'code' => "::: block image b4\nalt: x\n:::\n```php\necho 1;\n```\n@ columns.1"]]]],
+                $heading('# not a level-one heading, ### nor *emphasis* `code` | bar'),
+            ],
             'empty page' => [],
         ];
     }

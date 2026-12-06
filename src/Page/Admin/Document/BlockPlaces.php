@@ -192,6 +192,23 @@ final class BlockPlaces
     }
 
     /**
+     * Whether blocks of the schema hold other blocks (the columns).
+     *
+     * @param array<string, mixed> $schema
+     */
+    public static function holdsBlocks(array $schema): bool
+    {
+        foreach (BlockData::properties($schema) as $property) {
+            $kind = ControlKind::of($property);
+            if ($kind === ControlKind::Blocks || ($kind === ControlKind::Items && self::blockLists(self::items($property)) !== [])) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * The fields of an item schema that are lists of blocks.
      *
      * @param array<string, mixed> $items

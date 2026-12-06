@@ -5833,5 +5833,35 @@
         <target>“{key}={value}” não é um aspecto que este bloco possa ter.</target>
       </segment>
     </unit>
+    <unit id="6b777cdda206ac48">
+      <segment state="translated">
+        <source>Each block is between a start marker such as “::: block image b4” and an end marker “:::”. Keep a block’s number to keep the block, and leave it out for a new one. Text is Markdown, a heading block is one line such as “## Opening hours”, a table block is its caption and a pipe table, and other blocks are “name: value” lines. Text outside the markers becomes new blocks. Tab leaves the text box.</source>
+        <target>Cada bloco fica entre uma marca de início como “::: block image b4” e uma marca de fim “:::”. Mantenha o número de um bloco para manter o bloco e tire-o num bloco novo. O texto é Markdown, um bloco de título é uma linha como “## Horário”, um bloco de tabela é a legenda e uma tabela com barras, e os outros blocos são linhas “name: value”. O texto fora das marcas vira blocos novos. Tab sai da caixa de texto.</target>
+      </segment>
+    </unit>
+    <unit id="5ace38c4a8d065c6">
+      <segment state="translated">
+        <source>People who may edit a page can also write it as Markdown, with a short notation for blocks that aren’t text. Pages are always kept as blocks, so turning this off changes no page.</source>
+        <target>Quem pode editar uma página também pode escrevê-la como Markdown, com uma notação curta para os blocos que não são texto. As páginas são sempre salvas como blocos, por isso desativar isto não altera nenhuma página.</target>
+      </segment>
+    </unit>
+    <unit id="4db73505a3531986">
+      <segment state="translated">
+        <source>the title of a link was taken out: say where it goes in its words</source>
+        <target>o título de um link foi retirado: diga para onde ele leva nas palavras do link</target>
+      </segment>
+    </unit>
+    <unit id="491d927237275bab">
+      <segment state="translated">
+        <source>only text, emphasis, links and code can go in a table cell; the rest was taken out with its text kept</source>
+        <target>numa célula de tabela só podem ir texto, ênfase, links e código; o resto foi retirado e o texto mantido</target>
+      </segment>
+    </unit>
+    <unit id="a7bf3f312a9ee291">
+      <segment state="translated">
+        <source>“{word}” can’t be read in a block marker. After the type come the block’s number (such as b4) and its looks (such as spacing=large).</source>
+        <target>“{word}” não pode ser lido numa marca de bloco. Depois do tipo vêm o número do bloco (como b4) e o aspecto (como spacing=large).</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

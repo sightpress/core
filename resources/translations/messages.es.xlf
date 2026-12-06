@@ -14203,5 +14203,167 @@
         <target>«{key}={value}» no es un aspecto que este bloque pueda tener.</target>
       </segment>
     </unit>
+    <unit id="92d7119139148f42">
+      <segment state="translated">
+        <source>A block can’t start inside this one: only blocks that hold blocks, such as columns, can. End this block with its end marker first.</source>
+        <target>Aquí dentro no puede empezar un bloque: solo pueden los bloques que contienen bloques, como las columnas. Cierra antes este bloque con su marca de fin.</target>
+      </segment>
+    </unit>
+    <unit id="45bbdd7c0a743655">
+      <segment state="translated">
+        <source>A block inside another needs a shorter marker: this one has {inner} colons, the block it is in {outer}.</source>
+        <target>Un bloque dentro de otro necesita una marca más corta: esta tiene {inner} dos puntos y el bloque que la contiene, {outer}.</target>
+      </segment>
+    </unit>
+    <unit id="8a5170518b506b1c">
+      <segment state="translated">
+        <source>A table block holds one table and nothing after it. Move this after the block’s end marker (:::).</source>
+        <target>Un bloque de tabla contiene una tabla y nada después. Mueve esto después de la marca de fin del bloque (:::).</target>
+      </segment>
+    </unit>
+    <unit id="f7742acb54f24769">
+      <segment state="translated">
+        <source>A table can’t be inside a text block. Move it after the text block’s end marker (:::), where it becomes a table block.</source>
+        <target>Una tabla no puede estar dentro de un bloque de texto. Muévela después de la marca de fin del bloque de texto (:::), donde se convierte en un bloque de tabla.</target>
+      </segment>
+    </unit>
+    <unit id="53d2dfaffdb7544e">
+      <segment state="translated">
+        <source>A {type} block has no place called “{place}”.</source>
+        <target>Un bloque «{type}» no tiene ningún lugar llamado «{place}».</target>
+      </segment>
+    </unit>
+    <unit id="6b777cdda206ac48">
+      <segment state="translated">
+        <source>Each block is between a start marker such as “::: block image b4” and an end marker “:::”. Keep a block’s number to keep the block, and leave it out for a new one. Text is Markdown, a heading block is one line such as “## Opening hours”, a table block is its caption and a pipe table, and other blocks are “name: value” lines. Text outside the markers becomes new blocks. Tab leaves the text box.</source>
+        <target>Cada bloque está entre una marca de inicio como «::: block image b4» y una marca de fin «:::». Conserva el número de un bloque para conservar el bloque y quítalo en uno nuevo. El texto es Markdown, un bloque de título es una línea como «## Horario», un bloque de tabla es su leyenda y una tabla con barras, y los demás bloques son líneas «name: value». El texto fuera de las marcas se convierte en bloques nuevos. Tab sale del cuadro de texto.</target>
+      </segment>
+    </unit>
+    <unit id="8a4d8fe5a927f812">
+      <segment state="translated">
+        <source>Let people edit pages as Markdown</source>
+        <target>Permitir editar páginas como Markdown</target>
+      </segment>
+    </unit>
+    <unit id="6cec5d3cdf72170d">
+      <segment state="translated">
+        <source>Line {line}, {block}: {what}.</source>
+        <target>Línea {line}, {block}: {what}.</target>
+      </segment>
+    </unit>
+    <unit id="3e86d74552f71324">
+      <segment state="translated">
+        <source>Line {line}: {what}.</source>
+        <target>Línea {line}: {what}.</target>
+      </segment>
+    </unit>
+    <unit id="0e52f6b9d02515c5">
+      <segment state="translated">
+        <source>Markdown</source>
+        <target>Markdown</target>
+      </segment>
+    </unit>
+    <unit id="5ace38c4a8d065c6">
+      <segment state="translated">
+        <source>People who may edit a page can also write it as Markdown, with a short notation for blocks that aren’t text. Pages are always kept as blocks, so turning this off changes no page.</source>
+        <target>Quien puede editar una página también puede escribirla como Markdown, con una notación breve para los bloques que no son texto. Las páginas siempre se guardan como bloques, así que desactivarlo no cambia ninguna página.</target>
+      </segment>
+    </unit>
+    <unit id="407d1f7c8b1778d5">
+      <segment state="translated">
+        <source>Say where this block goes in the block around it, with a line such as “@ columns.1” before it.</source>
+        <target>Indica dónde va este bloque dentro del bloque que lo rodea, con una línea como «@ columns.1» antes.</target>
+      </segment>
+    </unit>
+    <unit id="94fee4d007c99825">
+      <segment state="translated">
+        <source>The page title is the only level-1 heading. Start a heading with ## to ###### instead of #.</source>
+        <target>El título de la página es el único título de nivel 1. Empieza los títulos con ## a ###### en lugar de #.</target>
+      </segment>
+    </unit>
+    <unit id="fb30041fcbf50ae5">
+      <segment state="translated">
+        <source>The separator row has {aligns, plural, one {# column} other {# columns}}, but the heading row above it has {count}. Give each column one --- (or :---: or ---:).</source>
+        <target>La fila separadora tiene {aligns, plural, one {# columna} other {# columnas}}, pero la fila de títulos de encima tiene {count}. Pon un --- (o :---: o ---:) por columna.</target>
+      </segment>
+    </unit>
+    <unit id="973a1da4235b3542">
+      <segment state="translated">
+        <source>This block has no end marker. Add a line with {fence} where it ends.</source>
+        <target>Este bloque no tiene marca de fin. Añade una línea con {fence} donde termina.</target>
+      </segment>
+    </unit>
+    <unit id="78416c093d7d3539">
+      <segment state="translated">
+        <source>This end marker has no block to end. To write three colons as text, start the line with \:::.</source>
+        <target>Esta marca de fin no tiene ningún bloque que cerrar. Para escribir tres dos puntos como texto, empieza la línea con \:::.</target>
+      </segment>
+    </unit>
+    <unit id="8fccac038f0b5c82">
+      <segment state="translated">
+        <source>This end marker has {colons} colons, but the block it would end (line {line}) started with {fence}.</source>
+        <target>Esta marca de fin tiene {colons} dos puntos, pero el bloque que cerraría (línea {line}) empezó con {fence}.</target>
+      </segment>
+    </unit>
+    <unit id="7b0c36a6d9d70f33">
+      <segment state="translated">
+        <source>This line comes right after a table but has no vertical bars. Leave an empty line after the table, or write the row with its bars.</source>
+        <target>Esta línea va justo después de una tabla pero no tiene barras verticales. Deja una línea vacía después de la tabla, o escribe la fila con sus barras.</target>
+      </segment>
+    </unit>
+    <unit id="5c8bd8a8bb9be594">
+      <segment state="translated">
+        <source>This line isn’t a field of the block. Write fields as “name: value”, one on each line.</source>
+        <target>Esta línea no es un campo del bloque. Escribe los campos como «name: value», uno por línea.</target>
+      </segment>
+    </unit>
+    <unit id="120ab1527b0a00f4">
+      <segment state="translated">
+        <source>This line looks like a block marker but can’t be read. Write “::: block type” to start a block (with its number to keep it, such as “::: block image b4”) and “:::” to end it. To write three colons as text, start the line with \:::.</source>
+        <target>Esta línea parece una marca de bloque, pero no se puede leer. Escribe «::: block type» para empezar un bloque (con su número para conservarlo, como «::: block image b4») y «:::» para cerrarlo. Para escribir tres dos puntos como texto, empieza la línea con \:::.</target>
+      </segment>
+    </unit>
+    <unit id="14e4d268f7357257">
+      <segment state="translated">
+        <source>This row has {cells, plural, one {# cell} other {# cells}}, but the table has {count, plural, one {# column} other {# columns}}. Write one cell for each column, an empty one as | |.</source>
+        <target>Esta fila tiene {cells, plural, one {# celda} other {# celdas}}, pero la tabla tiene {count, plural, one {# columna} other {# columnas}}. Escribe una celda por columna, una vacía como | |.</target>
+      </segment>
+    </unit>
+    <unit id="bac5484298cffd4d">
+      <segment state="translated">
+        <source>a heading is plain text, so its formatting was taken out</source>
+        <target>un título es texto sin formato, así que se quitó su formato</target>
+      </segment>
+    </unit>
+    <unit id="c7621a34780c00b6">
+      <segment state="translated">
+        <source>a horizontal line (---) was taken out: use a Divider block</source>
+        <target>se quitó una línea horizontal (---): usa un bloque «Línea divisoria»</target>
+      </segment>
+    </unit>
+    <unit id="491d927237275bab">
+      <segment state="translated">
+        <source>only text, emphasis, links and code can go in a table cell; the rest was taken out with its text kept</source>
+        <target>en una celda de tabla solo pueden ir texto, énfasis, enlaces y código; lo demás se quitó y se conservó su texto</target>
+      </segment>
+    </unit>
+    <unit id="4db73505a3531986">
+      <segment state="translated">
+        <source>the title of a link was taken out: say where it goes in its words</source>
+        <target>se quitó el título de un enlace: di adónde lleva con sus palabras</target>
+      </segment>
+    </unit>
+    <unit id="a7bf3f312a9ee291">
+      <segment state="translated">
+        <source>“{word}” can’t be read in a block marker. After the type come the block’s number (such as b4) and its looks (such as spacing=large).</source>
+        <target>«{word}» no se puede leer en una marca de bloque. Después del tipo van el número del bloque (como b4) y su aspecto (como spacing=large).</target>
+      </segment>
+    </unit>
+    <unit id="d8b18012c3caa491">
+      <segment state="translated">
+        <source>a picture was taken out: pictures go in an Image block</source>
+        <target>se quitó una imagen: las imágenes van en un bloque «Imagen»</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

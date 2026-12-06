@@ -1003,5 +1003,11 @@
         <target>No hay ningún bloque {ref} en esta página. Para agregar un bloque nuevo, quita su número.</target>
       </segment>
     </unit>
+    <unit id="973a1da4235b3542">
+      <segment state="translated">
+        <source>This block has no end marker. Add a line with {fence} where it ends.</source>
+        <target>Este bloque no tiene marca de fin. Agrega una línea con {fence} donde termina.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

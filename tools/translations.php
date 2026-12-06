@@ -52,6 +52,7 @@ const TEXT_ARGUMENTS = [
     'OperationResult' => [1, 'message'],
     'BlockViolation' => [1, 'message'],
     'BlockVariant' => [1, 'label'],
+    'DocumentEditor' => [1, 4, 5, 'label', 'hint', 'notice'],
 ];
 
 /** Methods whose argument is text people read: method => [position, …]. */
