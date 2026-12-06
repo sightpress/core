@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.0](https://github.com/sightpress/core/compare/0.6.0...0.7.0) (2026-12-06)
+
+
+### Features
+
+* edit a page as Markdown (PE-1) ([#165](https://github.com/sightpress/core/issues/165)) ([f79a2d1](https://github.com/sightpress/core/commit/f79a2d1a44038a8c825470d1c99120d1d375e358))
+* page editors' foundations: block documents, refs, moved blocks and Edit as (PE-0) ([#163](https://github.com/sightpress/core/issues/163)) ([57749d8](https://github.com/sightpress/core/commit/57749d84dc1a0b6b319150b02ac0e345b933d8de))
+
 ## [0.6.0](https://github.com/sightpress/core/compare/0.5.0...0.6.0) (2026-12-05)
 
 
