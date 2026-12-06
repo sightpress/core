@@ -1,4 +1,4 @@
-// Page editors (PE-1 …): a page written as one document. With the keyboard, "Edit as" opens the Markdown editor; a
+// Page editors (PE-1, PE-2 …): a page written as one document. With the keyboard, "Edit as" opens the Markdown editor; a
 // document with a mistake saves nothing and the error summary names the line and the block, linked to the text area;
 // fixed, it saves as blocks and opens again with their markers. Tab leaves the text area. Removing a block asks first.
 // No axe violations in light and dark mode, with errors, in forced colours, at 320px and at 200% zoom; it works
@@ -84,6 +84,52 @@ test('a page is written as Markdown by keyboard: mistakes are named by line, fix
   await page.getByRole('group', { name: 'Edit as' }).getByRole('button', { name: 'Blocks' }).focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('group', { name: 'Block 1 of 2: Text' })).toBeVisible();
+});
+
+test('a page is written as HTML by keyboard: a pasted table is taken apart and what cleaning removes is listed first', async ({ page }) => {
+  await signIn(page, SITE, 'bea@example.org', '/admin/pages');
+  await page.getByRole('link', { name: 'Volunteer with us' }).click();
+  await page.getByRole('group', { name: 'Edit as' }).getByRole('button', { name: 'HTML' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/as\/html$/);
+  const text = page.getByRole('textbox', { name: 'The page as HTML' });
+  await expectNoViolations(page);
+
+  await text.focus();
+  await page.keyboard.insertText('<h2>Getting here</h2>\n<p onclick="go()">Take bus 17.</p><script>alert(1)</script>\n<table><caption>Buses</caption><tr><th>Bus</th><th>Every</th></tr><tr><td colspan="2">17</td></tr></table>');
+  await page.getByRole('button', { name: 'Save page' }).first().focus();
+  await page.keyboard.press('Enter');
+  const summary = page.getByRole('region', { name: 'There is a problem' });
+  await expect(summary).toBeFocused();
+  await expect(summary.getByRole('link')).toHaveText('Line 3, the new Table block: Row 1, column 1 is merged with other cells (colspan). Split it into one cell for each column and row.');
+  await expectNoViolations(page);
+
+  await summary.getByRole('link').focus();
+  await page.keyboard.press('Enter');
+  await expect(text).toBeFocused();
+  await page.keyboard.press('Control+End');
+  for (let character = 0; character < '<tr><td colspan="2">17</td></tr></table>'.length; ++character) {
+    await page.keyboard.press('Backspace');
+  }
+  await page.keyboard.insertText('<tr><td>17</td><td>10 minutes</td></tr></table>');
+  await page.getByRole('button', { name: 'Save page' }).first().focus();
+  await page.keyboard.press('Enter');
+  const question = page.getByRole('group', { name: 'Save without what can’t be kept?' });
+  await expect(question).toBeFocused();
+  await expect(question.getByRole('listitem')).toHaveText([
+    'the new Text block: <script> isn’t allowed here and is taken out when you save.',
+    'the new Text block: event handlers (such as onclick) are taken out when you save.',
+  ]);
+  await expectNoViolations(page);
+  await question.getByRole('button', { name: 'Take them out and save' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('status')).toHaveText('Saved “Volunteer with us”.');
+  await expect(text).toHaveValue(/<sp-block ref="b2" type="rich_text">\n<p>Take bus 17\.<\/p>\n<\/sp-block>/);
+  await expect(text).toHaveValue(/<sp-block ref="b3" type="table">\n<table>\n<caption>Buses<\/caption>\n<thead><tr><th>Bus<\/th><th>Every<\/th><\/tr><\/thead>/);
+
+  await page.emulateMedia({ forcedColors: 'active' });
+  const forced = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(forced.violations, 'forced colours').toEqual([]);
 });
 
 test.describe('without JavaScript', () => {

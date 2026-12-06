@@ -6,6 +6,7 @@ namespace SightPress\Core\Page\Admin\Document;
 
 use SightPress\Core\Content\BlockTypeCatalogue;
 use SightPress\Core\Http\Session\Session;
+use SightPress\Core\Page\Admin\Document\Html\HtmlCodec;
 use SightPress\Core\Page\Admin\Document\Markdown\MarkdownCodec;
 use SightPress\Module\Setting\Setting;
 use SightPress\Module\Setting\SettingType;
@@ -23,7 +24,9 @@ final readonly class PageEditors
     /** Where the editor last used is kept for the person. */
     public const string SESSION = 'page_admin.editor';
 
-    /** The setting that turns the Markdown editor on and off. */
+    /** The settings that turn the HTML and Markdown editors on and off. */
+    public const string HTML = 'page.editor_html';
+
     public const string MARKDOWN = 'page.editor_markdown';
 
     /**
@@ -41,6 +44,7 @@ final readonly class PageEditors
     public static function core(BlockTypeCatalogue $types): array
     {
         return [
+            new DocumentEditor('html', 'HTML', self::HTML, new HtmlCodec($types), 'Each block is an <sp-block> element. Keep a block’s ref to keep the block, and leave it out for a new one. Text blocks are HTML, a heading block is one <h2> to <h6>, a table block is a <table> with its <caption>, other blocks have one <sp-field> for each field, and blocks inside a block are in <sp-place> elements. HTML outside the blocks becomes new blocks. What isn’t allowed in text is taken out when you save, and listed first. Tab leaves the text box.'),
             new DocumentEditor('markdown', 'Markdown', self::MARKDOWN, new MarkdownCodec($types), 'Each block is between a start marker such as “::: block image b4” and an end marker “:::”. Keep a block’s number to keep the block, and leave it out for a new one. Text is Markdown, a heading block is one line such as “## Opening hours”, a table block is its caption and a pipe table, and other blocks are “name: value” lines. Text outside the markers becomes new blocks. Tab leaves the text box.'),
         ];
     }
@@ -53,6 +57,7 @@ final readonly class PageEditors
     public static function settings(): array
     {
         return [
+            new Setting(self::HTML, 'Let people edit pages as HTML', SettingType::Boolean, true, help: 'People who may edit a page can also write it as HTML, with <sp-block> elements for its blocks. What isn’t allowed in text is taken out when the page is saved, and listed first. Pages are always kept as blocks, so turning this off changes no page.'),
             new Setting(self::MARKDOWN, 'Let people edit pages as Markdown', SettingType::Boolean, true, help: 'People who may edit a page can also write it as Markdown, with a short notation for blocks that aren’t text. Pages are always kept as blocks, so turning this off changes no page.'),
         ];
     }

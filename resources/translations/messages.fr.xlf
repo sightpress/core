@@ -14365,5 +14365,233 @@
         <target>une image a été retirée : les images vont dans un bloc « Image »</target>
       </segment>
     </unit>
+    <unit id="ee5ace756def2927">
+      <segment state="translated">
+        <source>A block inside another block must be inside an &lt;sp-place&gt;, such as &lt;sp-place name="columns.1"&gt;.</source>
+        <target>Un bloc dans un autre bloc doit être dans un &lt;sp-place&gt;, comme &lt;sp-place name="columns.1"&gt;.</target>
+      </segment>
+    </unit>
+    <unit id="e280f0299f45d777">
+      <segment state="translated">
+        <source>A heading block holds one heading, such as &lt;h2&gt;Opening hours&lt;/h2&gt;.</source>
+        <target>Un bloc de titre contient un titre, comme &lt;h2&gt;Horaires&lt;/h2&gt;.</target>
+      </segment>
+    </unit>
+    <unit id="7d6fecb7264014cf">
+      <segment state="translated">
+        <source>A table block holds one &lt;table&gt; and nothing else.</source>
+        <target>Un bloc de tableau contient une &lt;table&gt; et rien d’autre.</target>
+      </segment>
+    </unit>
+    <unit id="615e928f3d43040a">
+      <segment state="translated">
+        <source>A table can have only one heading row, but this one has {count} in its &lt;thead&gt;. Make the others ordinary rows.</source>
+        <target>Un tableau ne peut avoir qu’une ligne de titres, mais celui-ci en a {count} dans son &lt;thead&gt;. Faites des autres des rangées ordinaires.</target>
+      </segment>
+    </unit>
+    <unit id="7d0bb6931da8ff7e">
+      <segment state="translated">
+        <source>A table can’t be inside a text block. Move it after the text block’s &lt;/sp-block&gt;, where it becomes a table block.</source>
+        <target>Un tableau ne peut pas être dans un bloc de texte. Déplacez-le après le &lt;/sp-block&gt; du bloc de texte, où il devient un bloc de tableau.</target>
+      </segment>
+    </unit>
+    <unit id="92d5eabcc6def086">
+      <segment state="translated">
+        <source>An &lt;sp-field&gt; can only be inside an &lt;sp-block&gt;.</source>
+        <target>Un &lt;sp-field&gt; ne peut être que dans un &lt;sp-block&gt;.</target>
+      </segment>
+    </unit>
+    <unit id="6143b44f53833a21">
+      <segment state="translated">
+        <source>An &lt;sp-place&gt; can only be inside a block that holds blocks, such as columns.</source>
+        <target>Un &lt;sp-place&gt; ne peut être que dans un bloc qui contient des blocs, comme les colonnes.</target>
+      </segment>
+    </unit>
+    <unit id="bc0dcf5fa6436642">
+      <segment state="translated">
+        <source>Column {column} of the heading row is merged with other cells ({span}). Split it into one cell for each column.</source>
+        <target>La colonne {column} de la ligne de titres est fusionnée avec d’autres cellules ({span}). Séparez-la en une cellule par colonne.</target>
+      </segment>
+    </unit>
+    <unit id="74f872b94f6cf03c">
+      <segment state="translated">
+        <source>Each block is an &lt;sp-block&gt; element. Keep a block’s ref to keep the block, and leave it out for a new one. Text blocks are HTML, a heading block is one &lt;h2&gt; to &lt;h6&gt;, a table block is a &lt;table&gt; with its &lt;caption&gt;, other blocks have one &lt;sp-field&gt; for each field, and blocks inside a block are in &lt;sp-place&gt; elements. HTML outside the blocks becomes new blocks. What isn’t allowed in text is taken out when you save, and listed first. Tab leaves the text box.</source>
+        <target>Chaque bloc est un élément &lt;sp-block&gt;. Gardez la ref d’un bloc pour garder le bloc, et omettez-la pour un nouveau. Les blocs de texte sont du HTML, un bloc de titre est un &lt;h2&gt; à &lt;h6&gt;, un bloc de tableau est une &lt;table&gt; avec sa &lt;caption&gt;, les autres blocs ont un &lt;sp-field&gt; par champ, et les blocs dans un bloc sont dans des éléments &lt;sp-place&gt;. Le HTML hors des blocs devient de nouveaux blocs. Ce qui n’est pas permis dans le texte est retiré à l’enregistrement, et listé d’abord. Tab quitte la zone de texte.</target>
+      </segment>
+    </unit>
+    <unit id="07239dbd2a1a1dd7">
+      <segment state="translated">
+        <source>HTML</source>
+        <target>HTML</target>
+      </segment>
+    </unit>
+    <unit id="1c3a171af20d825a">
+      <segment state="translated">
+        <source>Let people edit pages as HTML</source>
+        <target>Permettre de modifier les pages en HTML</target>
+      </segment>
+    </unit>
+    <unit id="47e3dc809b82d391">
+      <segment state="translated">
+        <source>People who may edit a page can also write it as HTML, with &lt;sp-block&gt; elements for its blocks. What isn’t allowed in text is taken out when the page is saved, and listed first. Pages are always kept as blocks, so turning this off changes no page.</source>
+        <target>Les personnes qui peuvent modifier une page peuvent aussi l’écrire en HTML, avec des éléments &lt;sp-block&gt; pour ses blocs. Ce qui n’est pas permis dans le texte est retiré à l’enregistrement de la page, et listé d’abord. Les pages restent toujours enregistrées en blocs : désactiver ceci ne modifie aucune page.</target>
+      </segment>
+    </unit>
+    <unit id="888d9625b155068b">
+      <segment state="translated">
+        <source>Row {row} has {cells, plural, one {# cell} other {# cells}}, but the table has {count, plural, one {# column} other {# columns}}. Give every row one cell for each column; an empty one is &lt;td&gt;&lt;/td&gt;.</source>
+        <target>La rangée {row} a {cells, plural, one {# cellule} other {# cellules}}, mais le tableau a {count, plural, one {# colonne} other {# colonnes}}. Donnez à chaque rangée une cellule par colonne ; une cellule vide s’écrit &lt;td&gt;&lt;/td&gt;.</target>
+      </segment>
+    </unit>
+    <unit id="ad96c2beda66cd0c">
+      <segment state="translated">
+        <source>Row {row}, column {column} has a table inside it. Tables can’t be put inside tables: make it a table of its own.</source>
+        <target>La rangée {row}, colonne {column} contient un tableau. Un tableau ne peut pas être dans un tableau : faites-en un tableau à part.</target>
+      </segment>
+    </unit>
+    <unit id="b5bb994030a497c4">
+      <segment state="translated">
+        <source>Row {row}, column {column} is merged with other cells ({span}). Split it into one cell for each column and row.</source>
+        <target>La rangée {row}, colonne {column} est fusionnée avec d’autres cellules ({span}). Séparez-la en une cellule par colonne et par rangée.</target>
+      </segment>
+    </unit>
+    <unit id="f4e31be7df35e9d1">
+      <segment state="translated">
+        <source>Some rows start with a heading cell (&lt;th&gt;) and some don’t. Start every row with one, so its first cell names the row, or none.</source>
+        <target>Certaines rangées commencent par une cellule de titre (&lt;th&gt;) et d’autres non. Commencez chaque rangée par une, pour que sa première cellule nomme la rangée, ou aucune.</target>
+      </segment>
+    </unit>
+    <unit id="cbf2b10b94f70b85">
+      <segment state="translated">
+        <source>The page title is the only level-1 heading. Use &lt;h2&gt; to &lt;h6&gt; instead of &lt;h1&gt;.</source>
+        <target>Le titre de la page est le seul titre de niveau 1. Utilisez &lt;h2&gt; à &lt;h6&gt; au lieu de &lt;h1&gt;.</target>
+      </segment>
+    </unit>
+    <unit id="1b084fdbae52d584">
+      <segment state="translated">
+        <source>This &lt;/sp-block&gt; has no &lt;sp-block&gt; before it.</source>
+        <target>Ce &lt;/sp-block&gt; n’a pas de &lt;sp-block&gt; avant lui.</target>
+      </segment>
+    </unit>
+    <unit id="3b21e332e45849bb">
+      <segment state="translated">
+        <source>This &lt;/sp-field&gt; has no &lt;sp-field&gt; before it.</source>
+        <target>Ce &lt;/sp-field&gt; n’a pas de &lt;sp-field&gt; avant lui.</target>
+      </segment>
+    </unit>
+    <unit id="505149ec88e41232">
+      <segment state="translated">
+        <source>This &lt;/sp-place&gt; has no &lt;sp-place&gt; before it.</source>
+        <target>Ce &lt;/sp-place&gt; n’a pas de &lt;sp-place&gt; avant lui.</target>
+      </segment>
+    </unit>
+    <unit id="36c4fce9363496df">
+      <segment state="translated">
+        <source>This &lt;sp-block&gt; has no &lt;/sp-block&gt; to end it.</source>
+        <target>Ce &lt;sp-block&gt; n’a pas de &lt;/sp-block&gt; pour le terminer.</target>
+      </segment>
+    </unit>
+    <unit id="0ef9f88f56012f40">
+      <segment state="translated">
+        <source>This &lt;sp-block&gt; needs a type, such as type="image".</source>
+        <target>Ce &lt;sp-block&gt; a besoin d’un type, comme type="image".</target>
+      </segment>
+    </unit>
+    <unit id="a6c1eeedd6fe9465">
+      <segment state="translated">
+        <source>This &lt;sp-field&gt; has no &lt;/sp-field&gt; after it.</source>
+        <target>Ce &lt;sp-field&gt; n’a pas de &lt;/sp-field&gt; après lui.</target>
+      </segment>
+    </unit>
+    <unit id="302ce83e519ba0c8">
+      <segment state="translated">
+        <source>This block’s values go in &lt;sp-field name="…"&gt;…&lt;/sp-field&gt; elements; there can’t be other text or HTML in it.</source>
+        <target>Les valeurs de ce bloc vont dans des éléments &lt;sp-field name="…"&gt;…&lt;/sp-field&gt; ; il ne peut pas contenir d’autre texte ni HTML.</target>
+      </segment>
+    </unit>
+    <unit id="a0607a83ca0fabea">
+      <segment state="translated">
+        <source>{block}, row {row}, column {column}</source>
+        <target>{block}, rangée {row}, colonne {column}</target>
+      </segment>
+    </unit>
+    <unit id="9607640caf1e66e2">
+      <segment state="translated">
+        <source>{block}: &lt;{element}&gt; is made into lines in a table cell, which holds text only; its words are kept.</source>
+        <target>{block} : &lt;{element}&gt; devient des lignes dans une cellule de tableau, qui ne contient que du texte ; ses mots sont conservés.</target>
+      </segment>
+    </unit>
+    <unit id="2c3278afb86e0015">
+      <segment state="translated">
+        <source>{block}: &lt;{element}&gt; isn’t allowed here and is taken out when you save.</source>
+        <target>{block} : &lt;{element}&gt; n’est pas permis ici et est retiré à l’enregistrement.</target>
+      </segment>
+    </unit>
+    <unit id="f46a1f0281321f23">
+      <segment state="translated">
+        <source>{block}: a caption is plain text, so its formatting was taken out.</source>
+        <target>{block} : une légende est du texte simple, sa mise en forme a donc été retirée.</target>
+      </segment>
+    </unit>
+    <unit id="32c58ca5bae88e21">
+      <segment state="translated">
+        <source>{block}: a column heading is plain text, so its formatting was taken out.</source>
+        <target>{block} : un titre de colonne est du texte simple, sa mise en forme a donc été retirée.</target>
+      </segment>
+    </unit>
+    <unit id="ac3e0252f55639fb">
+      <segment state="translated">
+        <source>{block}: a heading is plain text, so its formatting was taken out.</source>
+        <target>{block} : un titre est du texte simple, sa mise en forme a donc été retirée.</target>
+      </segment>
+    </unit>
+    <unit id="0d10b4b3e0a7e72a">
+      <segment state="translated">
+        <source>{block}: a link to a javascript: address is taken out when you save.</source>
+        <target>{block} : un lien vers une adresse javascript: est retiré à l’enregistrement.</target>
+      </segment>
+    </unit>
+    <unit id="4b7978c857eb8f19">
+      <segment state="translated">
+        <source>{block}: a picture (&lt;{element}&gt;) is taken out when you save: pictures go in an Image block.</source>
+        <target>{block} : une image (&lt;{element}&gt;) est retirée à l’enregistrement : les images vont dans un bloc « Image ».</target>
+      </segment>
+    </unit>
+    <unit id="1705cdb9ace5fca1">
+      <segment state="translated">
+        <source>{block}: event handlers (such as onclick) are taken out when you save.</source>
+        <target>{block} : les gestionnaires d’évènements (comme onclick) sont retirés à l’enregistrement.</target>
+      </segment>
+    </unit>
+    <unit id="33fa62476385370c">
+      <segment state="translated">
+        <source>{block}: the rows of the table’s &lt;tfoot&gt; became its last rows.</source>
+        <target>{block} : les rangées du &lt;tfoot&gt; du tableau sont devenues ses dernières rangées.</target>
+      </segment>
+    </unit>
+    <unit id="890e50ab5cbd5fd7">
+      <segment state="translated">
+        <source>“{ref}” isn’t a block number. Block numbers are written like b4; leave ref out for a new block.</source>
+        <target>« {ref} » n’est pas un numéro de bloc. Les numéros de bloc s’écrivent comme b4 ; omettez ref pour un nouveau bloc.</target>
+      </segment>
+    </unit>
+    <unit id="eff76ef75a7a0f60">
+      <segment state="translated">
+        <source>Save without what can’t be kept?</source>
+        <target>Enregistrer sans ce qui ne peut pas être gardé ?</target>
+      </segment>
+    </unit>
+    <unit id="b4ec5a6315c15dc2">
+      <segment state="translated">
+        <source>Saving takes these out of what you wrote. Check that you don’t need them:</source>
+        <target>L’enregistrement retire ceci de ce que vous avez écrit. Vérifiez que vous n’en avez pas besoin :</target>
+      </segment>
+    </unit>
+    <unit id="dcbce998c23859aa">
+      <segment state="translated">
+        <source>Take them out and save</source>
+        <target>Les retirer et enregistrer</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

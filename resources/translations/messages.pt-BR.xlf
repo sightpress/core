@@ -5863,5 +5863,65 @@
         <target>“{word}” não pode ser lido numa marca de bloco. Depois do tipo vêm o número do bloco (como b4) e o aspecto (como spacing=large).</target>
       </segment>
     </unit>
+    <unit id="74f872b94f6cf03c">
+      <segment state="translated">
+        <source>Each block is an &lt;sp-block&gt; element. Keep a block’s ref to keep the block, and leave it out for a new one. Text blocks are HTML, a heading block is one &lt;h2&gt; to &lt;h6&gt;, a table block is a &lt;table&gt; with its &lt;caption&gt;, other blocks have one &lt;sp-field&gt; for each field, and blocks inside a block are in &lt;sp-place&gt; elements. HTML outside the blocks becomes new blocks. What isn’t allowed in text is taken out when you save, and listed first. Tab leaves the text box.</source>
+        <target>Cada bloco é um elemento &lt;sp-block&gt;. Mantenha a ref de um bloco para manter o bloco e tire-a num bloco novo. Os blocos de texto são HTML, um bloco de título é um &lt;h2&gt; a &lt;h6&gt;, um bloco de tabela é uma &lt;table&gt; com a &lt;caption&gt;, os outros blocos têm um &lt;sp-field&gt; por campo e os blocos dentro de um bloco ficam em elementos &lt;sp-place&gt;. O HTML fora dos blocos vira blocos novos. O que não é permitido no texto é retirado ao salvar, e indicado antes. Tab sai da caixa de texto.</target>
+      </segment>
+    </unit>
+    <unit id="47e3dc809b82d391">
+      <segment state="translated">
+        <source>People who may edit a page can also write it as HTML, with &lt;sp-block&gt; elements for its blocks. What isn’t allowed in text is taken out when the page is saved, and listed first. Pages are always kept as blocks, so turning this off changes no page.</source>
+        <target>Quem pode editar uma página também pode escrevê-la como HTML, com elementos &lt;sp-block&gt; para os blocos. O que não é permitido no texto é retirado ao salvar a página, e indicado antes. As páginas são sempre salvas como blocos, por isso desativar isto não altera nenhuma página.</target>
+      </segment>
+    </unit>
+    <unit id="9607640caf1e66e2">
+      <segment state="translated">
+        <source>{block}: &lt;{element}&gt; is made into lines in a table cell, which holds text only; its words are kept.</source>
+        <target>{block}: &lt;{element}&gt; vira linhas numa célula de tabela, que só tem texto; as palavras são mantidas.</target>
+      </segment>
+    </unit>
+    <unit id="2c3278afb86e0015">
+      <segment state="translated">
+        <source>{block}: &lt;{element}&gt; isn’t allowed here and is taken out when you save.</source>
+        <target>{block}: &lt;{element}&gt; não é permitido aqui e é retirado ao salvar.</target>
+      </segment>
+    </unit>
+    <unit id="0d10b4b3e0a7e72a">
+      <segment state="translated">
+        <source>{block}: a link to a javascript: address is taken out when you save.</source>
+        <target>{block}: um link para um endereço javascript: é retirado ao salvar.</target>
+      </segment>
+    </unit>
+    <unit id="4b7978c857eb8f19">
+      <segment state="translated">
+        <source>{block}: a picture (&lt;{element}&gt;) is taken out when you save: pictures go in an Image block.</source>
+        <target>{block}: uma imagem (&lt;{element}&gt;) é retirada ao salvar: as imagens vão num bloco “Imagem”.</target>
+      </segment>
+    </unit>
+    <unit id="1705cdb9ace5fca1">
+      <segment state="translated">
+        <source>{block}: event handlers (such as onclick) are taken out when you save.</source>
+        <target>{block}: os manipuladores de eventos (como onclick) são retirados ao salvar.</target>
+      </segment>
+    </unit>
+    <unit id="eff76ef75a7a0f60">
+      <segment state="translated">
+        <source>Save without what can’t be kept?</source>
+        <target>Salvar sem o que não pode ficar?</target>
+      </segment>
+    </unit>
+    <unit id="b4ec5a6315c15dc2">
+      <segment state="translated">
+        <source>Saving takes these out of what you wrote. Check that you don’t need them:</source>
+        <target>Ao salvar, isto é retirado do que você escreveu. Confira se você não precisa disso:</target>
+      </segment>
+    </unit>
+    <unit id="dcbce998c23859aa">
+      <segment state="translated">
+        <source>Take them out and save</source>
+        <target>Retirar e salvar</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
