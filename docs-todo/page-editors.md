@@ -32,6 +32,18 @@ pages are stored, shown or found changes. The block view is always there.
   doesn't match its headings is an error with its line, marked or not.
 - To write `:::` as text, start the line with `\:::`.
 
+## The HTML editor (PE-2)
+
+- **Edit as → HTML** (setting `page.editor_html`, on by default: *Let people edit pages as HTML*).
+- Each block is `<sp-block ref="b4" type="image" spacing="large">` with one `<sp-field name="…">` per field; text blocks
+  are their HTML, a heading block one `<h2>`–`<h6>`, a table block a real `<table>` with its `<caption>`; blocks inside a
+  block are in `<sp-place name="columns.2">`. The `sp-` elements are read by our own scanner first and never stored.
+- Pasted HTML outside the blocks becomes headings, tables and text blocks. Pasted tables are taken apart cell by cell:
+  the heading row is the `<thead>` row or a first row of `<th>` only (never guessed), `<tfoot>` rows become the last
+  rows, merged cells, nested tables and a second heading row are errors naming the cell.
+- What cleaning will take out (scripts, event handlers, `javascript:` links, pictures, unknown elements) is listed
+  before saving and has to be confirmed: nothing is dropped silently.
+
 ## Who uses it
 
 Anyone who may edit the page (no new permission). Site admins turn each editor on or off in **Settings → Page editors**

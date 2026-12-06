@@ -147,8 +147,8 @@ final readonly class PageDocumentHandler implements RequestHandlerInterface
             return $this->screen->render($request, $page, $locale, $form, $saved, focus: 'document-preview', document: $view([], $read->removed, null, $this->screen->preview($locale, $assembly->blocks, $request)));
         }
         $token = DocumentConfirmation::token($opened->basis, $text);
-        if ($assembly->needsConfirmation() && ($body[DocumentView::CONFIRM] ?? null) !== $token) {
-            return $this->screen->render($request, $page, $locale, $form, $saved, focus: DocumentConfirmation::ID, document: $view([], $read->removed, new DocumentConfirmation($assembly->removed, $assembly->replaced, $token)));
+        if (($assembly->needsConfirmation() || $read->removed !== []) && ($body[DocumentView::CONFIRM] ?? null) !== $token) {
+            return $this->screen->render($request, $page, $locale, $form, $saved, focus: DocumentConfirmation::ID, document: $view([], [], new DocumentConfirmation($assembly->removed, $assembly->replaced, $token, $read->removed)));
         }
         $outcome = $this->saving->save($actor, $page, $locale, $body, $assembly->blocks);
         if ($outcome->saved === null) {

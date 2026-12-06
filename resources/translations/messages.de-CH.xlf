@@ -1363,5 +1363,23 @@
         <target>ein Bild wurde entfernt: Bilder gehören in einen Block «Bild»</target>
       </segment>
     </unit>
+    <unit id="74f872b94f6cf03c">
+      <segment state="translated">
+        <source>Each block is an &lt;sp-block&gt; element. Keep a block’s ref to keep the block, and leave it out for a new one. Text blocks are HTML, a heading block is one &lt;h2&gt; to &lt;h6&gt;, a table block is a &lt;table&gt; with its &lt;caption&gt;, other blocks have one &lt;sp-field&gt; for each field, and blocks inside a block are in &lt;sp-place&gt; elements. HTML outside the blocks becomes new blocks. What isn’t allowed in text is taken out when you save, and listed first. Tab leaves the text box.</source>
+        <target>Jeder Block ist ein &lt;sp-block&gt;-Element. Behalten Sie die ref eines Blocks, um den Block zu behalten, und lassen Sie sie bei einem neuen weg. Textblöcke sind HTML, ein Überschriftenblock ist ein &lt;h2&gt; bis &lt;h6&gt;, ein Tabellenblock ist eine &lt;table&gt; mit ihrer &lt;caption&gt;, andere Blöcke haben ein &lt;sp-field&gt; pro Feld, und Blöcke in einem Block stehen in &lt;sp-place&gt;-Elementen. HTML ausserhalb der Blöcke wird zu neuen Blöcken. Was in Text nicht erlaubt ist, wird beim Speichern entfernt und vorher aufgelistet. Mit der Tabulatortaste verlassen Sie das Textfeld.</target>
+      </segment>
+    </unit>
+    <unit id="4b7978c857eb8f19">
+      <segment state="translated">
+        <source>{block}: a picture (&lt;{element}&gt;) is taken out when you save: pictures go in an Image block.</source>
+        <target>{block}: Ein Bild (&lt;{element}&gt;) wird beim Speichern entfernt: Bilder gehören in einen Block «Bild».</target>
+      </segment>
+    </unit>
+    <unit id="890e50ab5cbd5fd7">
+      <segment state="translated">
+        <source>“{ref}” isn’t a block number. Block numbers are written like b4; leave ref out for a new block.</source>
+        <target>«{ref}» ist keine Blocknummer. Blocknummern werden wie b4 geschrieben; lassen Sie ref bei einem neuen Block weg.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
