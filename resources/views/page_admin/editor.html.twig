@@ -344,23 +344,36 @@
 {% macro document(document, focus) %}
     {%- set described = (document.editor.notice ? 'page-document-notice ' : '') ~ 'page-document-hint' ~ (document.problems is not empty ? ' page-document-problems' : '') %}
     {%- if document.confirm %}
+    {%- set confirm = document.confirm %}
     <div class="document-confirm" id="document-confirm" role="group" aria-labelledby="document-confirm-title" tabindex="-1" autofocus>
-        {%- if document.confirm.replaced %}
+        {%- if confirm.replaced %}
         <h3 id="document-confirm-title">{{ t('Replace every block of the page?') }}</h3>
         <p>{{ document.text|trim is empty ? t('The document is empty, so saving it removes every block of the page in this language.') : t('The document has no block notation, so saving it replaces every block of the page in this language with new blocks made from the document. Nothing is matched with the blocks there now.') }}</p>
-        {%- else %}
+        {%- elseif confirm.removed is not empty %}
         <h3 id="document-confirm-title">{{ t('Remove blocks from the page?') }}</h3>
         <p>{{ t('These blocks aren’t in the document any more, so saving it removes them from the page.') }}</p>
+        {%- else %}
+        <h3 id="document-confirm-title">{{ t('Save without what can’t be kept?') }}</h3>
         {%- endif %}
+        {%- if confirm.removed is not empty %}
         <p>{{ t('These blocks go:') }}</p>
         <ul>
-            {%- for removed in document.confirm.removed %}
+            {%- for removed in confirm.removed %}
             <li>{{ t(removed) }}</li>
             {%- endfor %}
         </ul>
         <p>{{ t('The page as it is now stays in its older versions, so it can be restored.') }}</p>
+        {%- endif %}
+        {%- if confirm.cleaned is not empty %}
+        <p>{{ t('Saving takes these out of what you wrote. Check that you don’t need them:') }}</p>
+        <ul>
+            {%- for cleaned in confirm.cleaned %}
+            <li>{{ t(cleaned) }}</li>
+            {%- endfor %}
+        </ul>
+        {%- endif %}
         <div class="page-editor__workflow">
-            <button type="submit" name="confirm" value="{{ document.confirm.token }}" class="button button--danger">{{ document.confirm.replaced ? t('Replace the blocks and save') : t('Remove them and save') }}</button>
+            <button type="submit" name="confirm" value="{{ confirm.token }}" class="button button--danger">{{ confirm.replaced ? t('Replace the blocks and save') : (confirm.removed is not empty ? t('Remove them and save') : t('Take them out and save')) }}</button>
             <a href="#page-document">{{ t('Keep editing: nothing is saved yet') }}</a>
         </div>
     </div>

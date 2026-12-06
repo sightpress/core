@@ -10,6 +10,7 @@ use PHPUnit\Framework\TestCase;
 use SightPress\Core\Content\BlockTypeCatalogue;
 use SightPress\Core\Http\Session\Session;
 use SightPress\Core\Page\Admin\Document\DocumentEditor;
+use SightPress\Core\Page\Admin\Document\Html\HtmlCodec;
 use SightPress\Core\Page\Admin\Document\Markdown\MarkdownCodec;
 use SightPress\Core\Page\Admin\Document\PageEditors;
 use SightPress\Core\Tests\Support\ArraySiteSettings;
@@ -25,13 +26,14 @@ final class PageEditorsTest extends TestCase
         $settings = new ArraySiteSettings();
         $editors = new PageEditors($settings, PageEditors::core(new BlockTypeCatalogue()));
 
-        self::assertSame([['markdown', 'Markdown', PageEditors::MARKDOWN]], array_map(static fn (DocumentEditor $editor): array => [$editor->name, $editor->label, $editor->setting], $editors->enabled()));
+        self::assertSame([['html', 'HTML', PageEditors::HTML], ['markdown', 'Markdown', PageEditors::MARKDOWN]], array_map(static fn (DocumentEditor $editor): array => [$editor->name, $editor->label, $editor->setting], $editors->enabled()));
+        self::assertInstanceOf(HtmlCodec::class, $editors->get('html')?->codec);
         self::assertInstanceOf(MarkdownCodec::class, $editors->get('markdown')?->codec);
         self::assertNull($editors->named('markdown')->notice ?? null);
-        self::assertSame([[PageEditors::MARKDOWN, true]], array_map(static fn (Setting $setting): array => [$setting->key, $setting->default], PageEditors::settings()));
+        self::assertSame([[PageEditors::HTML, true], [PageEditors::MARKDOWN, true]], array_map(static fn (Setting $setting): array => [$setting->key, $setting->default], PageEditors::settings()));
 
         $settings->set(PageEditors::MARKDOWN, '0');
-        self::assertSame([], $editors->enabled());
+        self::assertSame(['html'], array_map(static fn (DocumentEditor $editor): string => $editor->name, $editors->enabled()));
         self::assertNull($editors->get('markdown'));
         self::assertTrue($editors->exists('markdown'));
         self::assertSame('Markdown', $editors->named('markdown')?->label);

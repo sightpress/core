@@ -50,7 +50,7 @@ final readonly class JsonDocumentCodec implements DocumentCodec
         $problems = [];
         $blocks = $this->blocks($nodes, $line, $problems);
 
-        return new ReadDocument($blocks, true, $problems, [new Message('Nothing was taken out.')]);
+        return new ReadDocument($blocks, true, $problems, str_contains($text, '<script') ? [new Message('A script is taken out.')] : []);
     }
 
     /**

@@ -169,6 +169,20 @@ final class PageDocumentHandlerTest extends TestCase
         self::assertSame([$this->blocks[1]], $this->page->translation('en-GB')?->blocks());
     }
 
+    public function testAsksBeforeSavingWhatCleaningTakesOutAndNeverStoresIt(): void
+    {
+        $text = str_replace('<p>From <strong>9</strong>.</p>', '<p>From <strong>9</strong>.</p><script>alert(1)</script>', $this->written());
+        $html = (string) $this->post($this->body(['document' => $text]))->getBody();
+
+        self::assertStringContainsString('<h3 id="document-confirm-title">Save without what can’t be kept?</h3>', $html);
+        self::assertStringContainsString('<li>A script is taken out.</li>', $html);
+        self::assertStringContainsString('>Take them out and save</button>', $html);
+        self::assertStringNotContainsString('These blocks go:', $html);
+
+        $this->post($this->body(['document' => $text, 'confirm' => DocumentConfirmation::token(BlockDocument::basis($this->blocks), $text), 'op' => null]));
+        self::assertSame([$this->blocks[0], ['type' => 'rich_text', 'version' => 1, 'data' => ['html' => '<p>From <strong>9</strong>.</p>']]], $this->page->translation('en-GB')?->blocks());
+    }
+
     public function testADocumentWithoutNotationReplacesEveryBlockOnceConfirmed(): void
     {
         $html = (string) $this->post($this->body(['document' => "Plain words.\n\nA second paragraph."]))->getBody();

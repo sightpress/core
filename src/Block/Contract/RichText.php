@@ -23,4 +23,12 @@ final readonly class RichText
     {
         return $this->sanitizer->sanitize($html);
     }
+
+    /**
+     * Inline rich text as a table cell keeps it ({@see BlockSchema::FORMAT_INLINE}).
+     */
+    public function cleanInline(string $html): string
+    {
+        return $this->sanitizer->sanitizeInline($html);
+    }
 }
