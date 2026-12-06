@@ -111,5 +111,7 @@ An ADR records one decision: the context, the decision and its consequences. It 
 | [0091](0091-format-locale-and-money.md) | The format locale and money formats | Accepted |
 | [0092](0092-single-language-sites.md) | Sites with one language show nothing about languages | Accepted |
 | [0093](0093-table-shape-and-inline-rich-text.md) | The table's shape, inline rich text and cut-off forms | Accepted |
+| [0094](0094-threat-model-and-security-review-map.md) | Threat model and the security review map | Proposed |
+| [0094](0094-threat-model-and-security-review-map.md) | Threat model and the security review map | Proposed |
 
 When an ADR's status changes, update it here too.
