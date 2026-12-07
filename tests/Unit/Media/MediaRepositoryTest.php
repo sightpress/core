@@ -118,5 +118,16 @@ final class MediaRepositoryTest extends TestCase
         $files = $repository->files([$ids[1], $ids[0], $ids[1], 999]);
         ksort($files);
         self::assertSame([$ids[0] => $one, $ids[1] => $two], $files);
+
+        // A file the request hasn't loaded yet is read from the table.
+        $database->entityManager->clear();
+        $fresh = $repository->files([$ids[0]]);
+        self::assertSame([$ids[0]], array_keys($fresh));
+        self::assertNotSame($one, $fresh[$ids[0]]);
+        self::assertSame($one->key(), $fresh[$ids[0]]->key());
+
+        // Files this request already loaded are not asked for again: they come back even with the table emptied.
+        $database->connection->executeStatement('DELETE FROM media');
+        self::assertSame($fresh, $repository->files([$ids[0]]));
     }
 }

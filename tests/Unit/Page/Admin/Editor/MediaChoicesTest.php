@@ -57,4 +57,23 @@ final class MediaChoicesTest extends TestCase
         self::assertSame('File 999 (no longer in the media library)', Text::of($choices->for(BlockSchema::FORMAT_IMAGE, 999)[999]));
         self::assertSame([$ids['photo.png'] => 'photo.png (PNG)'], Text::of($choices->for(BlockSchema::FORMAT_IMAGE, $ids['photo.png'])));
     }
+
+    public function testThePagesOwnFilesAreLookedUpAtOnce(): void
+    {
+        $repository = new MediaRepository(new CoreSiteDatabase()->entityManager);
+        $library = new CountingMediaLibrary($repository);
+        $choices = new MediaChoices($library, new MediaTypes());
+
+        $choices->preloadBlocks([
+            ['type' => 'image', 'data' => ['media' => 41, 'alt' => 'A']],
+            ['type' => 'columns', 'data' => ['columns' => [['blocks' => [['type' => 'video', 'data' => ['media' => 42, 'poster' => 43, 'captions' => 44, 'sign_language' => 0]]]]]]],
+            ['type' => 'gallery', 'data' => ['images' => [['media' => 41], ['media' => '45']]]],
+        ]);
+        $choices->preloadBlocks([['type' => 'image', 'data' => ['media' => 41]]]);
+        $choices->for(BlockSchema::FORMAT_IMAGE, 41);
+        $choices->for(BlockSchema::FORMAT_VIDEO, 42);
+
+        self::assertSame([[41, 42, 43, 44]], $library->calls, 'one lookup for the whole page; nothing again for what is known');
+        self::assertSame('File 41 (no longer in the media library)', Text::of($choices->for(BlockSchema::FORMAT_IMAGE, 41)[41]));
+    }
 }

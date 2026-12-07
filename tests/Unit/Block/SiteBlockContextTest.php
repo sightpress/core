@@ -21,6 +21,7 @@ use SightPress\Core\Tests\Support\CountingMediaLibrary;
 use SightPress\Core\Tests\Support\PageFixture;
 
 #[CoversClass(SiteBlockContext::class)]
+#[CoversClass(\SightPress\Core\Block\DefaultBlockRenderer::class)]
 #[CoversClass(SiteBlockContexts::class)]
 #[CoversClass(BlockException::class)]
 #[UsesNamespace('SightPress\Core')]
@@ -140,6 +141,26 @@ final class SiteBlockContextTest extends TestCase
 
         self::assertStringContainsString('block-heading', $context->renderHtml([['type' => 'heading', 'version' => 1, 'data' => ['text' => 'A', 'level' => 2]]]));
         self::assertSame('## A', $context->renderMarkdown([['type' => 'heading', 'version' => 1, 'data' => ['text' => 'A', 'level' => 2]]]));
+    }
+
+    public function testARendererLooksUpEveryBlocksFilesBeforeRenderingThemOneByOne(): void
+    {
+        $fixture = new BlockFixture();
+        $one = $fixture->addMedia();
+        $two = $fixture->addMedia();
+        $library = new CountingMediaLibrary($fixture->media());
+        $context = new SiteBlockContext('en-GB', 'https://demo.example', '', $library, new OriginMediaUrlGenerator(), $fixture->renderer(), new MediaTypes());
+        $blocks = [
+            ['type' => 'image', 'version' => 1, 'data' => ['media' => $one, 'alt' => 'One']],
+            ['type' => 'image', 'version' => 1, 'data' => ['media' => $two, 'alt' => 'Two']],
+        ];
+
+        $fixture->renderer()->preload($blocks, $context);
+        foreach ($blocks as $block) {
+            $fixture->renderer()->html([$block], $context);
+        }
+
+        self::assertSame([[$one, $two]], $library->calls);
     }
 
     /**

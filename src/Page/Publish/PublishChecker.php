@@ -136,6 +136,8 @@ final readonly class PublishChecker
         $context = $this->contexts->create($locale, 'https://' . ($this->site->domains[0] ?? 'localhost'), null, $page);
         $modes = $this->colours->pageColours();
         $heading = 1;
+        // Each block is checked on its own: what they need from the media library is looked up once (H-2.4).
+        $this->renderer->preload($validated->blocks, $context);
         foreach ($validated->blocks as $index => $block) {
             foreach (HtmlChecks::check($this->renderer->html([$block], $context), $heading, $modes, $index === 0 && PageTitle::of($block)) as $found) {
                 $issues[] = new PublishIssue($locale, $found['severity'], PublishIssue::ACCESSIBILITY, $found['rule'], $found['message'], '/blocks/' . $index, $found['wcag']);

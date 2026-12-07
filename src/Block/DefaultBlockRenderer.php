@@ -101,6 +101,11 @@ final readonly class DefaultBlockRenderer implements BlockRenderer
         return is_array($node['mainEntity'] ?? null) ? array_values($node['mainEntity']) : [];
     }
 
+    public function preload(array $blocks, BlockContext $context): void
+    {
+        $this->prepare($blocks, $context);
+    }
+
     /**
      * @param list<array{type: string, version: int, data: array<string, mixed>, styles?: array<string, string>}> $blocks
      *

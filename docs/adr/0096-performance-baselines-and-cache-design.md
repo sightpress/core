@@ -149,6 +149,28 @@ memoisation for the current user, site and permissions. Doctrine's second-level 
 entity loads on public pages that the read cache doesn't cover; they show 6–14 ORM statements per page, all page and
 translation loads, which the page cache answers anyway, so none is added in `0.7.0`.
 
+### Query budgets (H-2.4)
+
+`tests/Integration/Performance/QueryBudgetTest` asks for each page type and admin screen as PHP-FPM serves it, on a
+400-page copy of the large site and on every engine of the DB matrix: cold (read cache empty) and warm. A request
+fails when it runs more statements than its budget, or the same statement shape more than five times
+(`tests/Support/Queries/QueryBudget`; the cache store's reads of its tag versions count towards the budget but not as
+repeats). A loop that loads authors one by one fails the check. Budgets (cold / warm), measured + 2:
+
+| Page | Budget | | Page | Budget |
+|---|---|---|---|---|
+| home | 18 / 8 | | not found | 11 / 5 |
+| page with every block | 25 / 15 | | admin dashboard | 25 / 19 |
+| page two levels down | 21 / 11 | | admin page list | 15 / 9 |
+| page in Portuguese | 21 / 11 | | admin page editor | 28 / 22 |
+| page list | 22 / 12 | | admin media library | 16 / 10 |
+| search | 19 / 8 | | admin users table | 16 / 10 |
+| sitemap, `llms.txt` | 10 / 4 | | Markdown alternate | 12 / 6 |
+
+Fixed on the way: the page editor looked media files up once per block for its pickers, previews and publish check
+(16 times on the page with every block); the files of the whole page are now looked up once, and
+`MediaRepository::files()` doesn't ask again for files the request already loaded (38 → 20 queries warm).
+
 ## Consequences
 
 - Performance work has a fixture and a counter that integration tests and the DB matrix use, and the budgets of

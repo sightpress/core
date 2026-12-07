@@ -28,4 +28,12 @@ interface BlockRenderer
      * @return list<array<string, mixed>>
      */
     public function structuredData(array $blocks, BlockContext $context): array;
+
+    /**
+     * Looks up, in one go, what the blocks need from the media library, for a context that will render them a few at a
+     * time (the page editor's previews), so they don't each ask for their own (H-2.4).
+     *
+     * @param list<array{type: string, version: int, data: array<string, mixed>, styles?: array<string, string>}> $blocks
+     */
+    public function preload(array $blocks, BlockContext $context): void;
 }

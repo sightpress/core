@@ -18,6 +18,7 @@ use SightPress\Core\Block\Contract\BlockContexts;
 use SightPress\Core\Block\Contract\BlockRenderer;
 use SightPress\Core\Block\Contract\BlockValidator;
 use SightPress\Core\Block\Contract\InvalidBlocks;
+use SightPress\Module\Block\BlockContext;
 use SightPress\Core\Block\Contract\BlockSchema;
 use SightPress\Core\Content\BlockTypeCatalogue;
 use SightPress\Core\Http\Form\Field;
@@ -203,7 +204,7 @@ final readonly class PageEditorScreen
         $uri = $request->getUri();
         $baseUrl = $uri->getScheme() . '://' . $uri->getAuthority();
         $editor = $document === null
-            ? $this->view->build($locale, $blocks, $blockErrors, $editable ? $this->previews($locale, $blocks, $baseUrl, $request) : [], $confirm)
+            ? $this->view->build($locale, $blocks, $blockErrors, $editable ? $this->previews($blocks, $this->previewContext($locale, $blocks, $baseUrl, $request)) : [], $confirm)
             : new EditorBlocks([], array_map(static fn (DocumentProblem $problem): array => ['id' => DocumentView::ID, 'message' => $problem->text()], $document->problems));
         $translation = $page->translation($locale);
         $title = $translation?->title() ?? new Message('Page {id}', ['id' => (string) (int) $page->id()]);
@@ -426,7 +427,7 @@ final readonly class PageEditorScreen
      *
      * @return array<string, string>
      */
-    private function previews(string $locale, array $blocks, string $baseUrl, ServerRequestInterface $request, string $pointer = '/blocks'): array
+    private function previews(array $blocks, BlockContext $context, string $pointer = '/blocks'): array
     {
         $previews = [];
         foreach ($blocks as $index => $block) {
@@ -436,12 +437,12 @@ final readonly class PageEditorScreen
                 continue;
             }
             $data = is_array($block['data'] ?? null) ? $block['data'] : [];
-            $previews += $this->inside($locale, $type->schema(), $data, $at . '/data', $baseUrl, $request);
+            $previews += $this->inside($type->schema(), $data, $at . '/data', $context);
             $hasHtml = array_any(BlockData::properties($type->schema()), static fn (array $property): bool => ControlKind::of($property) === ControlKind::Html);
             if ($hasHtml) {
                 try {
                     $clean = $this->validator->validate([$block]);
-                    $previews[$at] = $this->renderer->html($clean->blocks, $this->contexts->create($locale, $baseUrl, $request));
+                    $previews[$at] = $this->renderer->html($clean->blocks, $context);
                 } catch (InvalidBlocks) {
                     // Nothing to show until it can be saved.
                 }
@@ -452,6 +453,23 @@ final readonly class PageEditorScreen
     }
 
     /**
+     * One context for every preview of the page, with what they need from the media library looked up at once.
+     *
+     * @param list<mixed> $blocks
+     */
+    private function previewContext(string $locale, array $blocks, string $baseUrl, ServerRequestInterface $request): BlockContext
+    {
+        $context = $this->contexts->create($locale, $baseUrl, $request);
+        try {
+            $this->renderer->preload($this->validator->validate($blocks)->blocks, $context);
+        } catch (InvalidBlocks) {
+            // Blocks that can't be saved yet are previewed one by one.
+        }
+
+        return $context;
+    }
+
+    /**
      * The previews of the blocks inside a block's data: in its block lists, also inside its items (columns).
      *
      * @param array<string, mixed>    $schema
@@ -459,7 +477,7 @@ final readonly class PageEditorScreen
      *
      * @return array<string, string>
      */
-    private function inside(string $locale, array $schema, array $data, string $pointer, string $baseUrl, ServerRequestInterface $request): array
+    private function inside(array $schema, array $data, string $pointer, BlockContext $context): array
     {
         $previews = [];
         foreach (BlockData::properties($schema) as $name => $property) {
@@ -469,13 +487,13 @@ final readonly class PageEditorScreen
                 continue;
             }
             if ($kind === ControlKind::Blocks) {
-                $previews += $this->previews($locale, array_values($value), $baseUrl, $request, $pointer . '/' . $name);
+                $previews += $this->previews(array_values($value), $context, $pointer . '/' . $name);
                 continue;
             }
             /** @var array<string, mixed> $items */
             $items = is_array($property['items'] ?? null) ? $property['items'] : [];
             foreach (array_values($value) as $index => $item) {
-                $previews += $this->inside($locale, $items, is_array($item) ? $item : [], sprintf('%s/%s/%d', $pointer, $name, $index), $baseUrl, $request);
+                $previews += $this->inside($items, is_array($item) ? $item : [], sprintf('%s/%s/%d', $pointer, $name, $index), $context);
             }
         }
 

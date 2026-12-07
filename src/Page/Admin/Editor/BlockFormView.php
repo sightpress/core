@@ -43,6 +43,7 @@ final readonly class BlockFormView
      */
     public function build(string $locale, array $blocks, array $errors = [], array $previews = [], ?TableConfirmation $confirm = null): EditorBlocks
     {
+        $this->media->preloadBlocks($blocks);
         $list = $this->blockList($locale, '/blocks', $blocks, 'Blocks', PageContent::MAX_BLOCKS, true, $previews);
         if ($confirm !== null) {
             $list = self::ask($list, $confirm);

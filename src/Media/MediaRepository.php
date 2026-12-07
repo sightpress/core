@@ -38,11 +38,23 @@ final readonly class MediaRepository implements MediaLibrary
         if ($ids === []) {
             return [];
         }
-        /** @var list<Media> $found */
-        $found = $this->entityManager->getRepository(Media::class)->findBy(['id' => array_values(array_unique($ids))]);
+        // Files this request already loaded come from the entity manager; only the others are asked for (H-2.4).
         $files = [];
-        foreach ($found as $media) {
-            $files[(int) $media->id()] = $media;
+        $missing = [];
+        foreach (array_unique($ids) as $id) {
+            $loaded = $this->entityManager->getUnitOfWork()->tryGetById($id, Media::class);
+            if ($loaded instanceof Media) {
+                $files[$id] = $loaded;
+            } else {
+                $missing[] = $id;
+            }
+        }
+        if ($missing !== []) {
+            /** @var list<Media> $found */
+            $found = $this->entityManager->getRepository(Media::class)->findBy(['id' => $missing]);
+            foreach ($found as $media) {
+                $files[(int) $media->id()] = $media;
+            }
         }
 
         return $files;

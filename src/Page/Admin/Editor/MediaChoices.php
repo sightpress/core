@@ -18,8 +18,14 @@ use SightPress\Core\Media\Contract\MediaLibrary;
  */
 final class MediaChoices
 {
+    /** Keys under which blocks keep a media library file's id. */
+    private const array MEDIA_KEYS = ['media', 'poster', 'captions', 'sign_language'];
+
     /** @var array<string, array<int, string|Message>> */
     private array $byFormat = [];
+
+    /** @var array<int, string|Message> labels of files looked up by id, for fields whose file isn't among the newest */
+    private array $known = [];
 
     public function __construct(
         private readonly MediaLibrary $library,
@@ -50,11 +56,56 @@ final class MediaChoices
         }
         $choices = $this->byFormat[$format];
         if ($current !== null && !isset($choices[$current])) {
-            $file = $this->library->file($current);
-            $choices[$current] = $file === null ? new Message('File {current} (no longer in the media library)', ['current' => (string) $current]) : $this->label($file);
+            $this->preload([$current]);
+            $choices[$current] = $this->known[$current];
         }
 
         return $choices;
+    }
+
+    /**
+     * Looks up, in one query, every file the blocks use (also inside other blocks), so a page whose pictures aren't
+     * among the newest files doesn't ask for them one by one (H-2.4).
+     *
+     * @param array<mixed> $blocks
+     */
+    public function preloadBlocks(array $blocks): void
+    {
+        $this->preload(self::ids($blocks));
+    }
+
+    /**
+     * @param list<int> $ids
+     */
+    private function preload(array $ids): void
+    {
+        $missing = array_values(array_diff(array_unique($ids), array_keys($this->known)));
+        if ($missing === []) {
+            return;
+        }
+        $files = $this->library->files($missing);
+        foreach ($missing as $id) {
+            $this->known[$id] = isset($files[$id]) ? $this->label($files[$id]) : new Message('File {current} (no longer in the media library)', ['current' => (string) $id]);
+        }
+    }
+
+    /**
+     * @param array<mixed> $value
+     *
+     * @return list<int>
+     */
+    private static function ids(array $value): array
+    {
+        $ids = [];
+        foreach ($value as $key => $item) {
+            if (is_int($item) && $item > 0 && in_array($key, self::MEDIA_KEYS, true)) {
+                $ids[] = $item;
+            } elseif (is_array($item)) {
+                $ids = [...$ids, ...self::ids($item)];
+            }
+        }
+
+        return $ids;
     }
 
     private function label(MediaFile $file): Message
