@@ -22,6 +22,12 @@ final readonly class Bm25f
 
     private const float B = 0.75;
 
+    /** @var array<string, float> each term's weight for its rarity, worked out once rather than per document */
+    private array $idf;
+
+    /** The weight of a term no document was counted with. */
+    private float $unseen;
+
     /**
      * @param int                     $documents         number of documents searched
      * @param array<int, float>       $averageLengths    average number of terms of each part, by part
@@ -30,8 +36,14 @@ final readonly class Bm25f
     public function __construct(
         private int $documents,
         private array $averageLengths,
-        private array $documentFrequency,
+        array $documentFrequency,
     ) {
+        $idf = [];
+        foreach ($documentFrequency as $term => $df) {
+            $idf[(string) $term] = max(0.0, log(1.0 + ($this->documents - $df + 0.5) / ($df + 0.5)));
+        }
+        $this->idf = $idf;
+        $this->unseen = max(0.0, log(1.0 + ($this->documents + 0.5) / 0.5));
     }
 
     /**
@@ -41,36 +53,27 @@ final readonly class Bm25f
      */
     public function score(array $groups, array $frequencies, array $lengths): float
     {
+        // Called for every document a query finds: one loop, no calls per term.
         $score = 0.0;
         foreach ($groups as $terms) {
             $best = 0.0;
             foreach ($terms as $term) {
-                $best = max($best, $this->termScore($term, $frequencies[$term] ?? [], $lengths));
+                if (!isset($frequencies[$term])) {
+                    continue;
+                }
+                $weighted = 0.0;
+                foreach ($frequencies[$term] as $part => $frequency) {
+                    $average = $this->averageLengths[$part] ?? 0.0;
+                    $norm = $average > 0.0 ? 1.0 - self::B + self::B * (($lengths[$part] ?? 0) / $average) : 1.0;
+                    $weighted += (self::WEIGHTS[$part] ?? 1.0) * $frequency / $norm;
+                }
+                if ($weighted > 0.0) {
+                    $best = max($best, ($this->idf[$term] ?? $this->unseen) * $weighted / (self::K1 + $weighted));
+                }
             }
             $score += $best;
         }
 
         return $score;
-    }
-
-    /**
-     * @param array<int, int> $frequencies by part
-     * @param array<int, int> $lengths     by part
-     */
-    private function termScore(string $term, array $frequencies, array $lengths): float
-    {
-        $weighted = 0.0;
-        foreach ($frequencies as $part => $frequency) {
-            $average = $this->averageLengths[$part] ?? 0.0;
-            $norm = $average > 0.0 ? 1.0 - self::B + self::B * (($lengths[$part] ?? 0) / $average) : 1.0;
-            $weighted += (self::WEIGHTS[$part] ?? 1.0) * $frequency / $norm;
-        }
-        if ($weighted <= 0.0) {
-            return 0.0;
-        }
-        $df = $this->documentFrequency[$term] ?? 0;
-        $idf = log(1.0 + ($this->documents - $df + 0.5) / ($df + 0.5));
-
-        return max(0.0, $idf) * $weighted / (self::K1 + $weighted);
     }
 }

@@ -26,6 +26,9 @@ final class QueryCounter implements Middleware
     /** @var list<string> */
     private array $queries = [];
 
+    /** @var list<array{sql: string, params: array<int|string, array{mixed, \Doctrine\DBAL\ParameterType}>}> */
+    private array $statements = [];
+
     /**
      * Puts a counter in front of the site container's database connection. The container's connection is a lazy
      * proxy (ADR-0003); it is reset to a new connection with the same parameters and this middleware, so every
@@ -51,9 +54,13 @@ final class QueryCounter implements Middleware
         return new CountingDriver($driver, $this);
     }
 
-    public function record(string $sql): void
+    /**
+     * @param array<int|string, array{mixed, \Doctrine\DBAL\ParameterType}> $params the values bound to a prepared statement
+     */
+    public function record(string $sql, array $params = []): void
     {
         $this->queries[] = $sql;
+        $this->statements[] = ['sql' => $sql, 'params' => $params];
     }
 
     /**
@@ -62,11 +69,22 @@ final class QueryCounter implements Middleware
     public function reset(): void
     {
         $this->queries = [];
+        $this->statements = [];
     }
 
     public function count(): int
     {
         return count($this->queries);
+    }
+
+    /**
+     * The statements in the order they ran, with the values bound to them, to run them again (under `EXPLAIN`).
+     *
+     * @return list<array{sql: string, params: array<int|string, array{mixed, \Doctrine\DBAL\ParameterType}>}>
+     */
+    public function statements(): array
+    {
+        return $this->statements;
     }
 
     /**

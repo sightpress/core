@@ -69,6 +69,8 @@ use SightPress\Core\User\Migrations\Version20261114120000 as UsersTable;
 #[CoversClass(\SightPress\Core\Feature\Migrations\Version20261118600000::class)]
 #[CoversClass(\SightPress\Core\Page\Migrations\Version20261119100000::class)]
 #[CoversClass(\SightPress\Core\Search\Migrations\Version20261119110000::class)]
+#[CoversClass(\SightPress\Core\Search\Migrations\Version20261207100000::class)]
+#[CoversClass(\SightPress\Core\Search\Migrations\Version20261207100100::class)]
 #[CoversClass(\SightPress\Core\Analytics\Migrations\Version20261119200000::class)]
 #[CoversClass(\SightPress\Core\Cache\Migrations\Version20261207100000::class)]
 #[UsesNamespace('SightPress\Core')]
@@ -110,6 +112,8 @@ final class MigrationsTest extends TestCase
         self::assertContains('Create the permissions, roles, role_permission and user_role tables.', $descriptions);
         self::assertContains('Add the exclude_from_site_search column to page_translations.', $descriptions);
         self::assertContains('Create the search_document, search_posting and search_word tables.', $descriptions);
+        self::assertContains('Replace the search indexes with ones that cover what a search reads, and add head to search_word.', $descriptions);
+        self::assertContains('Fill in the head of the words in search_word.', $descriptions);
 
         $database->migrate('first');
 

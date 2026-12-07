@@ -37,6 +37,12 @@ final class TextAnalyzer
     /** @var array<string, non-empty-string> stems found so far */
     private array $stems = [];
 
+    /** @var array<string, string> words as written => normalised so far: a text repeats its words, and normalising is the slow part */
+    private array $normalised = [];
+
+    /** ICU's word breaker for the locale, made once: making one takes longer than splitting a page with it. */
+    private ?IntlRuleBasedBreakIterator $words = null;
+
     /**
      * @param non-empty-string $locale    BCP 47 tag of the text's language, for example `pt-PT`
      * @param list<string>     $stopWords words left out, as they are written; they are normalised here
@@ -73,7 +79,7 @@ final class TextAnalyzer
         if (!is_string($text) || $text === '') {
             return [];
         }
-        $words = self::wordBreaker($this->locale);
+        $words = $this->words ??= self::wordBreaker($this->locale);
         $words->setText($text);
         $tokens = [];
         $start = $words->first();
@@ -83,7 +89,7 @@ final class TextAnalyzer
                 continue;
             }
             $word = substr($text, $start, $end - $start);
-            $normalised = $this->elided($this->normalise($word));
+            $normalised = $this->normalised[$word] ??= $this->elided($this->normalise($word));
             if ($word === '' || $normalised === '' || mb_strlen($normalised) > self::MAX_WORD_LENGTH || isset($this->stopWords[$normalised])) {
                 continue;
             }

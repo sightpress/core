@@ -151,32 +151,50 @@ final readonly class DatabaseSearchBackend implements SearchBackend
         if ($groups === []) {
             return new SearchResults(self::fit($query, 0));
         }
-        $candidates = $this->candidates($query, array_values(array_unique(array_merge(...$groups))));
-        if ($candidates === []) {
+        $postings = $this->postings(array_values(array_unique(array_merge(...$groups))));
+        if ($postings === []) {
             return new SearchResults(self::fit($query, 0));
         }
-        $matching = array_filter($candidates, static fn (array $candidate): bool => self::hasEveryGroup($groups, $candidate['terms']));
-        $all = $matching !== [] || count($groups) === 1;
-        $found = $all ? $matching : $candidates;
-
-        $scorer = $this->scorer($query, $groups, $candidates);
-        $now = $this->clock->now();
-        $scores = [];
-        foreach ($found as $id => $candidate) {
-            $ageDays = max(0.0, ($now->getTimestamp() - $candidate['updated']) / 86400);
-            $boost = 1.0 + self::RECENCY_BOOST * 0.5 ** ($ageDays / self::RECENCY_HALF_LIFE_DAYS);
-            $scores[$id] = [$scorer->score($groups, $candidate['terms'], $candidate['lengths']) * $boost, $candidate['updated']];
+        $statistics = $this->statistics($query->locale);
+        $candidates = $this->candidates($query, $postings, $statistics);
+        $terms = $candidates['terms'];
+        if ($terms === []) {
+            return new SearchResults(self::fit($query, 0));
         }
-        uksort($scores, static fn (int $a, int $b): int => [$scores[$b][0], $scores[$b][1], $a] <=> [$scores[$a][0], $scores[$a][1], $b]);
-        $query = self::fit($query, count($scores));
-        $page = array_slice($scores, $query->offset(), $query->perPage, true);
+        $matching = [];
+        foreach ($terms as $id => $has) {
+            if (self::hasEveryGroup($groups, $has)) {
+                $matching[$id] = $has;
+            }
+        }
+        $all = $matching !== [] || count($groups) === 1;
+        $found = $all ? $matching : $terms;
+
+        $scorer = new Bm25f(max(count($terms), $statistics['documents']), $statistics['averages'], $candidates['frequency']);
+        $now = $this->clock->now()->getTimestamp();
+        $scores = [];
+        $updated = [];
+        $days = [];
+        foreach ($found as $id => $has) {
+            [$lengths, $time] = $candidates['documents'][$id];
+            $changed = $this->timestamp($time, $days);
+            $ageDays = max(0.0, ($now - $changed) / 86400);
+            $boost = 1.0 + self::RECENCY_BOOST * 0.5 ** ($ageDays / self::RECENCY_HALF_LIFE_DAYS);
+            $scores[$id] = $scorer->score($groups, $has, $lengths) * $boost;
+            $updated[$id] = $changed;
+        }
+        // Best score first, then the newest, then the oldest id: sorted in one pass of C, not a PHP callback per pair.
+        $ids = array_keys($scores);
+        array_multisort(array_values($scores), SORT_DESC, SORT_NUMERIC, array_values($updated), SORT_DESC, SORT_NUMERIC, $ids, SORT_ASC, SORT_NUMERIC);
+        $query = self::fit($query, count($ids));
+        $page = array_slice($ids, $query->offset(), $query->perPage);
 
         $hits = [];
-        foreach ($this->documents(array_keys($page)) as $id => $document) {
-            $hits[] = new SearchHit($document, $page[$id][0], self::matchedWords($analyzer, $document, array_keys($found[$id]['terms'])));
+        foreach ($this->documents($page) as $id => $document) {
+            $hits[] = new SearchHit($document, $scores[$id], self::matchedWords($analyzer, $document, array_map(strval(...), array_keys($found[$id]))));
         }
 
-        return new SearchResults($query, $hits, count($scores), $all);
+        return new SearchResults($query, $hits, count($ids), $all);
     }
 
     public function status(): array
@@ -234,8 +252,10 @@ final readonly class DatabaseSearchBackend implements SearchBackend
             ->select('word', 'term')
             ->from(self::WORDS)
             ->where('locale = :locale')
+            ->andWhere('head = :head')
             ->andWhere('word LIKE :prefix')
             ->setParameter('locale', $locale)
+            ->setParameter('head', self::head($last->normalised))
             ->setParameter('prefix', $last->normalised . '%')
             ->orderBy('word')
             ->setMaxResults(self::MAX_PREFIX_TERMS)
@@ -250,78 +270,129 @@ final readonly class DatabaseSearchBackend implements SearchBackend
     }
 
     /**
-     * The documents that have any of the terms, with how often each term is in each part, the length of each part
-     * and when the document last changed.
+     * The postings of the terms, in every locale, straight from the index on the terms: which documents have them,
+     * in which part and how often. At most {@see MAX_CANDIDATES}, so a very common word can't make a search slow.
      *
      * @param list<string> $terms
      *
-     * @return array<int, array{terms: array<string, array<int, int>>, lengths: array<int, int>, updated: int}>
+     * @return list<array{int|string, string, int|string, int|string}> document id, term, part, frequency
      */
-    private function candidates(SearchQuery $query, array $terms): array
+    private function postings(array $terms): array
     {
-        $select = $this->connection->createQueryBuilder()
-            ->select('p.document_id', 'p.term', 'p.part', 'p.frequency', 'd.title_length', 'd.summary_length', 'd.body_length', 'd.updated_at')
-            ->from(self::POSTINGS, 'p')
-            ->innerJoin('p', self::DOCUMENTS, 'd', 'd.id = p.document_id')
-            ->where('d.locale = :locale')
-            ->andWhere('p.term IN (:terms)')
-            ->setParameter('locale', $query->locale)
+        /** @var list<array{int|string, string, int|string, int|string}> */
+        return $this->connection->createQueryBuilder()
+            ->select('document_id', 'term', 'part', 'frequency')
+            ->from(self::POSTINGS)
+            ->where('term IN (:terms)')
             ->setParameter('terms', $terms, ArrayParameterType::STRING)
-            ->setMaxResults(self::MAX_CANDIDATES);
-        if (!$query->includeMembersOnly) {
-            $select->andWhere('d.visibility = :public')->setParameter('public', SearchVisibility::Public->value);
-        }
-
-        $candidates = [];
-        foreach ($select->executeQuery()->fetchAllAssociative() as $row) {
-            $id = self::int($row['document_id'] ?? null);
-            if (!isset($candidates[$id])) {
-                $updated = $this->connection->convertToPHPValue($row['updated_at'] ?? null, Types::DATETIME_IMMUTABLE);
-                $candidates[$id] = [
-                    'terms' => [],
-                    'lengths' => [
-                        Bm25f::TITLE => self::int($row['title_length'] ?? null),
-                        Bm25f::SUMMARY => self::int($row['summary_length'] ?? null),
-                        Bm25f::BODY => self::int($row['body_length'] ?? null),
-                    ],
-                    'updated' => $updated instanceof DateTimeImmutable ? $updated->getTimestamp() : 0,
-                ];
-            }
-            $candidates[$id]['terms'][self::text($row['term'] ?? null)][self::int($row['part'] ?? null)] = self::int($row['frequency'] ?? null);
-        }
-
-        return $candidates;
+            ->setMaxResults(self::MAX_CANDIDATES)
+            ->executeQuery()
+            ->fetchAllNumeric();
     }
 
     /**
-     * @param list<list<string>>                                                              $groups
-     * @param array<int, array{terms: array<string, array<int, int>>, lengths: array<int, int>, updated: int}> $candidates
+     * The documents of the query's locale (and visibility) the postings point to: the terms each has and how often
+     * in each part, the length of each part and when it last changed, and in how many of them each term is.
+     *
+     * What scoring needs of each document comes from one index: by id when the postings point to a few of the
+     * locale's documents, or all of the locale's documents when they point to many (a common word), which reads
+     * fewer index entries than looking each one up.
+     *
+     * @param list<array{int|string, string, int|string, int|string}> $postings
+     * @param array{documents: int, averages: array<int, float>}       $statistics the locale's, from {@see statistics()}
+     *
+     * @return array{terms: array<int, array<string, array<int, int>>>, documents: array<int, array{array<int, int>, string}>, frequency: array<string, int>}
      */
-    private function scorer(SearchQuery $query, array $groups, array $candidates): Bm25f
+    private function candidates(SearchQuery $query, array $postings, array $statistics): array
+    {
+        $ids = array_keys(array_flip(array_map(intval(...), array_column($postings, 0))));
+        $select = $this->connection->createQueryBuilder()
+            ->select('id', 'title_length', 'summary_length', 'body_length', 'updated_at')
+            ->from(self::DOCUMENTS)
+            ->where('locale = :locale')
+            ->setParameter('locale', $query->locale);
+        if (!$query->includeMembersOnly) {
+            $select->andWhere('visibility = :public')->setParameter('public', SearchVisibility::Public->value);
+        }
+        $rows = [];
+        if (count($ids) * 4 >= $statistics['documents']) {
+            $rows = $select->executeQuery()->fetchAllNumeric();
+        } else {
+            $select->andWhere('id IN (:ids)');
+            foreach (array_chunk($ids, self::CHUNK) as $chunk) {
+                array_push($rows, ...$select->setParameter('ids', $chunk, ArrayParameterType::INTEGER)->executeQuery()->fetchAllNumeric());
+            }
+        }
+        $documents = [];
+        /** @var list<array{int|string, int|string, int|string, int|string, string}> $rows */
+        foreach ($rows as [$id, $title, $summary, $body, $updated]) {
+            $documents[(int) $id] = [[Bm25f::TITLE => (int) $title, Bm25f::SUMMARY => (int) $summary, Bm25f::BODY => (int) $body], $updated];
+        }
+
+        // A common word has thousands of postings: the least work per row.
+        $terms = [];
+        $frequency = [];
+        foreach ($postings as [$id, $term, $part, $count]) {
+            $id = (int) $id;
+            if (!isset($documents[$id])) {
+                continue;
+            }
+            if (!isset($terms[$id][$term])) {
+                $frequency[$term] = ($frequency[$term] ?? 0) + 1;
+            }
+            $terms[$id][$term][(int) $part] = (int) $count;
+        }
+
+        return ['terms' => $terms, 'documents' => $documents, 'frequency' => $frequency];
+    }
+
+    /**
+     * When a document last changed, as a Unix time, from the database's `Y-m-d H:i:s` (in UTC, as the app writes
+     * it): DBAL converts each day once and the time of day is added, as thousands of documents can be found. A value
+     * in any other form is converted whole.
+     *
+     * @param array<string, int> $days days converted so far
+     */
+    private function timestamp(string $updated, array &$days): int
+    {
+        if (strlen($updated) !== 19 || $updated[10] !== ' ' || $updated[13] !== ':' || $updated[16] !== ':') {
+            return $this->time($updated);
+        }
+        $day = substr($updated, 0, 10);
+        $days[$day] ??= $this->time($day . ' 00:00:00');
+
+        return $days[$day] + (int) substr($updated, 11, 2) * 3600 + (int) substr($updated, 14, 2) * 60 + (int) substr($updated, 17, 2);
+    }
+
+    private function time(string $value): int
+    {
+        $time = $this->connection->convertToPHPValue($value, Types::DATETIME_IMMUTABLE);
+
+        return $time instanceof DateTimeImmutable ? $time->getTimestamp() : 0;
+    }
+
+    /**
+     * How many documents the locale has and the average length of each part, over the documents that have the part:
+     * most pages have no summary, and that shouldn't make a summary count as long.
+     *
+     * @return array{documents: int, averages: array<int, float>}
+     */
+    private function statistics(string $locale): array
     {
         $stats = $this->connection->createQueryBuilder()
-            // Averages over the documents that have the part: most pages have no summary, and that shouldn't make a
-            // summary count as long.
             ->select('COUNT(id) AS documents', 'AVG(NULLIF(title_length, 0)) AS title', 'AVG(NULLIF(summary_length, 0)) AS summary', 'AVG(NULLIF(body_length, 0)) AS body')
             ->from(self::DOCUMENTS)
             ->where('locale = :locale')
-            ->setParameter('locale', $query->locale)
+            ->setParameter('locale', $locale)
             ->executeQuery()
             ->fetchAssociative();
         $stats = $stats === false ? [] : $stats;
-        $frequency = [];
-        foreach ($candidates as $candidate) {
-            foreach (array_keys($candidate['terms']) as $term) {
-                $frequency[$term] = ($frequency[$term] ?? 0) + 1;
-            }
-        }
         $average = static fn (mixed $value): float => is_numeric($value) ? (float) $value : 0.0;
 
-        return new Bm25f(
-            max(count($candidates), self::int($stats['documents'] ?? null)),
-            [Bm25f::TITLE => $average($stats['title'] ?? null), Bm25f::SUMMARY => $average($stats['summary'] ?? null), Bm25f::BODY => $average($stats['body'] ?? null)],
-            $frequency,
-        );
+        return [
+            'documents' => self::int($stats['documents'] ?? null),
+            'averages' => [Bm25f::TITLE => $average($stats['title'] ?? null), Bm25f::SUMMARY => $average($stats['summary'] ?? null), Bm25f::BODY => $average($stats['body'] ?? null)],
+        ];
     }
 
     /**
@@ -411,9 +482,13 @@ final readonly class DatabaseSearchBackend implements SearchBackend
     private static function hasEveryGroup(array $groups, array $terms): bool
     {
         foreach ($groups as $group) {
-            if (array_intersect_key(array_flip($group), $terms) === []) {
-                return false;
+            foreach ($group as $term) {
+                if (isset($terms[$term])) {
+                    continue 2;
+                }
             }
+
+            return false;
         }
 
         return true;
@@ -499,10 +574,18 @@ final readonly class DatabaseSearchBackend implements SearchBackend
                 ->fetchFirstColumn()), true);
             foreach ($chunk as $word) {
                 if (!isset($known[$word])) {
-                    $this->connection->insert(self::WORDS, ['locale' => $locale, 'word' => $word, 'term' => $words[$word]]);
+                    $this->connection->insert(self::WORDS, ['locale' => $locale, 'word' => $word, 'head' => self::head($word), 'term' => $words[$word]]);
                 }
             }
         }
+    }
+
+    /**
+     * The first two characters of a word, which the words it starts with share: what the prefix lookup finds them by.
+     */
+    private static function head(string $word): string
+    {
+        return mb_substr($word, 0, 2);
     }
 
     private static function text(mixed $value): string
