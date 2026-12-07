@@ -79,7 +79,7 @@ final class GalleryBlock implements StyledBlockType
     {
         $items = '';
         foreach (self::images($data) as $image) {
-            $img = ImageBlock::img($image, $context, '(max-width: 40rem) 100vw, 20rem');
+            $img = ImageBlock::img($image, $context, '(max-width: 40rem) 100vw, 16rem');
             if ($img === null) {
                 continue;
             }

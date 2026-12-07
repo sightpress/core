@@ -40,7 +40,7 @@ final class GalleryBlockTest extends TestCase
         $type = new GalleryBlock();
         $data = ['images' => [['media' => $one, 'alt' => 'Harbour', 'caption' => 'At dawn'], ['media' => $draft, 'alt' => 'Hidden'], ['media' => $one, 'decorative' => true]]];
 
-        $img = "<img src=\"/media/{$key}/lighthouse.jpg\" srcset=\"/media/{$key}/lighthouse.jpg 1280w\" sizes=\"(max-width: 40rem) 100vw, 20rem\" width=\"1280\" height=\"640\"";
+        $img = "<img src=\"/media/{$key}/lighthouse.jpg\" srcset=\"/media/{$key}/lighthouse.jpg 1280w\" sizes=\"(max-width: 40rem) 100vw, 16rem\" width=\"1280\" height=\"640\"";
         self::assertSame(
             '<div class="block-gallery"><ul class="block-gallery__items" role="list">'
             . '<li><figure>' . $img . ' alt="Harbour" loading="lazy" decoding="async"><figcaption>At dawn</figcaption></figure></li>'

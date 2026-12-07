@@ -13,7 +13,7 @@
 <h1 class="media-item__title">{{ media.originalName }}</h1>
 <div class="media-item__preview">
     {%- if preview %}
-    <img src="{{ preview }}" alt="{{ alt ?? '' }}"{% if media.width %} width="{{ media.width }}" height="{{ media.height }}"{% endif %}>
+    <img {{ image_attributes({url: preview, width: media.width, height: media.height}, {alt: alt ?? '', loading: 'eager'}) }}>
     {%- if not alt %}<p>{{ t('This picture has no alt text yet.') }}</p>{% endif %}
     {%- elseif media.kind.value == 'video' %}
     <video src="{{ url }}" controls preload="metadata"></video>

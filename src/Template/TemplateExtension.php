@@ -39,6 +39,8 @@ use Twig\TwigFunction;
  * - `text_direction(locale)`: `rtl` for right-to-left scripts, otherwise `ltr`;
  * - `privacy_policy_url()`: the address of the site's Privacy Policy, or null when the viewer can't open it (GD-7);
  * - `module_enabled(id)`: whether a module is on for the site being shown (ADR-0034);
+ * - `image_attributes(image, options)`: the attributes of an `<img>` with its size, smaller copies and when it loads
+ *   (ADR-0099, {@see ImageAttributes::forTemplate()});
  * - `name|person_name`: a person's name; *Former user* for someone whose account was deleted, in the viewer's language;
  * - `value|user_datetime(style)` and `value|user_date(style)`: a UTC date in the viewer's time zone and language.
  *
@@ -92,6 +94,7 @@ final class TemplateExtension extends AbstractExtension implements GlobalsInterf
             new TwigFunction('weekday_name', $this->weekdayName(...)),
             new TwigFunction('date_example', static fn (bool $withTime = false): DateExample => new DateExample($withTime)),
             new TwigFunction('first_day_of_week', fn (): int => $this->formats()->firstDayOfWeek()),
+            new TwigFunction('image_attributes', ImageAttributes::forTemplate(...), ['is_safe' => ['html']]),
         ];
     }
 

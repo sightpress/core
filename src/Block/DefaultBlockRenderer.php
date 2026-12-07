@@ -11,6 +11,7 @@ use SightPress\Core\Block\Placeholder\Placeholders;
 use SightPress\Core\Block\Schema\SchemaWalker;
 use SightPress\Core\Content\BlockTypeCatalogue;
 use SightPress\Module\Block\BlockContext;
+use SightPress\Module\Block\BlockOption;
 use SightPress\Module\Block\BlockType;
 
 /**
@@ -18,7 +19,8 @@ use SightPress\Module\Block\BlockType;
  * aren't installed (or saved by a newer version) are left out rather than breaking the page. Schema.org nodes of
  * blocks inside other blocks (columns) are collected too. A block's looks become classes on a wrapper around its HTML
  * ({@see BlockStyleChoices}); Markdown and schema.org nodes don't change with them. With a
- * {@see SiteBlockContext}, every file the blocks use is looked up in one query first.
+ * {@see SiteBlockContext}, every file the blocks use is looked up in one query first, and the context knows which
+ * block it is on, so the page's main picture loads first and the others lazily (ADR-0099).
  */
 final readonly class DefaultBlockRenderer implements BlockRenderer
 {
@@ -29,8 +31,9 @@ final readonly class DefaultBlockRenderer implements BlockRenderer
     public function html(array $blocks, BlockContext $context): string
     {
         $html = [];
-        foreach ($this->prepare($blocks, $context) as [$type, $data, $styles]) {
-            $html[] = BlockStyleChoices::wrap($type->render($data, $context), $styles);
+        foreach ($this->prepare($blocks, $context) as $index => [$type, $data, $styles]) {
+            $render = static fn (): string => BlockStyleChoices::wrap($type->render($data, $context), $styles);
+            $html[] = $context instanceof SiteBlockContext ? $context->rendering($index, $render, $styles[BlockOption::Width->value] ?? null) : $render();
         }
 
         return implode("\n", array_filter($html, static fn (string $part): bool => $part !== ''));

@@ -123,6 +123,15 @@ export default defineConfig({
       stdout: 'ignore' as const,
       stderr: 'ignore' as const,
     })),
+    // A copy of the demo site for the pictures (images.spec.ts): Lighthouse measures it, so no other spec may load it.
+    {
+      command: 'SIGHTPRESS_A11Y_SITE=images php -S 127.0.0.1:8040 tests/A11y/demo/index.php',
+      url: 'http://127.0.0.1:8040/robots.txt',
+      reuseExistingServer: !process.env.CI,
+      timeout: 180_000,
+      stdout: 'ignore',
+      stderr: 'ignore',
+    },
     // A second copy of the demo site, with its test mailbox, for the journeys from start to finish (journeys.spec.ts).
     {
       command: 'SIGHTPRESS_A11Y_SITE=journeys php -S 127.0.0.1:8086 tests/A11y/demo/index.php',

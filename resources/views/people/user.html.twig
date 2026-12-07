@@ -8,7 +8,7 @@
 {% block title %}{{ account.effectiveName }}{% endblock %}
 {% block content %}
 <p><a href="/admin/users">{{ t('Back to people') }}</a></p>
-<h1 class="people-heading">{% if account.avatarUrl %}<img class="avatar" src="{{ account.avatarUrl }}" alt="" width="48" height="48"> {% endif %}{{ account.effectiveName }}</h1>
+<h1 class="people-heading">{% if account.avatarUrl %}<img class="avatar" {{ image_attributes({url: account.avatarUrl, width: 48, height: 48}, {alt: '', loading: 'eager'}) }}> {% endif %}{{ account.effectiveName }}</h1>
 <dl class="people-details">
     <dt>{{ t('Full name') }}</dt><dd>{{ account.fullName }}</dd>
     <dt>{{ t('Email address') }}</dt><dd>{{ account.email }}</dd>

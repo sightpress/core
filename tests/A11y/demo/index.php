@@ -19,8 +19,8 @@
  * tests/A11y/blocks-m4.spec.ts; `extended` on port 8055 for the M4 crawl, tests/A11y/crawl-m4.spec.ts; `extjourney` on
  * port 8054 for the M4 journeys, tests/A11y/journeys-m4.spec.ts; `sixcrawl` on port 8047 for the 0.6 crawl,
  * tests/A11y/crawl-0-6.spec.ts; `sixjourney` on port 8046 for the 0.6 journeys, tests/A11y/journeys-0-6.spec.ts;
- * `onelocale` on port 8045, a site made in en-GB and pt-PT whose pt-PT was then removed, for the 0.6 crawl), so specs
- * never reset each other's site.
+ * `onelocale` on port 8045, a site made in en-GB and pt-PT whose pt-PT was then removed, for the 0.6 crawl; `images` on
+ * port 8040, which Lighthouse measures for tests/A11y/images.spec.ts), so specs never reset each other's site.
  *
  * The M4 copies (`extended`, `extjourney`) are a tenant of an organisation that lets people at example.org register on
  * its members-only sites, with text messages through the pretend "Test SMS" service of a test package (nothing leaves

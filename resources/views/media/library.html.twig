@@ -70,7 +70,7 @@
         {%- for item in items %}
         <li class="media-card">
             {%- if item.thumbnail %}
-            <img class="media-card__thumb" src="{{ item.thumbnail }}" alt="" loading="lazy">
+            <img class="media-card__thumb" {{ image_attributes({url: item.thumbnail, width: item.media.width, height: item.media.height}, {alt: ''}) }}>
             {%- else %}
             <span class="media-card__thumb media-card__thumb--file" aria-hidden="true">{{ item.type }}</span>
             {%- endif %}

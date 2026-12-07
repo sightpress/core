@@ -81,7 +81,7 @@ final class AccountHandlersTest extends TestCase implements EventDispatcherInter
         self::assertStringContainsString('<optgroup label="Asia">', $html);
         self::assertStringContainsString('<option value="Asia/Tokyo" selected>Tokyo</option>', $html);
         self::assertStringContainsString('<option value="es-ES" lang="es-ES">Español de España</option>', $html, 'the admin languages are offered too');
-        self::assertMatchesRegularExpression('#<img class="avatar avatar--large" src="/avatars/[0-9a-f]{32}\.svg" alt="Zoë"#', $html);
+        self::assertMatchesRegularExpression('#<img class="avatar avatar--large" src="/avatars/[0-9a-f]{32}\.svg" width="128" height="128" alt="Zoë" loading="lazy" decoding="async">#', $html);
         self::assertStringContainsString('Until you upload a picture, your initials are shown.', $html);
         self::assertStringContainsString('enctype="multipart/form-data"', $html);
         self::assertStringContainsString('<input type="file" id="picture-picture" accept="image/jpeg,image/png,image/webp"', $html);

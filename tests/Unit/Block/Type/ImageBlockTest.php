@@ -39,7 +39,7 @@ final class ImageBlockTest extends TestCase
         self::assertSame(
             '<figure class="block-image"><img src="' . $base . '/red%20lighthouse.jpg"'
             . ' srcset="' . $base . '/320w/red%20lighthouse.jpg 320w, ' . $base . '/640w/red%20lighthouse.jpg 640w, ' . $base . '/red%20lighthouse.jpg 1280w"'
-            . ' sizes="(max-width: 60rem) 100vw, 60rem" width="1280" height="640" alt="A red &quot;lighthouse&quot;" loading="lazy" decoding="async">'
+            . ' sizes="(max-width: 52rem) 100vw, 50rem" width="1280" height="640" alt="A red &quot;lighthouse&quot;" loading="lazy" decoding="async">'
             . '<figcaption>Taken in 2025</figcaption></figure>',
             $html,
         );

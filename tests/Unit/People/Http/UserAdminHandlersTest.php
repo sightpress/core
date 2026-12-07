@@ -72,7 +72,7 @@ final class UserAdminHandlersTest extends TestCase
         self::assertMatchesRegularExpression('#<th scope="col" aria-sort="ascending">\s*<a href="\?sort=name&amp;order=descending">Name<span aria-hidden="true"> ▲</span></a>#', $html);
         self::assertStringContainsString('<a href="?sort=email&amp;order=ascending">Email address</a>', $html);
         self::assertSame(['Ada', 'Bea', 'Cleo', 'Max'], self::names($html));
-        self::assertMatchesRegularExpression('#<img class="avatar" src="/avatars/[0-9a-f]{32}\.svg" alt="" width="32" height="32">#', $html);
+        self::assertMatchesRegularExpression('#<img class="avatar" src="/avatars/[0-9a-f]{32}\.svg" width="32" height="32" alt="" loading="lazy" decoding="async">#', $html);
         self::assertStringContainsString('<td>No role</td>', $html);
         self::assertStringContainsString('<td>Deactivated</td>', $html);
         self::assertStringContainsString('<a class="button" href="/admin/users/invite">Invite someone</a>', $html);
@@ -125,7 +125,7 @@ final class UserAdminHandlersTest extends TestCase
         $html = (string) $this->user($this->ada, $this->bea)->getBody();
 
         self::assertStringContainsString('<title>Bea - Admin - Demo</title>', $html);
-        self::assertMatchesRegularExpression('#<h1 class="people-heading"><img class="avatar" src="/avatars/[0-9a-f]{32}\.svg" alt="" width="48" height="48"> Bea</h1>#', $html);
+        self::assertMatchesRegularExpression('#<h1 class="people-heading"><img class="avatar" src="/avatars/[0-9a-f]{32}\.svg" width="48" height="48" alt="" loading="eager" decoding="async"> Bea</h1>#', $html);
         self::assertStringContainsString('<dt>Full name</dt><dd>Bea Okafor</dd>', $html);
         self::assertStringContainsString('<dt>Role</dt><dd>Editor</dd>', $html);
         self::assertStringContainsString('<dt>Status</dt><dd>Active</dd>', $html);

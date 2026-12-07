@@ -183,6 +183,16 @@ final class TemplatingTest extends TestCase
         ]), html_entity_decode($html, ENT_QUOTES | ENT_HTML5), 'the example is in the admin language: the catalogues have only en-GB here');
     }
 
+    public function testThemesWriteTheirPicturesWithImageAttributes(): void
+    {
+        $this->directory->write('core/logo.twig', '<img class="logo" {{ image_attributes(logo, {loading: "eager"}) }}>');
+
+        self::assertSame(
+            '<img class="logo" src="/branding/logo.png?v=1&amp;x=&quot;" width="240" height="60" alt="Riverside &amp; Co" loading="eager" decoding="async">',
+            $this->renderer()->render($this->request, 'logo.twig', ['logo' => ['url' => '/branding/logo.png?v=1&x="', 'alt' => 'Riverside & Co', 'width' => 240, 'height' => 60]]),
+        );
+    }
+
     public function testThemesSeeWhetherTheSiteHasMoreThanOneLanguage(): void
     {
         $this->directory->write('core/languages.twig', '{{ site.multilingual ? "many" : "one" }}');

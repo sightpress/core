@@ -8,6 +8,8 @@ use SightPress\Core\Block\Html;
 use SightPress\Core\Block\Rule\ImageAltRule;
 use SightPress\Core\Block\Schema\SchemaConstraints;
 use SightPress\Core\Block\SiteBlockContext;
+use SightPress\Core\Template\ImageAttributes;
+use SightPress\Core\Template\ImageLoading;
 use SightPress\Module\Block\BlockContext;
 use SightPress\Module\Block\BlockOption;
 use SightPress\Module\Block\BlockStyles;
@@ -16,7 +18,8 @@ use SightPress\Module\Block\BlockVariant;
 
 /**
  * A picture from the media library with its alt text (or marked as decorative) and an optional caption. The browser
- * gets every smaller copy to choose from, and the size, so the page doesn't jump while it loads.
+ * gets every smaller copy to choose from, and the size, so the page doesn't jump while it loads; only the page's main
+ * picture loads at once (ADR-0099).
  */
 final class ImageBlock implements StyledBlockType
 {
@@ -62,7 +65,7 @@ final class ImageBlock implements StyledBlockType
 
     public function render(array $data, BlockContext $context): string
     {
-        $img = self::img($data, $context, '(max-width: 60rem) 100vw, 60rem');
+        $img = self::img($data, $context, self::sizes($context));
         if ($img === null) {
             return '';
         }
@@ -75,11 +78,14 @@ final class ImageBlock implements StyledBlockType
 
     /**
      * The `<img>` for picture data (`media`, `alt`, `decorative`), or null when the file can't be shown. On a site,
-     * only published pictures are shown, with every smaller copy and their size.
+     * only published pictures are shown, with every smaller copy, their size and when they load (ADR-0099): the
+     * page's main picture at once and first, the others when the reader scrolls near them.
      *
      * @param array<string, mixed> $data
+     * @param string               $sizes how wide the picture is shown ({@see sizes()})
+     * @param bool                 $hero  a hero's picture, which opens the page: never lazy near the top
      */
-    public static function img(array $data, BlockContext $context, string $sizes): ?string
+    public static function img(array $data, BlockContext $context, string $sizes, bool $hero = false): ?string
     {
         $id = $data['media'] ?? null;
         if (!is_int($id)) {
@@ -90,16 +96,29 @@ final class ImageBlock implements StyledBlockType
         if ($src === null) {
             return null;
         }
+        $loading = $context instanceof SiteBlockContext ? $context->imageLoading($hero) : ($hero ? ImageLoading::Priority : ImageLoading::Lazy);
 
-        $attributes = ' src="' . Html::e($src) . '"';
-        if (($image['srcset'] ?? '') !== '') {
-            $attributes .= ' srcset="' . Html::e($image['srcset'] ?? '') . '" sizes="' . Html::e($sizes) . '"';
-        }
-        if (isset($image['width'], $image['height'])) {
-            $attributes .= sprintf(' width="%d" height="%d"', $image['width'], $image['height']);
-        }
+        return '<img ' . ImageAttributes::html($src, $image['width'] ?? null, $image['height'] ?? null, $loading, $image['srcset'] ?? '', $sizes, self::alt($data)) . '>';
+    }
 
-        return '<img' . $attributes . ' alt="' . Html::e(self::alt($data)) . '" loading="lazy" decoding="async">';
+    /**
+     * How wide a picture is shown, as `sizes`: the whole window on small screens, else the block's width (the
+     * {@see BlockOption::Width} choice): the text column (50rem in the default theme), the page (up to 72rem) or the
+     * window. A picture beside a hero's text is half of that, once there is room for the two side by side. These
+     * are upper bounds, so the browser never picks a copy too small to be sharp, except beside a hero's text in the
+     * text column: shown at most 24rem wide there, it says 20rem, so the 320-pixel copy is taken instead of the
+     * 640-pixel one. That copy is at most a fifth smaller than shown (sharp enough: Lighthouse accepts a quarter)
+     * and less than half the bytes.
+     */
+    public static function sizes(BlockContext $context, bool $half = false): string
+    {
+        $width = $context instanceof SiteBlockContext ? $context->blockWidth() : null;
+
+        return match ($width) {
+            'full' => $half ? '(max-width: 40rem) 100vw, 50vw' : '100vw',
+            'wide' => $half ? '(max-width: 40rem) 100vw, (max-width: 74rem) 50vw, 36rem' : '(max-width: 74rem) 100vw, 72rem',
+            default => $half ? '(max-width: 40rem) 100vw, (max-width: 52rem) 50vw, 20rem' : '(max-width: 52rem) 100vw, 50rem',
+        };
     }
 
     public function renderMarkdown(array $data, BlockContext $context): string

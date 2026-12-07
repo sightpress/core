@@ -111,7 +111,12 @@ final class BrandingTest extends TestCase
 
         $browser = new Browser($this->site->kernel, 'https://example.org');
         $html = (string) $browser->request('GET', '/about-us')->getBody();
-        self::assertMatchesRegularExpression('#<a class="site-name site-name--logo" href="/"><img src="https://example\.org/branding/logo\.svg\?v=[0-9a-f]{12}" alt="Riverside Library" width="300" height="100"></a>#', $html);
+        // The theme writes the attributes (with image_attributes() since H-2.6, ADR-0099), so their order isn't fixed.
+        self::assertSame(1, preg_match('#<a class="site-name site-name--logo" href="/"><img ([^>]+)></a>#', $html, $logo));
+        foreach (['#src="https://example\.org/branding/logo\.svg\?v=[0-9a-f]{12}"#', '#alt="Riverside Library"#', '#width="300"#', '#height="100"#'] as $attribute) {
+            self::assertMatchesRegularExpression($attribute, $logo[1]);
+        }
+        self::assertStringNotContainsString('loading="lazy"', $logo[1], 'the logo is at the top of every page');
         $logo = (string) $browser->request('GET', '/branding/logo.svg')->getBody();
         foreach (['script', 'onload', 'alert', 'evil.example', 'javascript:'] as $unsafe) {
             self::assertStringNotContainsString($unsafe, $logo);

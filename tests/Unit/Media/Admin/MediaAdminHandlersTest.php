@@ -114,7 +114,7 @@ final class MediaAdminHandlersTest extends TestCase
 
         $grid = (string) $this->library($this->cleo)->getBody();
         self::assertStringContainsString('<a href="?view=grid" aria-current="true">Grid</a>', $grid);
-        self::assertMatchesRegularExpression('#<img class="media-card__thumb" src="/media/[0-9a-f]{32}/320w/lighthouse\.jpg" alt="" loading="lazy">#', $grid);
+        self::assertMatchesRegularExpression('#<img class="media-card__thumb" src="/media/[0-9a-f]{32}/320w/lighthouse\.jpg" width="800" height="600" alt="" loading="lazy" decoding="async">#', $grid);
         self::assertStringContainsString('<a class="media-card__name" href="/admin/media/' . $picture->id() . '">lighthouse.jpg</a>', $grid);
         self::assertStringContainsString('<span class="media-card__thumb media-card__thumb--file" aria-hidden="true">PDF</span>', $grid);
         self::assertStringContainsString('JPEG, ', $grid);
@@ -201,7 +201,7 @@ final class MediaAdminHandlersTest extends TestCase
         $html = (string) $this->item($this->cleo, $picture)->getBody();
 
         self::assertStringContainsString('<title>lighthouse.jpg - Admin - Demo</title>', $html);
-        self::assertMatchesRegularExpression('#<img src="/media/[0-9a-f]{32}/640w/lighthouse\.jpg" alt="" width="800" height="600">#', $html);
+        self::assertMatchesRegularExpression('#<img src="/media/[0-9a-f]{32}/640w/lighthouse\.jpg" width="800" height="600" alt="" loading="eager" decoding="async">#', $html);
         self::assertStringContainsString('This picture has no alt text yet.', $html);
         self::assertStringContainsString('<dt>Dimensions</dt><dd>800 × 600 pixels</dd>', $html);
         self::assertStringContainsString('<dt>Status</dt><dd>Not published</dd>', $html);
@@ -222,7 +222,7 @@ final class MediaAdminHandlersTest extends TestCase
         self::assertSame(['The details of lighthouse.jpg have been saved.'], Text::of(array_map(strval(...), Flash::take($this->session))));
         self::assertSame(['A lighthouse at dusk', 'Our lighthouse', true], Text::of([$picture->altText('en-GB'), $picture->caption('en-GB'), $picture->isPublished()]));
         $html = (string) $this->item($this->ada, $picture)->getBody();
-        self::assertMatchesRegularExpression('#<img src="[^"]+" alt="A lighthouse at dusk"#', $html);
+        self::assertMatchesRegularExpression('#<img src="[^"]+" width="800" height="600" alt="A lighthouse at dusk"#', $html);
         self::assertMatchesRegularExpression('#value="1" checked name="published"#', $html);
 
         $this->item($this->ada, $picture, ['alt_0' => 'A lighthouse at dusk', 'caption_0' => 'Our lighthouse', 'published' => '1']);

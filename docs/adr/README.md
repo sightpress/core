@@ -115,5 +115,6 @@ An ADR records one decision: the context, the decision and its consequences. It 
 | [0095](0095-page-editors-block-documents.md) | Page editors: block documents, refs and the three notations | Proposed |
 | [0096](0096-performance-baselines-and-cache-design.md) | Performance baselines and the cache design | Proposed |
 | [0097](0097-module-interface-0-7-cache-contract.md) | `module-interface` 0.7: the cache contract | Proposed |
+| [0099](0099-responsive-images.md) | Responsive images | Proposed |
 
 When an ADR's status changes, update it here too.

@@ -132,15 +132,16 @@ final class HeroBlock implements StyledBlockType
     }
 
     /**
-     * The picture, loaded at once and first: it is usually the largest thing people see.
+     * The picture. Near the top of the page it loads at once (and first, when it is the page's first picture): it is
+     * usually the largest thing people see (ADR-0099).
      *
      * @param array<string, mixed> $data
      */
     private static function picture(array $data, BlockContext $context, bool $background): ?string
     {
-        $img = ImageBlock::img($data, $context, $background ? '100vw' : '(max-width: 60rem) 100vw, 36rem');
+        $img = ImageBlock::img($data, $context, ImageBlock::sizes($context, half: !$background), hero: true);
 
-        return $img === null ? null : '<div class="block-hero__picture">' . str_replace(' loading="lazy" decoding="async"', ' loading="eager" fetchpriority="high"', $img) . '</div>';
+        return $img === null ? null : '<div class="block-hero__picture">' . $img . '</div>';
     }
 
     /**

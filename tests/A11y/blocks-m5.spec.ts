@@ -424,7 +424,8 @@ test('every page has one level 1 heading, and text on a picture has 4.5:1 in eve
   }
   const picture = page.locator('.block-hero--image-background img');
   await expect(picture).toHaveAttribute('alt', '');
-  await expect(picture).toHaveAttribute('fetchpriority', 'high');
+  // Far down the page with every kind of block, so it waits until the reader scrolls near it (ADR-0099).
+  await expect(picture).toHaveAttribute('loading', 'lazy');
 });
 
 test('every new type is added and moved by keyboard in the editor, with each change announced', async ({ page, request }) => {

@@ -35,7 +35,7 @@
             <tr>
                 <th scope="row">
                     <span class="people-table__name">
-                        {%- if row.account.avatarUrl %}<img class="avatar" src="{{ row.account.avatarUrl }}" alt="" width="32" height="32">{% endif %}
+                        {%- if row.account.avatarUrl %}<img class="avatar" {{ image_attributes({url: row.account.avatarUrl, width: 32, height: 32}, {alt: ''}) }}>{% endif %}
                         <a href="/admin/users/{{ row.account.id }}">{{ row.account.effectiveName }}</a>
                     </span>
                 </th>
