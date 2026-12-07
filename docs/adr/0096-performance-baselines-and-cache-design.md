@@ -1,0 +1,136 @@
+# 0096 — Performance baselines and the cache design
+
+- Status: Proposed
+- Date: 2026-12-07
+
+## Context
+
+`0.7.0` makes SightPress fast without anyone having to tune it (H-2): public pages from a full-page cache that is
+purged the moment content changes (H-2.1), settings and menus read from a cache (H-2.3), a query budget for every
+page type (H-2.4), search under 200 ms on a 10,000-page site (H-2.5). None of that can be shown without numbers from
+before, on a site large enough to show where the time goes. A cache also needs a store, and with more than one app
+server the obvious store (files) is wrong: a purge on one server leaves old pages on the other.
+
+## Decision
+
+### Measuring (H-2.0)
+
+- **Large site fixture** (`tests/Fixtures/LargeSite`, test-only, never a command shipped to operators: one more
+  command would be one more piece of the frozen CLI). It starts like `site:create --with-demo-content` in British
+  English and European Portuguese (the page with every kind of block, starter pages, demo media, accounts, menus) and
+  then writes pages, media and people straight through DBAL in multi-row inserts: 20 sections, the first (*Events*)
+  listing its 500 pages, the rest one or two levels down, each page in both languages with a rotation of block kinds;
+  one page in fifty for members only and one in fifty a draft; six sections with five pages each in the main menu and
+  six in the footer; the search index rebuilt. The same arguments always build the same site. 10,000 pages build in
+  about two minutes on SQLite.
+- **Query counter** (`tests/Support/Queries/QueryCounter`, test-only): a DBAL driver middleware swapped into a site
+  container's connection. It records every executed statement and groups them by shape (literals taken out) for N+1
+  checks, and tells ORM loads from DBAL reads.
+- **Benchmark** (`tests/Benchmark`, its own PHPUnit suite, not in the default run, no PHPBench dependency):
+  `composer benchmark` builds the 10,000-page site (10,000 media items, 1,000 people) and measures each page type
+  seven times with a new site container per request, as PHP-FPM serves it, and seven times with one container kept,
+  as a long-running worker would. Results go to `var/benchmark/<engine>.json` and `.md`. Times are wall-clock and
+  CPU time through the whole kernel, without a web server; CPU time is steadier on a busy machine.
+- `LargeSiteTest` builds a 400-page copy in the integration suite, so a change that breaks the fixture fails on every
+  engine of the DB matrix.
+
+### Baselines
+
+10,000 pages (10,000 media items, 1,000 people), SQLite, PHP 8.5, one developer machine (WSL 2),
+`APP_ENV=production`, median of seven requests with a new site container each. The query counts were the same in
+both runs; the times were within 10 % for every page type but the 404, which takes about 6 ms and moved by 1 ms.
+
+| Page type | Status | Wall ms, run 1 / run 2 | CPU ms (run 2) | Queries | Same statement, most | ORM statements | Queries, container kept |
+|---|---|---|---|---|---|---|---|
+| home | 200 | 37.2 / 35.1 | 20.0 | 26 | 18 | 6 | 5 |
+| page with every block | 200 | 122.9 / 126.4 | 108.8 | 33 | 17 | 14 | 11 |
+| page two levels down | 200 | 40.7 / 40.0 | 25.1 | 26 | 15 | 9 | 7 |
+| page in Portuguese | 200 | 43.9 / 41.6 | 25.6 | 26 | 15 | 9 | 7 |
+| page list of 500 | 200 | 106.4 / 109.2 | 91.7 | 27 | 15 | 10 | 8 |
+| search | 200 | 259.7 / 257.5 | 245.3 | 18 | 9 | 4 | 7 |
+| sitemap | 200 | 26.8 / 26.7 | 11.6 | 9 | 7 | 0 | 1 |
+| llms.txt | 200 | 25.2 / 26.6 | 10.8 | 9 | 7 | 0 | 1 |
+| Markdown alternate | 200 | 23.3 / 23.3 | 8.0 | 12 | 8 | 2 | 2 |
+| not found (404) | 404 | 5.5 / 6.5 | 6.4 | 10 | 7 | 2 | 2 |
+| admin dashboard | 200 | 32.8 / 33.9 | 19.2 | 55 | 38 | 8 | 15 |
+| admin page list | 200 | 4187.7 / 4241.9 | 4122.4 | 14 | 7 | 4 | 5 |
+| admin page editor | 200 | 4085.7 / 4243.9 | 4046.6 | 49 | 17 | 27 | 21 |
+| admin media library | 200 | 37.0 / 36.0 | 21.3 | 15 | 7 | 3 | 6 |
+| admin users table | 200 | 194.3 / 209.6 | 188.5 | 14 | 6 | 4 | 6 |
+
+What they show, and the task that answers each:
+
+- Every public page runs 26–33 queries of which up to 18 are the same statement shape: settings, menus and the
+  profile read one by one on every request (H-2.3, then H-2.4's budgets).
+- The admin page list and the page editor take over 4 s and the users table 200 ms: they load every page or person,
+  so they grow with the site (H-2.9). The dashboard runs 55 queries, 38 of them one statement (H-2.4).
+- Search takes about 260 ms, over the 200 ms budget (H-2.5).
+- With the container kept between requests most reads are memoised already; with PHP-FPM nothing is, so the budgets
+  of H-2.4 are set on the fresh-container numbers.
+
+The before → after numbers of every page type are added here at the stage close.
+
+### Where the caches live (gap 4)
+
+One setting decides where the page cache, the read cache (H-2.3) and, from H-1.4, the rate limits live:
+`tenant.cache.store`, which by default follows `session.store`, because an operator who has already said "sessions
+are shared" has said what is shared between their servers:
+
+| `cache.store` | Page and read cache | Purges reach | A cache hit costs |
+|---|---|---|---|
+| `files` | files in `var/cache/page/<site>`, tags in files | one host only (as files sessions are) | no query |
+| `database` | entries in files on each host; tag versions in the site's database (`cache_tags`) | every host: a purge bumps the tag's version in the database and every host's entries with the old version stop matching | one indexed read of the entry's tag versions |
+| `redis` | entries and tags in Redis (`CACHE_REDIS_DSN`, else `SESSION_REDIS_DSN`) | every host | one round trip to Redis |
+
+Symfony Cache's tag-aware adapters do the work (`FilesystemTagAwareAdapter`, `TagAwareAdapter` over a
+`FilesystemAdapter` and a `DoctrineDbalAdapter`, `RedisTagAwareAdapter`); nothing new for operators to install, and
+Redis stays optional. Every entry also carries a `site` tag, so "purge the whole site" is one tag version bump on
+every store; that is the cross-server fallback the gap asked for, without a separate generation number.
+
+### The page cache (H-2.1)
+
+- **What is stored:** `GET` and `HEAD` without a session cookie, to a route that says it is cacheable (core's public
+  pages, the Markdown alternates, sitemaps and `llms.txt`; module routes only with `cacheable: true`, MI-0.7), with
+  no query string apart from marketing ones that no page reads (`utm_*`, `gclid`, `fbclid`, `mc_cid`, `mc_eid`), which
+  are left out of the key but stay on the request, so analytics still reads them (H-2.2). Only `200`, `301`, `404`
+  and `410` responses that are marked `public`, set no cookie and vary on nothing but `Accept`. Never a members-only
+  site, a page for members only, a draft or preview (those need a session), a page that fills in `user.*` details,
+  or `/` on a multilingual site (it redirects on `Accept-Language`, D55).
+- **Key:** site id, scheme, host, path, format (HTML, Markdown, XML, text, from the path and `Accept`) and the
+  deployment's version (core, theme and module packages), not the visitor's language: a page's language is in its
+  path (D54).
+- **A hit is a fresh render:** stored bodies keep a marker where the request's CSP nonce was, and every hit gets a
+  new nonce; the security headers are added around the cache as for any response. Integration tests compare every hit
+  with a fresh render byte for byte, nonce aside.
+- **Tags and purges:** each response is tagged `site` and with what it shows (`page:<id>` for its page, `menu:<name>`
+  for its menus, `module:<id>` for a module route, a module's own tags). Changes that move pages around or show on
+  every page purge the whole site: publishing, unpublishing, scheduled steps, deleting, moving, a changed title,
+  address or summary, menus, settings and the site profile, themes and colours, modules on or off, languages,
+  redirects, media replaced or deleted. A content-only save of a published page purges `page:<id>` and the files that
+  list every page (`llms-full.txt`). Purges happen inside the request that made the change, before it returns.
+- **Browsers and CDNs (gap 6):** pages say `Cache-Control: public, max-age=0, must-revalidate` with an `ETag`, so
+  browsers ask again every time and get a cheap `304`; `s-maxage=60` is added only when `tenant.cache.shared_max_age`
+  says a shared cache is in front, so a CDN is at most that far behind. The app's own cache is purged at once.
+- **Forms:** the contact form's stateless token (GD-6) lasts 25 hours; `cache.ttl` (default one hour) may be at most
+  half of that, checked at boot, so a page cached at the end of its life still posts.
+- **Settings:** `tenant.cache` = `enabled` (default `true`), `store` (`files`, `database`, `redis`; default
+  follows `session.store`), `ttl` (seconds, 60 … 45,000, default 3,600), `shared_max_age` (seconds, default 0).
+
+### Data caches (H-2.3, gap 7)
+
+One PSR-6 read-through cache per site, in the same store, in front of the settings, menus, the site profile, block
+types and variants, role permissions and redirects, whatever their storage; purged by the same events as the page
+cache and on every write through the same service, so a write then a read never sees old data. Per-request
+memoisation for the current user, site and permissions. Doctrine's second-level cache only if the baselines show ORM
+entity loads on public pages that the read cache doesn't cover; they show 6–14 ORM statements per page, all page and
+translation loads, which the page cache answers anyway, so none is added in `0.7.0`.
+
+## Consequences
+
+- Performance work has a fixture and a counter that integration tests and the DB matrix use, and the budgets of
+  H-2.4 are tests on the same numbers.
+- A single host with files and SQLite stays a supported, fast setup with no query on a cache hit; two hosts need the
+  `database` or `redis` store, which they need for sessions already.
+- Rate limits (H-1.4) follow the same store choice, so the shared-store decision is made once.
+- The fixture writes rows behind the ORM's back: it must follow schema changes (new non-null columns) like any
+  migration test.

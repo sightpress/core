@@ -8,6 +8,7 @@
          bootstrap="vendor/autoload.php"
          cacheDirectory=".phpunit.cache"
          colors="true"
+         defaultTestSuite="unit,integration"
          executionOrder="random"
          requireCoverageMetadata="true"
          beStrictAboutCoverageMetadata="true"
@@ -27,6 +28,10 @@
         </testsuite>
         <testsuite name="integration">
             <directory>tests/Integration</directory>
+        </testsuite>
+        <!-- Render time and queries on the large site (H-2.0): `composer benchmark`, never part of the default run. -->
+        <testsuite name="benchmark">
+            <directory suffix="Benchmark.php">tests/Benchmark</directory>
         </testsuite>
     </testsuites>
 

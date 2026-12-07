@@ -141,6 +141,10 @@
     "test:unit": "phpunit --testsuite unit",
     "test:integration": "phpunit --testsuite integration",
     "test:coverage": "@php tools/coverage-check.php",
+    "benchmark": [
+      "Composer\\Config::disableProcessTimeout",
+      "phpunit --testsuite benchmark"
+    ],
     "check": [
       "@composer validate --strict --no-check-lock",
       "@cs-check",
@@ -168,6 +172,7 @@
     "test:unit": "Run the unit test suite.",
     "test:integration": "Run the integration test suite (SQLite in memory).",
     "test:coverage": "Run the unit suite with coverage; fail below 100% lines or methods or on any coverage ignore annotation.",
+    "benchmark": "Build the 10,000-page fixture and measure render time and queries per page type (var/benchmark/).",
     "check": "Run every check that must pass before a commit.",
     "fix": "Apply Rector refactorings, then fix the code style.",
     "a11y": "Scan the skeleton's pages, core's component gallery and the sign-in pages with Playwright and axe-core (WCAG 2.2 AA); needs `docker compose up` in ../skeleton and PHP on this machine."

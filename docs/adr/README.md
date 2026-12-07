@@ -113,5 +113,6 @@ An ADR records one decision: the context, the decision and its consequences. It 
 | [0093](0093-table-shape-and-inline-rich-text.md) | The table's shape, inline rich text and cut-off forms | Accepted |
 | [0094](0094-threat-model-and-security-review-map.md) | Threat model and the security review map | Proposed |
 | [0095](0095-page-editors-block-documents.md) | Page editors: block documents, refs and the three notations | Proposed |
+| [0096](0096-performance-baselines-and-cache-design.md) | Performance baselines and the cache design | Proposed |
 
 When an ADR's status changes, update it here too.

@@ -23,6 +23,7 @@ junit.xml
 .phpunit.result.cache
 .php-cs-fixer.cache
 /var/cache/
+/var/benchmark/
 /.rector-cache/
 
 # Private planning (never committed)
