@@ -24,6 +24,7 @@ use SightPress\Core\Content\CodeLanguageCatalogue;
 use SightPress\Core\Block\Type\SocialLinksBlock;
 use SightPress\Core\Content\BlockIconCatalogue;
 use SightPress\Core\Site\Contract\SiteSettings;
+use SightPress\Core\Template\AssetUrls;
 use SightPress\Core\Template\TemplatePaths;
 use SightPress\Core\Theme\ThemeBlockColours;
 use SightPress\Core\Theme\ThemeLoader;
@@ -91,7 +92,7 @@ final class DemoContentTest extends TestCase
         $this->pages = new PageFixture($this->auth->database, [
             new GalleryBlock(), new VideoBlock(), new AudioBlock(), new FileDownloadBlock(), new ContactFormBlock($this->auth->templates),
             new ButtonGroupBlock(), new ContactDetailsBlock(PageFixture::site(['en-GB', 'pt-PT']), $this->auth->database->settings(), new Translations(new Translator('en-GB'))), self::socialLinks($this->auth->database->settings()),
-            new CodeBlock(new CodeLanguageCatalogue(CodeLanguages::all()), new Translations(new Translator('en-GB'))),
+            new CodeBlock(new CodeLanguageCatalogue(CodeLanguages::all()), new Translations(new Translator('en-GB')), new AssetUrls()),
             new QuoteBlock(), new ListBlock(new Translations(new Translator('en-GB'))), new CalloutBlock(new Translations(new Translator('en-GB'))), new AccordionBlock(), new FaqBlock(), new DividerBlock(), new SpacerBlock(), new TableBlock(new Translations(new Translator('en-GB'))),
             new EmbedBlock($this->auth->templates), new SignLanguageVideoBlock(),
             new PageListBlock(new PageListQuery($this->auth->database->entityManager, new PageAddresses(PageFixture::site(['en-GB', 'pt-PT']), new PageRepository($this->auth->database->entityManager), $this->auth->database->settings()), $this->auth->database->settings())),

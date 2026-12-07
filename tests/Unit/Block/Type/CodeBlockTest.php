@@ -12,6 +12,7 @@ use SightPress\Core\Block\Contract\InvalidBlocks;
 use SightPress\Core\Block\Rule\CodeVariantsRule;
 use SightPress\Core\Block\Type\CodeBlock;
 use SightPress\Core\Content\CodeLanguageCatalogue;
+use SightPress\Core\Template\AssetUrls;
 use SightPress\Core\Template\Translations;
 use SightPress\Core\Tests\Support\BlockFixture;
 use SightPress\Core\Tests\Support\PlainBlockContext;
@@ -32,7 +33,7 @@ final class CodeBlockTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->type = new CodeBlock(new CodeLanguageCatalogue(CodeLanguages::all()), new Translations(new Translator('en-GB')));
+        $this->type = new CodeBlock(new CodeLanguageCatalogue(CodeLanguages::all()), new Translations(new Translator('en-GB')), new AssetUrls());
     }
 
     public function testDescribesItself(): void
@@ -52,6 +53,13 @@ final class CodeBlockTest extends TestCase
         self::assertStringContainsString(' hidden>Copy Plain text code</button><span role="status" data-code-status></span>', $html);
         self::assertStringEndsWith('<figcaption>An &lt;b&gt;example&lt;/b&gt;</figcaption></figure><script type="module" src="/assets/js/code.js"></script>', $html);
         self::assertStringNotContainsString('data-code-tabs', $html);
+    }
+
+    public function testTheScriptHasTheDeploymentsVersion(): void
+    {
+        $type = new CodeBlock(new CodeLanguageCatalogue(CodeLanguages::all()), new Translations(new Translator('en-GB')), new AssetUrls('/assets/', 'v1'));
+
+        self::assertStringEndsWith('</figure><script type="module" src="/assets/js/code.js?v=v1"></script>', $type->render(['variants' => [['language' => 'plaintext', 'code' => 'x']]], new PlainBlockContext()));
     }
 
     public function testSeveralVersionsEachHaveTheirNameOnThePage(): void

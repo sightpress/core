@@ -4,13 +4,15 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Theme;
 
+use SightPress\Core\Template\ModuleAssets;
 use SightPress\Core\Template\TemplatePaths;
 
 /**
  * Finds a theme's static files (`assets/` of the site theme, then of the default theme, then core's own files for the
  * admin panel) and builds `tokens.css` from the active theme. Under `admin/` it serves the default theme's files and
- * tokens instead, whatever the site's theme: the admin panel always looks the same and keeps its contrast. Only known
- * file types inside an `assets/` folder are served; anything else is not found.
+ * tokens instead, whatever the site's theme: the admin panel always looks the same and keeps its contrast. Under
+ * `modules/<module id>/` it serves the files of that module, when it is on for the site ({@see ModuleAssets}). Only
+ * known file types inside an `assets/` folder are served; anything else is not found.
  */
 final readonly class ThemeAssets
 {
@@ -34,6 +36,7 @@ final readonly class ThemeAssets
         private Theme $theme,
         private TemplatePaths $paths,
         private TokenStylesheet $stylesheet,
+        private ModuleAssets $modules,
         private ThemeLoader $loader = new ThemeLoader(),
     ) {
     }
@@ -56,10 +59,9 @@ final readonly class ThemeAssets
             return null;
         }
 
-        $themes = $admin ? [TemplatePaths::defaultTheme()] : $this->paths->themes;
-        foreach ([...array_map(static fn (string $theme): string => $theme . '/assets', $themes), TemplatePaths::coreAssets()] as $folder) {
+        foreach ($this->folders($admin, $path) as $folder => $relative) {
             $root = realpath($folder);
-            $file = realpath($folder . '/' . $path);
+            $file = realpath($folder . '/' . $relative);
             if ($root === false || $file === false || !str_starts_with($file, $root . DIRECTORY_SEPARATOR) || !is_file($file)) {
                 continue;
             }
@@ -70,5 +72,28 @@ final readonly class ThemeAssets
         }
 
         return null;
+    }
+
+    /**
+     * Where to look for a file, in order: folder => path inside it.
+     *
+     * @return iterable<string, string>
+     */
+    private function folders(bool $admin, string $path): iterable
+    {
+        if (str_starts_with($path, ModuleAssets::PREFIX)) {
+            [$module, $file] = explode('/', substr($path, strlen(ModuleAssets::PREFIX)), 2) + [1 => ''];
+            $folder = $this->modules->folder($module);
+            if ($folder !== null) {
+                yield $folder => $file;
+            }
+
+            return;
+        }
+
+        foreach ($admin ? [TemplatePaths::defaultTheme()] : $this->paths->themes as $theme) {
+            yield $theme . '/assets' => $path;
+        }
+        yield TemplatePaths::coreAssets() => $path;
     }
 }

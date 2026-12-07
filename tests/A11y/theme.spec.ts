@@ -152,9 +152,14 @@ test('with reduced motion nothing animates', async ({ page }) => {
 });
 
 test('theme files are served with caching headers, and theme.json is not', async ({ request }) => {
-  const css = await request.get(`${GALLERY}/assets/css/site.css?v=1`);
+  // Only the deployment's own version is kept for a year; any other version, or none, for five minutes (ADR-0100).
+  const html = await (await request.get(`${GALLERY}/theme/default`)).text();
+  const versioned = html.match(/\/assets\/css\/site\.css\?v=[^"&]+/)?.[0];
+  expect(versioned).toBeDefined();
+  const css = await request.get(`${GALLERY}${versioned}`);
   expect(css.status()).toBe(200);
   expect(css.headers()['cache-control']).toBe('public, max-age=31536000, immutable');
+  expect((await request.get(`${GALLERY}/assets/css/site.css?v=old`)).headers()['cache-control']).toBe('public, max-age=300');
   expect((await request.get(`${GALLERY}/assets/tokens.css`)).status()).toBe(200);
   expect((await request.get(`${GALLERY}/assets/..%2Ftheme.json`)).status()).not.toBe(200);
 });

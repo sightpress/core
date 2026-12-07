@@ -26,6 +26,8 @@ use SplFileInfo;
  *   includes core's `<head>` partial (themes can't drop meta, canonical links or JSON-LD) — the search form is one
  *   of the required templates;
  * - nothing is loaded from another server ({@see ThemeRemoteAssets});
+ * - no script blocks rendering: every `<script src>` has `defer`, `async` or `type="module"`
+ *   ({@see ThemeBlockingScripts}, ADR-0100);
  * - on a site with one language, no language switcher is shown ({@see ThemeLanguageSwitcher}, D55);
  * - the package ships no screenshot or preview output (`screenshot.*`, `build/`, `theme-preview/`): screenshots are
  *   always made from the preview page (D52). Files the package leaves out (`export-ignore` in `.gitattributes`)
@@ -45,6 +47,7 @@ final readonly class ThemeChecker
         private ThemeValidator $validator = new ThemeValidator(),
         private ThemeRemoteAssets $remote = new ThemeRemoteAssets(),
         private ThemeLanguageSwitcher $switcher = new ThemeLanguageSwitcher(),
+        private ThemeBlockingScripts $scripts = new ThemeBlockingScripts(),
     ) {
     }
 
@@ -74,7 +77,7 @@ final readonly class ThemeChecker
         foreach ($validation->issues as $issue) {
             $problems[] = $issue->message;
         }
-        array_push($problems, ...self::templates($directory, $manifest), ...self::previewOutput($directory), ...$this->remote->problems($loaded), ...$this->switcher->problems($directory));
+        array_push($problems, ...self::templates($directory, $manifest), ...self::previewOutput($directory), ...$this->remote->problems($loaded), ...$this->switcher->problems($directory), ...$this->scripts->problems($directory . '/templates'));
 
         return new ThemeCheck($manifest->name ?? $loaded->label, $problems, $validation->checks);
     }

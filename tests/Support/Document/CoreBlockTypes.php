@@ -8,6 +8,7 @@ use ReflectionClass;
 use SightPress\Core\Block\Code\CodeLanguages;
 use SightPress\Core\Block\Type;
 use SightPress\Core\Content\CodeLanguageCatalogue;
+use SightPress\Core\Template\AssetUrls;
 use SightPress\Core\Template\Translations;
 use Symfony\Component\Translation\Translator;
 use SightPress\Core\Contact\ContactFormBlock;
@@ -39,7 +40,7 @@ final class CoreBlockTypes
             ContactFormBlock::class, PageListBlock::class,
         ] as $class) {
             if ($class === Type\CodeBlock::class) {
-                $types[] = ['module' => 'core', 'type' => new Type\CodeBlock(new CodeLanguageCatalogue(CodeLanguages::all()), new Translations(new Translator('en-GB')))];
+                $types[] = ['module' => 'core', 'type' => new Type\CodeBlock(new CodeLanguageCatalogue(CodeLanguages::all()), new Translations(new Translator('en-GB')), new AssetUrls())];
                 continue;
             }
             $reflection = new ReflectionClass($class);

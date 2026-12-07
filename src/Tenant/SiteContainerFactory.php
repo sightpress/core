@@ -38,6 +38,7 @@ use SightPress\Core\Infrastructure\Privacy\SiteConsent;
 use SightPress\Module\Privacy\ConsentManager;
 use Composer\InstalledVersions;
 use SightPress\Core\Template\AssetUrls;
+use SightPress\Core\Template\ModuleAssets;
 use SightPress\Core\Template\TemplateExtension;
 use SightPress\Core\Template\Viewer;
 use SightPress\Core\Template\TemplatePaths;
@@ -348,10 +349,11 @@ final class SiteContainerFactory
                 $config->debug,
             )),
             TemplateRenderer::class => autowire(),
-            // asset() addresses carry the site theme's version, so a theme change reaches browsers at once.
+            // asset() addresses carry the version of core, the site theme and its modules with files, so an update
+            // reaches browsers at once (ADR-0100).
             AssetUrls::class => factory(static fn (ContainerInterface $container): AssetUrls => new AssetUrls(
                 '/assets/',
-                Services::get($container, SiteTheme::class)->assetVersion(InstalledVersions::getReference('sightpress/core')),
+                Services::get($container, SiteTheme::class)->assetVersion(self::deployedVersion(Services::get($container, ModuleAssets::class))),
                 $site->storage->cdnUrl === null ? [] : new PublishedAssets($config)->urls(Services::get($container, SiteTheme::class)->theme()->manifest(), $site->storage->cdnUrl),
                 $site->storage->cdnUrl ?? '',
             )),
@@ -403,6 +405,18 @@ final class SiteContainerFactory
             BlockIconCatalogue::class => factory(static fn (ContainerInterface $container): BlockIconCatalogue => BlockIconCatalogue::fromRegistry(
                 Services::get($container, ModuleRegistry::class),
             )),
+            ModuleAssets::class => factory(static fn (ContainerInterface $container): ModuleAssets => Services::get($container, ModuleRegistry::class)->assets()),
         ];
+    }
+
+    /**
+     * Core's version, and the versions of the modules with files when there are any.
+     */
+    private static function deployedVersion(ModuleAssets $modules): string
+    {
+        $core = (string) InstalledVersions::getReference('sightpress/core');
+        $versions = $modules->version();
+
+        return $versions === '' ? $core : $core . '|' . $versions;
     }
 }

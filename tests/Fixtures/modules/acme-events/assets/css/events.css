@@ -1,0 +1,2 @@
+/* The events list of the acme/events fixture module, served at /assets/modules/acme.events/css/events.css. */
+.acme-events { display: grid; gap: 1rem; }

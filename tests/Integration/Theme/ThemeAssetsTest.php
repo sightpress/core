@@ -7,8 +7,13 @@ namespace SightPress\Core\Tests\Integration\Theme;
 use Nyholm\Psr7\ServerRequest;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
+use SightPress\Core\Infrastructure\Container\Services;
 use SightPress\Core\Kernel;
 use SightPress\Core\Module\CoreModules;
+use SightPress\Core\Template\AssetUrls;
+use SightPress\Core\Tenant\Site;
+use SightPress\Core\Tenant\SiteContainerFactory;
+use SightPress\Core\Tenant\SiteRepository;
 use SightPress\Core\Tenant\TenantConfigLoader;
 use SightPress\Core\Tests\Support\SiteFixture;
 use SightPress\Core\Tests\Support\TestProject;
@@ -47,13 +52,35 @@ final class ThemeAssetsTest extends TestCase
 
     public function testTheStylesheetIsServedAndCachedForAYearWhenVersioned(): void
     {
-        $response = $this->kernel->handle(new ServerRequest('GET', 'http://example.org/assets/css/site.css?v=1')->withQueryParams(['v' => '1']));
+        $url = $this->assetUrl('css/site.css');
+        parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
+        $response = $this->kernel->handle(new ServerRequest('GET', 'http://example.org' . $url)->withQueryParams($query));
 
         self::assertSame(200, $response->getStatusCode());
         self::assertSame('text/css; charset=utf-8', $response->getHeaderLine('Content-Type'));
         self::assertSame('public, max-age=31536000, immutable', $response->getHeaderLine('Cache-Control'));
         self::assertStringContainsString('.skip-link', (string) $response->getBody());
         self::assertNotSame('', $response->getHeaderLine('ETag'));
+    }
+
+    public function testTheAdminPanelsAndCoresOwnFilesAreVersionedTheSameWay(): void
+    {
+        foreach (['admin/css/admin.css', 'admin/js/site.js', 'js/code.js', 'js/embed.js'] as $path) {
+            $url = $this->assetUrl($path);
+            parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
+            self::assertArrayHasKey('v', $query, $path);
+            $response = $this->kernel->handle(new ServerRequest('GET', 'http://example.org' . $url)->withQueryParams($query));
+            self::assertSame(200, $response->getStatusCode(), $path);
+            self::assertSame('public, max-age=31536000, immutable', $response->getHeaderLine('Cache-Control'), $path);
+        }
+    }
+
+    public function testAnAddressWithAnotherVersionIsCachedBriefly(): void
+    {
+        $response = $this->kernel->handle(new ServerRequest('GET', 'http://example.org/assets/css/site.css?v=1')->withQueryParams(['v' => '1']));
+
+        self::assertSame(200, $response->getStatusCode());
+        self::assertSame('public, max-age=300', $response->getHeaderLine('Cache-Control'));
     }
 
     public function testTheTokensBecomeCustomPropertiesForEveryMode(): void
@@ -81,5 +108,13 @@ final class ThemeAssetsTest extends TestCase
         foreach (['/assets/../theme.json', '/assets/../templates/master.html.twig', '/assets/css/missing.css'] as $path) {
             self::assertSame(404, $this->kernel->handle(new ServerRequest('GET', 'http://example.org' . $path))->getStatusCode(), $path);
         }
+    }
+
+    private function assetUrl(string $path): string
+    {
+        $site = Services::get($this->kernel->container(), SiteRepository::class)->find('demo');
+        self::assertInstanceOf(Site::class, $site);
+
+        return Services::get(Services::get($this->kernel->container(), SiteContainerFactory::class)->forSite($site), AssetUrls::class)->url($path);
     }
 }

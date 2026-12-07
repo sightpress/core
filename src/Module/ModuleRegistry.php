@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SightPress\Core\Module;
 
 use SightPress\Core\Module\Registrar\ModuleScopedRegistrar;
+use SightPress\Core\Template\ModuleAssets;
 use SightPress\Module\Access\Permission;
 use SightPress\Module\Admin\AdminMenuItem;
 use SightPress\Module\Assistant\AssistantProvider;
@@ -128,6 +129,9 @@ final class ModuleRegistry
     /** @var array<string, Registered<CodeLanguage>> id or alias → language */
     private array $codeLanguages = [];
 
+    /** @var array<string, Registered<LoadedModule>> module id → the external module, for its static files */
+    private array $external = [];
+
     /** @var list<UnavailableModule> */
     private array $failures = [];
 
@@ -152,6 +156,9 @@ final class ModuleRegistry
             try {
                 $registry->requires[$id] = $module->requiredIds();
                 $module->module->register(new ModuleScopedRegistrar($id, $registry));
+                if ($module->external) {
+                    $registry->external[$id] = new Registered($id, $module);
+                }
             } catch (Throwable $exception) {
                 if (!$module->external) {
                     throw $exception instanceof InvalidValueException ? new ModuleException(
@@ -233,6 +240,7 @@ final class ModuleRegistry
         $copy->consentPurposes = self::keep($this->consentPurposes, $on);
         $copy->placeholders = self::keep($this->placeholders, $on);
         $copy->codeLanguages = self::keep($this->codeLanguages, $on);
+        $copy->external = self::keep($this->external, $on);
 
         return $copy;
     }
@@ -722,6 +730,19 @@ final class ModuleRegistry
     public function scheduledJobs(): array
     {
         return array_values($this->scheduledJobs);
+    }
+
+    /**
+     * The static files of the external modules that have an `assets/` folder (ADR-0100).
+     */
+    public function assets(): ModuleAssets
+    {
+        $folders = array_filter(array_map(static fn (Registered $module): ?ModuleAssetFolder => ModuleAssetFolder::of($module->item), $this->external));
+
+        return new ModuleAssets(
+            array_map(static fn (ModuleAssetFolder $folder): string => $folder->directory, $folders),
+            array_map(static fn (ModuleAssetFolder $folder): string => $folder->version, $folders),
+        );
     }
 
     /**

@@ -9,6 +9,8 @@ use Nyholm\Psr7\ServerRequest;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
+use SightPress\Core\Template\AssetUrls;
+use SightPress\Core\Template\ModuleAssets;
 use SightPress\Core\Template\TemplatePaths;
 use SightPress\Core\Tests\Support\TemporaryDirectory;
 use SightPress\Core\Theme\Color;
@@ -28,6 +30,8 @@ use Slim\Exception\HttpNotFoundException;
 #[UsesClass(TokenStylesheet::class)]
 #[UsesClass(Color::class)]
 #[UsesClass(TemplatePaths::class)]
+#[UsesClass(AssetUrls::class)]
+#[UsesClass(ModuleAssets::class)]
 final class ThemeAssetHandlerTest extends TestCase
 {
     private TemporaryDirectory $directory;
@@ -47,9 +51,11 @@ final class ThemeAssetHandlerTest extends TestCase
                 new Theme('t', 'T', '1', $d->path . '/theme', $tokens),
                 new TemplatePaths([$d->path . '/theme'], TemplatePaths::core()),
                 new TokenStylesheet(),
+                new ModuleAssets(),
             ),
             $factory,
             $factory,
+            new AssetUrls('/assets/', 'abc'),
         );
     }
 
@@ -83,6 +89,14 @@ final class ThemeAssetHandlerTest extends TestCase
         $response = $this->handler->handle(self::request('css/site.css', '?v='));
 
         self::assertSame('public, max-age=300', $response->getHeaderLine('Cache-Control'));
+    }
+
+    public function testAnotherVersionIsCachedBriefly(): void
+    {
+        // During a rolling update a server with the old files must not answer the new address for a year, nor may
+        // anyone make an address of their own that is kept for good.
+        self::assertSame('public, max-age=300', $this->handler->handle(self::request('css/site.css', '?v=old'))->getHeaderLine('Cache-Control'));
+        self::assertSame('public, max-age=300', $this->handler->handle(self::request('css/site.css', '?v[]=abc'))->getHeaderLine('Cache-Control'));
     }
 
     public function testAMatchingEtagAnswersNotModified(): void

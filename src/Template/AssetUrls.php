@@ -26,6 +26,16 @@ final readonly class AssetUrls
     }
 
     /**
+     * Whether a `?v=` value is the version this deployment puts in its addresses. Only then may a file be cached for
+     * good: during a rolling update a server that still runs the old version must not answer the new address with
+     * the old file for a year.
+     */
+    public function isCurrentVersion(string $version): bool
+    {
+        return $version !== '' && $version === $this->version;
+    }
+
+    /**
      * @param string $path relative path, for example `css/site.css`
      */
     public function url(string $path): string

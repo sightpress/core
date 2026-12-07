@@ -105,6 +105,8 @@ final class BlockModule implements ModuleInterface
         $services->autowire(SocialLinks::class);
         $services->autowire(SocialLinksBlock::class);
         $services->autowire(CodeBlock::class);
+        // Its script's address carries the site's asset version, so it renders with the site's templates.
+        $services->autowire(EmbedBlock::class);
         $services->autowire(TempestHighlighter::class);
         $services->autowire(RichTextSanitizer::class);
         $services->autowire(CoreDetails::class);

@@ -9,9 +9,13 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversNamespace;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\UsesClass;
+use PHPUnit\Framework\Attributes\UsesNamespace;
 use PHPUnit\Framework\TestCase;
 use SightPress\Core\Module\Listener;
+use Acme\Events\EventsModule;
 use SightPress\Core\Module\LoadedModule;
+use SightPress\Core\Module\ModuleAssetFolder;
+use SightPress\Core\Template\ModuleAssets;
 use SightPress\Core\Module\ModuleCandidate;
 use SightPress\Core\Module\ModuleCatalogue;
 use SightPress\Core\Module\ModuleException;
@@ -69,6 +73,8 @@ use stdClass;
 #[UsesClass(UnavailableModule::class)]
 #[UsesClass(ModuleSelection::class)]
 #[UsesClass(LoadedModule::class)]
+#[UsesClass(ModuleAssetFolder::class)]
+#[UsesClass(ModuleAssets::class)]
 final class ModuleRegistryTest extends TestCase
 {
     private const string TRANSLATIONS = __DIR__ . '/../../Fixtures/modules/acme-events/translations';
@@ -551,6 +557,18 @@ final class ModuleRegistryTest extends TestCase
         $this->expectExceptionMessage('Settings file missing.');
 
         $this->registry(new FakeModule('site', register: static fn (ModuleRegistrar $r) => throw new \RuntimeException('Settings file missing.')));
+    }
+
+    public function testTheStaticFilesOfExternalModulesThatAreOn(): void
+    {
+        $registry = ModuleRegistry::register(new ModuleLoader('0.7.0')->catalogue([
+            new ModuleCandidate(new FakeModule('user'), 'sightpress/core'),
+            new ModuleCandidate(new EventsModule(), 'acme/events', '*'),
+        ])->resolve(new ModuleSelection()));
+
+        self::assertSame(realpath(__DIR__ . '/../../Fixtures/modules/acme-events/assets'), $registry->assets()->folder(EventsModule::ID));
+        self::assertNull($registry->assets()->folder('user'), 'core\'s own modules keep their files in core');
+        self::assertNull($registry->only(['user'])->assets()->folder(EventsModule::ID), 'off for the site');
     }
 
     private function registry(FakeModule ...$modules): ModuleRegistry

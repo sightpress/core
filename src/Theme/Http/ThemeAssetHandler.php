@@ -9,12 +9,15 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Message\StreamFactoryInterface;
 use Psr\Http\Server\RequestHandlerInterface;
+use SightPress\Core\Template\AssetUrls;
 use SightPress\Core\Theme\ThemeAssets;
 use Slim\Exception\HttpNotFoundException;
 
 /**
- * `/assets/{path}`: sends a theme file with an `ETag`. URLs built by `asset()` carry a version (`?v=`), so those
- * are cached for a year; others for five minutes. SVG files get a policy that lets them run nothing.
+ * `/assets/{path}`: sends a theme file, an admin panel file or a module's file with an `ETag`. URLs built by
+ * `asset()` carry the deployment's version (`?v=`), so those are cached for a year and never asked for again
+ * (`immutable`, ADR-0100); any other version, or none, for five minutes. SVG files get a policy that lets them run
+ * nothing.
  */
 final readonly class ThemeAssetHandler implements RequestHandlerInterface
 {
@@ -24,6 +27,7 @@ final readonly class ThemeAssetHandler implements RequestHandlerInterface
         private ThemeAssets $assets,
         private ResponseFactoryInterface $responses,
         private StreamFactoryInterface $streams,
+        private AssetUrls $urls,
     ) {
     }
 
@@ -36,7 +40,8 @@ final readonly class ThemeAssetHandler implements RequestHandlerInterface
         }
 
         $etag = $asset->etag();
-        $versioned = ($request->getQueryParams()['v'] ?? '') !== '';
+        $version = $request->getQueryParams()['v'] ?? '';
+        $versioned = is_string($version) && $this->urls->isCurrentVersion($version);
         $response = $this->responses->createResponse()
             ->withHeader('ETag', $etag)
             ->withHeader('Cache-Control', $versioned ? 'public, max-age=31536000, immutable' : 'public, max-age=300')

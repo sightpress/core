@@ -11,6 +11,7 @@ use SightPress\Core\Content\BlockTypeCatalogue;
 use SightPress\Core\Infrastructure\Container\Services;
 use SightPress\Core\Kernel;
 use SightPress\Core\Navigation\AdminNavigation;
+use SightPress\Core\Template\AssetUrls;
 use SightPress\Core\Tenant\Site;
 use SightPress\Core\Tenant\SiteContainerFactory;
 use SightPress\Core\Tenant\SiteModules;
@@ -87,6 +88,18 @@ final class ExternalModuleDiscoveryTest extends TestCase
         self::assertSame([true, false], [$this->hasMenuItem('a'), $this->hasMenuItem('b')]);
         self::assertSame([true, false], [$this->hasBlock('a'), $this->hasBlock('b')]);
 
+        // Its static files (ADR-0100): served from its package's assets/ folder where it is on, with the deployment's
+        // version in the address, which only the sites that have it on carry.
+        $file = 'modules/' . self::MODULE . '/css/events.css';
+        [$urlA, $urlB] = [$this->assetUrl('a', $file), $this->assetUrl('b', $file)];
+        self::assertNotSame(explode('?', $urlA)[1] ?? '', explode('?', $urlB)[1] ?? '');
+        $response = new Browser($this->kernel, 'https://a.example')->request('GET', $urlA);
+        self::assertSame(200, $response->getStatusCode());
+        self::assertStringContainsString('.acme-events', (string) $response->getBody());
+        self::assertSame('public, max-age=31536000, immutable', $response->getHeaderLine('Cache-Control'));
+        self::assertSame('text/css; charset=utf-8', $response->getHeaderLine('Content-Type'));
+        self::assertSame(404, $this->get('b', '/assets/' . $file));
+
         self::assertSame(Command::SUCCESS, $this->console(['command' => 'site:module:list', 'slug' => 'b']));
         self::assertStringContainsString('acme.events (acme.events): off', $this->stdout);
         self::assertStringContainsString('acme/missing-class: unavailable, so it is off for every site. The module class Acme\Missing\Module does not exist.', $this->stdout);
@@ -155,6 +168,11 @@ final class ExternalModuleDiscoveryTest extends TestCase
     private function body(string $slug, string $path): string
     {
         return (string) new Browser($this->kernel, 'https://' . $slug . '.example')->request('GET', $path)->getBody();
+    }
+
+    private function assetUrl(string $slug, string $path): string
+    {
+        return Services::get($this->services($slug), AssetUrls::class)->url($path);
     }
 
     private function hasMenuItem(string $slug): bool

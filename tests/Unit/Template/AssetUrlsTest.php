@@ -20,6 +20,14 @@ final class AssetUrlsTest extends TestCase
         self::assertSame('/static/img/my%20logo.svg', new AssetUrls('/static/', '')->url('img/my logo.svg'));
     }
 
+    public function testKnowsItsOwnVersion(): void
+    {
+        self::assertTrue(new AssetUrls('/assets/', 'abc123')->isCurrentVersion('abc123'));
+        self::assertFalse(new AssetUrls('/assets/', 'abc123')->isCurrentVersion('abc'));
+        self::assertFalse(new AssetUrls('/assets/', '')->isCurrentVersion(''));
+        self::assertFalse(new AssetUrls()->isCurrentVersion('abc123'));
+    }
+
     /**
      * @return iterable<string, array{string}>
      */

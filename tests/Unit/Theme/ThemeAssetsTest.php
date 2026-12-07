@@ -8,6 +8,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
+use SightPress\Core\Template\ModuleAssets;
 use SightPress\Core\Template\TemplatePaths;
 use SightPress\Core\Tests\Support\TemporaryDirectory;
 use SightPress\Core\Theme\Color;
@@ -26,6 +27,7 @@ use SightPress\Core\Theme\TokenStylesheet;
 #[UsesClass(ThemeTokens::class)]
 #[UsesClass(TokenStylesheet::class)]
 #[UsesClass(TemplatePaths::class)]
+#[UsesClass(ModuleAssets::class)]
 final class ThemeAssetsTest extends TestCase
 {
     private TemporaryDirectory $directory;
@@ -49,7 +51,10 @@ final class ThemeAssetsTest extends TestCase
             new Theme('site', 'Site', '1.0.0', $d->path . '/site', $tokens),
             new TemplatePaths([$d->path . '/site', $d->path . '/missing', $d->path . '/default'], TemplatePaths::core()),
             new TokenStylesheet(),
+            new ModuleAssets(['acme.events' => $d->path . '/events/assets'], ['acme.events' => '1.0.0']),
         );
+        $d->write('events/assets/css/events.css', 'events css');
+        $d->write('site/assets/modules/acme.events/css/events.css', 'not the module');
     }
 
     protected function tearDown(): void
@@ -94,6 +99,14 @@ final class ThemeAssetsTest extends TestCase
         self::assertNotNull($css);
 
         self::assertSame((string) file_get_contents(TemplatePaths::coreAssets() . '/css/admin.css'), $css->contents);
+    }
+
+    public function testAModulesFilesComeFromItsOwnFolderOnly(): void
+    {
+        self::assertSame('events css', $this->assets->find('modules/acme.events/css/events.css')?->contents);
+        self::assertNull($this->assets->find('modules/acme.events/css/site.css'), 'never from a theme');
+        self::assertNull($this->assets->find('modules/acme.other/css/events.css'), 'a module that is off or has no files');
+        self::assertNull($this->assets->find('modules/acme.events.css'));
     }
 
     public function testTokensCssIsBuiltFromTheActiveTheme(): void

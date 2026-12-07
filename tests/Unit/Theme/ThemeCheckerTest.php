@@ -136,6 +136,16 @@ final class ThemeCheckerTest extends TestCase
         ], new ThemeChecker()->check($folder)->problems);
     }
 
+    public function testRefusesAScriptThatBlocksRendering(): void
+    {
+        $folder = $this->copy();
+        $this->directory->write('harbour/templates/partials/analytics.html.twig', '<script src="{{ asset(\'js/counter.js\') }}"></script>');
+
+        self::assertSame([
+            'templates/partials/analytics.html.twig loads a script that blocks rendering: add defer (or type="module") to <script src="{{ asset(\'js/counter.js\') }}">.',
+        ], new ThemeChecker()->check($folder)->problems);
+    }
+
     private function copy(): string
     {
         $source = new HarbourTheme()->paths()->root;

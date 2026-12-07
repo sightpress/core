@@ -102,7 +102,7 @@ final class MediaAdminHandlersTest extends TestCase
         self::assertMatchesRegularExpression('#<input type="file"[^>]+accept="\.jpg,\.png,#', $html);
         self::assertStringContainsString('<p id="media-upload-status" class="media-upload__status" aria-live="polite"></p>', $html);
         self::assertStringContainsString('There are no files yet. Upload one above.', $html);
-        self::assertMatchesRegularExpression('#<script src="/assets/[^"]*js/media-upload\.js[^"]*" data-form="upload" data-chunk-bytes="\d+"#', $html);
+        self::assertMatchesRegularExpression('#<script src="/assets/[^"]*js/media-upload\.js[^"]*" defer data-form="upload" data-chunk-bytes="\d+"#', $html);
     }
 
     public function testFilesAreAGridOfCardsOrADataTableAndTheChoiceIsKept(): void

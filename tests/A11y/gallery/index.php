@@ -32,6 +32,7 @@ use SightPress\Core\Module\ModuleRegistry;
 use SightPress\Core\Template\AssetUrls;
 use SightPress\Core\Template\DateFormatter;
 use SightPress\Core\Template\Message;
+use SightPress\Core\Template\ModuleAssets;
 use SightPress\Core\Template\TemplateExtension;
 use SightPress\Core\Template\TemplatePaths;
 use SightPress\Core\Template\TemplateRenderer;
@@ -53,15 +54,18 @@ date_default_timezone_set('UTC');
 $factory = new Psr17Factory();
 $current = new CurrentRequest();
 $paths = new TemplatePaths([__DIR__, TemplatePaths::defaultTheme()], TemplatePaths::core());
+// A deployment version, as a site has, so `asset()` addresses are the ones kept for a year (ADR-0100).
+$urls = new AssetUrls(version: 'gallery');
 $assets = new ThemeAssetHandler(
-    new ThemeAssets(new ThemeLoader()->load(TemplatePaths::defaultTheme()), $paths, new TokenStylesheet()),
+    new ThemeAssets(new ThemeLoader()->load(TemplatePaths::defaultTheme()), $paths, new TokenStylesheet(), new ModuleAssets()),
     $factory,
     $factory,
+    $urls,
 );
 $twig = new TwigFactory()->create(
     $paths,
     ModuleRegistry::register([]),
-    new TemplateExtension($current, new AssetUrls(), Translations::fromDirectories([]), new DateFormatter(), new Viewer('en-GB', 'UTC')),
+    new TemplateExtension($current, $urls, Translations::fromDirectories([]), new DateFormatter(), new Viewer('en-GB', 'UTC')),
     sys_get_temp_dir(),
     true,
 );

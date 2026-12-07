@@ -4,11 +4,14 @@
 // The component gallery (tests/A11y/gallery) and real sites for the sign-in pages (tests/A11y/sign-in), the content
 // blocks (tests/A11y/blocks), the admin panel (tests/A11y/admin) and the demo site the crawl checks (tests/A11y/demo,
 // made with site:create --with-demo-content; a second copy runs the journeys of journeys.spec.ts) run on PHP's
-// built-in web server; Playwright starts them.
+// built-in web server; Playwright starts them. asset-delivery.spec.ts runs on its own (playwright.skeleton.config.ts).
 import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests/A11y',
+  // Needs a site made in the skeleton, which would replace its "No site configured" page: run it afterwards with
+  // playwright.skeleton.config.ts (see .github/workflows/a11y.yml).
+  testIgnore: '**/asset-delivery.spec.ts',
   forbidOnly: !!process.env.CI,
   retries: 0,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',

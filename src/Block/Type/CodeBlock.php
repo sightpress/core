@@ -10,6 +10,7 @@ use SightPress\Core\Block\Html;
 use SightPress\Core\Block\Rule\CodeVariantsRule;
 use SightPress\Core\Block\Schema\SchemaConstraints;
 use SightPress\Core\Content\CodeLanguageCatalogue;
+use SightPress\Core\Template\AssetUrls;
 use SightPress\Core\Template\Message;
 use SightPress\Core\Template\Translations;
 use SightPress\Module\Block\BlockContext;
@@ -36,6 +37,7 @@ final readonly class CodeBlock implements StyledBlockType
     public function __construct(
         private CodeLanguageCatalogue $languages,
         private Translations $translations,
+        private AssetUrls $assets,
     ) {
     }
 
@@ -117,7 +119,7 @@ final readonly class CodeBlock implements StyledBlockType
         return '<figure class="block-code' . (($data['wrap'] ?? false) === true ? ' block-code--wrap' : '') . '" data-code'
             . ($several ? ' data-code-tabs="' . Html::e($this->words(new Message('Versions of this code'), $context)) . '"' : '') . '>' . $html
             . ($caption === '' ? '' : '<figcaption>' . Html::e($caption) . '</figcaption>')
-            . '</figure><script type="module" src="/assets/js/code.js"></script>';
+            . '</figure><script type="module" src="' . Html::e($this->assets->url('js/code.js')) . '"></script>';
     }
 
     public function renderMarkdown(array $data, BlockContext $context): string

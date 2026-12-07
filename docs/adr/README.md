@@ -117,5 +117,6 @@ An ADR records one decision: the context, the decision and its consequences. It 
 | [0097](0097-module-interface-0-7-cache-contract.md) | `module-interface` 0.7: the cache contract | Proposed |
 | [0098](0098-search-at-scale.md) | Search at scale | Proposed |
 | [0099](0099-responsive-images.md) | Responsive images | Proposed |
+| [0100](0100-asset-delivery.md) | Asset delivery | Proposed |
 
 When an ADR's status changes, update it here too.

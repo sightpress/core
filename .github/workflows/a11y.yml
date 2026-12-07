@@ -5,7 +5,9 @@
 # and a second copy of it runs the journeys from start to finish with the codes read from its emails
 # (tests/A11y/journeys.spec.ts). Other copies crawl a second theme and a site in MinIO behind a CDN address, and walk
 # through themes and large uploads (crawl-themes-storage.spec.ts, journeys-themes-media.spec.ts).
-# Core is mounted into the skeleton through its path repository, so this branch of core is tested.
+# Core is mounted into the skeleton through its path repository, so this branch of core is tested. After the scan, a
+# demo site made in the skeleton for 127.0.0.1 checks asset delivery through the skeleton's nginx: compression, cache
+# headers and no render-blocking script (tests/A11y/asset-delivery.spec.ts, with Lighthouse).
 # Playwright also starts core's component gallery (tests/A11y/gallery) on PHP's built-in web server, which needs
 # PHP and core's Composer dependencies on the runner.
 name: Accessibility
@@ -26,7 +28,7 @@ jobs:
   axe:
     name: Playwright and axe
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
         with:
@@ -62,6 +64,7 @@ jobs:
           echo "UID=$(id -u)" > .env
           echo "GID=$(id -g)" >> .env
           echo "COMPOSE_FILE=docker-compose.yml:docker-compose.siblings.yml" >> .env
+          echo "APP_SECRET=$(openssl rand -hex 32)" >> .env
           docker compose up --detach --build --wait
 
       # On its first start the PHP container runs composer install before PHP-FPM listens.
@@ -111,6 +114,20 @@ jobs:
         env:
           SIGHTPRESS_BASE_URL: http://localhost:8080
         run: npx playwright test
+
+      # After the scan, which needs the skeleton without a site ("No site configured"): a demo site served by the
+      # skeleton's nginx at http://127.0.0.1:8080 for tests/A11y/asset-delivery.spec.ts.
+      - name: Make a demo site in the skeleton
+        working-directory: skeleton
+        run: >-
+          docker compose exec -T php bin/sightpress site:create demo --no-interaction --domain=127.0.0.1
+          --db=sqlite:////app/sites/demo.sqlite --owner-type=organization --locale=en-GB --timezone=Europe/London
+          --name="Riverside Library" --url=http://127.0.0.1:8080 --admin-email=ada@example.org
+          --admin-first-name=Ada --admin-last-name=Lovelace --with-demo-content
+
+      - name: Check asset delivery through the skeleton's nginx (Lighthouse)
+        working-directory: core
+        run: npx playwright test -c playwright.skeleton.config.ts
 
       - name: Upload the Playwright report
         if: ${{ failure() }}
