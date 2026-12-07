@@ -553,18 +553,6 @@
         <target>All pages</target>
       </segment>
     </unit>
-    <unit id="061e01aaef1f6aa2">
-      <segment>
-        <source>All pages (1)</source>
-        <target>All pages (1)</target>
-      </segment>
-    </unit>
-    <unit id="02ac9d318c8d33fc">
-      <segment>
-        <source>All pages ({count})</source>
-        <target>All pages ({count})</target>
-      </segment>
-    </unit>
     <unit id="6473ccf96fd69ec9">
       <segment>
         <source>All versions</source>
@@ -2333,12 +2321,6 @@
       <segment>
         <source>Help with SightPress</source>
         <target>Help with SightPress</target>
-      </segment>
-    </unit>
-    <unit id="b8b1a80738820c43">
-      <segment>
-        <source>Hide the pages under</source>
-        <target>Hide the pages under</target>
       </segment>
     </unit>
     <unit id="6e6369c776c80c95">
@@ -5869,12 +5851,6 @@
         <target>The page does not accept this kind of request. Go back and try again.</target>
       </segment>
     </unit>
-    <unit id="2a8efed151f45bcd">
-      <segment>
-        <source>The page goes to the end of the pages there.</source>
-        <target>The page goes to the end of the pages there.</target>
-      </segment>
-    </unit>
     <unit id="b47243e627f0b9d7">
       <segment>
         <source>The page has not been saved.</source>
@@ -5981,12 +5957,6 @@
       <segment>
         <source>The page that was at /{path} has been deleted. Choose an address that is in use.</source>
         <target>The page that was at /{path} has been deleted. Choose an address that is in use.</target>
-      </segment>
-    </unit>
-    <unit id="ce591068bdf6a80e">
-      <segment>
-        <source>The page this one belongs to. Its address starts with that page’s address.</source>
-        <target>The page this one belongs to. Its address starts with that page’s address.</target>
       </segment>
     </unit>
     <unit id="6df84bf6172f97cd">
@@ -14951,6 +14921,138 @@
       <segment>
         <source>You only need this after a change made outside the site, for example a file changed on the server. Every page is made again the next time someone visits it, so the site may be slower for a few minutes.</source>
         <target>You only need this after a change made outside the site, for example a file changed on the server. Every page is made again the next time someone visits it, so the site may be slower for a few minutes.</target>
+      </segment>
+    </unit>
+    <unit id="e570371173b456fb">
+      <segment>
+        <source>Find the page it goes under</source>
+        <target>Find the page it goes under</target>
+      </segment>
+    </unit>
+    <unit id="46c1c2fee6e320d3">
+      <segment>
+        <source>Find where to move it</source>
+        <target>Find where to move it</target>
+      </segment>
+    </unit>
+    <unit id="7183911a9fb18f20">
+      <segment>
+        <source>Last changed, newest first</source>
+        <target>Last changed, newest first</target>
+      </segment>
+    </unit>
+    <unit id="4fc7ef9e1a69779a">
+      <segment>
+        <source>No page has “{text}” in its title. Search again, or choose one of these.</source>
+        <target>No page has “{text}” in its title. Search again, or choose one of these.</target>
+      </segment>
+    </unit>
+    <unit id="e070101e042f1fea">
+      <segment>
+        <source>Pages at the top level ({count})</source>
+        <target>Pages at the top level ({count})</target>
+      </segment>
+    </unit>
+    <unit id="7f2c7d882f396c6f">
+      <segment>
+        <source>Pages of the list</source>
+        <target>Pages of the list</target>
+      </segment>
+    </unit>
+    <unit id="4823711800a13b6a">
+      <segment>
+        <source>Pages of the list of people</source>
+        <target>Pages of the list of people</target>
+      </segment>
+    </unit>
+    <unit id="04a5701b159f9c5a">
+      <segment>
+        <source>Pages under a page you can’t open ({count})</source>
+        <target>Pages under a page you can’t open ({count})</target>
+      </segment>
+    </unit>
+    <unit id="f71bab986038a2d6">
+      <segment>
+        <source>Pages under “{title}” ({count})</source>
+        <target>Pages under “{title}” ({count})</target>
+      </segment>
+    </unit>
+    <unit id="dec0c3ed2bd195af">
+      <segment>
+        <source>Showing {from} to {to} of {total}.</source>
+        <target>Showing {from} to {to} of {total}.</target>
+      </segment>
+    </unit>
+    <unit id="7a959179fa7100a6">
+      <segment>
+        <source>Sort the pages found by</source>
+        <target>Sort the pages found by</target>
+      </segment>
+    </unit>
+    <unit id="2ef62a820a80f8bd">
+      <segment>
+        <source>Start a new page under “{title}”</source>
+        <target>Start a new page under “{title}”</target>
+      </segment>
+    </unit>
+    <unit id="ca2e1f45361ca0f0">
+      <segment>
+        <source>The new page</source>
+        <target>The new page</target>
+      </segment>
+    </unit>
+    <unit id="cc1672fcb2233525">
+      <segment>
+        <source>The page goes to the end of the pages there. Only the pages at the top level are listed here: to move it under another page, find that page first.</source>
+        <target>The page goes to the end of the pages there. Only the pages at the top level are listed here: to move it under another page, find that page first.</target>
+      </segment>
+    </unit>
+    <unit id="e716b4b7e6db9394">
+      <segment>
+        <source>The page this one belongs to. Its address starts with that page’s address. Only the pages at the top level are listed here: to put it under another page, find that page first.</source>
+        <target>The page this one belongs to. Its address starts with that page’s address. Only the pages at the top level are listed here: to put it under another page, find that page first.</target>
+      </segment>
+    </unit>
+    <unit id="0d6f124fa439ed66">
+      <segment>
+        <source>The pages with “{text}” in their title, up to {max}. The page goes to the end of the pages there.</source>
+        <target>The pages with “{text}” in their title, up to {max}. The page goes to the end of the pages there.</target>
+      </segment>
+    </unit>
+    <unit id="804de3a105fde927">
+      <segment>
+        <source>The pages with “{text}” in their title, up to {max}. The page this one belongs to: its address starts with that page’s address.</source>
+        <target>The pages with “{text}” in their title, up to {max}. The page this one belongs to: its address starts with that page’s address.</target>
+      </segment>
+    </unit>
+    <unit id="8c09b10a794345b1">
+      <segment>
+        <source>There are no pages under this page yet.</source>
+        <target>There are no pages under this page yet.</target>
+      </segment>
+    </unit>
+    <unit id="f5fa578163a68e6d">
+      <segment>
+        <source>Title, A to Z</source>
+        <target>Title, A to Z</target>
+      </segment>
+    </unit>
+    <unit id="f61dd2542ac99ed5">
+      <segment>
+        <source>Top level</source>
+        <target>Top level</target>
+      </segment>
+    </unit>
+    <unit id="4dd24cc390d53c86">
+      <segment>
+        <source>Where you are in the site</source>
+        <target>Where you are in the site</target>
+      </segment>
+    </unit>
+    <unit id="e94c1862bee3b4fd">
+      <segment>
+        <source>a page you can’t open</source>
+        <target>a page you can’t open</target>
       </segment>
     </unit>
   </file>

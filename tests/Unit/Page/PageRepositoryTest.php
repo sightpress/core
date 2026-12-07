@@ -54,6 +54,8 @@ final class PageRepositoryTest extends TestCase
 
         self::assertSame([$about->id(), $contact->id()], array_map(static fn (Page $p) => $p->id(), $this->pages->children(null)));
         self::assertSame([$history->id(), $team->id()], array_map(static fn (Page $p) => $p->id(), $this->pages->children($found)));
+        self::assertSame(2, $this->pages->countChildren(null));
+        self::assertSame(2, $this->pages->countChildren($found));
         self::assertSame(
             [$history->id(), $team->id(), $people->id()],
             array_map(static fn (Page $p) => $p->id(), $this->pages->descendants($found)),

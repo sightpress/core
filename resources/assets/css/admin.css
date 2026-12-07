@@ -112,11 +112,15 @@
 .admin-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-5); }
 .admin-filters h2 { flex: 1 1 100%; margin: 0; }
 .admin-filters .field { margin: 0; }
-.page-list, .page-tree { padding-inline-start: var(--space-4); }
-.page-list li, .page-tree li { margin-bottom: var(--space-2); }
+.page-list { padding-inline-start: var(--space-4); }
+.page-list li { margin-bottom: var(--space-2); }
 .page-list__meta { display: block; color: var(--color-text-muted); font-size: var(--font-size-small); }
 .page-list__url { overflow-wrap: anywhere; }
-.page-tree__toggle { display: block; margin-block: var(--space-1); }
+/* H-2.9: where a level of the page list is, and the links to the other screenfuls of a long list */
+.breadcrumb ol, .pagination ul { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); padding: 0; margin: 0 0 var(--space-4); list-style: none; }
+.breadcrumb li { overflow-wrap: anywhere; }
+.breadcrumb li + li::before { content: "›"; content: "›" / ""; margin-inline-end: var(--space-3); color: var(--color-text-muted); }
+.breadcrumb [aria-current], .pagination [aria-current] { font-weight: 700; }
 .page-editor__status { color: var(--color-text-muted); overflow-wrap: anywhere; }
 .page-editor__save { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-block: var(--space-4); }
 .page-editor__save .field-hint { margin: 0; }

@@ -103,6 +103,33 @@ final readonly class AnalyticsStore
     }
 
     /**
+     * Page views and visitors per day of the raw hits from `$from` to `$to` (both included), counted by the
+     * database instead of reading every hit (H-2.9): the totals of the days not rolled up yet. Visitor keys are
+     * hexadecimal, so counting them in SQL gives what the aggregator counts.
+     *
+     * @return list<array{day: string, metric: string, item: string, value: int}>
+     */
+    public function viewTotals(string $from, string $to): array
+    {
+        $rows = $this->connection->createQueryBuilder()
+            ->select('day_on', 'COUNT(*)', 'COUNT(DISTINCT visitor_key)')
+            ->from(self::HITS)
+            ->where('kind = :view', 'day_on >= :from', 'day_on <= :to')
+            ->setParameter('view', Hit::VIEW)
+            ->setParameter('from', $from)
+            ->setParameter('to', $to)
+            ->groupBy('day_on')
+            ->executeQuery()->fetchAllNumeric();
+        $figures = [];
+        foreach ($rows as [$day, $views, $visitors]) {
+            $figures[] = ['day' => self::text($day), 'metric' => Metric::VIEWS, 'item' => '', 'value' => (int) self::text($views)];
+            $figures[] = ['day' => self::text($day), 'metric' => Metric::VISITORS, 'item' => '', 'value' => (int) self::text($visitors)];
+        }
+
+        return $figures;
+    }
+
+    /**
      * The stored figures of one day.
      *
      * @return list<array{metric: string, dimension: string, item: string, value: int}>

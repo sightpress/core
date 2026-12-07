@@ -18,7 +18,8 @@ Old addresses keep working. ADR-0027.
   pages under it, every translation and older version). Its address then tells visitors and search engines the
   page is gone, until a new page uses it.
 - **Place in the site** (`page.edit.any`): *Move up*, *Move down*, *Move under the page before it*, *Move out to
-  the level above*, and *Move to* (the top level or under any other page). Pages under it move with it.
+  the level above*, and *Move to* (the top level or a page there; to move it under another page, find that page by
+  its title first with *Find where to move it*, up to 20 pages). Pages under it move with it.
 
 ## Redirects
 

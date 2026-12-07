@@ -225,14 +225,14 @@ test('nothing private can be indexed', async ({ request }) => {
 const SCREENS: Record<'admin' | 'editor' | 'contributor', string[]> = {
   admin: [
     '/account', '/account/data', '/admin', '/admin/analytics', '/admin/analytics/delete', '/admin/appearance', '/admin/appearance/colours', '/admin/audit', '/admin/features', '/admin/media', '/admin/media/{id}', '/admin/media/{id}/delete', '/admin/menus', '/admin/menus/{id}',
-    '/admin/pages', '/admin/pages/new', '/admin/pages/{id}', '/admin/pages/{id}/revisions', '/admin/pages/{id}/revisions/{id}', '/admin/redirects', '/admin/settings', '/admin/settings/branding', '/admin/settings/languages', '/admin/settings/performance', '/admin/settings/privacy', '/admin/settings/privacy/policy', '/admin/settings/privacy/record', '/admin/settings/security', '/admin/settings/sign-up', '/admin/settings/storage',
+    '/admin/pages', '/admin/pages?under={id}', '/admin/pages/new', '/admin/pages/new?under={id}', '/admin/pages/{id}', '/admin/pages/{id}/revisions', '/admin/pages/{id}/revisions/{id}', '/admin/redirects', '/admin/settings', '/admin/settings/branding', '/admin/settings/languages', '/admin/settings/performance', '/admin/settings/privacy', '/admin/settings/privacy/policy', '/admin/settings/privacy/record', '/admin/settings/security', '/admin/settings/sign-up', '/admin/settings/storage',
     '/admin/roles', '/admin/roles/new', '/admin/roles/{name}', '/admin/users', '/admin/users/invite', '/admin/users/{id}', '/admin/users/{id}/data', '/admin/users/{id}/delete',
   ],
   editor: [
-    '/account', '/account/data', '/admin', '/admin/analytics', '/admin/media', '/admin/media/{id}', '/admin/media/{id}/delete', '/admin/menus', '/admin/menus/{id}', '/admin/pages',
-    '/admin/pages/new', '/admin/pages/{id}', '/admin/pages/{id}/revisions', '/admin/pages/{id}/revisions/{id}', '/admin/redirects', '/admin/users/invite',
+    '/account', '/account/data', '/admin', '/admin/analytics', '/admin/media', '/admin/media/{id}', '/admin/media/{id}/delete', '/admin/menus', '/admin/menus/{id}', '/admin/pages', '/admin/pages?under={id}',
+    '/admin/pages/new', '/admin/pages/new?under={id}', '/admin/pages/{id}', '/admin/pages/{id}/revisions', '/admin/pages/{id}/revisions/{id}', '/admin/redirects', '/admin/users/invite',
   ],
-  contributor: ['/account', '/account/data', '/admin', '/admin/media', '/admin/media/{id}', '/admin/pages', '/admin/pages/new', '/admin/pages/{id}', '/admin/pages/{id}/revisions', '/admin/pages/{id}/revisions/{id}'],
+  contributor: ['/account', '/account/data', '/admin', '/admin/media', '/admin/media/{id}', '/admin/pages', '/admin/pages?under={id}', '/admin/pages/new', '/admin/pages/new?under={id}', '/admin/pages/{id}', '/admin/pages/{id}/revisions', '/admin/pages/{id}/revisions/{id}'],
 };
 
 for (const [role, email] of [['admin', 'ada@example.org'], ['editor', 'bea@example.org'], ['contributor', 'cleo@example.org']] as const) {
@@ -243,10 +243,10 @@ for (const [role, email] of [['admin', 'ada@example.org'], ['editor', 'bea@examp
     // Account pages aren't linked from the admin, so they are named; your-data.spec.ts reaches them by their links.
     const queue = ['/admin', '/account', '/account/data'];
     const visited: string[] = [];
-    while (queue.length > 0 && visited.length < 40) {
+    while (queue.length > 0 && visited.length < 50) {
       const path = queue.shift() as string;
       // One screen of each kind: /admin/pages/12 and /admin/pages/13 are the same screen, and so are two roles.
-      const kind = path.replace(/\/\d+/g, '/{id}').replace(/^\/admin\/roles\/(?!new$)[a-z][a-z0-9_]*/, '/admin/roles/{name}');
+      const kind = path.replace(/\/\d+/g, '/{id}').replace(/=\d+/g, '={id}').replace(/^\/admin\/roles\/(?!new$)[a-z][a-z0-9_]*/, '/admin/roles/{name}');
       if (seen.has(kind)) {
         continue;
       }
@@ -268,7 +268,7 @@ for (const [role, email] of [['admin', 'ada@example.org'], ['editor', 'bea@examp
             queue.push(`${target}/delete`);
           }
         }
-        if (target !== '' && !target.endsWith('.csv') && !target.includes('?')) {
+        if (target !== '' && !target.endsWith('.csv') && (!target.includes('?') || /^\/admin\/pages(\/new)?\?under=\d+$/.test(target))) {
           queue.push(target);
         }
       }

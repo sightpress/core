@@ -158,6 +158,15 @@ export default defineConfig({
       stdout: 'ignore',
       stderr: 'ignore',
     },
+    // The admin at scale (H-2.9): a page of 200 blocks has more fields than PHP's default max_input_vars (1000) takes,
+    // so this copy runs with the skeleton's 5000, as a real server does.
+    {
+      command: 'SIGHTPRESS_A11Y_SITE=scale php -d max_input_vars=5000 -S 127.0.0.1:8038 tests/A11y/admin/index.php',
+      url: 'http://127.0.0.1:8038/login',
+      reuseExistingServer: !process.env.CI,
+      stdout: 'ignore',
+      stderr: 'ignore',
+    },
     // One copy of the admin test site per spec file (tests/A11y/support/admin-site.ts), so specs never reset each
     // other's site.
     ...Object.entries({ admin: 8096, account: 8095, people: 8094, media: 8093, menus: 8092, pages: 8089, settings: 8088, languages: 8085, operations: 8083, revisions: 8082, schedule: 8081, signup: 8079, visibility: 8078, menuentries: 8077, profile: 8076, features: 8075, analytics: 8072, assistant: 8071, translate: 8070, appearance: 8069, limits: 8068, provisioning: 8067, chunked: 8066, captions: 8065, roles: 8061, domains: 8060, phone: 8059, phonesignin: 8058, twostep: 8057, privacy: 8053, yourdata: 8052, deletion: 8051, blocktypes: 8050, regions: 8048, pageeditors: 8044, performance: 8039 }).map(([copy, port]) => ({

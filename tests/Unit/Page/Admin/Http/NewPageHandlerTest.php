@@ -50,16 +50,33 @@ final class NewPageHandlerTest extends TestCase
         $html = (string) $this->fixture->handle($this->fixture->newHandler(), $this->contributor, 'GET', NewPageHandler::PATH)->getBody();
 
         self::assertStringContainsString('<h1>Start a new page</h1>', $html);
+        self::assertStringContainsString('<form class="admin-filters" action="/admin/pages/new" method="get" role="search" aria-labelledby="parent-search-title">', $html);
         self::assertStringContainsString('<option value="top" selected>None: a top-level page</option>', $html);
-        self::assertStringContainsString('>About</option>', $html);
-        self::assertStringContainsString('>— Level 1</option>', $html);
-        self::assertStringNotContainsString('Level 9</option>', $html, 'nothing can go under the deepest page');
+        self::assertStringContainsString('>About (/)</option>', $html, 'the first page is the home page');
+        self::assertStringNotContainsString('Level 1', $html, 'only the top level until a page is searched for');
+        self::assertStringContainsString('Only the pages at the top level are listed here', $html);
         self::assertStringContainsString('Home page: the title and summary as a large introduction', $html);
+
+        $editor = $this->fixture->admin->auth->user('bea@example.org', 'editor');
+        self::assertStringNotContainsString('Level 1 (', (string) $this->fixture->handle($this->fixture->newHandler(), $this->contributor, 'GET', NewPageHandler::PATH . '?parent_q=level')->getBody(), 'only pages the person may see');
+        $found = (string) $this->fixture->handle($this->fixture->newHandler(), $editor, 'GET', NewPageHandler::PATH . '?parent_q=level')->getBody();
+        self::assertStringContainsString('>Level 1 (/about/level-1)</option>', $found);
+        self::assertStringNotContainsString('Level 9 (', $found, 'nothing can go under the deepest page');
+        self::assertStringNotContainsString('>About (/about)</option>', $found);
+        self::assertStringContainsString('The pages with “level” in their title, up to 20.', $found);
+        self::assertStringContainsString('value="level"', $found);
+        self::assertStringContainsString('No page has “zebra” in its title.', (string) $this->fixture->handle($this->fixture->newHandler(), $editor, 'GET', NewPageHandler::PATH . '?parent_q=zebra')->getBody());
+
+        $under = (string) $this->fixture->handle($this->fixture->newHandler(), $editor, 'GET', NewPageHandler::PATH . '?under=' . $deep->parent()?->id())->getBody();
+        self::assertStringContainsString('<option value="page-' . $deep->parent()?->id() . '" selected>Level 8 (', $under, 'the page list\'s "Start a new page under …"');
+        self::assertStringContainsString('<option value="top" selected>None: a top-level page</option>', (string) $this->fixture->handle($this->fixture->newHandler(), $editor, 'GET', NewPageHandler::PATH . '?under=' . $deep->id())->getBody(), 'nothing can go under the deepest page, so the top level is chosen');
     }
 
     public function testStartsADraftAndOpensItInTheEditor(): void
     {
         $about = $this->fixture->pages->published('About');
+
+        $deep = $this->fixture->pages->published('Deep', [], $this->fixture->pages->published('Section'));
 
         $response = $this->fixture->handle($this->fixture->newHandler(), $this->contributor, 'POST', NewPageHandler::PATH, ['title' => 'Our team', 'parent' => 'page-' . $about->id(), 'layout' => 'home']);
 
@@ -73,6 +90,12 @@ final class NewPageHandlerTest extends TestCase
         $top = $this->fixture->handle($this->fixture->newHandler(), $this->contributor, 'POST', NewPageHandler::PATH, ['title' => 'Events', 'parent' => 'top', 'layout' => 'default']);
         self::assertSame(303, $top->getStatusCode());
         self::assertSame('default', $this->fixture->pages->repository()->findByPath('en-GB', 'events')?->page()->layout());
+
+        $under = $this->fixture->handle($this->fixture->newHandler(), $this->contributor, 'POST', NewPageHandler::PATH, ['title' => 'Deeper', 'parent' => 'page-' . $deep->id(), 'layout' => 'default']);
+        self::assertSame(303, $under->getStatusCode(), 'a page found by its title, not among the top-level ones');
+        self::assertNotNull($this->fixture->pages->repository()->findByPath('en-GB', 'section/deep/deeper'));
+        $unknown = $this->fixture->handle($this->fixture->newHandler(), $this->contributor, 'POST', NewPageHandler::PATH, ['title' => 'Lost', 'parent' => 'page-999', 'layout' => 'default']);
+        self::assertSame(422, $unknown->getStatusCode());
     }
 
     public function testExplainsWhatIsWrong(): void

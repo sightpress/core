@@ -4,15 +4,14 @@ declare(strict_types=1);
 
 namespace SightPress\Core\People\Http;
 
-use Collator;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use SightPress\Core\Admin\Contract\AdminScreens;
 use SightPress\Core\People\Invitations;
+use SightPress\Core\People\PeopleTable;
 use SightPress\Core\Rbac\Contract\Actor;
 use SightPress\Core\Rbac\Contract\RoleGrants;
-use SightPress\Core\Tenant\Site;
 use SightPress\Core\User\Contract\AccountDirectory;
 use SightPress\Core\User\Contract\AccountRoster;
 use SightPress\Core\User\Contract\AccountSummary;
@@ -20,8 +19,9 @@ use Slim\Exception\HttpForbiddenException;
 
 /**
  * `/admin/users`: everyone with an account, as a data table that can be sorted by each column (the headers are
- * links; the sorted one has `aria-sort` and the caption says how it is sorted), and the invitations that haven't
- * been accepted yet. Needs `user.manage`.
+ * links; the sorted one has `aria-sort` and the caption says how it is sorted), {@see PeopleTable::PER_PAGE} people
+ * at a time with plain links to the others (sorted and paged in the database, H-2.9), and the invitations that
+ * haven't been accepted yet. Needs `user.manage`.
  */
 final readonly class UsersHandler implements RequestHandlerInterface
 {
@@ -50,7 +50,7 @@ final readonly class UsersHandler implements RequestHandlerInterface
         private AccountDirectory $directory,
         private RoleGrants $roles,
         private Invitations $invitations,
-        private Site $site,
+        private PeopleTable $table,
     ) {
     }
 
@@ -64,20 +64,22 @@ final readonly class UsersHandler implements RequestHandlerInterface
         $sort = is_string($query['sort'] ?? null) && isset(self::COLUMNS[$query['sort']]) ? $query['sort'] : 'name';
         $order = ($query['order'] ?? null) === 'descending' ? 'descending' : 'ascending';
 
-        $summaries = $this->accounts->summaries();
-        $roles = $this->roles->rolesOf(array_map(static fn (AccountSummary $account): int => $account->id, $summaries));
-        $rows = array_map(static fn (AccountSummary $account): array => [
-            'account' => $account,
-            'role' => isset($roles[$account->id]) ? $roles[$account->id]->label : 'No role',
-            'status' => self::STATUSES[$account->status] ?? $account->status,
-        ], $summaries);
-        $collator = new Collator($this->site->defaultLocale);
-        usort($rows, static function (array $a, array $b) use ($collator, $sort, $order): int {
-            $result = (int) $collator->compare(self::sortKey($a, $sort), self::sortKey($b, $sort));
-            $result = $result === 0 ? $a['account']->id <=> $b['account']->id : $result;
-
-            return $order === 'descending' ? -$result : $result;
-        });
+        $total = $this->table->count();
+        $pages = max(1, (int) ceil($total / PeopleTable::PER_PAGE));
+        $page = is_string($query['page'] ?? null) && ctype_digit($query['page']) ? min($pages, max(1, (int) $query['page'])) : 1;
+        $ids = $this->table->ids($sort, $order === 'descending', ($page - 1) * PeopleTable::PER_PAGE);
+        $summaries = $this->accounts->summariesOf($ids);
+        $roles = $this->roles->rolesOf($ids);
+        $rows = [];
+        foreach ($ids as $id) {
+            if (isset($summaries[$id])) {
+                $rows[] = [
+                    'account' => $summaries[$id],
+                    'role' => isset($roles[$id]) ? $roles[$id]->label : 'No role',
+                    'status' => self::STATUSES[$summaries[$id]->status] ?? $summaries[$id]->status,
+                ];
+            }
+        }
 
         $open = $this->invitations->open();
         $inviters = [];
@@ -92,25 +94,19 @@ final readonly class UsersHandler implements RequestHandlerInterface
 
         return $this->screens->render($request, '@people/users.html.twig', [
             'rows' => $rows,
+            'total' => $total,
+            'paging' => [
+                'page' => $page,
+                'pages' => $pages,
+                'from' => min($total, ($page - 1) * PeopleTable::PER_PAGE + 1),
+                'to' => min($total, $page * PeopleTable::PER_PAGE),
+                'url' => self::PATH . '?sort=' . $sort . '&order=' . $order . '&page=%d',
+            ],
             'columns' => self::COLUMNS,
             'sort' => $sort,
             'order' => $order,
             'invitations' => $invitations,
             'can_invite' => $actor->has(InviteHandler::PERMISSION),
         ]);
-    }
-
-    /**
-     * @param array{account: AccountSummary, role: string, status: string} $row
-     */
-    private static function sortKey(array $row, string $sort): string
-    {
-        return match ($sort) {
-            'full_name' => $row['account']->fullName,
-            'email' => $row['account']->email,
-            'role' => $row['role'],
-            'status' => $row['status'],
-            default => $row['account']->effectiveName,
-        };
     }
 }

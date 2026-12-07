@@ -11,10 +11,17 @@ namespace SightPress\Core\User\Contract;
  */
 interface AccountRoster
 {
+    /** Erased accounts keep an address at this domain (`erased-12@former-user.invalid`) and aren't listed. */
+    public const string FORMER_USER_DOMAIN = 'former-user.invalid';
+
     /**
-     * @return list<AccountSummary> ordered by id
+     * Some accounts, for a screenful of a list; erased ones and ids without an account are left out.
+     *
+     * @param list<int> $ids
+     *
+     * @return array<int, AccountSummary> by id, ordered by id
      */
-    public function summaries(): array;
+    public function summariesOf(array $ids): array;
 
     public function summary(int $id): ?AccountSummary;
 

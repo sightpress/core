@@ -2,16 +2,19 @@
 
 ## The page list (`/admin/pages`)
 
-- Shows every page you may open as a **tree**: pages under another page are listed under it. A button before each
-  group of subpages shows or hides them ("Show the pages under About"). Without JavaScript every level is shown.
+- Shows the pages you may open **one level at a time** (H-2.9): first the pages at the top level; each says how many
+  pages are under it, with a link to them ("Pages under “About” (12)"). A breadcrumb ("Where you are in the site")
+  leads back up. Long lists come 50 pages at a time with links to the others ("Showing 51 to 100 of 500").
 - Each page says its state (Draft, Waiting for review, Approved, Published), its address, who wrote it and when it
   last changed. The home page says so.
 - **Find pages**: by text in the title, by state, and "Only pages I wrote". Filtering shows a flat list, and each
-  page says which pages it is under.
+  page says which pages it is under. The pages found can be sorted by title or by their last change.
 - Contributors see their own pages and published pages. A page they can't open is listed only as "A page you
   can't open" when one of their pages is under it.
 - **Start a new page** (`/admin/pages/new`, needs "Create pages"): a title, the page it goes under and a layout
-  (Standard page, or Home page). The page starts as a draft and opens in the editor.
+  (Standard page, or Home page). *Put it under* lists the top level and the pages there; to put it deeper, find the
+  page by its title first (*Find the page it goes under*, up to 20 pages). Inside a level of the list, *Start a new
+  page under “…”* chooses that page already. The page starts as a draft and opens in the editor.
 
 ## The page editor (`/admin/pages/{id}`)
 

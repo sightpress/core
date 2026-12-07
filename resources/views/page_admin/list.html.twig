@@ -1,16 +1,21 @@
 {#
-    The pages (/admin/pages): without filters, a tree of nested lists in the site's order. js/page-admin.js adds a
-    button before each list of subpages that shows and hides it ("Show the pages under About", aria-expanded);
-    without the script every level is shown. With filters, a flat list of the pages that match, each saying which
-    pages it is under. Each page links to its editor and says its state, address and who wrote it.
-    Context: `tree`, `matches`, `filtered`, `filters` {state, q, mine}, `states`, `can_create`, `total`.
+    The pages (/admin/pages), one level of the tree at a time: the pages at the top level, or under one page
+    (`?under=<id>`, with a breadcrumb of where that is). Each page links to its editor, says its state, address and
+    who wrote it, and links to the pages under it with how many there are. With filters, a flat list of the pages
+    that match, each saying which pages it is under. Lists come a screenful at a time with plain links to the others.
+    Context: `tree` or `matches`, `parent` {id, title, open, room}, `trail` ({id, title}), `total`, `paging`
+    {page, pages, from, to, url}, `filtered`, `filters` {state, q, mine, sort}, `states`, `sorts`, `can_create`.
 #}
 {% extends '@admin/layout.html.twig' %}
+{% import 'partials/pagination.html.twig' as pagination %}
 {% block title %}{{ t('Pages') }}{% endblock %}
 {% block content %}
 <h1>{{ t('Pages') }}</h1>
 {%- if can_create %}
-<p><a class="button" href="/admin/pages/new">{{ t('Start a new page') }}</a></p>
+<p>
+    <a class="button" href="/admin/pages/new">{{ t('Start a new page') }}</a>
+    {%- if parent and parent.room %} <a class="button button--secondary" href="/admin/pages/new?under={{ parent.id }}">{{ t('Start a new page under “{title}”', {title: parent.title}) }}</a>{% endif %}
+</p>
 {%- endif %}
 <form class="admin-filters" action="/admin/pages" method="get" role="search" aria-labelledby="page-filters-title">
     <h2 id="page-filters-title">{{ t('Find pages') }}</h2>
@@ -31,49 +36,74 @@
         <input type="checkbox" id="page-filter-mine" name="mine" value="1"{% if filters.mine %} checked{% endif %}>
         <label for="page-filter-mine">{{ t('Only pages I wrote') }}</label>
     </div>
+    <div class="field">
+        <label for="page-filter-sort">{{ t('Sort the pages found by') }}</label>
+        <select id="page-filter-sort" name="sort">
+            {%- for value, label in sorts %}
+            <option value="{{ value }}"{% if filters.sort == value %} selected{% endif %}>{{ t(label) }}</option>
+            {%- endfor %}
+        </select>
+    </div>
     <button type="submit">{{ t('Show pages') }}</button>
     {%- if filtered %} <a href="/admin/pages">{{ t('Show all pages') }}</a>{% endif %}
 </form>
 {%- if filtered %}
 <section class="admin-panel" aria-labelledby="page-results-title">
-    <h2 id="page-results-title">{{ matches|length == 1 ? t('1 page matches') : t('{count} pages match', {count: matches|length}) }}</h2>
+    <h2 id="page-results-title">{{ total == 1 ? t('1 page matches') : t('{count} pages match', {count: total}) }}</h2>
     {%- if matches is not empty %}
+    {{ _self.range(paging, total) }}
     <ul class="page-list">
         {%- for page in matches %}
         <li>{{ _self.entry(page) }}
             {%- if page.above is not empty %}
-            <span class="page-list__meta">{{ t('Under: {pages}', {pages: page.above|join(' › ')}) }}</span>
+            <span class="page-list__meta">{{ t('Under: {pages}', {pages: page.above|map(title => title ?? t('a page you can’t open'))|join(' › ')}) }}</span>
             {%- endif %}
         </li>
         {%- endfor %}
     </ul>
+    {{ pagination.nav(paging.page, paging.pages, paging.url, t('Pages of the list')) }}
     {%- endif %}
 </section>
 {%- else %}
+{%- if parent %}
+<nav class="breadcrumb" aria-label="{{ t('Where you are in the site') }}">
+    <ol>
+        <li><a href="/admin/pages">{{ t('Top level') }}</a></li>
+        {%- for step in trail %}
+        <li><a href="/admin/pages?under={{ step.id }}">{{ step.title ?? t('A page you can’t open') }}</a></li>
+        {%- endfor %}
+        <li><a href="/admin/pages?under={{ parent.id }}" aria-current="page">{{ parent.title ?? t('A page you can’t open') }}</a></li>
+    </ol>
+</nav>
+{%- endif %}
 <section class="admin-panel" aria-labelledby="page-tree-title">
-    <h2 id="page-tree-title">{{ total == 1 ? t('All pages (1)') : t('All pages ({count})', {count: total}) }}</h2>
+    <h2 id="page-tree-title">{{ parent ? t('Pages under “{title}” ({count})', {title: parent.title ?? t('a page you can’t open'), count: total}) : t('Pages at the top level ({count})', {count: total}) }}</h2>
+    {%- if parent and parent.open %}
+    <p><a href="/admin/pages/{{ parent.id }}">{{ t('Edit “{title}”', {title: parent.title}) }}</a></p>
+    {%- endif %}
     {%- if tree is empty %}
-    <p>{{ t('There are no pages yet.') }}</p>
+    <p>{{ parent ? t('There are no pages under this page yet.') : t('There are no pages yet.') }}</p>
     {%- else %}
-    <div data-show-label="{{ t('Show the pages under') }}" data-hide-label="{{ t('Hide the pages under') }}">
-    {{ _self.tree(tree, 'page-tree') }}
-    </div>
+    {{ _self.range(paging, total) }}
+    <ul class="page-list">
+        {%- for node in tree %}
+        <li>
+            {%- if node.open %}{{ _self.entry(node) }}{% else %}<span class="page-list__hidden">{{ t('A page you can’t open') }}</span>{% endif %}
+            {%- if node.under > 0 %}
+            <span class="page-list__meta"><a href="/admin/pages?under={{ node.id }}">{{ node.open ? t('Pages under “{title}” ({count})', {title: node.title, count: node.under}) : t('Pages under a page you can’t open ({count})', {count: node.under}) }}</a></span>
+            {%- endif %}
+        </li>
+        {%- endfor %}
+    </ul>
+    {{ pagination.nav(paging.page, paging.pages, paging.url, t('Pages of the list')) }}
     {%- endif %}
 </section>
 {%- endif %}
 {% endblock %}
-{% block scripts %}{{ parent() }}<script src="{{ asset('js/page-admin.js') }}" defer></script>{% endblock %}
-{% macro tree(nodes, id) %}
-    <ul class="page-tree" id="{{ id }}">
-        {%- for node in nodes %}
-        <li>
-            {%- if node.open %}{{ _self.entry(node) }}{% else %}<span class="page-list__hidden">{{ t('A page you can’t open') }}</span>{% endif %}
-            {%- if node.children is not empty %}
-            {{ _self.tree(node.children, 'page-tree-' ~ node.id) }}
-            {%- endif %}
-        </li>
-        {%- endfor %}
-    </ul>
+{% macro range(paging, total) %}
+    {%- if paging.pages > 1 %}
+    <p>{{ t('Showing {from} to {to} of {total}.', {from: paging.from, to: paging.to, total: total}) }}</p>
+    {%- endif %}
 {% endmacro %}
 {% macro entry(page) %}
     <a href="/admin/pages/{{ page.id }}" lang="{{ page.locale }}" data-page-title>{{ page.title }}</a>

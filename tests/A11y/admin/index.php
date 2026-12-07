@@ -11,6 +11,7 @@
  * test site sends no email); `/_test/starter` writes the starter pages of a new site (I-4) in its languages;
  * `/_test/analytics` stores 60 days of analytics figures ending yesterday (AN-3).
  * `/_test/upload-refused` counts one upload the web server refused (M-5b).
+ * `/_test/scale` adds "Events" with 60 pages under it and "A very long page" with 200 blocks (H-2.9).
  * Test mailbox: the site keeps every email it would send in its folder, and `/_test/mail?to=…` answers with the
  * latest one to that address as JSON (to, subject, text, html), or 404.
  *
@@ -381,6 +382,28 @@ if ($path === '/_test/layouts') {
     }
     Services::get($services, SightPress\Core\Page\PageRepository::class)->flush();
     http_response_code(204);
+
+    return;
+}
+
+if ($path === '/_test/scale') {
+    // H-2.9: "Events" with 60 published pages under it (more than a screenful of the page list) and "A very long
+    // page" with 200 blocks, written by Bea; answers with their ids as JSON.
+    $kernel = boot($project, $environment);
+    $services = site($kernel);
+    $editor = Services::get($services, PageEditor::class);
+    $now = new DateTimeImmutable();
+    $bea = (int) Services::get($services, UserRepository::class)->findByEmail('bea@example.org')?->id();
+    $events = $editor->create('en-GB', new PageContent('Events'), authorId: $bea);
+    $events->changeState(SightPress\Core\Rbac\Contract\PageState::Published, $now);
+    for ($n = 1; $n <= 60; ++$n) {
+        $event = $editor->create('en-GB', new PageContent(sprintf('Event %02d', $n)), $events, $bea);
+        $event->changeState(SightPress\Core\Rbac\Contract\PageState::Published, $now);
+    }
+    $long = $editor->create('en-GB', new PageContent('A very long page', 'a-very-long-page', 'A page with many blocks.', 'A page with 200 blocks.', SightPress\Core\Tests\Support\ManyBlocks::blocks(200)), authorId: $bea);
+    Services::get($services, SightPress\Core\Page\PageRepository::class)->flush();
+    header('Content-Type: application/json');
+    echo json_encode(['events' => $events->id(), 'long' => $long->id()], JSON_THROW_ON_ERROR);
 
     return;
 }

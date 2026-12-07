@@ -1,11 +1,13 @@
 {#
     The admin's list of people (/admin/users). A data table with a caption that says how it is sorted; each column
     header is a link that sorts by it (again: the other way), and the sorted one has aria-sort. Avatars are
-    decorative (the name is next to them). Then the invitations that haven't been accepted yet.
-    Context: `rows` ({account, role, status}), `columns`, `sort`, `order`, `invitations` ({invitation, role, by}),
-    `can_invite`.
+    decorative (the name is next to them). A screenful at a time, with links to the others that keep the order.
+    Then the invitations that haven't been accepted yet.
+    Context: `rows` ({account, role, status}), `total`, `paging` {page, pages, from, to, url}, `columns`, `sort`,
+    `order`, `invitations` ({invitation, role, by}), `can_invite`.
 #}
 {% extends '@admin/layout.html.twig' %}
+{% import 'partials/pagination.html.twig' as pagination %}
 {% block title %}{{ t('People') }}{% endblock %}
 {% block content %}
 <h1>{{ t('People') }}</h1>
@@ -48,6 +50,10 @@
         </tbody>
     </table>
 </div>
+{%- if paging.pages > 1 %}
+<p>{{ t('Showing {from} to {to} of {total}.', {from: paging.from, to: paging.to, total: total}) }}</p>
+{{ pagination.nav(paging.page, paging.pages, paging.url, t('Pages of the list of people')) }}
+{%- endif %}
 <section class="admin-panel" aria-labelledby="people-invitations">
     <h2 id="people-invitations">{{ t('Invitations not yet accepted') }}</h2>
     {%- if invitations is empty %}

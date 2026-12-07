@@ -1,5 +1,7 @@
 {#
-    Starting a page (/admin/pages/new): title, where it goes and its layout. Context: `form`, `action`.
+    Starting a page (/admin/pages/new): first a search for the page it goes under (a GET form, so it works without
+    JavaScript; the places it finds are offered in the form below), then the title, where it goes and its layout.
+    Context: `form`, `action`, `parent_q`.
 #}
 {% extends '@admin/layout.html.twig' %}
 {% import 'form/macros.html.twig' as f %}
@@ -8,6 +10,15 @@
 <h1>{{ t('Start a new page') }}</h1>
 <p>{{ t('The page starts as a draft: nobody else sees it until it is published.') }}</p>
 {{ f.error_summary(form) }}
+<form class="admin-filters" action="{{ action }}" method="get" role="search" aria-labelledby="parent-search-title">
+    <h2 id="parent-search-title">{{ t('Find the page it goes under') }}</h2>
+    <div class="field">
+        <label for="parent-q">{{ t('Title contains') }}</label>
+        <input type="search" id="parent-q" name="parent_q" value="{{ parent_q }}">
+    </div>
+    <button type="submit" class="button button--secondary">{{ t('Find pages') }}</button>
+</form>
+<h2>{{ t('The new page') }}</h2>
 {{ f.start(form, action) }}
     {{ f.field(form, 'title') }}
     {{ f.field(form, 'parent') }}

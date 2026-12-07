@@ -39,9 +39,12 @@ final class AccountAdministrationTest extends TestCase
         $this->auth->users->save($ada);
         $pending = $this->auth->user('nia@example.org', pending: true);
 
-        $summaries = $this->roster->summaries();
+        $former = $this->auth->user('erased-9@former-user.invalid');
 
-        self::assertCount(2, $summaries);
+        $summaries = array_values($this->roster->summariesOf([(int) $pending->id(), (int) $ada->id(), (int) $former->id(), 999]));
+
+        self::assertCount(2, $summaries, 'erased accounts and unknown ids are left out');
+        self::assertSame([(int) $ada->id(), (int) $pending->id()], array_keys($this->roster->summariesOf([(int) $pending->id(), (int) $ada->id()])));
         self::assertSame([(int) $ada->id(), 'ada@example.org', 'Ada', 'Ada Lovelace', 'active'], [$summaries[0]->id, $summaries[0]->email, $summaries[0]->effectiveName, $summaries[0]->fullName, $summaries[0]->status]);
         self::assertMatchesRegularExpression('#^/avatars/[0-9a-f]{32}\.svg$#', (string) $summaries[0]->avatarUrl);
         self::assertSame(AccountSummary::PENDING, $summaries[1]->status);

@@ -377,6 +377,11 @@ final class AnalyticsReport
     private function figures(array $metrics, string $dimension, DateRange $range): array
     {
         $figures = $this->store->figures($metrics, $dimension, $range->from, $range->to);
+        if ($dimension === Metric::TOTAL && array_diff($metrics, [Metric::VIEWS, Metric::VISITORS]) === []) {
+            // Totals of views and visitors (the dashboard's widget, the summary, the daily chart): the days not
+            // rolled up yet are counted by the database, not read hit by hit (H-2.9).
+            return [...$figures, ...array_values(array_filter($this->store->viewTotals($range->from, $range->to), static fn (array $figure): bool => in_array($figure['metric'], $metrics, true)))];
+        }
         foreach ($this->live() as $day => $rows) {
             if (!$range->contains($day)) {
                 continue;

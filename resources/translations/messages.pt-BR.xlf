@@ -2353,12 +2353,6 @@
         <target>A página que estava em /{path} foi excluída. Escolha um endereço que esteja a ser usado.</target>
       </segment>
     </unit>
-    <unit id="ce591068bdf6a80e">
-      <segment state="final">
-        <source>The page this one belongs to. Its address starts with that page’s address.</source>
-        <target>A página a que esta pertence. O endereço desta começa com o endereço dessa página.</target>
-      </segment>
-    </unit>
     <unit id="6df84bf6172f97cd">
       <segment state="final">
         <source>The page under it, which is in the trash too, is deleted with it.</source>

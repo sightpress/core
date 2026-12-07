@@ -65,7 +65,7 @@ final readonly class PageEditor
         $content = $content->withBlocks($this->blocks->validate($content->blocks)->blocks);
         $path = $this->pathFor($parent, $locale, $content->slug);
         $this->checkAddressIsFree($locale, $path, null);
-        $position = count($this->pages->children($parent));
+        $position = $this->pages->countChildren($parent);
         $now = $this->clock->now();
         $page = new Page($parent, $position, $authorId, $now);
         $page->write($locale, $content, $path, $now);

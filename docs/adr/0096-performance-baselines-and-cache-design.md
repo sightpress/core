@@ -161,7 +161,7 @@ repeats). A loop that loads authors one by one fails the check. Budgets (cold / 
 |---|---|---|---|---|
 | home | 18 / 8 | | not found | 11 / 5 |
 | page with every block | 25 / 15 | | admin dashboard | 25 / 19 |
-| page two levels down | 21 / 11 | | admin page list | 15 / 9 |
+| page two levels down | 21 / 11 | | admin page list | 19 / 13 |
 | page in Portuguese | 21 / 11 | | admin page editor | 28 / 22 |
 | page list | 22 / 12 | | admin media library | 16 / 10 |
 | search | 19 / 8 | | admin users table | 16 / 10 |
@@ -170,6 +170,14 @@ repeats). A loop that loads authors one by one fails the check. Budgets (cold / 
 Fixed on the way: the page editor looked media files up once per block for its pickers, previews and publish check
 (16 times on the page with every block); the files of the whole page are now looked up once, and
 `MediaRepository::files()` doesn't ask again for files the request already loaded (38 → 20 queries warm).
+
+H-2.9 raised the admin page list's budget from 15 / 9 to 19 / 13 (a long level 21 / 15, filtered 20 / 14): the list
+used to load every page in one statement, which took over 4 s on the large site. It now reads one level or one
+screenful at a time, which takes a few statements more but the same number on any size of site: the count, the
+pages, their translations, how many pages are under each, their writers and the home page. The other admin screens
+H-2.9 added to the test (the editor's *Move to* search, a page with 200 blocks, *Start a new page* with a search,
+the second screenful of media and people) stay within the budgets of their screens. `AdminAtScaleTest` runs the
+same budgets on 2,000 pages, 2,000 files and 300 people.
 
 ## Consequences
 

@@ -23,9 +23,16 @@ final readonly class AccountAdministration implements AccountRoster
     ) {
     }
 
-    public function summaries(): array
+    public function summariesOf(array $ids): array
     {
-        return array_values(array_map(self::summarize(...), array_filter($this->users->all(), static fn (User $user): bool => !$user->isFormerUser())));
+        $summaries = [];
+        foreach ($this->users->findAccounts($ids) as $user) {
+            if ($user instanceof User && !$user->isFormerUser()) {
+                $summaries[(int) $user->id()] = self::summarize($user);
+            }
+        }
+
+        return $summaries;
     }
 
     public function summary(int $id): ?AccountSummary

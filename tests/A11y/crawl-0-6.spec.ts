@@ -306,7 +306,7 @@ test('Settings → Privacy, the policy review and the record of processing are a
 const ADMIN_SCREENS = [
   '/account', '/account/data', '/account/delete', '/account/phone', '/admin', '/admin/analytics', '/admin/analytics/delete', '/admin/appearance', '/admin/appearance/colours',
   '/admin/audit', '/admin/features', '/admin/media', '/admin/media/{id}', '/admin/media/{id}/delete', '/admin/menus', '/admin/menus/{id}',
-  '/admin/pages', '/admin/pages/new', '/admin/pages/{id}', '/admin/pages/{id}/revisions', '/admin/pages/{id}/revisions/{id}', '/admin/redirects',
+  '/admin/pages', '/admin/pages?under={id}', '/admin/pages/new', '/admin/pages/new?under={id}', '/admin/pages/{id}', '/admin/pages/{id}/revisions', '/admin/pages/{id}/revisions/{id}', '/admin/redirects',
   '/admin/roles', '/admin/roles/new', '/admin/roles/{name}', '/admin/roles/{name}/delete', '/admin/settings', '/admin/settings/branding', '/admin/settings/languages', '/admin/settings/performance', '/admin/settings/privacy',
   '/admin/settings/privacy/policy', '/admin/settings/privacy/record', '/admin/settings/security', '/admin/settings/sign-up', '/admin/settings/storage',
   '/admin/sms', '/admin/users', '/admin/users/invite', '/admin/users/{id}', '/admin/users/{id}/data', '/admin/users/{id}/delete',
@@ -318,7 +318,7 @@ async function crawl(page: Page, lang: string): Promise<Set<string>> {
   const queue = ['/admin', '/account', '/account/data', '/account/delete', '/account/phone'];
   while (queue.length > 0 && seen.size < 60) {
     const path = queue.shift() as string;
-    const kind = path.replace(/\/\d+/g, '/{id}').replace(/^\/admin\/roles\/(?!new$)[a-z][a-z0-9_]*/, '/admin/roles/{name}');
+    const kind = path.replace(/\/\d+/g, '/{id}').replace(/=\d+/g, '={id}').replace(/^\/admin\/roles\/(?!new$)[a-z][a-z0-9_]*/, '/admin/roles/{name}');
     if (seen.has(kind)) {
       continue;
     }
@@ -344,7 +344,7 @@ async function crawl(page: Page, lang: string): Promise<Set<string>> {
       if (/^\/admin\/roles\/(?!new$)[a-z][a-z0-9_]*$/.test(target)) {
         queue.push(`${target}/delete`);
       }
-      if (target !== '' && !target.endsWith('.csv') && !target.includes('?')) {
+      if (target !== '' && !target.endsWith('.csv') && (!target.includes('?') || /^\/admin\/pages(\/new)?\?under=\d+$/.test(target))) {
         queue.push(target);
       }
     }

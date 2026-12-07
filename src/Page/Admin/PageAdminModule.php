@@ -78,7 +78,7 @@ final class PageAdminModule implements ModuleInterface
             PageWorkflowHandler::class, PageTranslationHandler::class, PageOperationsHandler::class, PagePurgeHandler::class,
             RedirectsHandler::class, RevisionHistory::class, RevisionDiff::class, PageRevisionsHandler::class,
             PageRevisionHandler::class, PageScheduleHandler::class, PageSaving::class, DocumentAssembler::class,
-            PageDocumentHandler::class,
+            PageDocumentHandler::class, PageRows::class,
         ] as $class) {
             $services->autowire($class);
         }

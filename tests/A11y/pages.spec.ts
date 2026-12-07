@@ -1,4 +1,4 @@
-// The page screens (C-7.2) on the admin test site: the page tree with its disclosure buttons and filters, starting
+// The page screens (C-7.2) on the admin test site: the page list one level at a time (H-2.9) and its filters, starting
 // a page, and the page editor. Blocks are added, moved and removed by keyboard with every change announced and focus
 // kept in place; errors go to the focused error summary; the description's character count is a polite live region;
 // the workflow buttons take the page to review. No axe violations in light and dark mode; reflow at 320px.
@@ -15,26 +15,28 @@ async function startPage(page: Page, title: string, parent?: string): Promise<vo
   await page.goto(`${SITE}/admin/pages/new`);
   await page.getByLabel('Title', { exact: true }).fill(title);
   if (parent) {
-    await page.getByLabel('Put it under').selectOption({ label: parent });
+    // Each place says its address too: "Opening hours (/opening-hours)".
+    const under = page.getByLabel('Put it under');
+    await under.selectOption((await under.locator('option', { hasText: parent }).getAttribute('value')) ?? '');
   }
   await page.getByRole('button', { name: 'Start the page' }).click();
   await expect(page.getByRole('heading', { level: 1, name: `Edit “${title}”` })).toBeVisible();
 }
 
-test('the page list is a tree whose subpages open with a button, and filters find pages', async ({ page }) => {
+test('the page list shows one level at a time with a link to the pages under each, and filters find pages', async ({ page }) => {
   await signIn(page, SITE, 'bea@example.org', '/admin/pages');
   await startPage(page, 'Our team', 'Opening hours');
   await page.getByRole('navigation', { name: 'Admin' }).getByRole('link', { name: 'Pages' }).click();
 
   await expect(page).toHaveTitle('Pages - Admin - Riverside Library');
-  const toggle = page.getByRole('button', { name: 'Show the pages under Opening hours' });
-  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  await expect(page.getByRole('link', { name: 'Our team' })).toBeHidden();
+  await expect(page.getByRole('heading', { level: 2, name: 'Pages at the top level (3)' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Our team' })).toHaveCount(0);
   await expectNoViolations(page);
 
-  await toggle.focus();
+  await page.getByRole('link', { name: 'Pages under “Opening hours” (1)' }).focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('button', { name: 'Hide the pages under Opening hours' })).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('heading', { level: 2, name: 'Pages under “Opening hours” (1)' })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Where you are in the site' }).getByRole('link')).toHaveText(['Top level', 'Opening hours']);
   await expect(page.getByRole('link', { name: 'Our team' })).toBeVisible();
   await expectNoViolations(page);
 

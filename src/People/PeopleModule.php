@@ -64,7 +64,7 @@ final class PeopleModule implements ModuleInterface
         $registrar->views()->add(self::ID, dirname(__DIR__, 2) . '/resources/views/people');
 
         $services = $registrar->services();
-        foreach ([Invitations::class, InvitationMailer::class, InviteHandler::class, InvitationPages::class, InvitationCodeHandler::class, AcceptInvitationHandler::class, UsersHandler::class, UserHandler::class, UserStatusHandler::class, UserPhoneHandler::class, SignUpSettingsHandler::class, RolesHandler::class, RoleHandler::class, DeleteRoleHandler::class] as $class) {
+        foreach ([Invitations::class, PeopleTable::class, InvitationMailer::class, InviteHandler::class, InvitationPages::class, InvitationCodeHandler::class, AcceptInvitationHandler::class, UsersHandler::class, UserHandler::class, UserStatusHandler::class, UserPhoneHandler::class, SignUpSettingsHandler::class, RolesHandler::class, RoleHandler::class, DeleteRoleHandler::class] as $class) {
             $services->autowire($class);
         }
 

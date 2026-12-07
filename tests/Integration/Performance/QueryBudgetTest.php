@@ -8,12 +8,8 @@ use PHPUnit\Framework\AssertionFailedError;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use SightPress\Core\Cache\CachePools;
-use SightPress\Core\Cache\SitePageCachePurger;
 use SightPress\Core\Infrastructure\Container\Services;
-use SightPress\Core\Tenant\SiteContainerFactory;
 use SightPress\Core\Tests\Fixtures\LargeSite\LargeSite;
-use SightPress\Core\Tests\Support\Browser;
 use SightPress\Core\Tests\Support\Queries\QueryBudget;
 use SightPress\Core\Tests\Support\Queries\QueryCounter;
 use SightPress\Core\User\UserRepository;
@@ -28,7 +24,11 @@ use SightPress\Core\User\UserRepository;
 #[CoversNothing]
 final class QueryBudgetTest extends TestCase
 {
+    use MeasuresQueryBudgets;
+
     private static ?LargeSite $fixture = null;
+
+    private static int $longPage = 0;
 
     public static function tearDownAfterClass(): void
     {
@@ -51,36 +51,34 @@ final class QueryBudgetTest extends TestCase
         yield 'llms.txt' => ['/llms.txt', false, 10, 4];
         yield 'Markdown alternate' => ['deep.md', false, 12, 6];
         yield 'not found' => ['/no-such-page', false, 11, 5];
+        yield from self::adminBudgets();
+    }
+
+    /**
+     * The admin screens' budgets, the same on every size of site (H-2.9, {@see AdminAtScaleTest}).
+     *
+     * @return iterable<string, array{string, bool, int, int}>
+     */
+    public static function adminBudgets(): iterable
+    {
         yield 'admin dashboard' => ['/admin', true, 25, 19];
-        yield 'admin page list' => ['/admin/pages', true, 15, 9];
+        yield 'admin page list' => ['/admin/pages', true, 19, 13];
+        yield 'admin page list, a long level' => ['events', true, 21, 15];
+        yield 'admin page list, filtered' => ['/admin/pages?q=a&state=published&sort=changed&page=2', true, 20, 14];
         yield 'admin page editor' => ['editor', true, 28, 22];
-        yield 'admin media library' => ['/admin/media', true, 16, 10];
-        yield 'admin users table' => ['/admin/users', true, 16, 10];
+        yield 'admin page editor, finding where to move it' => ['editor-move', true, 28, 22];
+        yield 'admin page editor, 200 blocks' => ['editor-long', true, 28, 22];
+        yield 'admin new page, finding where it goes' => ['/admin/pages/new?parent_q=a', true, 15, 9];
+        yield 'admin media library' => ['/admin/media?page=2', true, 16, 10];
+        yield 'admin users table' => ['/admin/users?sort=role&page=2', true, 16, 10];
     }
 
     #[DataProvider('budgets')]
     public function testEveryPageTypeStaysWithinItsBudget(string $page, bool $signedIn, int $cold, int $warm): void
     {
         $fixture = self::fixture();
-        $browser = $signedIn ? $fixture->signIn() : new Browser($fixture->site->kernel, 'https://example.org');
-        $browser->cookies['sightpress_budget'] = '1';
-        $path = match ($page) {
-            'every-block' => $fixture->path($fixture->everyBlockId),
-            'deep' => $fixture->path($fixture->deepPage()),
-            'deep-pt' => '/pt-pt' . $fixture->path($fixture->deepPage(), 'pt-PT'),
-            'deep.md' => $fixture->path($fixture->deepPage()) . '.md',
-            'editor' => '/admin/pages/' . $fixture->everyBlockId,
-            default => $page,
-        };
-        $browser->request('GET', $path);
 
-        $counter = $this->next($fixture, empty: true);
-        $status = $browser->request('GET', $path)->getStatusCode();
-        QueryBudget::assertWithin($counter, $cold, $path . ' (cold)');
-        $counter = $this->next($fixture, empty: false);
-        $browser->request('GET', $path);
-        QueryBudget::assertWithin($counter, $warm, $path . ' (warm)');
-        self::assertContains($status, [200, 404]);
+        self::assertContains($this->assertWithinBudget($fixture, $page, $signedIn, $cold, $warm, self::$longPage), [200, 404]);
     }
 
     public function testALoopThatLoadsAuthorsOneByOneFails(): void
@@ -100,21 +98,11 @@ final class QueryBudgetTest extends TestCase
 
     private static function fixture(): LargeSite
     {
-        return self::$fixture ??= LargeSite::build('query_budget', pages: 400, media: 30, people: 25);
-    }
-
-    /**
-     * The next request as PHP-FPM serves it, with the read cache emptied first when `$empty`; counts its queries.
-     */
-    private function next(LargeSite $fixture, bool $empty): QueryCounter
-    {
-        $tenant = $fixture->site->kernel->container();
-        if ($empty) {
-            Services::get($fixture->site->container(), SitePageCachePurger::class)->purgeSite();
+        if (self::$fixture === null) {
+            self::$fixture = LargeSite::build('query_budget', pages: 400, media: 30, people: 25);
+            self::$longPage = self::$fixture->longPage();
         }
-        Services::get($tenant, SiteContainerFactory::class)->evict('demo');
-        Services::get($tenant, CachePools::class)->reset();
 
-        return QueryCounter::attach($fixture->site->container());
+        return self::$fixture;
     }
 }

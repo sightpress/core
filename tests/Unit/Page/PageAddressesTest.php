@@ -46,6 +46,9 @@ final class PageAddressesTest extends TestCase
         self::assertSame('/about', $addresses->url($about->translation('en-GB') ?? self::fail()));
         self::assertSame('/pt-pt/sobre', $addresses->url($about->translation('pt-PT') ?? self::fail()));
 
+        self::assertSame('/', $addresses->urlOf((int) $welcome->id(), 'en-GB', 'welcome'), 'from the id alone, for lists');
+        self::assertSame('/pt-pt/sobre', $addresses->urlOf((int) $about->id(), 'pt-PT', 'sobre'));
+
         $addresses->setHome($about);
         self::assertSame($about, $addresses->home());
         self::assertSame('/pt-pt', $addresses->url($about->translation('pt-PT') ?? self::fail()));

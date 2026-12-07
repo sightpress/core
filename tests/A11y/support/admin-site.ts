@@ -44,6 +44,7 @@ export const ADMIN_SITES = {
   regions: 'http://127.0.0.1:8048',
   pageeditors: 'http://127.0.0.1:8044',
   performance: 'http://127.0.0.1:8039',
+  scale: 'http://127.0.0.1:8038',
 } as const;
 
 export async function expectNoViolations(page: Page): Promise<void> {

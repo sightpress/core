@@ -273,12 +273,23 @@
         </div>
     </form>
     {%- endif %}
+    <form class="admin-filters" action="/admin/pages/{{ page.id }}#move-parent" method="get" role="search" aria-labelledby="move-search-title">
+        <h3 id="move-search-title">{{ t('Find where to move it') }}</h3>
+        {%- if not is_main_locale %}
+        <input type="hidden" name="locale" value="{{ locale }}">
+        {%- endif %}
+        <div class="field">
+            <label for="move-q">{{ t('Title contains') }}</label>
+            <input type="search" id="move-q" name="move_q" value="{{ place.text }}">
+        </div>
+        <button type="submit" class="button button--secondary">{{ t('Find pages') }}</button>
+    </form>
     <form action="{{ operations_action }}" method="post">
         {{ csrf_fields() }}
         <div class="field">
             <label for="move-parent">{{ t('Move to') }}</label>
-            <p class="field-hint" id="move-parent-hint">{{ t('The page goes to the end of the pages there.') }}</p>
-            <select id="move-parent" name="parent" aria-describedby="move-parent-hint">
+            <p class="field-hint" id="move-parent-hint">{{ t(place.hint) }}</p>
+            <select id="move-parent" name="parent" aria-describedby="move-parent-hint"{% if place.text != '' and not focus %} autofocus{% endif %}>
                 {%- for value, label in place.parents %}
                 <option value="{{ value }}">{{ t(label) }}</option>
                 {%- endfor %}

@@ -36,6 +36,7 @@ use SightPress\Core\Page\Admin\Http\PageTranslationHandler;
 use SightPress\Core\Page\Admin\Http\PageWorkflowHandler;
 use SightPress\Core\Page\Admin\Http\RedirectsHandler;
 use SightPress\Core\Page\Admin\PageAdmin;
+use SightPress\Core\Page\Admin\PageRows;
 use SightPress\Core\Page\Admin\PageAdminModule;
 use SightPress\Core\Page\Publish\PublishChecker;
 use SightPress\Core\Page\Revision\RevisionDiff;
@@ -136,12 +137,13 @@ final class PageAdminFixture
             $this->blocks->contexts($this->pages->site),
             $choices,
             $this->pages->site,
-            $this->pages->repository(),
             $this->pages->database->settings(),
             self::modules(...$this->modules),
             NoAssistant::access(),
             $this->blocks->details(),
             $this->editors(),
+            $this->rows(),
+            $this->pages->repository(),
         );
     }
 
@@ -180,14 +182,19 @@ final class PageAdminFixture
         return new EnabledModules(ModuleRegistry::register(new ModuleLoader('0.2.0')->catalogue(array_values($candidates))->resolve(new ModuleSelection())));
     }
 
+    public function rows(): PageRows
+    {
+        return new PageRows($this->pages->database->connection, $this->pages->site);
+    }
+
     public function listHandler(): PageListHandler
     {
-        return new PageListHandler($this->admin->shell(), $this->pages->repository(), $this->pages->addresses(), $this->authorizer(), $this->admin->auth->users, $this->pages->site);
+        return new PageListHandler($this->admin->shell(), $this->rows(), $this->pages->addresses(), $this->authorizer(), $this->admin->auth->users, $this->pages->site);
     }
 
     public function newHandler(): NewPageHandler
     {
-        return new NewPageHandler($this->admin->shell(), $this->admin->auth->validator(), $this->pages->repository(), $this->pages->editor(), $this->pageAdmin(), $this->pages->site);
+        return new NewPageHandler($this->admin->shell(), $this->admin->auth->validator(), $this->pages->repository(), $this->pages->editor(), $this->pageAdmin(), $this->pages->site, $this->rows(), $this->pages->addresses());
     }
 
     public function editorHandler(): PageEditorHandler

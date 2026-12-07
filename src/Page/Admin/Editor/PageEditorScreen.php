@@ -36,6 +36,8 @@ use SightPress\Core\Page\Admin\Http\PageRevisionsHandler;
 use SightPress\Core\Page\Admin\Http\PageScheduleHandler;
 use SightPress\Core\Page\Admin\Http\PageTranslationHandler;
 use SightPress\Core\Page\Admin\PageAdmin;
+use SightPress\Core\Page\Admin\PageRow;
+use SightPress\Core\Page\Admin\PageRows;
 use SightPress\Core\Page\Contract\PageTransition;
 use SightPress\Core\Page\Contract\PublishReport;
 use SightPress\Core\Page\Entity\Page;
@@ -103,12 +105,13 @@ final readonly class PageEditorScreen
         private BlockContexts $contexts,
         private MediaChoices $media,
         private Site $site,
-        private PageRepository $pages,
         private SiteSettings $settings,
         private EnabledModules $modules,
         private AssistantAccess $assistant,
         private TextDetails $details,
         private PageEditors $editors,
+        private PageRows $rows,
+        private PageRepository $pages,
     ) {
     }
 
@@ -242,7 +245,7 @@ final readonly class PageEditorScreen
             'operations_action' => PageOperationsHandler::path((int) $page->id()),
             'schedule' => $actor->has(PageSchedule::PERMISSION) && !in_array($page->state(), [PageState::Archived, PageState::Trash], true) ? $this->schedule($request, $page) : null,
             'may_copy' => $actor->has('page.create') && $page->state() !== PageState::Trash,
-            'place' => PageOperationsHandler::mayMove($actor) && $page->state() !== PageState::Trash ? $this->place($page) : null,
+            'place' => PageOperationsHandler::mayMove($actor) && $page->state() !== PageState::Trash ? $this->place($page, $actor, $request) : null,
             'revisions_url' => $translation === null ? null : PageRevisionsHandler::path((int) $page->id(), $locale, $this->site->defaultLocale),
             'delete_url' => $this->authorizer->can($actor, PageAction::Purge->value, $page) ? PagePurgeHandler::path((int) $page->id()) : null,
             'assistant' => $editable ? $this->assistant->panel($actor, PageAdmin::editPath((int) $page->id()) . ($locale === $this->site->defaultLocale ? '' : '?locale=' . rawurlencode($locale)), (int) $page->id(), $locale, self::SUGGESTED_FIELDS) : null,
@@ -317,45 +320,47 @@ final readonly class PageEditorScreen
 
     /**
      * Where the page is in the site, for the "Place in the site" section: the pages above it, the one-step moves it
-     * can make, and every page it can be moved under (not itself, the pages under it or pages in the trash).
+     * can make, and the places it can be moved to. These don't grow with the site (H-2.9): the top level and the
+     * pages at the top level, or up to {@see PageRows::CHOICES} pages found by their title (`?move_q=`); never
+     * itself, the pages under it or pages in the trash.
      *
-     * @return array{above: list<string>, shifts: list<array{value: string, label: string}>, parents: array<int|string, Message>}
+     * @return array{above: list<string>, shifts: list<array{value: string, label: string}>, parents: array<int|string, Message>, text: string, hint: Message}
      */
-    private function place(Page $page): array
+    private function place(Page $page, Actor $actor, ServerRequestInterface $request): array
     {
-        $parent = $page->parent();
-        $count = count($this->pages->children($parent));
+        $count = $this->pages->countChildren($page->parent());
         $shifts = array_filter([
             PageShift::Up->value => $page->position() > 0,
             PageShift::Down->value => $page->position() < $count - 1,
             PageShift::In->value => $page->position() > 0,
-            PageShift::Out->value => $parent !== null,
+            PageShift::Out->value => $page->parent() !== null,
         ]);
         $parents = [PageOperationsHandler::TOP => new Message('The top level of the site')];
-        $above = [];
-        for ($up = $parent; $up !== null; $up = $up->parent()) {
-            $above[] = $this->title($up);
-        }
-        foreach ($this->pages->all() as $candidate) {
-            if ($candidate === $page || $page->isAncestorOf($candidate) || $candidate->state() === PageState::Trash || $candidate->depth() >= Page::MAX_DEPTH - 1) {
-                continue;
-            }
-            $translation = $candidate->translation($this->site->defaultLocale) ?? (array_values($candidate->translations())[0] ?? null);
-            $parents[(string) $candidate->id()] = new Message('Under “{title}” ({url})', ['title' => $this->title($candidate), 'url' => $translation === null ? '' : $this->addresses->url($translation)]);
+        $default = $this->site->defaultLocale;
+        $known = $this->rows->rows(PageRow::above($page->treePath(), (int) $page->id()));
+        $above = array_values(array_map(static fn (PageRow $up): string => $up->title($default) ?? sprintf('Page %d', $up->id), array_filter(array_map(static fn (int $id): ?PageRow => $known[$id] ?? null, PageRow::above($page->treePath(), (int) $page->id())))));
+        $query = $request->getQueryParams();
+        $text = mb_substr(trim(is_string($query['move_q'] ?? null) ? $query['move_q'] : ''), 0, 200);
+        $found = $this->rows->parentChoices($actor, $text, $page);
+        foreach ($found as $candidate) {
+            $locale = $candidate->shownLocale($default);
+            $parents[(string) $candidate->id] = new Message('Under “{title}” ({url})', [
+                'title' => $candidate->title($default) ?? sprintf('Page %d', $candidate->id),
+                'url' => $locale === null ? '' : $this->addresses->urlOf($candidate->id, $locale, $candidate->translations[$locale]['path']),
+            ]);
         }
 
         return [
-            'above' => array_reverse($above),
+            'above' => $above,
             'shifts' => array_values(array_map(static fn (string $shift): array => ['value' => $shift, 'label' => PageShift::from($shift)->label()], array_keys($shifts))),
             'parents' => $parents,
+            'text' => $text,
+            'hint' => match (true) {
+                $text === '' => new Message('The page goes to the end of the pages there. Only the pages at the top level are listed here: to move it under another page, find that page first.'),
+                $found === [] => new Message('No page has “{text}” in its title. Search again, or choose one of these.', ['text' => $text]),
+                default => new Message('The pages with “{text}” in their title, up to {max}. The page goes to the end of the pages there.', ['text' => $text, 'max' => (string) PageRows::CHOICES]),
+            },
         ];
-    }
-
-    private function title(Page $page): string
-    {
-        $translation = $page->translation($this->site->defaultLocale) ?? (array_values($page->translations())[0] ?? null);
-
-        return $translation?->title() ?? sprintf('Page %d', (int) $page->id());
     }
 
     /**

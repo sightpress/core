@@ -11,6 +11,8 @@ use LogicException;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use SightPress\Core\Auth\PasswordHasher;
 use SightPress\Core\Infrastructure\Container\Services;
+use SightPress\Core\Page\PageContent;
+use SightPress\Core\Page\PageEditor;
 use SightPress\Core\Page\Slug;
 use SightPress\Core\Rbac\RoleRepository;
 use SightPress\Core\Search\SearchIndex;
@@ -19,6 +21,7 @@ use SightPress\Core\Site\Contract\SiteProvisioning;
 use SightPress\Core\Tenant\SiteContainerFactory;
 use SightPress\Core\Tests\Support\Browser;
 use SightPress\Core\Tests\Support\KernelSite;
+use SightPress\Core\Tests\Support\ManyBlocks;
 use SightPress\Core\User\Entity\User;
 use SightPress\Core\User\UserRepository;
 
@@ -488,6 +491,27 @@ final class LargeSite
     public function path(int $pageId, string $locale = 'en-GB'): string
     {
         return '/' . $this->scalar('SELECT url_path FROM page_translations WHERE locale = ? AND page_id = ?', [$locale, $pageId]);
+    }
+
+    /**
+     * Adds a page with many blocks at the top level (H-2.9: the editor on a long page) and returns its id. Written
+     * through the page editor, so it is a page as the admin makes it, and the next request starts afresh.
+     */
+    public function longPage(int $blocks = 200): int
+    {
+        $container = $this->site->container();
+        $page = Services::get($container, PageEditor::class)->create('en-GB', new PageContent('A very long page', 'a-very-long-page', 'A page with many blocks.', 'A page with many blocks, for the editor at scale.', ManyBlocks::blocks($blocks, $this->mediaIds[0] ?? null)), null, $this->adminId);
+        Services::get($this->site->kernel->container(), SiteContainerFactory::class)->evict('demo');
+
+        return (int) $page->id();
+    }
+
+    /**
+     * The id of one of the 20 sections at the top (0 is *Events*, with its 500 pages).
+     */
+    public function sectionId(int $index): int
+    {
+        return $this->sectionIds[$index] ?? throw new LogicException(sprintf('There is no section %d.', $index));
     }
 
     /**

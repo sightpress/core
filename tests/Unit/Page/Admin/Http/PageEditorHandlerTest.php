@@ -124,6 +124,7 @@ final class PageEditorHandlerTest extends TestCase
         $sibling = $this->fixture->pages->editor()->create('en-GB', new PageContent('Winter'), $this->page);
         $trashed = $this->fixture->pages->editor()->create('en-GB', new PageContent('Old'));
         $trashed->changeState(\SightPress\Core\Rbac\Contract\PageState::Trash, new DateTimeImmutable());
+        $this->fixture->pages->repository()->flush();
 
         $html = (string) $this->fixture->handle($this->fixture->editorHandler(), $this->editor, 'GET', '/admin/pages/x', id: (int) $sibling->id())->getBody();
 
@@ -134,15 +135,30 @@ final class PageEditorHandlerTest extends TestCase
         }
         self::assertStringNotContainsString('value="down"', $html);
         self::assertStringContainsString('<option value="top">The top level of the site</option>', $html);
-        self::assertStringContainsString('<option value="' . $child->id() . '">Under “Holidays” (/opening-hours/holidays)</option>', $html);
+        self::assertStringContainsString('<option value="' . $this->page->id() . '">Under “Opening hours” (/opening-hours)</option>', $html, 'the top-level pages');
+        self::assertStringNotContainsString('Under “Holidays”', $html, 'other pages are found by their title');
         self::assertStringNotContainsString('Under “Old”', $html, 'not under a page in the trash');
-        self::assertStringNotContainsString('Under “Winter”', $html, 'not under itself');
+        self::assertStringContainsString('Only the pages at the top level are listed here', $html);
+        self::assertStringContainsString('<form class="admin-filters" action="/admin/pages/' . $sibling->id() . '#move-parent" method="get" role="search" aria-labelledby="move-search-title">', $html);
+        self::assertStringContainsString('<select id="move-parent" name="parent" aria-describedby="move-parent-hint">', $html);
+
+        $found = (string) $this->fixture->handle($this->fixture->editorHandler(), $this->editor, 'GET', '/admin/pages/x?move_q=o', id: (int) $sibling->id())->getBody();
+        self::assertStringContainsString('<option value="' . $child->id() . '">Under “Holidays” (/opening-hours/holidays)</option>', $found);
+        self::assertStringNotContainsString('Under “Old”', $found, 'not under a page in the trash');
+        self::assertStringNotContainsString('Under “Winter”', $found, 'not under itself');
+        self::assertStringContainsString('value="o"', $found);
+        self::assertStringContainsString('The pages with “o” in their title, up to 20.', $found);
+        self::assertStringContainsString('<select id="move-parent" name="parent" aria-describedby="move-parent-hint" autofocus>', $found);
+        $none = (string) $this->fixture->handle($this->fixture->editorHandler(), $this->editor, 'GET', '/admin/pages/x?move_q=zebra&locale=pt-PT', id: (int) $sibling->id())->getBody();
+        self::assertStringContainsString('No page has “zebra” in its title. Search again, or choose one of these.', $none);
+        self::assertStringContainsString('<input type="hidden" name="locale" value="pt-PT">', $none);
         self::assertStringContainsString('<form action="/admin/pages/' . $sibling->id() . '/operations" method="post">', $html);
         self::assertStringContainsString('>Copy this page</button>', $html);
         self::assertStringNotContainsString('Delete this page for good', $html);
 
         $html = (string) $this->fixture->handle($this->fixture->editorHandler(), $this->editor, 'GET', '/admin/pages/x', id: (int) $this->page->id())->getBody();
         self::assertStringContainsString('The page is at the top level of the site.', $html);
+        $html = (string) $this->fixture->handle($this->fixture->editorHandler(), $this->editor, 'GET', '/admin/pages/x?move_q=holidays', id: (int) $this->page->id())->getBody();
         self::assertStringNotContainsString('Under “Holidays”', $html, 'not under its own subpages');
 
         $html = (string) $this->fixture->handle($this->fixture->editorHandler(), $this->editor, 'GET', '/admin/pages/x', id: (int) $trashed->id())->getBody();

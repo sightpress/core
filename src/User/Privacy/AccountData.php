@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\User\Privacy;
 
+use SightPress\Core\User\Contract\AccountRoster;
 use Doctrine\DBAL\Connection;
 use Psr\Clock\ClockInterface;
 use SightPress\Core\Infrastructure\Privacy\Row;
@@ -28,7 +29,7 @@ final readonly class AccountData implements PersonalDataProvider
     public const string KEY = 'user.account';
 
     /** The domain of a tombstone's address: `.invalid` can never receive email (RFC 2606). */
-    public const string TOMBSTONE_DOMAIN = 'former-user.invalid';
+    public const string TOMBSTONE_DOMAIN = AccountRoster::FORMER_USER_DOMAIN;
 
     public function __construct(
         private Connection $connection,

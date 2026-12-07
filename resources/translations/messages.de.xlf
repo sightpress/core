@@ -553,18 +553,6 @@
         <target>Alle Seiten</target>
       </segment>
     </unit>
-    <unit id="061e01aaef1f6aa2">
-      <segment state="final">
-        <source>All pages (1)</source>
-        <target>Alle Seiten (1)</target>
-      </segment>
-    </unit>
-    <unit id="02ac9d318c8d33fc">
-      <segment state="final">
-        <source>All pages ({count})</source>
-        <target>Alle Seiten ({count})</target>
-      </segment>
-    </unit>
     <unit id="6473ccf96fd69ec9">
       <segment state="final">
         <source>All versions</source>
@@ -2333,12 +2321,6 @@
       <segment state="final">
         <source>Help with SightPress</source>
         <target>Hilfe zu SightPress</target>
-      </segment>
-    </unit>
-    <unit id="b8b1a80738820c43">
-      <segment state="final">
-        <source>Hide the pages under</source>
-        <target>Seiten ausblenden unter</target>
       </segment>
     </unit>
     <unit id="6e6369c776c80c95">
@@ -5869,12 +5851,6 @@
         <target>Die Seite nimmt diese Art von Anfrage nicht an. Gehen Sie zurück und versuchen Sie es noch einmal.</target>
       </segment>
     </unit>
-    <unit id="2a8efed151f45bcd">
-      <segment state="final">
-        <source>The page goes to the end of the pages there.</source>
-        <target>Die Seite kommt dort ans Ende der Seiten.</target>
-      </segment>
-    </unit>
     <unit id="b47243e627f0b9d7">
       <segment state="final">
         <source>The page has not been saved.</source>
@@ -5981,12 +5957,6 @@
       <segment state="final">
         <source>The page that was at /{path} has been deleted. Choose an address that is in use.</source>
         <target>Die Seite unter /{path} wurde gelöscht. Wählen Sie eine Adresse, die verwendet wird.</target>
-      </segment>
-    </unit>
-    <unit id="ce591068bdf6a80e">
-      <segment state="final">
-        <source>The page this one belongs to. Its address starts with that page’s address.</source>
-        <target>Die Seite, zu der diese gehört. Ihre Adresse beginnt mit der Adresse jener Seite.</target>
       </segment>
     </unit>
     <unit id="6df84bf6172f97cd">
@@ -14951,6 +14921,138 @@
       <segment state="translated">
         <source>You only need this after a change made outside the site, for example a file changed on the server. Every page is made again the next time someone visits it, so the site may be slower for a few minutes.</source>
         <target>Das brauchen Sie nur nach einer Änderung außerhalb der Website, zum Beispiel einer geänderten Datei auf dem Server. Jede Seite wird beim nächsten Besuch neu erstellt, daher kann die Website einige Minuten langsamer sein.</target>
+      </segment>
+    </unit>
+    <unit id="e570371173b456fb">
+      <segment state="translated">
+        <source>Find the page it goes under</source>
+        <target>Die Seite suchen, unter der sie steht</target>
+      </segment>
+    </unit>
+    <unit id="46c1c2fee6e320d3">
+      <segment state="translated">
+        <source>Find where to move it</source>
+        <target>Suchen, wohin sie verschoben wird</target>
+      </segment>
+    </unit>
+    <unit id="7183911a9fb18f20">
+      <segment state="translated">
+        <source>Last changed, newest first</source>
+        <target>Letzte Änderung, neueste zuerst</target>
+      </segment>
+    </unit>
+    <unit id="4fc7ef9e1a69779a">
+      <segment state="translated">
+        <source>No page has “{text}” in its title. Search again, or choose one of these.</source>
+        <target>Keine Seite hat „{text}“ im Titel. Suchen Sie erneut oder wählen Sie eine dieser Seiten.</target>
+      </segment>
+    </unit>
+    <unit id="e070101e042f1fea">
+      <segment state="translated">
+        <source>Pages at the top level ({count})</source>
+        <target>Seiten auf der obersten Ebene ({count})</target>
+      </segment>
+    </unit>
+    <unit id="7f2c7d882f396c6f">
+      <segment state="translated">
+        <source>Pages of the list</source>
+        <target>Seiten der Liste</target>
+      </segment>
+    </unit>
+    <unit id="4823711800a13b6a">
+      <segment state="translated">
+        <source>Pages of the list of people</source>
+        <target>Seiten der Personenliste</target>
+      </segment>
+    </unit>
+    <unit id="04a5701b159f9c5a">
+      <segment state="translated">
+        <source>Pages under a page you can’t open ({count})</source>
+        <target>Seiten unter einer Seite, die Sie nicht öffnen können ({count})</target>
+      </segment>
+    </unit>
+    <unit id="f71bab986038a2d6">
+      <segment state="translated">
+        <source>Pages under “{title}” ({count})</source>
+        <target>Seiten unter „{title}“ ({count})</target>
+      </segment>
+    </unit>
+    <unit id="dec0c3ed2bd195af">
+      <segment state="translated">
+        <source>Showing {from} to {to} of {total}.</source>
+        <target>{from} bis {to} von {total}.</target>
+      </segment>
+    </unit>
+    <unit id="7a959179fa7100a6">
+      <segment state="translated">
+        <source>Sort the pages found by</source>
+        <target>Gefundene Seiten sortieren nach</target>
+      </segment>
+    </unit>
+    <unit id="2ef62a820a80f8bd">
+      <segment state="translated">
+        <source>Start a new page under “{title}”</source>
+        <target>Neue Seite unter „{title}“ beginnen</target>
+      </segment>
+    </unit>
+    <unit id="ca2e1f45361ca0f0">
+      <segment state="translated">
+        <source>The new page</source>
+        <target>Die neue Seite</target>
+      </segment>
+    </unit>
+    <unit id="cc1672fcb2233525">
+      <segment state="translated">
+        <source>The page goes to the end of the pages there. Only the pages at the top level are listed here: to move it under another page, find that page first.</source>
+        <target>Die Seite kommt ans Ende der Seiten dort. Hier stehen nur die Seiten der obersten Ebene: Um sie unter eine andere Seite zu verschieben, suchen Sie zuerst diese Seite.</target>
+      </segment>
+    </unit>
+    <unit id="e716b4b7e6db9394">
+      <segment state="translated">
+        <source>The page this one belongs to. Its address starts with that page’s address. Only the pages at the top level are listed here: to put it under another page, find that page first.</source>
+        <target>Die Seite, zu der diese gehört. Ihre Adresse beginnt mit der Adresse jener Seite. Hier stehen nur die Seiten der obersten Ebene: Um sie unter eine andere Seite einzuordnen, suchen Sie zuerst diese Seite.</target>
+      </segment>
+    </unit>
+    <unit id="0d6f124fa439ed66">
+      <segment state="translated">
+        <source>The pages with “{text}” in their title, up to {max}. The page goes to the end of the pages there.</source>
+        <target>Die Seiten mit „{text}“ im Titel, höchstens {max}. Die Seite kommt ans Ende der Seiten dort.</target>
+      </segment>
+    </unit>
+    <unit id="804de3a105fde927">
+      <segment state="translated">
+        <source>The pages with “{text}” in their title, up to {max}. The page this one belongs to: its address starts with that page’s address.</source>
+        <target>Die Seiten mit „{text}“ im Titel, höchstens {max}. Die Seite, zu der diese gehört: Ihre Adresse beginnt mit der Adresse jener Seite.</target>
+      </segment>
+    </unit>
+    <unit id="8c09b10a794345b1">
+      <segment state="translated">
+        <source>There are no pages under this page yet.</source>
+        <target>Unter dieser Seite gibt es noch keine Seiten.</target>
+      </segment>
+    </unit>
+    <unit id="f5fa578163a68e6d">
+      <segment state="translated">
+        <source>Title, A to Z</source>
+        <target>Titel, A bis Z</target>
+      </segment>
+    </unit>
+    <unit id="f61dd2542ac99ed5">
+      <segment state="translated">
+        <source>Top level</source>
+        <target>Oberste Ebene</target>
+      </segment>
+    </unit>
+    <unit id="4dd24cc390d53c86">
+      <segment state="translated">
+        <source>Where you are in the site</source>
+        <target>Wo Sie sich auf der Website befinden</target>
+      </segment>
+    </unit>
+    <unit id="e94c1862bee3b4fd">
+      <segment state="translated">
+        <source>a page you can’t open</source>
+        <target>eine Seite, die Sie nicht öffnen können</target>
       </segment>
     </unit>
   </file>

@@ -42,6 +42,28 @@ final class AnalyticsStoreTest extends TestCase
         self::assertNotSame($salt, $store->salt('2026-11-14'), 'a new salt after the day was finished');
     }
 
+    public function testViewsAndVisitorsOfDaysNotRolledUpAreCountedByTheDatabase(): void
+    {
+        $store = new AnalyticsFixture()->store;
+        $view = static fn (string $day, string $visitor): Hit => new Hit($day, new DateTimeImmutable($day . ' 10:00 UTC'), Hit::VIEW, path: '/', visitor: $visitor);
+        $store->record($view('2026-11-13', 'aa'));
+        $store->record($view('2026-11-14', 'aa'));
+        $store->record($view('2026-11-14', 'aa'));
+        $store->record($view('2026-11-14', 'bb'));
+        $store->record(new Hit('2026-11-14', new DateTimeImmutable('2026-11-14 11:00 UTC'), Hit::NOT_FOUND, path: '/x', visitor: 'cc'));
+        $store->record($view('2026-11-15', 'aa'));
+
+        $totals = $store->viewTotals('2026-11-14', '2026-11-15');
+        usort($totals, static fn (array $a, array $b): int => [$a['day'], $a['metric']] <=> [$b['day'], $b['metric']]);
+        self::assertSame([
+            ['day' => '2026-11-14', 'metric' => 'views', 'item' => '', 'value' => 3],
+            ['day' => '2026-11-14', 'metric' => 'visitors', 'item' => '', 'value' => 2],
+            ['day' => '2026-11-15', 'metric' => 'views', 'item' => '', 'value' => 1],
+            ['day' => '2026-11-15', 'metric' => 'visitors', 'item' => '', 'value' => 1],
+        ], $totals);
+        self::assertSame([], $store->viewTotals('2026-11-16', '2026-11-20'));
+    }
+
     public function testTwoRequestsMakingTheSaltAtOnceShareTheStoredOne(): void
     {
         $fixture = new AnalyticsFixture();

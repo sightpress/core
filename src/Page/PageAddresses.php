@@ -90,6 +90,14 @@ final class PageAddresses
         return $this->prefix($translation->locale()) . '/' . $translation->path();
     }
 
+    /**
+     * The address of a page's translation from its id, locale and path alone, for lists that don't load pages.
+     */
+    public function urlOf(int $pageId, string $locale, string $path): string
+    {
+        return $this->isHomeId($pageId) ? $this->homeUrl($locale) : $this->prefix($locale) . '/' . $path;
+    }
+
     public function homeUrl(string $locale): string
     {
         $prefix = $this->prefix($locale);
@@ -110,7 +118,15 @@ final class PageAddresses
 
     public function isHome(Page $page): bool
     {
-        return $page->id() !== null && $this->home()?->id() === $page->id();
+        return $page->id() !== null && $this->isHomeId($page->id());
+    }
+
+    /**
+     * Whether the page with this id is the home page.
+     */
+    public function isHomeId(int $pageId): bool
+    {
+        return $this->home()?->id() === $pageId;
     }
 
     /**

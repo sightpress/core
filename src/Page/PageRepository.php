@@ -91,6 +91,21 @@ final readonly class PageRepository
     }
 
     /**
+     * How many pages are right under a page, or at the top level, without loading them.
+     */
+    public function countChildren(?Page $parent): int
+    {
+        $query = $this->entityManager->createQueryBuilder()->select('COUNT(p.id)')->from(Page::class, 'p');
+        if ($parent === null) {
+            $query->where('p.parent IS NULL');
+        } else {
+            $query->where('p.parent = :parent')->setParameter('parent', $parent);
+        }
+
+        return (int) $query->getQuery()->getSingleScalarResult();
+    }
+
+    /**
      * Every page with its translations, top-down (parents before their children, siblings in their order).
      *
      * @return list<Page>

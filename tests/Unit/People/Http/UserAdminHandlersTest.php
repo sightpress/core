@@ -17,6 +17,7 @@ use SightPress\Core\People\Http\UserHandler;
 use SightPress\Core\People\Http\UsersHandler;
 use SightPress\Core\People\Http\UserStatusHandler;
 use SightPress\Core\People\Invitations;
+use SightPress\Core\People\PeopleTable;
 use SightPress\Core\Rbac\Contract\RoleChoice;
 use SightPress\Core\Rbac\Contract\RoleGrants;
 use SightPress\Core\Rbac\RoleGrantPolicy;
@@ -30,6 +31,7 @@ use Slim\Exception\HttpNotFoundException;
 #[CoversClass(UsersHandler::class)]
 #[CoversClass(UserHandler::class)]
 #[CoversClass(UserStatusHandler::class)]
+#[CoversClass(PeopleTable::class)]
 #[UsesNamespace('SightPress\Core')]
 final class UserAdminHandlersTest extends TestCase
 {
@@ -103,6 +105,28 @@ final class UserAdminHandlersTest extends TestCase
         yield 'role' => ['?sort=role', 'sorted by role, A to Z', ['Ada', 'Cleo', 'Bea']];
         yield 'status, ties by id' => ['?sort=status', 'sorted by status, A to Z', ['Ada', 'Bea', 'Cleo']];
         yield 'unknown column' => ['?sort=password', 'sorted by name, A to Z', ['Ada', 'Bea', 'Cleo']];
+    }
+
+    public function testALongListComesAScreenfulAtATimeInTheOrderChosen(): void
+    {
+        $users = $this->admin->auth->users;
+        for ($n = 1; $n <= PeopleTable::PER_PAGE; ++$n) {
+            $users->save(new User(sprintf('person%02d@example.org', $n), sprintf('Zed %02d', $n), 'Young', 'UTC', new DateTimeImmutable()));
+        }
+        $users->save(new User('erased-1@former-user.invalid', 'Former', 'User', 'UTC', new DateTimeImmutable()));
+
+        $first = (string) $this->list($this->ada)->getBody();
+        self::assertCount(PeopleTable::PER_PAGE, self::names($first));
+        self::assertSame(['Ada', 'Bea', 'Cleo'], array_slice(self::names($first), 0, 3));
+        self::assertStringContainsString('<p>Showing 1 to 50 of 53.</p>', $first);
+        self::assertStringContainsString('<nav class="pagination" aria-label="Pages of the list of people">', $first);
+        self::assertStringContainsString('href="/admin/users?sort=name&amp;order=ascending&amp;page=2" rel="next"', $first);
+
+        $last = (string) $this->list($this->ada, '?page=7')->getBody();
+        self::assertSame(['Zed 48', 'Zed 49', 'Zed 50'], self::names($last));
+        self::assertStringContainsString('<p>Showing 51 to 53 of 53.</p>', $last);
+        self::assertSame(['Zed 50', 'Zed 49', 'Zed 48'], array_slice(self::names((string) $this->list($this->ada, '?sort=name&order=descending&page=1')->getBody()), 0, 3));
+        self::assertStringNotContainsString('Former', $last.(string) $this->list($this->ada, '?sort=role&page=2')->getBody());
     }
 
     public function testOpenInvitationsAreListedWithWhoSentThem(): void
@@ -245,7 +269,7 @@ final class UserAdminHandlersTest extends TestCase
             $auth->users,
             $this->roles(),
             new Invitations($auth->database->connection, $auth->clock, $auth->codes()),
-            $auth->site,
+            new PeopleTable($auth->database->connection),
         )->handle($this->request($actor, 'GET', UsersHandler::PATH . $query));
     }
 
