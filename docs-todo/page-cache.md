@@ -52,6 +52,12 @@ again; they update by themselves the moment anything they show changes. Browsers
 `redis` uses `CACHE_REDIS_DSN`, else `SESSION_REDIS_DSN`. Checked at boot. A store that can't be reached never breaks a
 page: nothing is cached and the log says why. `schedule:run` removes expired entries once a day (03:17 UTC).
 
+## Analytics
+
+A page answered from the cache is counted exactly like one made fresh (path, language, referrer, campaign from
+`utm_*` / `ref`, bots apart), after the response is sent. A hit reads nothing from the database before it is sent with
+the `files` store, and only the store's tag versions with `database`; it is ready in a few milliseconds.
+
 ## CLI
 
 `bin/sightpress site:cache:clear <site>`: clears the site's page and read caches on every server; audit log entry by

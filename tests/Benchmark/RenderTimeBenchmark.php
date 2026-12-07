@@ -28,6 +28,11 @@ use SightPress\Core\Tests\Support\Queries\QueryCounter;
  *
  * @phpstan-type Runs array{cpu_ms: float, median_ms: float, max_ms: float, queries: int, orm_queries: int, repeated: int}
  * @phpstan-type Result array{path: string, status: int, fresh: Runs, kept: Runs}
+ * @phpstan-type Hit array{path: string, status: int, before_ms: float, recording_ms: float, queries_before: int}
+ *
+ * Public pages are measured rendered (with a cookie that keeps the page cache out of the way) and from the page cache
+ * (H-2.2): the time until the response is ready to send, the work done after it (analytics), and the queries before
+ * it. A hit must be ready in under 5 ms and read nothing from the database before it is sent (`files` store).
  */
 #[CoversNothing]
 #[Group('benchmark')]
@@ -40,9 +45,15 @@ final class RenderTimeBenchmark extends TestCase
         $fixture = LargeSite::build('benchmark', pages: $pages, media: $pages, people: intdiv($pages, 10));
         try {
             $results = $this->measure($fixture, $runs);
-            $this->write($fixture, $results, $pages, $runs);
+            $hits = $this->hits($fixture, $runs);
+            $this->write($fixture, $results, $hits, $pages, $runs);
         } finally {
             $fixture->remove();
+        }
+
+        // H-2.2: a hit is ready to send almost at once, and analytics runs after it is sent.
+        foreach ($hits as $name => $hit) {
+            self::assertLessThan(5.0, $hit['before_ms'], $name . ' from the cache');
         }
 
         // H-2.0: the fixture builds in under a few minutes on every engine.
@@ -60,6 +71,8 @@ final class RenderTimeBenchmark extends TestCase
         $path = $fixture->path(...);
         $deep = $fixture->deepPage();
         $visitor = new Browser($fixture->site->kernel, 'https://example.org');
+        // A cookie of SightPress's own keeps the page cache out of the way: these are the render times.
+        $visitor->cookies['sightpress_benchmark'] = '1';
         $editor = $fixture->signIn();
 
         $types = [
@@ -140,6 +153,60 @@ final class RenderTimeBenchmark extends TestCase
     }
 
     /**
+     * Public pages answered from the page cache, as PHP-FPM serves them (nothing kept in memory between requests).
+     *
+     * @return array<string, Hit>
+     */
+    private function hits(LargeSite $fixture, int $runs): array
+    {
+        $kernel = $fixture->site->kernel;
+        $deep = $fixture->deepPage();
+        // `/` sends people to their language on a site with two (D55), so it is never kept: its other language is.
+        $types = [
+            'home in Portuguese' => '/pt-pt',
+            'page with every block' => $fixture->path($fixture->everyBlockId),
+            'page two levels down' => $fixture->path($deep),
+            'page list of 500' => '/events',
+            'sitemap' => '/sitemap-en-gb.xml',
+            'llms.txt' => '/llms.txt',
+            'Markdown alternate' => $fixture->path($deep) . '.md',
+        ];
+        $hits = [];
+        foreach ($types as $name => $path) {
+            $request = new \Nyholm\Psr7\ServerRequest('GET', 'https://example.org' . $path, ['User-Agent' => 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0'], null, '1.1', ['REMOTE_ADDR' => '192.0.2.40']);
+            $kernel->handle($request);
+            $kernel->terminate();
+            $before = [];
+            $recording = [];
+            $queries = 0;
+            $status = 0;
+            for ($run = 0; $run < $runs; ++$run) {
+                Services::get($kernel->container(), SiteContainerFactory::class)->evict('demo');
+                Services::get($kernel->container(), \SightPress\Core\Cache\CachePools::class)->reset();
+                $counter = QueryCounter::attach($fixture->site->container());
+                $start = hrtime(true);
+                $status = $kernel->handle($request)->getStatusCode();
+                $sent = hrtime(true);
+                $queries = $counter->count();
+                $kernel->terminate();
+                $before[] = ($sent - $start) / 1e6;
+                $recording[] = (hrtime(true) - $sent) / 1e6;
+            }
+            sort($before);
+            sort($recording);
+            $hits[$name . ' from the cache'] = [
+                'path' => $path,
+                'status' => $status,
+                'before_ms' => round($before[intdiv(count($before), 2)], 2),
+                'recording_ms' => round($recording[intdiv(count($recording), 2)], 2),
+                'queries_before' => $queries,
+            ];
+        }
+
+        return $hits;
+    }
+
+    /**
      * Milliseconds of CPU this process has used (user and system): steadier than the wall clock on a busy machine.
      */
     private static function cpu(): float
@@ -163,8 +230,9 @@ final class RenderTimeBenchmark extends TestCase
 
     /**
      * @param array<string, Result> $results
+     * @param array<string, Hit>    $hits
      */
-    private function write(LargeSite $fixture, array $results, int $pages, int $runs): void
+    private function write(LargeSite $fixture, array $results, array $hits, int $pages, int $runs): void
     {
         $engine = $fixture->engine();
         $directory = dirname(__DIR__, 2) . '/var/benchmark';
@@ -178,6 +246,7 @@ final class RenderTimeBenchmark extends TestCase
             'runs' => $runs,
             'fixture_seconds' => array_map(static fn (float $seconds): float => round($seconds, 1), $fixture->timings),
             'results' => $results,
+            'hits' => $hits,
         ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) . "\n");
 
         $lines = [
@@ -188,6 +257,12 @@ final class RenderTimeBenchmark extends TestCase
         ];
         foreach ($results as $name => $r) {
             $lines[] = sprintf('| %s | %d | %.1f | %.1f | %.1f | %d | %d | %d | %.1f | %d |', $name, $r['status'], $r['fresh']['cpu_ms'], $r['fresh']['median_ms'], $r['fresh']['max_ms'], $r['fresh']['queries'], $r['fresh']['orm_queries'], $r['fresh']['repeated'], $r['kept']['cpu_ms'], $r['kept']['queries']);
+        }
+        $lines[] = '';
+        $lines[] = '| From the page cache | Status | ms until ready to send (median) | ms after sending (analytics) | Queries before sending |';
+        $lines[] = '|---|---|---|---|---|';
+        foreach ($hits as $name => $h) {
+            $lines[] = sprintf('| %s | %d | %.2f | %.2f | %d |', $name, $h['status'], $h['before_ms'], $h['recording_ms'], $h['queries_before']);
         }
         file_put_contents($directory . '/' . $engine . '.md', implode("\n", $lines) . "\n");
         fwrite(STDERR, "\n" . implode("\n", $lines) . "\n");

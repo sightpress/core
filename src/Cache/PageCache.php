@@ -16,15 +16,18 @@ use SightPress\Core\Tenant\TenantCache;
  * and reading and keeping pages in the site's `page` pool ({@see CachePools}).
  *
  * Only `GET` and `HEAD` requests without a SightPress cookie (session or "keep me signed in") and without a query
- * string, apart from marketing parameters no page reads (`utm_*`, `gclid`, …), have a key. The key is the site, the
+ * string, apart from marketing parameters no page reads (`utm_*`, `ref`, `gclid`, …), have a key. The key is the site, the
  * scheme, the host, the path, the format the request asks for (HTML, Markdown or JSON) and the version of what is
  * installed, so an update never shows pages rendered by the code before it. It is not the visitor's language: a
  * page's language is in its path (D54).
  */
 final class PageCache
 {
-    /** Query parameters that only analytics reads: they never change a page, so they don't change the key. */
-    private const string IGNORED_QUERY = '/^(?:utm_[a-z_]+|gclid|dclid|gbraid|wbraid|fbclid|msclkid|mc_cid|mc_eid)$/';
+    /**
+     * Query parameters that only analytics reads (campaigns, `ref`, ad click ids): they never change a page, so they
+     * don't change the key, and analytics still reads them from the request (H-2.2).
+     */
+    private const string IGNORED_QUERY = '/^(?:utm_[a-z_]+|ref|gclid|dclid|gbraid|wbraid|fbclid|msclkid|mc_cid|mc_eid)$/';
 
     /**
      * SightPress's own cookies (the session, "keep me signed in"): a request with one may be from someone signed in,

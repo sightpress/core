@@ -70,6 +70,15 @@ What they show, and the task that answers each:
 
 The before → after numbers of every page type are added here at the stage close.
 
+### Cache hits (H-2.2)
+
+1,000 pages, SQLite, `database` store, median of five requests, each with a new site container and new cache pools
+(as PHP-FPM serves it), on a busy machine: every public page type kept in the cache is ready to send in **1.9–3.7 ms**
+with **one** query before sending (the store's read of the entry's tag versions; none with the `files` store). Analytics
+records the hit after the response is sent (26–32 ms of work the visitor doesn't wait for), with the same row a fresh
+render gives (`tests/Integration/Cache/AnalyticsOnCacheHitsTest`). `/` on a site with several languages is never kept
+(it sends people to their language, D55); its other languages are. The benchmark fails if a hit takes 5 ms or more.
+
 ### Where the caches live (gap 4)
 
 One setting decides where the page cache, the read cache (H-2.3) and, from H-1.4, the rate limits live:

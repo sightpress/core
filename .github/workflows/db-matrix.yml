@@ -24,7 +24,8 @@ jobs:
   integration:
     name: integration on ${{ matrix.engine }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # PostgreSQL takes about 20 minutes since the 10,000-page fixture tests (H-2.0); 20 cancelled runs at random.
+    timeout-minutes: 35
     services:
       redis:
         image: redis:8-alpine
