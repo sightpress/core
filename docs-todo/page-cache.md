@@ -52,6 +52,12 @@ again; they update by themselves the moment anything they show changes. Browsers
 `redis` uses `CACHE_REDIS_DSN`, else `SESSION_REDIS_DSN`. Checked at boot. A store that can't be reached never breaks a
 page: nothing is cached and the log says why. `schedule:run` removes expired entries once a day (03:17 UTC).
 
+## Read cache
+
+Settings (and the site profile), menus for signed-out visitors, which features are on, redirect lookups and
+permissions are read from the read cache, in the same store; a warm request reads none of them from the database.
+Any change drops them on every server at once. Modules use the same cache (`ReadCache`, module-interface 0.7).
+
 ## Analytics
 
 A page answered from the cache is counted exactly like one made fresh (path, language, referrer, campaign from

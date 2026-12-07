@@ -6,6 +6,7 @@ namespace SightPress\Core\Module;
 
 use DateTimeImmutable;
 use Doctrine\DBAL\Connection;
+use SightPress\Module\Cache\ReadCache;
 use Doctrine\DBAL\Exception as DbalException;
 use Doctrine\DBAL\Types\Types;
 use SightPress\Core\Infrastructure\Crypto\SecretBoxException;
@@ -19,11 +20,20 @@ final class SiteModuleStore
 {
     public const string TABLE = 'site_module';
 
+    private const string CACHE_MODULE = 'site';
+
+    private const string CACHE_KEY = 'modules';
+
     /** @var array<string, bool>|null */
     private ?array $choices = null;
 
-    public function __construct(private readonly Connection $connection)
-    {
+    /**
+     * @param ReadCache|null $cache the site's read cache: the choices are read from it on most requests (H-2.3)
+     */
+    public function __construct(
+        private readonly Connection $connection,
+        private readonly ?ReadCache $cache = null,
+    ) {
     }
 
     /**
@@ -40,22 +50,28 @@ final class SiteModuleStore
         }
 
         try {
-            $rows = $this->connection->createQueryBuilder()
-                ->select('module_id', 'enabled')
-                ->from(self::TABLE)
-                ->fetchAllAssociative();
+            // A database that can't be read throws before anything is kept, so the next request reads it again.
+            $choices = $this->cache === null ? $this->read() : $this->cache->get(self::CACHE_MODULE, self::CACHE_KEY, $this->read(...));
         } catch (DbalException | SecretBoxException) {
             return [];
         }
 
+        return $this->choices = $choices;
+    }
+
+    /**
+     * @return array<string, bool>
+     */
+    private function read(): array
+    {
         $choices = [];
-        foreach ($rows as $row) {
+        foreach ($this->connection->createQueryBuilder()->select('module_id', 'enabled')->from(self::TABLE)->fetchAllAssociative() as $row) {
             if (is_string($row['module_id'])) {
                 $choices[$row['module_id']] = (bool) $row['enabled'];
             }
         }
 
-        return $this->choices = $choices;
+        return $choices;
     }
 
     /**
@@ -80,5 +96,6 @@ final class SiteModuleStore
         if ($this->choices !== null) {
             $this->choices[$id] = $on;
         }
+        $this->cache?->delete(self::CACHE_MODULE, self::CACHE_KEY);
     }
 }

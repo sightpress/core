@@ -57,6 +57,10 @@ final class RbacModule implements ModuleInterface
         $registrar->subscribers()->listen(SiteProvisioning::class, SeedRoles::class, SiteProvisioning::ROLES);
         $registrar->services()->autowire(SeedOnModuleEnabled::class);
         $registrar->subscribers()->listen(SiteModuleChanged::class, SeedOnModuleEnabled::class);
+        // Permissions are read from the read cache (H-2.3): any change to roles forgets them.
+        $registrar->services()->autowire(ForgetPermissions::class);
+        $registrar->subscribers()->listen(\SightPress\Module\Event\RoleChanged::class, ForgetPermissions::class);
+        $registrar->subscribers()->listen(Contract\RoleEdited::class, ForgetPermissions::class);
         $registrar->services()->factory(
             Authorizer::class,
             static fn (): Authorizer => new VoterAuthorizer([new PageVoter()]),

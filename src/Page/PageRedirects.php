@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SightPress\Core\Page;
 
 use Doctrine\ORM\EntityManagerInterface;
+use SightPress\Module\Cache\ReadCache;
 use Psr\Clock\ClockInterface;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use SightPress\Module\Event\RedirectChanged;
@@ -25,20 +26,34 @@ use SightPress\Core\Template\Message;
  */
 final readonly class PageRedirects
 {
+    /** The read cache's name for them (module-interface `ReadCache`). */
+    private const string CACHE = 'redirects';
+
     public function __construct(
         private EntityManagerInterface $entityManager,
         private PageRepository $pages,
         private ClockInterface $clock,
         private EventDispatcherInterface $events,
+        private ?ReadCache $cache = null,
     ) {
     }
 
     /**
      * @phpstan-impure
      */
+    /**
+     * The redirect from an address, if there is one. Which one (or that there is none) is kept in the read cache
+     * (H-2.3): addresses nobody has, asked for again and again, cost one lookup; any change to redirects drops what was
+     * kept.
+     *
+     * @phpstan-impure the answer changes when redirects do
+     */
     public function find(string $locale, string $path): ?PageRedirect
     {
-        return $this->entityManager->getRepository(PageRedirect::class)->findOneBy(['locale' => $locale, 'source' => $path]);
+        $lookup = fn (): ?int => $this->entityManager->getRepository(PageRedirect::class)->findOneBy(['locale' => $locale, 'source' => $path])?->id();
+        $id = $this->cache === null ? $lookup() : $this->cache->get(self::CACHE, 'from.' . $locale . '.' . hash('xxh128', $path), $lookup);
+
+        return $id === null ? null : $this->get($id);
     }
 
     public function get(int $id): ?PageRedirect
@@ -72,6 +87,7 @@ final readonly class PageRedirects
             $this->put($locale, $from, $to);
         }
         $this->entityManager->flush();
+        $this->cache?->clear(self::CACHE);
     }
 
     /**
@@ -81,6 +97,7 @@ final readonly class PageRedirects
     {
         $this->drop($locale, $path);
         $this->entityManager->flush();
+        $this->cache?->clear(self::CACHE);
     }
 
     /**
@@ -94,6 +111,7 @@ final readonly class PageRedirects
         }
         $this->put($locale, $path, null);
         $this->entityManager->flush();
+        $this->cache?->clear(self::CACHE);
     }
 
     /**
@@ -123,6 +141,7 @@ final readonly class PageRedirects
         }
         $redirect = $this->put($locale, $from, $to);
         $this->entityManager->flush();
+        $this->cache?->clear(self::CACHE);
         $this->events->dispatch(new RedirectChanged(RedirectChanged::ADDED, $locale, $from, $to, $addedBy));
 
         return $redirect;
@@ -132,6 +151,7 @@ final readonly class PageRedirects
     {
         $this->entityManager->remove($redirect);
         $this->entityManager->flush();
+        $this->cache?->clear(self::CACHE);
         $this->events->dispatch(new RedirectChanged(RedirectChanged::REMOVED, $redirect->locale(), $redirect->source(), $redirect->target(), $removedBy));
     }
 

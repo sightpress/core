@@ -379,6 +379,7 @@ final class SiteContainerFactory
         return [
             SiteModuleStore::class => factory(static fn (ContainerInterface $container): SiteModuleStore => new SiteModuleStore(
                 Services::get($container, Connection::class),
+                Services::get($container, ReadCache::class),
             )),
             ModuleRegistry::class => factory(static fn (ContainerInterface $container): ModuleRegistry => $modules->only(
                 $policy->onIds($policy->selection(Services::get($container, SiteModuleStore::class)->choices())),

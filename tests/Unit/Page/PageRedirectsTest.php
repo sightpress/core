@@ -53,6 +53,21 @@ final class PageRedirectsTest extends TestCase
         self::assertCount(2, $this->redirects->all());
     }
 
+    public function testLookupsAreKeptUntilRedirectsChange(): void
+    {
+        $cache = new \SightPress\Core\Tests\Support\MemoryReadCache();
+        $redirects = new PageRedirects($this->fixture->database->entityManager, $this->fixture->repository(), $this->fixture->clock, $this->fixture, $cache);
+
+        self::assertNull($redirects->find('en-GB', 'a'));
+        self::assertNull($redirects->find('en-GB', 'a'));
+        self::assertSame(1, $cache->computed, 'an address nobody has is looked up once');
+        $redirects->moved('en-GB', 'a', 'b', true);
+        self::assertSame('b', $redirects->find('en-GB', 'a')?->target(), 'a change drops what was kept');
+        $computed = $cache->computed;
+        self::assertSame('b', $redirects->find('en-GB', 'a')?->target());
+        self::assertSame($computed, $cache->computed);
+    }
+
     public function testPeopleAddRedirectsThatNeverLoopNorHideAPage(): void
     {
         $this->fixture->published('News');

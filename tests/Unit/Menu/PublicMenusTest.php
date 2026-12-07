@@ -18,6 +18,7 @@ use SightPress\Core\Page\PageContent;
 use SightPress\Core\Page\PageLinkQuery;
 use SightPress\Core\Page\RedirectedAddresses;
 use SightPress\Core\Rbac\Contract\Actor;
+use SightPress\Core\Tests\Support\MemoryReadCache;
 use SightPress\Core\Tests\Support\PageFixture;
 use SightPress\Core\Tests\Support\RecordingEvents;
 
@@ -107,6 +108,30 @@ final class PublicMenusTest extends TestCase
         self::assertSame(['Book club', 'Notes'], array_column(array_slice(self::entries($member, 'breadcrumbs'), 1), 'label'));
     }
 
+    public function testVisitorsMenusAreReadOncePerLanguageAndTheCurrentEntryIsStillTheirs(): void
+    {
+        $pages = new PageFixture();
+        $home = $pages->published('Home');
+        $about = $pages->published('About us');
+        $menus = new MenuEditor($pages->database->entityManager, new RecordingEvents());
+        $menus->add(MenuName::Main, (int) $about->id());
+        $menus->add(MenuName::Main, (int) $home->id());
+        $cache = new MemoryReadCache();
+        $listener = $this->listener($pages, $menus, $cache);
+
+        $onAbout = $this->event((int) $about->id(), 'en-GB', '/about-us', 'About us', [], false);
+        $listener($onAbout);
+        $onHome = $this->event((int) $home->id(), 'en-GB', '/', 'Home', [], true);
+        $listener($onHome);
+        $member = $this->event((int) $home->id(), 'en-GB', '/', 'Home', [], true, new Actor(1, ['page.view']));
+        $listener($member);
+
+        self::assertSame(1, $cache->computed, 'signed-out visitors share the menus; signed-in people get their own');
+        self::assertSame([true, false], array_column(self::entries($onAbout, 'main_menu'), 'current'));
+        self::assertSame([false, true], array_column(self::entries($onHome, 'main_menu'), 'current'));
+        self::assertSame([false, true], array_column(self::entries($member, 'main_menu'), 'current'));
+    }
+
     public function testEntriesHaveTheirTextInEachLanguageAndLinksFollowMovedPages(): void
     {
         $pages = new PageFixture();
@@ -148,9 +173,9 @@ final class PublicMenusTest extends TestCase
         return $entries;
     }
 
-    private function listener(PageFixture $pages, MenuEditor $menus): PublicMenus
+    private function listener(PageFixture $pages, MenuEditor $menus, ?MemoryReadCache $cache = null): PublicMenus
     {
-        return new PublicMenus($menus, new PageLinkQuery($pages->database->entityManager, $pages->addresses(), $pages->database->settings()), new RedirectedAddresses($pages->addresses(), $pages->redirects()), $pages->site);
+        return new PublicMenus($menus, new PageLinkQuery($pages->database->entityManager, $pages->addresses(), $pages->database->settings()), new RedirectedAddresses($pages->addresses(), $pages->redirects()), $pages->site, $cache ?? new MemoryReadCache());
     }
 
     /**

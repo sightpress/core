@@ -54,5 +54,23 @@ final class SiteModuleStoreTest extends TestCase
             ['changed_by' => 3],
             $connection->createQueryBuilder()->select('changed_by')->from(SiteModuleStore::TABLE)->where("module_id = 'acme.events'")->fetchAssociative(),
         );
+
+        $cache = new \SightPress\Core\Tests\Support\MemoryReadCache();
+        self::assertSame(['acme.events' => true, 'acme.forms' => false], new SiteModuleStore($connection, $cache)->choices());
+        self::assertSame(['acme.events' => true, 'acme.forms' => false], new SiteModuleStore($connection, $cache)->choices(), 'the next request reads them from the cache');
+        self::assertSame(1, $cache->computed);
+        new SiteModuleStore($connection, $cache)->save('acme.forms', true, new DateTimeImmutable('2026-11-18 12:00:00'), 3);
+        self::assertSame(['acme.events' => true, 'acme.forms' => true], new SiteModuleStore($connection, $cache)->choices(), 'a write drops what was kept');
+    }
+
+    public function testADatabaseThatCanTBeReadIsNotKept(): void
+    {
+        $cache = new \SightPress\Core\Tests\Support\MemoryReadCache();
+
+        $connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+
+        self::assertSame([], new SiteModuleStore($connection, $cache)->choices());
+        self::assertSame([], new SiteModuleStore($connection, $cache)->choices());
+        self::assertSame(2, $cache->computed, 'the next request reads the database again');
     }
 }

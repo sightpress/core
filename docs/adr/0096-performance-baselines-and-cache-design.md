@@ -127,6 +127,21 @@ every store; that is the cross-server fallback the gap asked for, without a sepa
 
 ### Data caches (H-2.3, gap 7)
 
+What is read through the read cache (in the same store as the page cache, so purges reach every server):
+
+- **Site settings**, and with them the site profile and the module settings that live there (assistant, text
+  messages, privacy): `CachedSiteSettings` reads all of them in one query into one entry; a write that changes a value
+  drops it and purges the page cache, whoever writes (a screen, a command, a job).
+- **Menus** for signed-out visitors, per language (`PublicMenus`); signed-in people get theirs fresh.
+- **Which features are on** (`SiteModuleStore`), read while the site container is built; a database that can't be read
+  is never kept.
+- **Redirect lookups** (`PageRedirects::find()`), including "there is none"; every write drops them.
+- **Permissions** of signed-in people (`RoleRepository::permissionNamesOf()`), at most ten minutes and dropped by any
+  change to roles.
+
+Block types and variants come from code, not the database, so there is nothing to cache. The current user, site and
+permissions are read once per request already (checked with the query counter on the admin screens).
+
 One PSR-6 read-through cache per site, in the same store, in front of the settings, menus, the site profile, block
 types and variants, role permissions and redirects, whatever their storage; purged by the same events as the page
 cache and on every write through the same service, so a write then a read never sees old data. Per-request

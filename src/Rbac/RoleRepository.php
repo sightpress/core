@@ -10,14 +10,26 @@ use SightPress\Core\Rbac\Contract\PermissionLookup;
 use SightPress\Core\Rbac\Entity\Permission;
 use SightPress\Core\Rbac\Entity\Role;
 use SightPress\Core\Rbac\Entity\RoleAssignment;
+use SightPress\Module\Cache\ReadCache;
 
 /**
  * The site's roles, stored permissions and role assignments.
+ *
+ * What each person may do is read on every request they make while signed in; it is kept in the read cache (H-2.3)
+ * for at most {@see PERMISSIONS_TTL} seconds, and every change through here, and every role event, drops it.
  */
 final readonly class RoleRepository implements PermissionLookup, PermissionHolders
 {
-    public function __construct(private EntityManagerInterface $entityManager)
-    {
+    /** The read cache's name for permissions (module-interface `ReadCache`). */
+    public const string CACHE = 'rbac';
+
+    /** Ten minutes at most, whatever happens: permissions are about access. */
+    public const int PERMISSIONS_TTL = 600;
+
+    public function __construct(
+        private EntityManagerInterface $entityManager,
+        private ?ReadCache $cache = null,
+    ) {
     }
 
     public function findRole(string $name): ?Role
@@ -105,6 +117,16 @@ final readonly class RoleRepository implements PermissionLookup, PermissionHolde
      */
     public function permissionNamesOf(int $userId): array
     {
+        return $this->cache === null
+            ? $this->readPermissionNamesOf($userId)
+            : $this->cache->get(self::CACHE, 'permissions.' . $userId, fn (): array => $this->readPermissionNamesOf($userId), [], self::PERMISSIONS_TTL);
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function readPermissionNamesOf(int $userId): array
+    {
         $names = [];
         foreach ($this->rolesOf($userId) as $role) {
             $names = [...$names, ...$role->permissionNames()];
@@ -144,6 +166,7 @@ final readonly class RoleRepository implements PermissionLookup, PermissionHolde
 
         $this->entityManager->persist(new RoleAssignment($userId, $role));
         $this->entityManager->flush();
+        $this->forget();
     }
 
     public function countUsersWith(Role $role): int
@@ -157,11 +180,21 @@ final readonly class RoleRepository implements PermissionLookup, PermissionHolde
             $this->entityManager->persist($entity);
         }
         $this->entityManager->flush();
+        $this->forget();
     }
 
     public function remove(Role $role): void
     {
         $this->entityManager->remove($role);
         $this->entityManager->flush();
+        $this->forget();
+    }
+
+    /**
+     * Drops what was kept about everyone's permissions, for a change made elsewhere (a role event).
+     */
+    public function forget(): void
+    {
+        $this->cache?->clear(self::CACHE);
     }
 }
