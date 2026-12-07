@@ -70,6 +70,7 @@ use SightPress\Core\User\Migrations\Version20261114120000 as UsersTable;
 #[CoversClass(\SightPress\Core\Page\Migrations\Version20261119100000::class)]
 #[CoversClass(\SightPress\Core\Search\Migrations\Version20261119110000::class)]
 #[CoversClass(\SightPress\Core\Analytics\Migrations\Version20261119200000::class)]
+#[CoversClass(\SightPress\Core\Cache\Migrations\Version20261207100000::class)]
 #[UsesNamespace('SightPress\Core')]
 final class MigrationsTest extends TestCase
 {
@@ -78,7 +79,7 @@ final class MigrationsTest extends TestCase
         $database = new CoreSiteDatabase();
 
         self::assertSame(
-            ['analytics_daily', 'analytics_hit', 'analytics_salt', 'audit_log', 'auth_remember_tokens', 'consent_record', 'erasure_log', 'invitations', 'media', 'media_upload', 'menu_items', 'migration_versions', 'page_redirects', 'page_revisions', 'page_translations', 'pages', 'permissions', 'privacy_request', 'role_permission', 'roles', 'search_document', 'search_posting', 'search_word', 'session', 'site_module', 'site_settings', 'upload_refusal', 'user_role', 'users', 'verification_code'],
+            ['analytics_daily', 'analytics_hit', 'analytics_salt', 'audit_log', 'auth_remember_tokens', 'cache_tags', 'consent_record', 'erasure_log', 'invitations', 'media', 'media_upload', 'menu_items', 'migration_versions', 'page_redirects', 'page_revisions', 'page_translations', 'pages', 'permissions', 'privacy_request', 'role_permission', 'roles', 'search_document', 'search_posting', 'search_word', 'session', 'site_module', 'site_settings', 'upload_refusal', 'user_role', 'users', 'verification_code'],
             $database->tables(),
         );
         $descriptions = array_map(
@@ -97,6 +98,7 @@ final class MigrationsTest extends TestCase
         self::assertContains('Create the invitations table.', $descriptions);
         self::assertContains('Create the menu_items table.', $descriptions);
         self::assertContains('Create the audit_log table.', $descriptions);
+        self::assertContains('Create the cache_tags table.', $descriptions);
         self::assertContains('Add the social_image_id column to page_translations.', $descriptions);
         self::assertContains('Add the seo_title, noindex and canonical_url columns to page_translations.', $descriptions);
         self::assertContains('Add the draft column to page_translations.', $descriptions);

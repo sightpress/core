@@ -1,0 +1,7 @@
+{# The fixture module's calendar (module-interface 0.7: a cacheable route). #}
+<h1>{{ t('Events', {}, 'acme_events') }}</h1>
+<ul>
+{%- for event in events %}
+    <li><a href="/events/{{ event.slug }}">{{ event.title }}</a></li>
+{%- endfor %}
+</ul>

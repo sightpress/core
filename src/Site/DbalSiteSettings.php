@@ -37,6 +37,23 @@ final class DbalSiteSettings implements SiteSettings
         return $this->loaded[$key] = is_string($value) ? $value : null;
     }
 
+    /**
+     * Every stored setting, in one query.
+     *
+     * @return array<string, string>
+     */
+    public function all(): array
+    {
+        $all = [];
+        foreach ($this->connection->createQueryBuilder()->select('setting_key', 'value')->from(self::TABLE)->fetchAllKeyValue() as $key => $value) {
+            if (is_string($value)) {
+                $all[(string) $key] = $value;
+            }
+        }
+
+        return $all;
+    }
+
     public function set(string $key, string $value): void
     {
         if ($this->get($key) === null) {

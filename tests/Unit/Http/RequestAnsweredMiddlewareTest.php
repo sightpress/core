@@ -72,6 +72,24 @@ final class RequestAnsweredMiddlewareTest extends TestCase
         self::assertSame([404, null, false], [$events->events[0]->status, $events->events[0]->resource->kind(), $events->events[0]->signedIn]);
     }
 
+    public function testKeepsTheResourceThePageCachePutOnTheRequest(): void
+    {
+        $events = new RecordingEvents();
+        $after = new AfterResponse(new Logger('test'));
+        $resource = new AnsweredResource();
+        $request = new ServerRequest('GET', 'https://demo.example/about')
+            ->withAttribute(SiteContext::class, new SiteContext(SiteFixture::site(), new Container([EventDispatcherInterface::class => $events])))
+            ->withAttribute(AnsweredResource::class, $resource);
+
+        new RequestAnsweredMiddleware($after, new FixedClock())->process($request, new CallbackHandler(static function ($request): Response {
+            AnsweredResource::fromRequest($request)?->page(3, 'en-GB');
+
+            return new Response(200);
+        }));
+
+        self::assertSame(3, $resource->pageId());
+    }
+
     public function testRequestsWithoutASiteAreLeftAlone(): void
     {
         $after = new AfterResponse(new Logger('test'));

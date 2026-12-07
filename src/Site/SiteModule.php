@@ -77,7 +77,9 @@ final class SiteModule implements ModuleInterface
             $registrar->commands()->add($command);
         }
         $registrar->migrations()->add(new SiteMigrations());
-        $registrar->services()->autowire(DbalSiteSettings::class, SiteSettings::class, public: true);
+        // Read through the read cache; every write purges the page cache (H-2.1, H-2.3).
+        $registrar->services()->autowire(DbalSiteSettings::class);
+        $registrar->services()->autowire(CachedSiteSettings::class, SiteSettings::class, public: true);
         $registrar->services()->autowire(DisplayChanged::class);
         $registrar->services()->autowire(SiteLanguages::class, public: true);
         $registrar->subscribers()->listen(SettingsChanged::class, DisplayChanged::class);

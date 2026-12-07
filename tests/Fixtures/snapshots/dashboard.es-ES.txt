@@ -21,6 +21,7 @@ Configuración del sitio
 Imagen de marca
 Seguridad
 Privacidad
+Rendimiento
 Funciones
 Registro de auditoría
 Panel

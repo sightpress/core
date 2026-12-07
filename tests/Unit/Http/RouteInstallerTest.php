@@ -35,8 +35,31 @@ use Slim\App;
 #[UsesClass(\SightPress\Core\Http\ModuleGate::class)]
 #[UsesClass(\SightPress\Core\Http\RoutePermissionMiddleware::class)]
 #[UsesClass(Actor::class)]
+#[UsesClass(\SightPress\Core\Cache\CacheableRouteMiddleware::class)]
+#[UsesClass(\SightPress\Core\Cache\PageCacheRequest::class)]
 final class RouteInstallerTest extends TestCase
 {
+    public function testACacheableRouteTellsThePageCacheAndTagsItsModule(): void
+    {
+        $registry = ModuleRegistry::register(new ModuleLoader('0.7.0')->catalogue([
+            new ModuleCandidate(new FakeModule('acme', register: static function (ModuleRegistrar $r): void {
+                $r->routes()->add(new Route('acme.hello', '/hello/{name}', HelloHandler::class, cacheable: true));
+                $r->routes()->add(new Route('acme.private', '/private/{name}', HelloHandler::class));
+            }), 'sightpress/core'),
+        ])->resolve(new ModuleSelection()));
+        $app = new App(new Psr17Factory(), new Container());
+        $app->addRoutingMiddleware();
+        new RouteInstaller(new Container())->install($app, $registry);
+        $cacheable = new \SightPress\Core\Cache\PageCacheRequest();
+        $other = new \SightPress\Core\Cache\PageCacheRequest();
+
+        $app->handle($cacheable->attachTo(new ServerRequest('GET', '/hello/ada')));
+        $app->handle($other->attachTo(new ServerRequest('GET', '/private/ada')));
+
+        self::assertSame([true, ['module:acme']], [$cacheable->isCacheable(), $cacheable->tags->all()]);
+        self::assertSame([false, []], [$other->isCacheable(), $other->tags->all()]);
+    }
+
     public function testModuleRoutesAnswerThroughTheirMiddlewareInOrder(): void
     {
         $registry = ModuleRegistry::register(new ModuleLoader('0.2.0')->catalogue([

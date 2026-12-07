@@ -50,6 +50,7 @@ use SightPress\Core\Module\ModuleSelection;
 #[UsesNamespace('SightPress\Core\Analytics')]
 #[UsesNamespace('SightPress\Core\Assistant')]
 #[UsesNamespace('SightPress\Core\Sms')]
+#[\PHPUnit\Framework\Attributes\UsesNamespace('SightPress\Core\Cache')]
 final class BlockModuleTest extends TestCase
 {
     public function testIsRequiredAndRegistersItsTypesAndServices(): void

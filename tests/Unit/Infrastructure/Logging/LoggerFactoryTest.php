@@ -26,6 +26,7 @@ use SightPress\Core\Tests\Support\TemporaryDirectory;
 #[UsesClass(\SightPress\Core\Media\MediaLimits::class)]
 #[UsesClass(\SightPress\Core\Tenant\SiteMediaLimits::class)]
 #[UsesClass(\SightPress\Core\Tenant\TenantMediaLimits::class)]
+#[\PHPUnit\Framework\Attributes\UsesClass(\SightPress\Core\Tenant\TenantCache::class)]
 final class LoggerFactoryTest extends TestCase
 {
     public function testItWritesToTheConfiguredFileAtTheConfiguredLevel(): void

@@ -8,6 +8,7 @@ use SightPress\Core\Admin\AdminModule;
 use SightPress\Core\Analytics\AnalyticsModule;
 use SightPress\Core\Assistant\AssistantModule;
 use SightPress\Core\Audit\AuditModule;
+use SightPress\Core\Cache\CacheModule;
 use SightPress\Core\Auth\AuthModule;
 use SightPress\Core\Block\BlockModule;
 use SightPress\Core\Branding\BrandingModule;
@@ -47,6 +48,7 @@ final class CoreModules
             new ModuleCandidate(new ThemeModule(), 'sightpress/core'),
             new ModuleCandidate(new MediaModule(), 'sightpress/core'),
             new ModuleCandidate(new BlockModule(), 'sightpress/core'),
+            new ModuleCandidate(new CacheModule(), 'sightpress/core'),
             new ModuleCandidate(new PageModule(), 'sightpress/core'),
             new ModuleCandidate(new ContactModule(), 'sightpress/core'),
             new ModuleCandidate(new AdminModule(), 'sightpress/core'),

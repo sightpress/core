@@ -48,7 +48,7 @@ final class PublicPageHandlerTest extends TestCase
         self::assertSame(200, $response->getStatusCode());
         self::assertSame('text/html; charset=utf-8', $response->getHeaderLine('Content-Type'));
         self::assertSame('en-GB', $response->getHeaderLine('Content-Language'));
-        self::assertSame('public, max-age=300', $response->getHeaderLine('Cache-Control'));
+        self::assertSame('public', $response->getHeaderLine('Cache-Control'), 'the page cache gives it its browser rules');
         $html = (string) $response->getBody();
         self::assertStringContainsString('<html lang="en-GB" dir="ltr">', $html);
         self::assertStringContainsString('<title>Welcome - Demo</title>', $html);
@@ -56,22 +56,29 @@ final class PublicPageHandlerTest extends TestCase
         self::assertStringContainsString('<p class="lead">All about the library.</p>', $html);
         self::assertStringContainsString('News &amp; events</h2>', $html);
 
-        $etag = $response->getHeaderLine('ETag');
-        self::assertMatchesRegularExpression('/^"[0-9a-f]{32}"$/', $etag);
-        $again = $this->get('https://demo.example/', ['If-None-Match' => 'W/"other", ' . $etag]);
-        self::assertSame(304, $again->getStatusCode());
-        self::assertSame('', (string) $again->getBody());
-        self::assertSame($etag, $again->getHeaderLine('ETag'));
+        self::assertFalse($response->hasHeader('ETag'), 'the page cache gives it its ETag');
     }
 
-    public function testAPageWithAFormIsAskedForAgainEachTime(): void
+    public function testThePageIsTaggedWithItselfForThePageCache(): void
+    {
+        $this->fixture->pages->published('Welcome');
+        $about = $this->fixture->pages->published('About us');
+        $state = new \SightPress\Core\Cache\PageCacheRequest();
+
+        $this->handler()->handle($state->attachTo($this->fixture->auth->request('GET', 'https://demo.example/about-us')));
+
+        self::assertSame(['page:' . $about->id()], $state->tags->all());
+    }
+
+    public function testAPageWithAPublicFormIsTheSameForEveryoneUntilItIsSent(): void
     {
         $contact = new \SightPress\Core\Tests\Support\ContactFixture();
         $this->fixture = $contact;
         $contact->page();
-        self::assertSame('public, max-age=300', $this->get('https://demo.example/')->getHeaderLine('Cache-Control'));
+        self::assertSame('public', $this->get('https://demo.example/')->getHeaderLine('Cache-Control'));
 
-        self::assertSame('private, no-cache', $this->get('https://demo.example/contact')->getHeaderLine('Cache-Control'));
+        // Its signed token is the same for everyone (gap 6): the page may be cached.
+        self::assertSame('public', $this->get('https://demo.example/contact')->getHeaderLine('Cache-Control'));
 
         // "Your message has been sent" holds no form, and showing it empties the session.
         $session = new \SightPress\Core\Http\Session\Session();
@@ -144,9 +151,8 @@ final class PublicPageHandlerTest extends TestCase
         $markdown = $this->get('https://demo.example/index.md');
         self::assertSame('text/markdown; charset=utf-8', $markdown->getHeaderLine('Content-Type'));
         self::assertSame("# Welcome\n\n## News\n\n---\n\nSource: <https://demo.example/>  \nLast updated: 2026-11-14\n", (string) $markdown->getBody());
-        self::assertSame(['Accept', '<https://demo.example/>; rel="canonical"', 'public, max-age=300'], [$markdown->getHeaderLine('Vary'), $markdown->getHeaderLine('Link'), $markdown->getHeaderLine('Cache-Control')]);
+        self::assertSame(['Accept', '<https://demo.example/>; rel="canonical"', 'public'], [$markdown->getHeaderLine('Vary'), $markdown->getHeaderLine('Link'), $markdown->getHeaderLine('Cache-Control')]);
         self::assertFalse($markdown->hasHeader('X-Robots-Tag'));
-        self::assertSame(304, $this->get('https://demo.example/index.md', ['If-None-Match' => $markdown->getHeaderLine('ETag')])->getStatusCode());
         self::assertStringStartsWith('# Bem-vindo', (string) $this->get('https://demo.example/pt-pt/index.md')->getBody());
         self::assertStringStartsWith('# Welcome', (string) $this->get('https://demo.example/', ['Accept' => 'text/markdown'])->getBody());
         self::assertSame('private, no-cache', $this->get('https://demo.example/index.md', [], new Actor(3))->getHeaderLine('Cache-Control'));
@@ -234,14 +240,14 @@ final class PublicPageHandlerTest extends TestCase
         self::assertSame('noindex', $this->get('https://demo.example/about-us.md', [], new Actor(7))->getHeaderLine('X-Robots-Tag'));
     }
 
-    public function testAPageWithAFormIsPrivate(): void
+    public function testAPageWithAPublicFormIsPublic(): void
     {
         $this->fixture->pages->published('Welcome');
         $this->fixture->page();
 
         $response = $this->get('https://demo.example/contact');
 
-        self::assertSame('private, no-cache', $response->getHeaderLine('Cache-Control'));
+        self::assertSame('public', $response->getHeaderLine('Cache-Control'), 'its signed token is the same for everyone');
         self::assertStringContainsString('Send message', (string) $response->getBody());
     }
 
@@ -275,7 +281,7 @@ final class PublicPageHandlerTest extends TestCase
             '<https://demo.example/pt-pt/sobre>; rel="alternate"; hreflang="pt-PT"',
             '<https://demo.example/about-us>; rel="alternate"; hreflang="x-default"',
         ], $fallback->getHeader('Link'));
-        self::assertSame('public, max-age=300', $fallback->getHeaderLine('Cache-Control'));
+        self::assertSame('public', $fallback->getHeaderLine('Cache-Control'));
         self::assertSame('private, no-cache', $this->get('https://demo.example/pt-pt/about-us', [], new Actor(3))->getHeaderLine('Cache-Control'));
         unset($team);
     }

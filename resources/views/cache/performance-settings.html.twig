@@ -1,0 +1,30 @@
+{#
+    Site settings → Performance (/admin/settings/performance, H-2.1): whether pages are kept ready, that they update
+    by themselves, and the button that clears the page cache. Context: see PerformanceSettingsHandler.
+#}
+{% extends '@admin/layout.html.twig' %}
+{% import 'form/macros.html.twig' as f %}
+{% block title %}{{ t('Performance') }}{% endblock %}
+{% block content %}
+<h1>{{ t('Performance') }}</h1>
+<section class="admin-panel" aria-labelledby="performance-cache-title">
+    <h2 id="performance-cache-title">{{ t('Page cache') }}</h2>
+    {%- if enabled %}
+    <p><strong>{{ t('It is on.') }}</strong> {{ t('Pages are kept ready after their first visit, so visitors get them at once without the site making them again.') }}</p>
+    <p>{{ t('A page updates by itself the moment anything it shows changes: publishing a page, a menu, the site settings, the theme or a feature. Someone who is signed in always gets the page made fresh.') }}</p>
+    <p>{{ t('Each page is also made again at least every {minutes} minutes.', {minutes: minutes}) }}
+        {%- if shared %} {{ t('Every server of the site shares what is kept.') }}{% endif %}
+        {%- if cdn_seconds > 0 %} {{ t('A network that delivers the site’s pages may show a page up to {seconds} seconds old.', {seconds: cdn_seconds}) }}{% endif %}</p>
+    {%- else %}
+    <p><strong>{{ t('It is off.') }}</strong> {{ t('Every page is made again for each visit. Whoever runs your sites can turn it on.') }}</p>
+    {%- endif %}
+</section>
+<section class="admin-panel" aria-labelledby="performance-clear-title">
+    <h2 id="performance-clear-title">{{ t('Clear the page cache') }}</h2>
+    <p>{{ t('You only need this after a change made outside the site, for example a file changed on the server. Every page is made again the next time someone visits it, so the site may be slower for a few minutes.') }}</p>
+    <form method="post" action="{{ action }}">
+        {{ csrf_fields() }}
+        {{ f.submit(t('Clear the page cache')) }}
+    </form>
+</section>
+{% endblock %}

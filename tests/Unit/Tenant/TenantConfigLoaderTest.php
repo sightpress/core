@@ -27,6 +27,7 @@ use SightPress\Core\Tests\Support\TemporaryDirectory;
 #[UsesClass(\SightPress\Core\Media\MediaLimits::class)]
 #[UsesClass(\SightPress\Core\Tenant\SiteMediaLimits::class)]
 #[UsesClass(\SightPress\Core\Tenant\TenantMediaLimits::class)]
+#[\PHPUnit\Framework\Attributes\UsesClass(\SightPress\Core\Tenant\TenantCache::class)]
 final class TenantConfigLoaderTest extends TestCase
 {
     private TemporaryDirectory $directory;

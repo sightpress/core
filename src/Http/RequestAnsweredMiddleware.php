@@ -37,7 +37,8 @@ final readonly class RequestAnsweredMiddleware implements MiddlewareInterface
         if ($site === null) {
             return $handler->handle($request);
         }
-        $resource = new AnsweredResource();
+        // The page cache may have put one on already, to keep what the page was with it (H-2.2).
+        $resource = AnsweredResource::fromRequest($request) ?? new AnsweredResource();
         $request = $request->withAttribute(AnsweredResource::class, $resource);
         $at = $this->clock->now();
         try {

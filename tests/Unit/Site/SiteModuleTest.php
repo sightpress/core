@@ -67,6 +67,6 @@ final class SiteModuleTest extends TestCase
         ], array_map(static fn ($l) => [$l->item->event, $l->item->listener], $registry->listeners()));
         self::assertTrue($registry->services()[SiteSettings::class]->item->public);
         self::assertTrue($registry->services()[\SightPress\Core\Site\Contract\SiteLanguages::class]->item->public);
-        self::assertSame(DbalSiteSettings::class, $registry->services()[SiteSettings::class]->item->class);
+        self::assertSame(\SightPress\Core\Site\CachedSiteSettings::class, $registry->services()[SiteSettings::class]->item->class);
     }
 }

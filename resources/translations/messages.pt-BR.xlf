@@ -6001,5 +6001,53 @@
         <target>realce</target>
       </segment>
     </unit>
+    <unit id="a37928fcdc3416bf">
+      <segment state="translated">
+        <source>A page updates by itself the moment anything it shows changes: publishing a page, a menu, the site settings, the theme or a feature. Someone who is signed in always gets the page made fresh.</source>
+        <target>Uma página se atualiza sozinha assim que muda algo do que ela mostra: publicar uma página, um menu, as configurações do site, o tema ou um recurso. Quem está conectado sempre recebe a página feita na hora.</target>
+      </segment>
+    </unit>
+    <unit id="6c266036d29fc446">
+      <segment state="translated">
+        <source>Clear the page cache</source>
+        <target>Limpar o cache de páginas</target>
+      </segment>
+    </unit>
+    <unit id="bd984d7809ee311c">
+      <segment state="translated">
+        <source>Every page is made again for each visit. Whoever runs your sites can turn it on.</source>
+        <target>Cada página é feita de novo a cada visita. Quem administra os seus sites pode ativá-la.</target>
+      </segment>
+    </unit>
+    <unit id="b6bda8609f27cc4b">
+      <segment state="translated">
+        <source>Every server of the site shares what is kept.</source>
+        <target>Todos os servidores do site compartilham o que é guardado.</target>
+      </segment>
+    </unit>
+    <unit id="e40b73d4151ddff0">
+      <segment state="translated">
+        <source>Manage performance</source>
+        <target>Gerenciar o desempenho</target>
+      </segment>
+    </unit>
+    <unit id="a05f488755000cbb">
+      <segment state="translated">
+        <source>See how pages are kept ready and clear the page cache.</source>
+        <target>Ver como as páginas ficam prontas e limpar o cache de páginas.</target>
+      </segment>
+    </unit>
+    <unit id="ba3677664bb1c24d">
+      <segment state="translated">
+        <source>The page cache is cleared. Each page is made again the next time someone visits it.</source>
+        <target>O cache de páginas foi limpo. Cada página é feita de novo na próxima vez que alguém a visitar.</target>
+      </segment>
+    </unit>
+    <unit id="d11be7e304743466">
+      <segment state="translated">
+        <source>You only need this after a change made outside the site, for example a file changed on the server. Every page is made again the next time someone visits it, so the site may be slower for a few minutes.</source>
+        <target>Você só precisa disto depois de uma mudança feita fora do site, por exemplo um arquivo alterado no servidor. Cada página é feita de novo na próxima vez que alguém a visitar, então o site pode ficar mais lento por alguns minutos.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

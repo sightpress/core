@@ -99,7 +99,7 @@ final class AssistantAdminTest extends TestCase
         $html = (string) $ada->request('GET', AssistantSettingsHandler::PATH)->getBody();
         self::assertStringContainsString('<title>AI assistant - Admin', $html);
         self::assertStringContainsString('Not ready yet. No AI service is chosen yet.', $html);
-        self::assertStringContainsString('<label for="assistant-service-provider">Anthropic (Claude)</label>', $html);
+        self::assertMatchesRegularExpression('#<label for="assistant-service-provider(-\d+)?">Anthropic \(Claude\)</label>#', $html);
         self::assertStringContainsString('A pretend AI service for tests. Nothing leaves the server.', $html);
         self::assertStringContainsString('<optgroup label="Test AI">', $html);
         self::assertStringContainsString('This site has no API key of its own.', $html);

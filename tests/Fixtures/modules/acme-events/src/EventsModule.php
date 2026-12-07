@@ -33,7 +33,7 @@ final class EventsModule implements ModuleInterface
     public function register(ModuleRegistrar $registrar): void
     {
         $services = $registrar->services();
-        foreach ([EventStore::class, AdminHandler::class, PublicHandler::class, SeoEntries::class, SearchDocuments::class, ReminderJob::class, PublishedCounter::class, EventCardBlock::class] as $class) {
+        foreach ([EventStore::class, AdminHandler::class, PublicHandler::class, CalendarHandler::class, SeoEntries::class, SearchDocuments::class, ReminderJob::class, PublishedCounter::class, EventCardBlock::class] as $class) {
             $services->autowire($class);
         }
 
@@ -41,6 +41,8 @@ final class EventsModule implements ModuleInterface
         $registrar->routes()->add(new Route('acme.events.admin', '/admin/events', AdminHandler::class, permission: 'events.manage'));
         $registrar->routes()->add(new Route('acme.events.add', '/admin/events', AdminHandler::class, ['POST'], permission: 'events.manage', critical: true));
         $registrar->routes()->add(new Route('acme.events.show', '/events/{slug}', PublicHandler::class));
+        // module-interface 0.7: the calendar is the same for every visitor, so it may be kept in the page cache.
+        $registrar->routes()->add(new Route('acme.events.calendar', '/events', CalendarHandler::class, ['GET', 'HEAD'], cacheable: true));
         $registrar->adminMenu()->add(new AdminMenuItem('acme.events', 'Events', 'acme.events.admin', permission: 'events.manage', position: 45));
         $registrar->blockTypes()->add(EventCardBlock::class);
         $registrar->blockTypes()->addVariant('image', new BlockVariant('ticket', 'Ticket'));

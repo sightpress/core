@@ -86,6 +86,11 @@ use SightPress\Core\Media\UploadRefusals;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
+use SightPress\Core\Cache\CachePools;
+use SightPress\Core\Cache\SitePageCachePurger;
+use SightPress\Core\Cache\SiteReadCache;
+use SightPress\Module\Cache\PageCachePurger;
+use SightPress\Module\Cache\ReadCache;
 
 use function DI\autowire;
 use function DI\factory;
@@ -214,6 +219,18 @@ final class SiteContainerFactory
             Screens::class => autowire(ModuleScreens::class),
             SettingValues::class => autowire(SiteSettingValues::class),
             AuditTrail::class => autowire(ModuleAuditTrail::class),
+            // The page cache purger and the read cache (MI-0.7, ADR-0097): core's, so any module may use them.
+            SitePageCachePurger::class => factory(static fn (ContainerInterface $container): SitePageCachePurger => new SitePageCachePurger(
+                Services::get($container, CachePools::class),
+                $site,
+                $container,
+            )),
+            PageCachePurger::class => get(SitePageCachePurger::class),
+            ReadCache::class => factory(static fn (ContainerInterface $container): ReadCache => new SiteReadCache(
+                Services::get($container, CachePools::class),
+                $site,
+                $container,
+            )),
             // Dates, numbers and money for modules (ADR-0080): the format locale of whoever is being shown something.
             LocaleFormats::class => autowire(SiteLocaleFormats::class),
             MoneyFormatter::class => autowire(CurrencyFormats::class),

@@ -16,6 +16,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Log\LoggerInterface;
 use SightPress\Core\Cli\ConsoleApplicationFactory;
 use SightPress\Core\Http\AfterResponse;
+use SightPress\Core\Cache\PageCacheMiddleware;
 use SightPress\Core\Http\Csrf\CsrfMiddleware;
 use SightPress\Core\Http\Security\StepUpMiddleware;
 use SightPress\Core\Http\Error\ErrorCatalogue;
@@ -134,6 +135,8 @@ final readonly class Kernel
         $app->add(AuthenticationMiddleware::class);
         $app->addRoutingMiddleware();
         $app->add(SessionMiddleware::class);
+        // Public pages from the page cache, before the session and anything that reads the database (H-2.1).
+        $app->add(PageCacheMiddleware::class);
         $app->add(RateLimitMiddleware::class);
         $app->add(SiteResolverMiddleware::class);
         $app->add(NoSiteConfiguredMiddleware::class);

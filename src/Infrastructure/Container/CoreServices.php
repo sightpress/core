@@ -72,6 +72,10 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Twig\Environment;
 use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 use Symfony\Component\RateLimiter\Storage\CacheStorage;
+use SightPress\Core\Cache\CachePools;
+use SightPress\Core\Http\AcceptNegotiator;
+use SightPress\Core\Cache\PageCache;
+use SightPress\Core\Tenant\TenantCache;
 
 use function DI\autowire;
 use function DI\factory;
@@ -187,6 +191,20 @@ final class CoreServices
             ServerLimits::class => factory(static fn (): ServerLimits => ServerLimits::current($config)),
             MediaLimits::class => factory(static fn (): MediaLimits => $config->mediaLimits->defaults),
             UploadProbe::class => autowire()->constructorParameter('secret', $config->secret),
+            // The page cache and the read cache (H-2.1, ADR-0096): the store follows `cache.store`.
+            TenantCache::class => $config->cache,
+            CachePools::class => factory(static fn (ContainerInterface $container): CachePools => new CachePools(
+                $config->cache,
+                $config->cacheDir . '/caches',
+                Services::get($container, LoggerInterface::class),
+            )),
+            PageCache::class => factory(static fn (ContainerInterface $container): PageCache => new PageCache(
+                Services::get($container, CachePools::class),
+                $config->cache,
+                Services::get($container, AcceptNegotiator::class),
+                configFiles: [$config->projectDir . '/config/tenant.php', $config->registryPath],
+                modules: $modules->modules(),
+            )),
             ErrorResponder::class => autowire()
                 ->constructorParameter('debug', $config->debug)
                 ->constructorParameter('noindex', !$config->environment->isProduction())

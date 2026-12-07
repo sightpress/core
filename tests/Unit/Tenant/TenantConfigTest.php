@@ -21,6 +21,7 @@ use SightPress\Core\Tenant\TenantConfigException;
 #[\PHPUnit\Framework\Attributes\UsesClass(\SightPress\Core\Tenant\TwoStepPolicy::class)]
 #[\PHPUnit\Framework\Attributes\UsesClass(\SightPress\Core\Tenant\TenantThemes::class)]
 #[\PHPUnit\Framework\Attributes\UsesClass(\SightPress\Core\Tenant\TenantRetention::class)]
+#[\PHPUnit\Framework\Attributes\UsesClass(\SightPress\Core\Tenant\TenantCache::class)]
 #[CoversClass(TenantConfig::class)]
 #[UsesClass(\SightPress\Core\Tenant\RedisServer::class)]
 #[UsesClass(Environment::class)]
@@ -250,6 +251,8 @@ final class TenantConfigTest extends TestCase
         self::assertSame(TenantConfig::SESSION_REDIS, $redis->sessionStore);
         self::assertSame('cache:6380', $redis->sessionRedis?->address());
         self::assertSame(2, $redis->sessionRedis->database);
+        self::assertSame(['redis', 'cache'], [$redis->cache->store, $redis->cache->redis?->host], 'the caches follow the sessions');
+        self::assertSame('files', TenantConfig::fromArray(['cache' => ['store' => 'files', 'ttl' => 600]], '/srv/app')->cache->store);
         self::assertNull(
             TenantConfig::fromArray([], '/srv/app', ['SESSION_REDIS_DSN' => 'redis://cache'])->sessionRedis,
             'the Redis server is only read for the redis store',

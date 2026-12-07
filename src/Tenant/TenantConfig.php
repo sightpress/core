@@ -70,6 +70,7 @@ final readonly class TenantConfig
      * @param string|null      $erasureKey        `PRIVACY_ERASURE_KEY`: the key of the hashes in the erasure log (GD-4)
      * @param TwoStepPolicy    $twoStep           `two_step`: whether sites may, must or must not ask for a code before
      *                                            important changes (N-6)
+     * @param TenantCache      $cache             `cache`: the page cache and where caches live (H-2.1)
      */
     public function __construct(
         public string $projectDir,
@@ -105,6 +106,7 @@ final readonly class TenantConfig
         public bool $draftLanguages = false,
         public int $erasureGraceDays = self::DEFAULT_ERASURE_GRACE_DAYS,
         #[SensitiveParameter] public ?string $erasureKey = null,
+        public TenantCache $cache = new TenantCache(),
     ) {
     }
 
@@ -164,6 +166,7 @@ final readonly class TenantConfig
             erasureKey: self::secret($environment['PRIVACY_ERASURE_KEY'] ?? null, 'PRIVACY_ERASURE_KEY'),
             retention: TenantRetention::fromArray(self::section(self::section($config, 'privacy'), 'retention')),
             draftLanguages: self::draftLanguages($admin),
+            cache: TenantCache::fromArray(self::section($config, 'cache'), self::sessionStore($session, $environment, $redis), $environment, $redis),
         );
     }
 

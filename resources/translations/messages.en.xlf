@@ -14875,5 +14875,83 @@
         <target>“{type}” isn’t a kind of block on this site. Write the block’s kind as the block view names it, such as Text or Picture.</target>
       </segment>
     </unit>
+    <unit id="097d823e67b46433">
+      <segment>
+        <source>A network that delivers the site’s pages may show a page up to {seconds} seconds old.</source>
+        <target>A network that delivers the site’s pages may show a page up to {seconds} seconds old.</target>
+      </segment>
+    </unit>
+    <unit id="a37928fcdc3416bf">
+      <segment>
+        <source>A page updates by itself the moment anything it shows changes: publishing a page, a menu, the site settings, the theme or a feature. Someone who is signed in always gets the page made fresh.</source>
+        <target>A page updates by itself the moment anything it shows changes: publishing a page, a menu, the site settings, the theme or a feature. Someone who is signed in always gets the page made fresh.</target>
+      </segment>
+    </unit>
+    <unit id="6c266036d29fc446">
+      <segment>
+        <source>Clear the page cache</source>
+        <target>Clear the page cache</target>
+      </segment>
+    </unit>
+    <unit id="0c3e317c8b048cf8">
+      <segment>
+        <source>Each page is also made again at least every {minutes} minutes.</source>
+        <target>Each page is also made again at least every {minutes} minutes.</target>
+      </segment>
+    </unit>
+    <unit id="bd984d7809ee311c">
+      <segment>
+        <source>Every page is made again for each visit. Whoever runs your sites can turn it on.</source>
+        <target>Every page is made again for each visit. Whoever runs your sites can turn it on.</target>
+      </segment>
+    </unit>
+    <unit id="b6bda8609f27cc4b">
+      <segment>
+        <source>Every server of the site shares what is kept.</source>
+        <target>Every server of the site shares what is kept.</target>
+      </segment>
+    </unit>
+    <unit id="e40b73d4151ddff0">
+      <segment>
+        <source>Manage performance</source>
+        <target>Manage performance</target>
+      </segment>
+    </unit>
+    <unit id="23b71e1753a10a4e">
+      <segment>
+        <source>Page cache</source>
+        <target>Page cache</target>
+      </segment>
+    </unit>
+    <unit id="5c362a6ed557fed8">
+      <segment>
+        <source>Pages are kept ready after their first visit, so visitors get them at once without the site making them again.</source>
+        <target>Pages are kept ready after their first visit, so visitors get them at once without the site making them again.</target>
+      </segment>
+    </unit>
+    <unit id="442aded87a55aa8c">
+      <segment>
+        <source>Performance</source>
+        <target>Performance</target>
+      </segment>
+    </unit>
+    <unit id="a05f488755000cbb">
+      <segment>
+        <source>See how pages are kept ready and clear the page cache.</source>
+        <target>See how pages are kept ready and clear the page cache.</target>
+      </segment>
+    </unit>
+    <unit id="ba3677664bb1c24d">
+      <segment>
+        <source>The page cache is cleared. Each page is made again the next time someone visits it.</source>
+        <target>The page cache is cleared. Each page is made again the next time someone visits it.</target>
+      </segment>
+    </unit>
+    <unit id="d11be7e304743466">
+      <segment>
+        <source>You only need this after a change made outside the site, for example a file changed on the server. Every page is made again the next time someone visits it, so the site may be slower for a few minutes.</source>
+        <target>You only need this after a change made outside the site, for example a file changed on the server. Every page is made again the next time someone visits it, so the site may be slower for a few minutes.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

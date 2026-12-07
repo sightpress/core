@@ -43,7 +43,7 @@ final class SeoModule implements ModuleInterface
         return new ModuleManifest(
             self::ID,
             '0.1.0',
-            [new ModuleRequirement('site', '^0.1'), new ModuleRequirement('block', '^0.1'), new ModuleRequirement('page', '^0.1'), new ModuleRequirement('branding', '^0.1')],
+            [new ModuleRequirement('site', '^0.1'), new ModuleRequirement('block', '^0.1'), new ModuleRequirement('page', '^0.1'), new ModuleRequirement('branding', '^0.1'), new ModuleRequirement('cache', '^0.1')],
             required: true,
         );
     }
@@ -66,11 +66,11 @@ final class SeoModule implements ModuleInterface
         $registrar->commands()->add(CheckSeoCommand::class);
         // Core's <head> partial every theme's shell includes (theme-interface CorePartial::Head).
         $registrar->views()->add(self::ID, dirname(__DIR__, 2) . '/resources/views/seo');
-        $registrar->routes()->add(new Route('seo.sitemap', SeoFileHandler::SITEMAP, SeoFileHandler::class, ['GET', 'HEAD']));
-        $registrar->routes()->add(new Route('seo.sitemap_locale', SeoFileHandler::LOCALE_SITEMAP, SeoFileHandler::class, ['GET', 'HEAD']));
-        $registrar->routes()->add(new Route('seo.robots', SeoFileHandler::ROBOTS, SeoFileHandler::class, ['GET', 'HEAD']));
-        $registrar->routes()->add(new Route('seo.llms', SeoFileHandler::LLMS, SeoFileHandler::class, ['GET', 'HEAD']));
-        $registrar->routes()->add(new Route('seo.llms_full', SeoFileHandler::LLMS_FULL, SeoFileHandler::class, ['GET', 'HEAD']));
+        $registrar->routes()->add(new Route('seo.sitemap', SeoFileHandler::SITEMAP, SeoFileHandler::class, ['GET', 'HEAD'], cacheable: true));
+        $registrar->routes()->add(new Route('seo.sitemap_locale', SeoFileHandler::LOCALE_SITEMAP, SeoFileHandler::class, ['GET', 'HEAD'], cacheable: true));
+        $registrar->routes()->add(new Route('seo.robots', SeoFileHandler::ROBOTS, SeoFileHandler::class, ['GET', 'HEAD'], cacheable: true));
+        $registrar->routes()->add(new Route('seo.llms', SeoFileHandler::LLMS, SeoFileHandler::class, ['GET', 'HEAD'], cacheable: true));
+        $registrar->routes()->add(new Route('seo.llms_full', SeoFileHandler::LLMS_FULL, SeoFileHandler::class, ['GET', 'HEAD'], cacheable: true));
         $registrar->routes()->add(new Route('seo.indexnow_key', IndexNow::PATH, IndexNowKeyHandler::class, ['GET', 'HEAD']));
         $registrar->settings()->add(new Setting(
             AiCrawlerPolicy::SETTING,

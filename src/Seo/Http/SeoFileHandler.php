@@ -7,6 +7,8 @@ namespace SightPress\Core\Seo\Http;
 use SightPress\Core\Http\Contract\AnsweredResource;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
+use SightPress\Core\Cache\Contract\PageTags;
+use SightPress\Module\Cache\CacheTags;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use Slim\Exception\HttpNotFoundException;
@@ -49,7 +51,9 @@ final readonly class SeoFileHandler implements RequestHandlerInterface
         }
         $response = $this->responses->createResponse()
             ->withHeader('Content-Type', $path === self::SITEMAP || $locale !== null ? 'application/xml; charset=utf-8' : 'text/plain; charset=utf-8')
-            ->withHeader('Cache-Control', 'public, max-age=3600');
+            ->withHeader('Cache-Control', 'public');
+        // They list every page, or every page's content: any change to a page drops them from the page cache.
+        CacheTags::of($request)->add(PageTags::LIST);
         AnsweredResource::fromRequest($request)?->file(match (true) {
             $localeSitemap !== null, $path === self::SITEMAP => 'sitemap',
             $path === self::LLMS => 'llms',

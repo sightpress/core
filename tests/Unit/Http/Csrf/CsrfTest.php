@@ -52,7 +52,7 @@ final class CsrfTest extends TestCase
         $this->send(new ServerRequest('GET', '/contact'), $session, static function (CsrfTokens $tokens) use (&$token): void {
             self::assertFalse($tokens->used());
             $token = $tokens->formToken('contact-1');
-            self::assertTrue($tokens->used());
+            self::assertFalse($tokens->used(), 'a signed token is the same for everyone: the page may be cached');
         });
 
         $handled = 0;

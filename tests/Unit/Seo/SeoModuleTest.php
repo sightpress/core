@@ -30,7 +30,7 @@ final class SeoModuleTest extends TestCase
         $registry = ModuleRegistry::register(new ModuleLoader('0.2.0')->catalogue(CoreModules::candidates())->resolve(new ModuleSelection()));
 
         self::assertSame(['seo', true], [$module->manifest()->id, $module->manifest()->required]);
-        self::assertSame(['site', 'block', 'page', 'branding'], array_map(static fn ($r) => $r->moduleId, $module->manifest()->requires));
+        self::assertSame(['site', 'block', 'page', 'branding', 'cache'], array_map(static fn ($r) => $r->moduleId, $module->manifest()->requires));
         self::assertTrue($registry->services()[SeoFiles::class]->item->public);
         $listeners = array_values(array_filter($registry->listeners(), static fn ($l) => $l->module === 'seo'));
         self::assertSame([PublicPageRendering::class, SeoHead::class, 10], [$listeners[0]->item->event, $listeners[0]->item->listener, $listeners[0]->item->priority]);
@@ -43,6 +43,7 @@ final class SeoModuleTest extends TestCase
         self::assertContains([PageTransitioned::class, IndexNow::class], array_map(static fn ($l) => [$l->item->event, $l->item->listener], $listeners));
         $routes = array_values(array_filter($registry->routes(), static fn ($r) => $r->module === 'seo'));
         self::assertSame(['/sitemap.xml', '/sitemap-{locale:[a-z0-9-]+}.xml', '/robots.txt', '/llms.txt', '/llms-full.txt', '/indexnow-key.txt'], array_map(static fn ($r) => $r->item->path, $routes));
+        self::assertSame([true, true, true, true, true, false], array_map(static fn ($r) => $r->item->cacheable, $routes), 'the files list pages: the page cache keeps them');
         $settings = array_values(array_filter($registry->settings(), static fn ($s) => $s->module === 'seo'));
         self::assertSame(['seo.ai_crawlers', 'allow_all'], [$settings[0]->item->key, $settings[0]->item->default]);
         self::assertSame(['allow_all', 'search_only', 'block_all'], array_keys($settings[0]->item->choices));

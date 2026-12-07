@@ -26,13 +26,13 @@ final class RbacSeederTest extends TestCase
 
         $report = $database->seeder()->seed();
 
-        self::assertCount(22, $report->addedPermissions);
+        self::assertCount(23, $report->addedPermissions);
         self::assertSame(['admin', 'editor', 'contributor', 'member'], $report->addedRoles);
         self::assertSame([], $report->skippedGrants);
         self::assertSame('member', $database->registrationRole()->name());
 
         $roles = $database->roles();
-        self::assertCount(22, $roles->findRole('admin')?->permissionNames() ?? []);
+        self::assertCount(23, $roles->findRole('admin')?->permissionNames() ?? []);
         self::assertSame(
             ['admin.access', 'analytics.view', 'media.publish', 'media.upload', 'menu.manage', 'page.archive', 'page.create',
                 'page.delete', 'page.edit.any', 'page.edit.own', 'page.publish', 'page.submit', 'user.invite'],
@@ -73,7 +73,7 @@ final class RbacSeederTest extends TestCase
 
         $report = $database->seeder()->seed();
 
-        self::assertSame(['acme.read', 'acme.write'], array_slice($report->addedPermissions, -2));
+        self::assertSame(['acme.read', 'acme.write'], array_values(array_filter($report->addedPermissions, static fn (string $name): bool => str_starts_with($name, 'acme.'))));
         self::assertCount(3, $report->skippedGrants);
         self::assertStringStartsWith('"acme.read" was not given to "member": The "member" role', $report->skippedGrants[0]);
         self::assertStringStartsWith('"acme.read" was not given to "contributor": The "contributor" role is the sign-up role', $report->skippedGrants[1]);

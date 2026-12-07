@@ -208,7 +208,7 @@ final class SeoFilesTest extends TestCase
 
         $sitemap = $handler->handle(new ServerRequest('GET', 'https://www.demo.example:8443/sitemap.xml'));
         self::assertSame('application/xml; charset=utf-8', $sitemap->getHeaderLine('Content-Type'));
-        self::assertSame('public, max-age=3600', $sitemap->getHeaderLine('Cache-Control'));
+        self::assertSame('public', $sitemap->getHeaderLine('Cache-Control'), 'the page cache gives it its browser rules');
         self::assertStringContainsString('<loc>https://demo.example:8443/sitemap-en-gb.xml</loc>', (string) $sitemap->getBody());
         $english = $handler->handle(new ServerRequest('GET', 'https://demo.example:8443/sitemap-en-gb.xml'));
         self::assertSame('application/xml; charset=utf-8', $english->getHeaderLine('Content-Type'));

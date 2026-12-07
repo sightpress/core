@@ -78,6 +78,8 @@ final class PageOperationsTest extends TestCase
         $fresh = $editor->create('en-GB', new PageContent('New C/B', 'b'), $c);
         $fresh->changeState(PageState::Published, $now);
         $pages->flush();
+        // Published behind the workflow's back: purge as its publish step does.
+        Services::get($this->site->container(), \SightPress\Module\Cache\PageCachePurger::class)->purgeSite();
         self::assertSame(200, $browser->request('GET', '/c/b')->getStatusCode(), 'a new page on an old address wins');
 
         $workflow->apply($b, PageTransition::Trash, $actor);

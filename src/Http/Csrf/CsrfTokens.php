@@ -75,14 +75,14 @@ final class CsrfTokens
      */
     public function formToken(string $form): string
     {
-        $this->used = true;
-
+        // Signed, not tied to a visitor and valid for longer than twice the page cache keeps a page (gap 6): the page
+        // stays the same for everyone and may be cached.
         return $this->forms->issue($this->site, $form);
     }
 
     /**
-     * Whether the page being shown holds a form, so a cache must ask again before it shows its copy: what the form
-     * says changes once it is sent, and its token ends.
+     * Whether the page being shown holds a form with a session token, so a cache must ask again before it shows its
+     * copy: the token belongs to this visitor. A form with a signed token ({@see formToken()}) doesn't count.
      */
     public function used(): bool
     {

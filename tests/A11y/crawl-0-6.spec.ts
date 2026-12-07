@@ -307,7 +307,7 @@ const ADMIN_SCREENS = [
   '/account', '/account/data', '/account/delete', '/account/phone', '/admin', '/admin/analytics', '/admin/analytics/delete', '/admin/appearance', '/admin/appearance/colours',
   '/admin/audit', '/admin/features', '/admin/media', '/admin/media/{id}', '/admin/media/{id}/delete', '/admin/menus', '/admin/menus/{id}',
   '/admin/pages', '/admin/pages/new', '/admin/pages/{id}', '/admin/pages/{id}/revisions', '/admin/pages/{id}/revisions/{id}', '/admin/redirects',
-  '/admin/roles', '/admin/roles/new', '/admin/roles/{name}', '/admin/roles/{name}/delete', '/admin/settings', '/admin/settings/branding', '/admin/settings/languages', '/admin/settings/privacy',
+  '/admin/roles', '/admin/roles/new', '/admin/roles/{name}', '/admin/roles/{name}/delete', '/admin/settings', '/admin/settings/branding', '/admin/settings/languages', '/admin/settings/performance', '/admin/settings/privacy',
   '/admin/settings/privacy/policy', '/admin/settings/privacy/record', '/admin/settings/security', '/admin/settings/sign-up', '/admin/settings/storage',
   '/admin/sms', '/admin/users', '/admin/users/invite', '/admin/users/{id}', '/admin/users/{id}/data', '/admin/users/{id}/delete',
 ];

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SightPress\Core\Http;
 
 use Psr\Container\ContainerInterface;
+use SightPress\Core\Cache\CacheableRouteMiddleware;
 use Psr\Http\Message\ResponseFactoryInterface;
 use SightPress\Core\Infrastructure\Container\Services;
 use SightPress\Core\Module\ModulePolicy;
@@ -16,6 +17,8 @@ use Slim\Interfaces\RouteCollectorProxyInterface;
  * Adds the routes modules registered to the router. Handlers and middleware are built when a request needs them,
  * from the site's container (or the tenant's when there is no site); a route's middleware runs in the order the
  * module listed it, after the route's `permission` check ({@see RoutePermissionMiddleware}). A route of a module that is off for the request's site answers 404 ({@see ModuleGate}).
+ *
+ * A route that says `cacheable: true` tells the page cache it may keep the answer ({@see CacheableRouteMiddleware}).
  *
  * Routes whose path starts with a placeholder (`/{path:.+}`, the public pages) catch almost any address, so they are
  * added after all the others, whatever order the modules registered in: `/media/…` or `/admin/…` always win.
@@ -50,6 +53,10 @@ final readonly class RouteInstaller
             // Slim runs the middleware added last first.
             foreach (array_reverse($route->middleware) as $middleware) {
                 $slimRoute->add(new SiteScopedMiddleware($middleware, $this->tenant, $module));
+            }
+            // The page cache may keep what a route that says so answers (MI-0.7), tagged with its module.
+            if ($route->cacheable) {
+                $slimRoute->add(new CacheableRouteMiddleware($registered->module));
             }
             // Added last, so it runs first: nothing of the route runs for someone without its permission.
             if ($route->permission !== null) {

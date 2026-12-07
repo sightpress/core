@@ -14875,5 +14875,83 @@
         <target>“{type}” não é um tipo de bloco deste site. Escreva o tipo do bloco como a vista de blocos lhe chama, por exemplo Texto ou Imagem.</target>
       </segment>
     </unit>
+    <unit id="097d823e67b46433">
+      <segment state="translated">
+        <source>A network that delivers the site’s pages may show a page up to {seconds} seconds old.</source>
+        <target>Uma rede que entrega as páginas do site pode mostrar uma página com até {seconds} segundos.</target>
+      </segment>
+    </unit>
+    <unit id="a37928fcdc3416bf">
+      <segment state="translated">
+        <source>A page updates by itself the moment anything it shows changes: publishing a page, a menu, the site settings, the theme or a feature. Someone who is signed in always gets the page made fresh.</source>
+        <target>Uma página atualiza-se sozinha assim que muda algo do que mostra: publicar uma página, um menu, as definições do site, o tema ou uma funcionalidade. Quem tem sessão iniciada recebe sempre a página feita no momento.</target>
+      </segment>
+    </unit>
+    <unit id="6c266036d29fc446">
+      <segment state="translated">
+        <source>Clear the page cache</source>
+        <target>Limpar a cache de páginas</target>
+      </segment>
+    </unit>
+    <unit id="0c3e317c8b048cf8">
+      <segment state="translated">
+        <source>Each page is also made again at least every {minutes} minutes.</source>
+        <target>Cada página é também feita de novo pelo menos a cada {minutes} minutos.</target>
+      </segment>
+    </unit>
+    <unit id="bd984d7809ee311c">
+      <segment state="translated">
+        <source>Every page is made again for each visit. Whoever runs your sites can turn it on.</source>
+        <target>Cada página é feita de novo em cada visita. Quem gere os seus sites pode ligá-la.</target>
+      </segment>
+    </unit>
+    <unit id="b6bda8609f27cc4b">
+      <segment state="translated">
+        <source>Every server of the site shares what is kept.</source>
+        <target>Todos os servidores do site partilham o que é guardado.</target>
+      </segment>
+    </unit>
+    <unit id="e40b73d4151ddff0">
+      <segment state="translated">
+        <source>Manage performance</source>
+        <target>Gerir o desempenho</target>
+      </segment>
+    </unit>
+    <unit id="23b71e1753a10a4e">
+      <segment state="translated">
+        <source>Page cache</source>
+        <target>Cache de páginas</target>
+      </segment>
+    </unit>
+    <unit id="5c362a6ed557fed8">
+      <segment state="translated">
+        <source>Pages are kept ready after their first visit, so visitors get them at once without the site making them again.</source>
+        <target>As páginas ficam prontas depois da primeira visita, para que os visitantes as recebam logo, sem o site as fazer de novo.</target>
+      </segment>
+    </unit>
+    <unit id="442aded87a55aa8c">
+      <segment state="translated">
+        <source>Performance</source>
+        <target>Desempenho</target>
+      </segment>
+    </unit>
+    <unit id="a05f488755000cbb">
+      <segment state="translated">
+        <source>See how pages are kept ready and clear the page cache.</source>
+        <target>Ver como as páginas ficam prontas e limpar a cache de páginas.</target>
+      </segment>
+    </unit>
+    <unit id="ba3677664bb1c24d">
+      <segment state="translated">
+        <source>The page cache is cleared. Each page is made again the next time someone visits it.</source>
+        <target>A cache de páginas foi limpa. Cada página é feita de novo da próxima vez que alguém a visitar.</target>
+      </segment>
+    </unit>
+    <unit id="d11be7e304743466">
+      <segment state="translated">
+        <source>You only need this after a change made outside the site, for example a file changed on the server. Every page is made again the next time someone visits it, so the site may be slower for a few minutes.</source>
+        <target>Só precisa disto depois de uma alteração feita fora do site, por exemplo um ficheiro alterado no servidor. Cada página é feita de novo da próxima vez que alguém a visitar, por isso o site pode ficar mais lento durante alguns minutos.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

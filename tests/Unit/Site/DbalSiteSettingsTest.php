@@ -30,6 +30,16 @@ final class DbalSiteSettingsTest extends TestCase
         self::assertEquals(1, $database->connection->createQueryBuilder()->select('COUNT(*)')->from('site_settings')->fetchOne());
     }
 
+    public function testReadsEverySettingAtOnce(): void
+    {
+        $database = new CoreSiteDatabase();
+        $settings = new DbalSiteSettings($database->connection);
+        $settings->set('site.name', 'Riverside');
+        $settings->set('seo.ai_crawlers', 'search_only');
+
+        self::assertEquals(['seo.ai_crawlers' => 'search_only', 'site.name' => 'Riverside'], array_filter(new DbalSiteSettings($database->connection)->all(), static fn (string $key): bool => in_array($key, ['site.name', 'seo.ai_crawlers'], true), ARRAY_FILTER_USE_KEY));
+    }
+
     public function testTheMigrationsAreWithTheModule(): void
     {
         $migrations = new SiteMigrations();

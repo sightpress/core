@@ -8,6 +8,7 @@ use InvalidArgumentException;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
+use SightPress\Module\Cache\CacheTags;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use SightPress\Core\Block\Contract\BlockContexts;
@@ -60,13 +61,12 @@ use SightPress\Core\Theme\Contract\ThemeLayouts;
  * `text/markdown`; responses say `Vary: Accept` and carry the canonical address in a `Link` header.
  *
  * Caching: a page that holds nothing personal (the visitor isn't signed in and the page left nothing in the session,
- * as a form does) may be kept by browsers and shared caches for {@see MAX_AGE} seconds; everything else is private.
- * Every page has an `ETag`, and a matching `If-None-Match` answers 304.
+ * as a form does) says `public` and is tagged with its page (`page:<id>`), so the page cache may keep it until the
+ * page changes; the page cache also gives it its `ETag`, browser rules and `304`s ({@see \SightPress\Core\Cache\PageCacheMiddleware}).
+ * Everything else is private, and a page that fills in personal details is never stored.
  */
 final readonly class PublicPageHandler implements RequestHandlerInterface
 {
-    public const int MAX_AGE = 300;
-
     public function __construct(
         private PageAddresses $addresses,
         private Authorizer $authorizer,
@@ -147,6 +147,7 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
         $blocks = $this->texts->fill($translation->blocks(), $translation->locale());
         $markdown = $markdownPath || $this->negotiator->prefersMarkdown($request);
         AnsweredResource::fromRequest($request)?->page((int) $page->id(), $translation->locale(), $markdown);
+        CacheTags::of($request)->add(CacheTags::page((int) $page->id()));
         if ($markdown) {
             return $this->markdown($request, $translation, $blocks, $baseUrl . $url, $baseUrl, $actor);
         }
@@ -208,7 +209,7 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
             $body = $this->templates->render($request, '@page/public.html.twig', ['content' => PageTitle::demote($content), 'title_in_content' => false] + $variables);
         }
 
-        // A page with a form changes once the form is sent, so browsers must ask for it again.
+        // A form with this visitor's session token makes the page theirs; a signed public form token doesn't.
         $tokens = $request->getAttribute(CsrfTokens::class);
         $personal = $personal || ($tokens instanceof CsrfTokens && $tokens->used());
 
@@ -323,7 +324,7 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
         $response = $this->responses->createResponse(302)
             ->withHeader('Location', $uri->withPath($markdown ? MarkdownAddress::of($url, $home) : $url)->withQuery('')->__toString())
             ->withHeader('Content-Language', $target->locale())
-            ->withHeader('Cache-Control', $actor->isSignedIn() ? 'private, no-cache' : 'public, max-age=' . self::MAX_AGE);
+            ->withHeader('Cache-Control', $actor->isSignedIn() ? 'private, no-cache' : 'public');
         $links = [];
         foreach ($this->site->locales as $locale) {
             $translation = $page->translation($locale);
@@ -428,21 +429,17 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
 
     private function respond(ServerRequestInterface $request, string $body, string $type, string $locale, string $canonical, ?string $robots, bool $personal, bool $neverStore = false): ResponseInterface
     {
-        $etag = '"' . hash('xxh128', $type . $body) . '"';
         $response = $this->responses->createResponse()
             ->withHeader('Content-Language', $locale)
             ->withHeader('Vary', $request->getUri()->getPath() === '/' && $this->site->isMultilingual() ? 'Accept, Accept-Language' : 'Accept')
             ->withHeader('Link', sprintf('<%s>; rel="canonical"', $canonical))
-            ->withHeader('ETag', $etag)
-            ->withHeader('Cache-Control', $personal ? 'private, no-cache' : 'public, max-age=' . self::MAX_AGE);
-        if ($neverStore) {
-            $response = $response->withHeader('Cache-Control', 'private, no-store')->withoutHeader('ETag');
-        }
+            ->withHeader('Cache-Control', match (true) {
+                $neverStore => 'private, no-store',
+                $personal => 'private, no-cache',
+                default => 'public',
+            });
         if ($robots !== null) {
             $response = $response->withHeader('X-Robots-Tag', $robots);
-        }
-        if (!$neverStore && in_array($etag, array_map(trim(...), explode(',', $request->getHeaderLine('If-None-Match'))), true)) {
-            return $response->withStatus(304);
         }
         $response->getBody()->write($body);
 
@@ -481,6 +478,6 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
     {
         return $this->responses->createResponse(301)
             ->withHeader('Location', $location)
-            ->withHeader('Cache-Control', 'public, max-age=' . self::MAX_AGE);
+            ->withHeader('Cache-Control', 'public');
     }
 }

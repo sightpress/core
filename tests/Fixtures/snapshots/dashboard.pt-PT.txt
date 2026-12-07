@@ -21,6 +21,7 @@ Definições do site
 Imagem de marca
 Segurança
 Privacidade
+Desempenho
 Funcionalidades
 Registo de auditoria
 Painel

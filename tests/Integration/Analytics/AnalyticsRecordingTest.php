@@ -133,7 +133,9 @@ final class AnalyticsRecordingTest extends TestCase
             foreach ($columns as $column) {
                 self::assertDoesNotMatchRegularExpression('/(^|_)(ip|ip_address|user_agent|useragent|query_string|referr?er)$/', $column, sprintf('%s.%s', $table, $column));
             }
-            $dump = json_encode($connection->createQueryBuilder()->select('*')->from($table)->executeQuery()->fetchAllAssociative(), JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
+            // Binary columns come back as streams on some engines (PostgreSQL): read them as text.
+            $rows = array_map(static fn (array $row): array => array_map(static fn (mixed $value): mixed => is_resource($value) ? stream_get_contents($value) : $value, $row), $connection->createQueryBuilder()->select('*')->from($table)->executeQuery()->fetchAllAssociative());
+            $dump = json_encode($rows, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
             foreach ([self::CANARY_IP, 'ua-canary-7f3e', 'CanaryBrowser', 'referrer-path-canary', 'secret=1', self::CANARY_QUERY . '=', 'ada@example.org'] as $canary) {
                 self::assertStringNotContainsString($canary, $dump, sprintf('"%s" found in %s', $canary, $table));
             }

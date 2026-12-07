@@ -54,7 +54,7 @@ final class PublicSiteTest extends TestCase
         self::assertSame(200, $home->getStatusCode());
         self::assertStringContainsString('<h1>Welcome</h1>', (string) $home->getBody());
         self::assertStringContainsString('<p>Open every day.</p>', (string) $home->getBody());
-        self::assertSame('public, max-age=300', $home->getHeaderLine('Cache-Control'));
+        self::assertSame('public, max-age=0, must-revalidate', $home->getHeaderLine('Cache-Control'));
         self::assertFalse($home->hasHeader('Set-Cookie'), 'no session for visitors, so shared caches can keep the page');
         self::assertNotSame('', $home->getHeaderLine('Content-Security-Policy'));
 

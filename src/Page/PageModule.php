@@ -62,6 +62,7 @@ final class PageModule implements ModuleInterface
                 new ModuleRequirement('rbac', '^0.1'),
                 new ModuleRequirement('block', '^0.1'),
                 new ModuleRequirement('theme', '^0.1'),
+                new ModuleRequirement('cache', '^0.1'),
             ],
             required: true,
         );
@@ -112,9 +113,14 @@ final class PageModule implements ModuleInterface
         $registrar->subscribers()->listen(SiteProvisioning::class, StarterPages::class, SiteProvisioning::CONTENT);
         $registrar->subscribers()->listen(SiteProvisioning::class, DemoPages::class, DemoPages::PRIORITY);
         $registrar->subscribers()->listen(ScheduleDue::class, ScheduledPages::class);
+        // The page cache follows the pages (H-2.1).
+        $registrar->services()->autowire(PageCachePurge::class);
+        foreach (PageCachePurge::EVENTS as $event) {
+            $registrar->subscribers()->listen($event, PageCachePurge::class);
+        }
 
         $routes = $registrar->routes();
-        $routes->add(new Route('page.home', '/', PublicPageHandler::class, ['GET', 'HEAD']));
-        $routes->add(new Route('page.show', '/{' . self::PATH_ATTRIBUTE . ':.+}', PublicPageHandler::class, ['GET', 'HEAD']));
+        $routes->add(new Route('page.home', '/', PublicPageHandler::class, ['GET', 'HEAD'], cacheable: true));
+        $routes->add(new Route('page.show', '/{' . self::PATH_ATTRIBUTE . ':.+}', PublicPageHandler::class, ['GET', 'HEAD'], cacheable: true));
     }
 }
