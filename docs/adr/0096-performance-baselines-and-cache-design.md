@@ -179,6 +179,35 @@ H-2.9 added to the test (the editor's *Move to* search, a page with 200 blocks, 
 the second screenful of media and people) stay within the budgets of their screens. `AdminAtScaleTest` runs the
 same budgets on 2,000 pages, 2,000 files and 300 people.
 
+### Lighthouse budgets (H-2.7, gap 9)
+
+`tests/A11y/lighthouse-budgets.spec.ts` runs Lighthouse on every kind of public page of the demo site (home, the page
+with every block, a page under it, the three layouts, search results, contact) as an operator serves it: the
+skeleton's nginx, PHP-FPM and production mode. Each page runs three times on Lighthouse's mobile and desktop settings
+and the median run (Lighthouse's `computeMedianRun`) must meet the budgets; the a11y workflow uploads each median
+report and a summary as the `lighthouse` artifact.
+
+| Budget | Value | Measured (default theme) |
+|---|---|---|
+| Performance | ≥ 90 | 100 on every page |
+| Accessibility, SEO | 100 | 100 (search results: `noindex` and no description on purpose, every other SEO audit passes) |
+| Best practices | ≥ 95 | 100 |
+| Largest Contentful Paint | < 2.5 s | 1.1 s mobile, 0.5 s desktop at most |
+| Cumulative Layout Shift | < 0.1 | 0.043 mobile, 0 desktop at most |
+| Total Blocking Time | < 200 ms | 0–1 ms |
+| Transfer per page (KB) | HTML 30, CSS 40, JS 30, fonts 150, pictures 300, total 500 | 8, 13, 8, 0, 35 (99 on desktop), 153 at most |
+
+A 2 MB picture without a size on the home page fails it (performance 75, LCP 10.9 s, pictures 1,951 KB), as the
+canary of H-2.7 asks. Desktop layout shift was over 0.1 on every page until the default theme's menu script stopped
+moving the header (theme-default #15).
+
+Lighthouse measures no INP in a lab run (it needs real interactions), so Total Blocking Time stands in for it, and
+`tests/A11y/interaction-timing.spec.ts` makes the interactions and reads the browser's Event Timing entries, as INP
+does: the main menu's submenu button and typing a search on the public site, typing in the page editor's fields
+(the description's live count) and choosing a block type. The slowest interaction must take under 200 ms on the CI
+runner. Adding, moving and removing blocks go to the server and come back as a new page, so the page's query budget
+covers them. Field INP is left to operators: no analytics script measures it (D49, D51).
+
 ## Consequences
 
 - Performance work has a fixture and a counter that integration tests and the DB matrix use, and the budgets of

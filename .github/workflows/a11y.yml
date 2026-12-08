@@ -6,8 +6,9 @@
 # (tests/A11y/journeys.spec.ts). Other copies crawl a second theme and a site in MinIO behind a CDN address, and walk
 # through themes and large uploads (crawl-themes-storage.spec.ts, journeys-themes-media.spec.ts).
 # Core is mounted into the skeleton through its path repository, so this branch of core is tested. After the scan, a
-# demo site made in the skeleton for 127.0.0.1 checks asset delivery through the skeleton's nginx: compression, cache
-# headers and no render-blocking script (tests/A11y/asset-delivery.spec.ts, with Lighthouse).
+# demo site made in the skeleton for 127.0.0.1, in production mode, checks asset delivery through the skeleton's nginx:
+# compression, cache headers and no render-blocking script (tests/A11y/asset-delivery.spec.ts), and Lighthouse's
+# budgets on every kind of page (tests/A11y/lighthouse-budgets.spec.ts, H-2.7; reports uploaded as `lighthouse`).
 # Playwright also starts core's component gallery (tests/A11y/gallery) on PHP's built-in web server, which needs
 # PHP and core's Composer dependencies on the runner.
 name: Accessibility
@@ -116,7 +117,15 @@ jobs:
         run: npx playwright test
 
       # After the scan, which needs the skeleton without a site ("No site configured"): a demo site served by the
-      # skeleton's nginx at http://127.0.0.1:8080 for tests/A11y/asset-delivery.spec.ts.
+      # skeleton's nginx at http://127.0.0.1:8080 for tests/A11y/asset-delivery.spec.ts and the Lighthouse budgets
+      # (tests/A11y/lighthouse-budgets.spec.ts). The skeleton runs in production mode for them, as an operator's site
+      # does: search engines may index it, and templates and the container are compiled once.
+      - name: Run the skeleton in production mode
+        working-directory: skeleton
+        run: |
+          echo "APP_ENV=production" >> .env
+          docker compose up --detach --wait
+
       - name: Make a demo site in the skeleton
         working-directory: skeleton
         run: >-
@@ -125,9 +134,19 @@ jobs:
           --name="Riverside Library" --url=http://127.0.0.1:8080 --admin-email=ada@example.org
           --admin-first-name=Ada --admin-last-name=Lovelace --with-demo-content
 
-      - name: Check asset delivery through the skeleton's nginx (Lighthouse)
+      - name: Check asset delivery and the Lighthouse budgets through the skeleton's nginx
         working-directory: core
         run: npx playwright test -c playwright.skeleton.config.ts
+
+      # Each page's median Lighthouse report (JSON and HTML) and a summary of every page (H-2.7).
+      - name: Upload the Lighthouse reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse
+          path: core/test-results/lighthouse/
+          if-no-files-found: ignore
+          retention-days: 30
 
       - name: Upload the Playwright report
         if: ${{ failure() }}
