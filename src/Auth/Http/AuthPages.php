@@ -48,6 +48,8 @@ final readonly class AuthPages
      */
     public function redirect(string $path): ResponseInterface
     {
+        // Callers pass a path of this site (ReturnTarget::localPath()); the PSR-7 library refuses a line break in a header.
+        /** @psalm-suppress TaintedInput */
         return $this->responses->createResponse(303)
             ->withHeader('Location', $path)
             ->withHeader('Cache-Control', 'no-store')

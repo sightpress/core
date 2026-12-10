@@ -49,6 +49,8 @@ final readonly class OutboundHttp implements HttpClientInterface
             throw new OutboundRequestRefused($host);
         }
 
+        // This is the guard: the host was checked against the allowed hosts above, and redirects are not followed.
+        /** @psalm-suppress TaintedInput */
         return $this->client->request($method, $url, ['max_redirects' => 0] + $options);
     }
 

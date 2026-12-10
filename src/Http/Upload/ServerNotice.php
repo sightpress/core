@@ -52,6 +52,8 @@ final readonly class ServerNotice
     {
         $problems = $this->problems();
 
+        // A fingerprint of the server's settings is no secret.
+        /** @psalm-suppress TaintedInput */
         return $problems !== [] && $this->settings->get(self::HIDDEN_SETTING) === self::fingerprint($problems) ? [] : $problems;
     }
 

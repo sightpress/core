@@ -84,7 +84,7 @@ final readonly class CalloutBlock implements StyledBlockType
         return '<div class="block-callout block-callout--' . $kind . '" role="note">'
             . '<p class="block-callout__label"><svg class="block-callout__icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . self::ICONS[$kind] . '</svg>'
             . '<strong>' . Html::e($this->word($kind, $context)) . ($title === '' ? '' : ' ' . Html::e($title)) . '</strong></p>'
-            . '<div class="block-callout__text">' . Html::text($data, 'html') . '</div></div>';
+            . '<div class="block-callout__text">' . Html::richText($data, 'html') . '</div></div>';
     }
 
     public function renderMarkdown(array $data, BlockContext $context): string

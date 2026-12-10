@@ -78,7 +78,7 @@ final class AccordionBlock implements StyledBlockType
     {
         $items = '';
         foreach (Html::items($data, 'items') as $item) {
-            $items .= '<details class="block-accordion__item"><summary>' . Html::e(Html::text($item, 'title')) . '</summary><div class="block-accordion__content">' . Html::text($item, 'html') . '</div></details>';
+            $items .= '<details class="block-accordion__item"><summary>' . Html::e(Html::text($item, 'title')) . '</summary><div class="block-accordion__content">' . Html::richText($item, 'html') . '</div></details>';
         }
 
         return $items === '' ? '' : '<div class="block-accordion">' . $items . '</div>';

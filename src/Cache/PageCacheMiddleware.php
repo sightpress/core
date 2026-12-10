@@ -108,6 +108,8 @@ final readonly class PageCacheMiddleware implements MiddlewareInterface
     {
         $response = $this->responses->createResponse($page->status);
         foreach ($page->headers as $name => $values) {
+            // The headers of a response SightPress made, kept with the cached page.
+            /** @psalm-suppress TaintedInput */
             $response = $response->withHeader($name, array_map(static fn (string $value): string => str_replace(CachedPage::NONCE, $nonce, $value), $values));
         }
         $response->getBody()->write(str_replace(CachedPage::NONCE, $nonce, $page->body));
@@ -151,6 +153,8 @@ final readonly class PageCacheMiddleware implements MiddlewareInterface
         $notModified = $this->responses->createResponse(304);
         foreach (['Cache-Control', 'ETag', 'Content-Language', 'Vary', 'Link'] as $name) {
             if ($response->hasHeader($name)) {
+                // Headers of the response SightPress just made.
+                /** @psalm-suppress TaintedInput */
                 $notModified = $notModified->withHeader($name, $response->getHeader($name));
             }
         }

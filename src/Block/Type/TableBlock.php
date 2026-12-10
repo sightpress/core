@@ -162,7 +162,9 @@ final readonly class TableBlock implements StyledBlockType, ShapedBlockType
 
     private static function alignClass(string $align): string
     {
-        return in_array($align, ['center', 'end'], true) ? ' class="block-table__cell--' . $align . '"' : '';
+        $align = Html::choice($align, ['center', 'end'], '');
+
+        return $align === '' ? '' : ' class="block-table__cell--' . $align . '"';
     }
 
     /**

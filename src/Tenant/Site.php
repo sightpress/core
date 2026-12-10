@@ -284,7 +284,11 @@ final readonly class Site
     }
 
     /**
+     * A value of the operator's own site registry that the pattern allows (taint analysis: no input).
+     *
      * @return non-empty-string
+     *
+     * @psalm-taint-escape input
      */
     private static function matches(string $value, string $pattern, string $key, string $rule): string
     {

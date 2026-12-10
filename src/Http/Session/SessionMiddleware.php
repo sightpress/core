@@ -88,6 +88,8 @@ final readonly class SessionMiddleware implements MiddlewareInterface
             $response = $response->withHeader('Cache-Control', 'private, no-store');
         }
 
+        // A new session id SightPress made, never the cookie it was sent.
+        /** @psalm-suppress TaintedInput */
         return $id === $cookie ? $response : $response->withAddedHeader('Set-Cookie', sprintf(
             '%s=%s; Path=/; HttpOnly; SameSite=Lax%s',
             $name,

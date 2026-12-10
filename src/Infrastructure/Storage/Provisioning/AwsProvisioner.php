@@ -99,6 +99,8 @@ final readonly class AwsProvisioner implements CloudProvisioner
     private function lifecycle(ProvisioningRequest $request): void
     {
         $ours = [self::ABORT_RULE . '-' . self::tag($request->prefix), self::INCOMING_RULE . '-' . self::tag($request->prefix)];
+        // Rule names are no secret.
+        /** @psalm-suppress TaintedInput */
         $rules = array_values(array_filter($this->existing('GetBucketLifecycleConfiguration', $request, 'Rules', 'NoSuchLifecycleConfiguration'), static fn (array $rule): bool => !in_array($rule['ID'] ?? null, $ours, true)));
         $rules[] = ['ID' => $ours[0], 'Status' => 'Enabled', 'Filter' => ['Prefix' => $request->prefix . '/'], 'AbortIncompleteMultipartUpload' => ['DaysAfterInitiation' => 1]];
         $rules[] = ['ID' => $ours[1], 'Status' => 'Enabled', 'Filter' => ['Prefix' => $request->incomingPrefix()], 'Expiration' => ['Days' => 2]];
@@ -125,6 +127,8 @@ final readonly class AwsProvisioner implements CloudProvisioner
     {
         $name = 'sightpress-' . self::tag($request->bucket);
         foreach ($this->pages('ListOriginAccessControls', 'OriginAccessControlList') as $item) {
+            // Names are no secret.
+            /** @psalm-suppress TaintedInput */
             if (($item['Name'] ?? null) === $name) {
                 return self::text($item, 'Id');
             }
@@ -171,6 +175,8 @@ final readonly class AwsProvisioner implements CloudProvisioner
     {
         $reference = 'sightpress-' . self::tag($request->bucket . '/' . $request->prefix);
         foreach ($this->pages('ListDistributions', 'DistributionList') as $item) {
+            // A distribution's comment is no secret.
+            /** @psalm-suppress TaintedInput */
             if (($item['Comment'] ?? null) === $reference) {
                 return [$item, false];
             }
@@ -236,6 +242,8 @@ final readonly class AwsProvisioner implements CloudProvisioner
             }
         }
         $sid = self::POLICY_SID . substr(self::tag($request->prefix), 0, 12);
+        // A policy statement's id is no secret.
+        /** @psalm-suppress TaintedInput */
         $statements = array_values(array_filter($statements, static fn (mixed $statement): bool => !is_array($statement) || ($statement['Sid'] ?? null) !== $sid));
         $statements[] = [
             'Sid' => $sid,

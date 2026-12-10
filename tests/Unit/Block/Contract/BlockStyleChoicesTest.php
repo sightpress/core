@@ -8,12 +8,14 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use SightPress\Core\Block\Contract\BlockStyleChoices;
+use SightPress\Core\Block\Html;
 use SightPress\Core\Template\Message;
 use SightPress\Module\Block\BlockOption;
 use SightPress\Module\Block\BlockStyles;
 use SightPress\Module\Block\BlockVariant;
 
 #[CoversClass(BlockStyleChoices::class)]
+#[UsesClass(Html::class)]
 #[UsesClass(Message::class)]
 final class BlockStyleChoicesTest extends TestCase
 {

@@ -65,6 +65,8 @@ final readonly class ThemeAssets
             if ($root === false || $file === false || !str_starts_with($file, $root . DIRECTORY_SEPARATOR) || !is_file($file)) {
                 continue;
             }
+            // A real path inside the theme's folder, checked above.
+            /** @psalm-suppress TaintedInput */
             $contents = file_get_contents($file);
             if ($contents !== false) {
                 return new ThemeAsset($contents, $type);

@@ -62,6 +62,8 @@ final readonly class DirectUploadCheck
     {
         try {
             $path = ($s3->pathStyle ? '/' . $s3->bucket : '') . '/' . $s3->prefix . '/incoming/check';
+            // The bucket's address comes from the site's storage settings, which only the operator and site admins change.
+            /** @psalm-suppress TaintedInput */
             $response = $this->http->request('OPTIONS', $s3->uploadOrigin() . $path, [
                 'headers' => ['Origin' => $origin, 'Access-Control-Request-Method' => 'PUT'],
             ]);

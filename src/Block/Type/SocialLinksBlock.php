@@ -94,12 +94,12 @@ final readonly class SocialLinksBlock implements StyledBlockType
 
     public function render(array $data, BlockContext $context): string
     {
-        $colour = in_array($data['colour'] ?? null, [self::BRAND, self::BADGE], true) ? $data['colour'] : self::MONOCHROME;
+        $colour = Html::choice($data['colour'] ?? null, [self::BRAND, self::BADGE], self::MONOCHROME);
         $hidden = ($data['text'] ?? null) === 'hidden';
         $items = '';
         foreach ($this->links->links($data) as $link) {
             $class = 'block-social-links__link' . ($colour === self::BRAND ? $this->fallbacks($link['icon']) : '');
-            $items .= '<li><a class="' . $class . '" rel="me" href="' . Html::e($link['url']) . '">' . $this->icon($link['icon'], $colour)
+            $items .= '<li><a class="' . $class . '" rel="me" href="' . Html::url($link['url']) . '">' . $this->icon($link['icon'], $colour)
                 . '<span' . ($hidden ? ' class="visually-hidden"' : '') . '>' . Html::e($link['name']) . '</span></a></li>';
         }
 
