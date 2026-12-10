@@ -92,7 +92,10 @@
     "phpstan/phpstan-phpunit": "^2",
     "phpstan/phpstan-strict-rules": "^2",
     "phpunit/phpunit": "^13",
-    "rector/rector": "^2"
+    "psalm/plugin-symfony": "^5.16",
+    "rector/rector": "^2",
+    "roave/security-advisories": "dev-latest",
+    "vimeo/psalm": "^7.30"
   },
   "suggest": {
     "aws/aws-sdk-php": "Needed with league/flysystem-aws-s3-v3 to keep a site's files in S3-compatible storage.",
@@ -136,6 +139,10 @@
       "@php bin/sightpress-translations translations:check"
     ],
     "privacy": "@php tools/privacy-check.php",
+    "taint": [
+      "Composer\\Config::disableProcessTimeout",
+      "psalm --taint-analysis --no-progress --show-info=false"
+    ],
     "rector": "rector process",
     "test": "phpunit",
     "test:unit": "phpunit --testsuite unit",
@@ -168,6 +175,7 @@
     "cs-fix": "Fix the code style (PSR-12).",
     "phpstan": "Run static analysis (PHPStan, level max).",
     "rector": "Apply automated refactorings (PHP 8.5 set).",
+    "taint": "Follow request values, uploads and other input to the places they could do harm (HTML, SQL, headers, file paths, outbound URLs) with Psalm's taint analysis.",
     "test": "Run the unit and integration test suites.",
     "test:unit": "Run the unit test suite.",
     "test:integration": "Run the integration test suite (SQLite in memory).",

@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<!--
+    Taint analysis only (ADR-0101): `composer taint` runs Psalm in taint analysis mode, with no baseline. PHPStan stays
+    the type checker, so the error level is the most lenient: the type issues it still finds are only information.
+    Sinks: tools/psalm/sinks.phpstub, and an HTML template's unescaped output (tools/psalm/TwigTemplateAnalyzer.php).
+    A finding is fixed: the value is escaped, or taken from a list of allowed ones. Only when Psalm can't see that a
+    value is safe does the statement get `@psalm-suppress TaintedInput`, with the reason in a comment above it.
+-->
+<psalm
+    errorLevel="8"
+    ensureOverrideAttribute="false"
+    findUnusedCode="false"
+    findUnusedBaselineEntry="true"
+    resolveFromConfigFile="true"
+    cacheDirectory="var/cache/psalm"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="https://getpsalm.org/schema/config"
+    xsi:schemaLocation="https://getpsalm.org/schema/config vendor/vimeo/psalm/config.xsd"
+>
+    <projectFiles>
+        <directory name="src"/>
+        <directory name="resources/views"/>
+        <ignoreFiles>
+            <directory name="vendor"/>
+        </ignoreFiles>
+    </projectFiles>
+
+    <fileExtensions>
+        <extension name=".php"/>
+        <extension name=".twig" checker="tools/psalm/TwigTemplateAnalyzer.php" scanner="vendor/psalm/plugin-symfony/src/Twig/TemplateFileScanner.php"/>
+    </fileExtensions>
+
+    <plugins>
+        <pluginClass class="Psalm\SymfonyPsalmPlugin\Plugin">
+            <twigRenderMethod templateArgument="1" contextArgument="2">SightPress\Core\Template\TemplateRenderer::render</twigRenderMethod>
+            <twigRenderMethod templateArgument="1" contextArgument="2">SightPress\Core\Template\TemplateRenderer::response</twigRenderMethod>
+        </pluginClass>
+        <plugin filename="tools/psalm/TwigTemplatesPlugin.php"/>
+    </plugins>
+
+    <stubs>
+        <file name="tools/psalm/sinks.phpstub"/>
+    </stubs>
+
+    <issueHandlers>
+        <!-- A type issue of the Doctrine plugin; PHPStan checks types. -->
+        <PluginIssue name="QueryBuilderSetParameter" errorLevel="suppress"/>
+    </issueHandlers>
+</psalm>

@@ -1,27 +1,8 @@
+# Version updates for the pinned GitHub Actions only (ADR-0101). Composer and npm dependencies are kept
+# current by hand: their security advisories are caught by roave/security-advisories, `composer audit` on every pull
+# request and the weekly security workflow.
 version: 2
 updates:
-  - package-ecosystem: composer
-    directory: /
-    schedule:
-      interval: weekly
-    commit-message:
-      prefix: chore
-      include: scope
-    groups:
-      dev-tools:
-        dependency-type: development
-
-  - package-ecosystem: npm
-    directory: /
-    schedule:
-      interval: weekly
-    commit-message:
-      prefix: chore
-      include: scope
-    groups:
-      a11y-tools:
-        patterns: ["*"]
-
   - package-ecosystem: github-actions
     directory: /
     schedule:
