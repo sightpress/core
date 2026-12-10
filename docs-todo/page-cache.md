@@ -23,9 +23,19 @@ again; they update by themselves the moment anything they show changes. Browsers
   reads them), members-only pages and sites, drafts and previews, pages that fill in `user.*` details, `/` on a site
   with several languages (it sends people to their language), anything that sets a cookie or says `private` /
   `no-store`, and search pages.
-- The key: site, scheme, host, path, format (HTML, Markdown, JSON), and the version of what is installed and of
-  `config/tenant.php` and `config/sites.php`. Not the visitor's language (it is in the path).
+- The key: site, scheme, host, path, format (HTML or Markdown, and whether JSON is asked for), and the version of what
+  is installed and of `config/tenant.php` and `config/sites.php`. Not the visitor's language (it is in the path).
+- A visit from a campaign link (`?utm_source=…`) is answered from the cache when the plain address was kept, but never
+  fills it, so nobody else ever gets a page or redirect made with someone's campaign parameters.
 - Every hit gets a new CSP nonce; it is otherwise byte for byte the page a fresh render gives.
+
+## Security review (H-1.9)
+
+ADR-0108 lists what was tested: headers a cache could be tricked with (`X-Forwarded-Host`, `X-Original-URL`,
+`Accept-Language`, method overrides), addresses that look like files (`/account/profile.css`), cookies and
+personal details, two sites of one tenant, and the contact form on a cached page. Each case sends the attack, then a
+normal visit, and checks the visitor gets the fresh page. For operators: a proxy or CDN in front should not cache
+anything SightPress doesn't mark `public`, and should pass the `Host` header through unchanged.
 
 ## When pages update
 

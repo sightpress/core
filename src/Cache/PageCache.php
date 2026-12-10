@@ -56,6 +56,8 @@ final class PageCache
 
     /**
      * The key of the page a request asks for, or null when it may not be answered from the cache (or kept in it).
+     * A request with marketing parameters has the key of the same address without them, but never fills it
+     * ({@see PageCacheMiddleware}).
      */
     public function keyFor(ServerRequestInterface $request, Site $site): ?string
     {
@@ -123,13 +125,14 @@ final class PageCache
         ]));
     }
 
+    /**
+     * Both choices `Accept` makes: pages pick Markdown over HTML, error pages JSON over HTML, and one header can ask
+     * for both (`text/markdown, application/json` gets a JSON "not found"), so neither may stand for the other (H-1.9).
+     */
     private function format(ServerRequestInterface $request): string
     {
-        return match (true) {
-            $this->negotiator->prefersMarkdown($request) => 'markdown',
-            $this->negotiator->prefersJson($request) => 'json',
-            default => 'html',
-        };
+        return ($this->negotiator->prefersMarkdown($request) ? 'markdown' : 'html')
+            . ($this->negotiator->prefersJson($request) ? '+json' : '');
     }
 
 }

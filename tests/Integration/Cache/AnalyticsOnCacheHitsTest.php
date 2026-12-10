@@ -60,12 +60,17 @@ final class AnalyticsOnCacheHitsTest extends TestCase
     {
         $this->site('files');
         $miss = $this->visit($path, $headers);
+        $bare = strtok($path, '?');
+        if ($bare !== $path) {
+            // A request with marketing parameters never fills the cache (H-1.9): the address without them does.
+            $this->visit((string) $bare, $headers);
+        }
         $hit = $this->visit($path, $headers);
         $rows = $this->rows();
 
         self::assertSame($miss->getStatusCode(), $hit->getStatusCode());
-        self::assertCount(2, $rows, 'one row each');
-        self::assertSame($rows[0], $rows[1], 'the hit is recorded as the miss was');
+        self::assertCount($bare === $path ? 2 : 3, $rows, 'one row each');
+        self::assertSame($rows[0], $rows[array_key_last($rows)], 'the hit is recorded as the miss was');
     }
 
     /**

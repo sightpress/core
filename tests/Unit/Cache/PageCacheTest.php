@@ -55,10 +55,12 @@ final class PageCacheTest extends TestCase
             $cache->keyFor(new ServerRequest('GET', 'https://example.org/About'), $site),
             $cache->keyFor(new ServerRequest('GET', 'https://example.org/about', ['Accept' => 'text/markdown']), $site),
             $cache->keyFor(new ServerRequest('GET', 'https://example.org/about', ['Accept' => 'application/json']), $site),
+            // Markdown for a page, JSON for an error page: one header, a format of its own (H-1.9).
+            $cache->keyFor(new ServerRequest('GET', 'https://example.org/about', ['Accept' => 'text/markdown;q=0.5, application/json']), $site),
             $cache->keyFor(new ServerRequest('GET', 'https://example.org/about'), SiteFixture::site('other')),
             $this->cache(version: 'next')->keyFor(new ServerRequest('GET', 'https://example.org/about'), $site),
         ];
-        self::assertCount(8, array_unique([$key, ...$others]));
+        self::assertCount(9, array_unique([$key, ...$others]));
         self::assertNotContains(null, $others);
     }
 

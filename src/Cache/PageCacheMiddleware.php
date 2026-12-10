@@ -28,7 +28,8 @@ use Slim\Exception\HttpNotFoundException;
  * `files` store (H-2.2).
  *
  * A response is kept when its route said it may be ({@see CacheableRouteMiddleware}), the request has a key
- * ({@see PageCache::keyFor()}), and the response is `200`, `301`, `404` or `410`, says `public` (or nothing), sets no
+ * ({@see PageCache::keyFor()}) and no query string (marketing parameters share the key of the address without them, so
+ * they must never be kept in it), and the response is `200`, `301`, `404` or `410`, says `public` (or nothing), sets no
  * cookie and varies on nothing but `Accept`. "Not found" and "gone" from a cacheable route are rendered here, as
  * the error middleware would, so they can be kept too.
  *
@@ -60,9 +61,12 @@ final readonly class PageCacheMiddleware implements MiddlewareInterface
         $nonce = $request->getAttribute(CspNonce::class);
         $nonce = $nonce instanceof CspNonce ? $nonce->value : null;
         $key = $nonce === null ? null : $this->cache->keyFor($request, $context->site);
+        // Marketing parameters aren't in the key, but a redirect takes them along to where it sends the visitor: a
+        // request with them never fills the cache, and gets a kept redirect fresh (H-1.9).
+        $query = $request->getUri()->getQuery() !== '';
         if ($key !== null) {
             $hit = $this->cache->fetch($context->site, $context->container, $key);
-            if ($hit !== null) {
+            if ($hit !== null && !($query && $hit->status === 301)) {
                 return $this->hit($request, $context, $hit, (string) $nonce);
             }
         }
@@ -91,7 +95,7 @@ final readonly class PageCacheMiddleware implements MiddlewareInterface
             $state->tags->all(),
             self::answered($request),
         );
-        if ($key !== null && self::keepable($response)) {
+        if ($key !== null && !$query && self::keepable($response)) {
             $this->cache->keep($context->site, $context->container, $key, $page);
         }
 

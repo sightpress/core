@@ -194,6 +194,38 @@ final class PageCacheMiddlewareTest extends TestCase
         self::assertSame(4, $this->rendered, 'never kept');
     }
 
+    /**
+     * Marketing parameters share the key of the address without them (H-1.9): a request with them is answered from
+     * what is kept, but never fills it, and a kept redirect is rendered again so it takes the parameters along.
+     */
+    public function testARequestWithMarketingParametersNeverFillsTheCache(): void
+    {
+        $middleware = $this->middleware();
+        $moved = new CallbackHandler(function (ServerRequestInterface $request): ResponseInterface {
+            ++$this->rendered;
+            PageCacheRequest::fromRequest($request)?->markCacheable();
+
+            return new Response(301, ['Location' => (string) $request->getUri()->withPath('/about'), 'Cache-Control' => 'public']);
+        });
+        $campaign = fn (string $label, string $path): ServerRequestInterface => ($request = $this->request($label, $path))
+            ->withUri($request->getUri()->withQuery('utm_source=attacker'))
+            ->withQueryParams(['utm_source' => 'attacker']);
+
+        $middleware->process($campaign('a', '/about/'), $moved);
+        $normal = $middleware->process($this->request('b', '/about/'), $moved);
+        self::assertSame('https://example.org/about', $normal->getHeaderLine('Location'), 'the campaign’s redirect wasn’t kept');
+        $again = $middleware->process($campaign('c', '/about/'), $moved);
+        self::assertSame('https://example.org/about?utm_source=attacker', $again->getHeaderLine('Location'), 'a kept redirect is rendered again');
+        self::assertSame(3, $this->rendered);
+
+        $this->rendered = 0;
+        $page = $this->page('Hi');
+        $middleware->process($campaign('a', '/hours'), $page);
+        $middleware->process($this->request('b', '/hours'), $page);
+        $middleware->process($campaign('c', '/hours'), $page);
+        self::assertSame(2, $this->rendered, 'a page kept from a request without them answers one with them');
+    }
+
     public function testRequestsThatCanTBeCachedGoStraightThrough(): void
     {
         $middleware = $this->middleware();
