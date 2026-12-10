@@ -112,7 +112,7 @@ final class CreateAdminCommandTest extends TestCase
         $status = $this->createAdmin(['--email' => 'ada@example.org', '--first-name' => 'Ada', '--last-name' => 'Lovelace']);
 
         self::assertSame(Command::FAILURE, $status);
-        self::assertStringContainsString('There is already an account for ada@example.org that can sign in.', $this->stderr);
+        self::assertStringContainsString('There is already an account for [email] that can sign in.', $this->stderr);
     }
 
     public function testAnUnknownSiteOrAMissingNameIsRefused(): void
@@ -121,7 +121,7 @@ final class CreateAdminCommandTest extends TestCase
         self::assertStringContainsString('There is no site "nope".', $this->stderr);
 
         self::assertSame(Command::INVALID, $this->createAdmin(['--email' => 'grace', '--first-name' => 'G', '--last-name' => 'H']));
-        self::assertStringContainsString('"grace" is not an email address.', $this->stderr);
+        self::assertStringContainsString('"[email]" is not an email address.', $this->stderr);
     }
 
     /**

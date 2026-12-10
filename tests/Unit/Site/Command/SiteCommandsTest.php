@@ -142,7 +142,7 @@ final class SiteCommandsTest extends TestCase
         ]);
 
         self::assertSame(Command::FAILURE, $status);
-        self::assertStringContainsString('PostgreSQL database "sightpress_demo" on 127.0.0.1:1', $this->stderr);
+        self::assertStringContainsString('PostgreSQL database "sightpress_demo" on [ip]:1', $this->stderr);
         self::assertStringNotContainsString('p@ss', $this->stdout . $this->stderr);
     }
 
@@ -210,10 +210,10 @@ final class SiteCommandsTest extends TestCase
         yield 'locale' => [['--locale' => 'english'], '"english" is not a locale: use one such as en-GB or pt-BR.'];
         yield 'unknown locale' => [['--locale' => 'xx_YY'], '"xx_YY" is not a locale: use one such as en-GB or pt-BR.'];
         yield 'time zone' => [['--timezone' => 'Mars/Olympus'], '"Mars/Olympus" is not a time zone: use one such as Europe/London.'];
-        yield 'admin email' => [['--admin-email' => 'ada@'], '"ada@" is not an email address: type one such as ada@example.org.'];
+        yield 'admin email' => [['--admin-email' => 'ada@'], '"ada@" is not an email address: type one such as [email].'];
         yield 'database engine' => [['--db' => '', '--db-engine' => 'oracle'], '"oracle" is not one of the choices: type sqlite, mysql, mariadb or postgresql.'];
         yield 'database file' => [['--db' => '', '--db-path' => 'demo/'], 'Give the path of a file, not of a folder, for example /srv/sites/demo.sqlite.'];
-        yield 'database server' => [['--db' => '', '--db-engine' => 'postgresql', '--db-host' => 'db server'], '"db server" is not a server name or address: use one such as localhost, db or 10.0.0.5.'];
+        yield 'database server' => [['--db' => '', '--db-engine' => 'postgresql', '--db-host' => 'db server'], '"db server" is not a server name or address: use one such as localhost, db or [ip].'];
         yield 'database port' => [['--db' => '', '--db-engine' => 'mysql', '--db-port' => '70000'], '"70000" is not a port: use a whole number from 1 to 65535, such as 5432.'];
         yield 'database name' => [['--db' => '', '--db-engine' => 'mariadb', '--db-name' => 'demo;drop'], '"demo;drop" is not a database name: use letters, digits and _, such as sightpress_demo.'];
         yield 'dsn' => [['--db' => 'oracle://db/demo'], 'The database DSN must start with sqlite://, mysql://, mariadb:// or postgresql://.'];
@@ -523,7 +523,7 @@ final class SiteCommandsTest extends TestCase
 
         self::assertSame(Command::FAILURE, $this->console(['command' => 'site:db:change', 'slug' => 'demo', '--db' => 'postgresql://ada:secretpw@127.0.0.1:1/demo']));
         self::assertStringNotContainsString('secretpw', $this->stderr);
-        self::assertStringContainsString('PostgreSQL database "demo" on 127.0.0.1:1', $this->stderr);
+        self::assertStringContainsString('PostgreSQL database "demo" on [ip]:1', $this->stderr);
     }
 
     public function testAWrongAddressOrAMissingSecretIsExplained(): void

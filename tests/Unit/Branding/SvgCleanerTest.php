@@ -10,11 +10,13 @@ use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use SightPress\Core\Branding\BrandingException;
 use SightPress\Core\Branding\SvgCleaner;
+use SightPress\Core\Infrastructure\Logging\PersonalData;
 
 #[CoversClass(SvgCleaner::class)]
 #[UsesClass(BrandingException::class)]
 #[UsesNamespace('SightPress\Core\Template')]
 #[UsesNamespace('SightPress\Core\Tenant')]
+#[UsesClass(PersonalData::class)]
 final class SvgCleanerTest extends TestCase
 {
     public function testRemovesScriptsHandlersAndOutsideReferences(): void

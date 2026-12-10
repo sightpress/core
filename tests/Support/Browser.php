@@ -21,6 +21,7 @@ final class Browser
     public function __construct(
         private readonly Kernel $kernel,
         private readonly string $origin,
+        private readonly string $address = '192.0.2.30',
     ) {
     }
 
@@ -32,7 +33,7 @@ final class Browser
     public function request(string $method, string $path, array $body = [], array $headers = [], array $files = []): ResponseInterface
     {
         parse_str((string) parse_url($path, PHP_URL_QUERY), $query);
-        $request = new ServerRequest($method, $this->origin . $path, $headers, null, '1.1', ['REMOTE_ADDR' => '192.0.2.30'])
+        $request = new ServerRequest($method, $this->origin . $path, $headers, null, '1.1', ['REMOTE_ADDR' => $this->address])
             ->withCookieParams($this->cookies)
             ->withQueryParams($query);
         if ($body !== []) {

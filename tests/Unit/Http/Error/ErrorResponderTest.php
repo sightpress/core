@@ -35,6 +35,7 @@ use Slim\Exception\HttpNotFoundException;
 #[UsesClass(AcceptNegotiator::class)]
 #[UsesClass(HttpServiceUnavailableException::class)]
 #[UsesNamespace('SightPress\Core\Template')]
+#[UsesNamespace('SightPress\Core\Infrastructure\Logging')]
 #[UsesNamespace('SightPress\Core\Tenant')]
 #[UsesNamespace('SightPress\Core\Infrastructure\Crypto')]
 final class ErrorResponderTest extends TestCase
@@ -106,7 +107,7 @@ final class ErrorResponderTest extends TestCase
     public function testTheMiddlewarePassesResponsesThroughAndCatchesExceptions(): void
     {
         $factory = new Psr17Factory();
-        $middleware = new ErrorHandlingMiddleware($this->responder());
+        $middleware = new ErrorHandlingMiddleware($this->responder(), new \SightPress\Core\Infrastructure\Logging\PersonalDataScrubber());
         $request = new ServerRequest('GET', '/');
 
         $ok = $middleware->process($request, new CallbackHandler(static fn () => $factory->createResponse(204)));
@@ -114,6 +115,27 @@ final class ErrorResponderTest extends TestCase
 
         self::assertSame(204, $ok->getStatusCode());
         self::assertSame(500, $failed->getStatusCode());
+    }
+
+    public function testPersonalDataOfTheRequestIsMaskedInTheLogAndShownOnlyOnTheDebugPage(): void
+    {
+        $scrubber = new \SightPress\Core\Infrastructure\Logging\PersonalDataScrubber();
+        $request = new ServerRequest('POST', '/register', ['Accept' => 'text/html'], null, '1.1', ['REMOTE_ADDR' => '203.0.113.77']);
+        $request = $request->withParsedBody(['first_name' => 'Zebedee']);
+        $failing = new CallbackHandler(static fn () => throw new RuntimeException('Zebedee at canary@example.org from 203.0.113.77'));
+
+        foreach ([false, true] as $debug) {
+            $logger = new Logger('test', [$this->log], [new PsrLogMessageProcessor(), new \SightPress\Core\Infrastructure\Logging\PersonalDataProcessor($scrubber)]);
+            $page = (string) new ErrorHandlingMiddleware($this->responder($debug, logger: $logger), $scrubber)->process($request, $failing)->getBody();
+
+            self::assertSame($debug, str_contains($page, 'Zebedee at canary@example.org from 203.0.113.77'), 'only the debug page shows it');
+        }
+
+        self::assertCount(2, $this->log->getRecords());
+        foreach ($this->log->getRecords() as $record) {
+            self::assertSame('POST /register failed with 500: RuntimeException: [name] at [email] from [ip]', $record->message);
+            self::assertStringNotContainsString('Zebedee', (string) json_encode($record->context));
+        }
     }
 
     public function testErrorPagesAreInTheVisitorsLanguage(): void
@@ -140,7 +162,7 @@ final class ErrorResponderTest extends TestCase
         self::assertStringContainsString('<html lang="pt-PT"', (string) $responder->respond($displayed, new RuntimeException('x'))->getBody(), 'the site as its admins set it up');
     }
 
-    private function responder(bool $debug = false, bool $noindex = false, ?\SightPress\Core\Template\Translations $translations = null): ErrorResponder
+    private function responder(bool $debug = false, bool $noindex = false, ?\SightPress\Core\Template\Translations $translations = null, ?Logger $logger = null): ErrorResponder
     {
         $factory = new Psr17Factory();
 
@@ -151,7 +173,7 @@ final class ErrorResponderTest extends TestCase
             new AcceptNegotiator(),
             $factory,
             $factory,
-            new Logger('test', [$this->log], [new PsrLogMessageProcessor()]),
+            $logger ?? new Logger('test', [$this->log], [new PsrLogMessageProcessor()]),
             $debug,
             $noindex,
             $translations,

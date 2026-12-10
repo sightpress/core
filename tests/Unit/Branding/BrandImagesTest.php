@@ -14,6 +14,7 @@ use SightPress\Core\Branding\BrandImages;
 use SightPress\Core\Branding\BrandingException;
 use SightPress\Core\Branding\Initials;
 use SightPress\Core\Tests\Support\MediaFixture;
+use SightPress\Core\Infrastructure\Logging\PersonalData;
 
 #[CoversClass(BrandImages::class)]
 #[CoversClass(BrandAsset::class)]
@@ -22,6 +23,7 @@ use SightPress\Core\Tests\Support\MediaFixture;
 #[UsesClass(BrandingException::class)]
 #[UsesNamespace('SightPress\Core\Template')]
 #[UsesNamespace('SightPress\Core\Tenant')]
+#[UsesClass(PersonalData::class)]
 final class BrandImagesTest extends TestCase
 {
     private BrandImages $images;

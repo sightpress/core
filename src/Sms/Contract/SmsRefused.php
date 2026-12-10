@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SightPress\Core\Sms\Contract;
 
 use RuntimeException;
+use SightPress\Core\Infrastructure\Logging\PersonalData;
 use SightPress\Core\Template\Message;
 use SightPress\Module\Sms\SmsFailure;
 
@@ -17,7 +18,7 @@ final class SmsRefused extends RuntimeException
 {
     public function __construct(private readonly Message $text, public readonly ?SmsFailure $failure = null)
     {
-        parent::__construct((string) $text);
+        parent::__construct(PersonalData::message($text));
     }
 
     /**

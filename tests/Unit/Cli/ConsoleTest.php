@@ -35,6 +35,10 @@ use Symfony\Component\Console\Tester\ApplicationTester;
 #[CoversClass(ModuleCommand::class)]
 #[CoversClass(ConsoleCommandInput::class)]
 #[CoversClass(ConsoleCommandOutput::class)]
+#[CoversClass(\SightPress\Core\Cli\Console::class)]
+#[CoversClass(\SightPress\Core\Cli\MaskedException::class)]
+#[UsesNamespace('SightPress\Core\Infrastructure\Logging')]
+#[UsesClass(\SightPress\Core\Template\Message::class)]
 #[UsesClass(Services::class)]
 #[UsesClass(ParameterValues::class)]
 #[UsesClass(Questions::class)]
@@ -146,6 +150,79 @@ final class ConsoleTest extends TestCase
         self::assertSame("one\ntwo\n\n", $buffer->fetch());
     }
 
+    public function testAFailingCommandIsLoggedAndShownWithPersonalDataMasked(): void
+    {
+        [$tester, $log] = $this->failing(debug: false);
+
+        $status = $tester->run(['command' => 'example:fail', '--email' => 'canary@example.org', '--first-name' => 'Zebedee', '-v' => true], ['capture_stderr_separately' => true]);
+
+        self::assertSame(3, $status, 'the exception\'s code');
+        $shown = $tester->getErrorOutput();
+        self::assertStringContainsString('Could not reach [name] <[email]>', $shown);
+        self::assertStringContainsString('Failed for [name] <[email]>', $shown);
+        self::assertStringContainsString('Caused by [name] <[email]>', $shown);
+        self::assertStringContainsString('Nothing personal.', $shown);
+        self::assertStringContainsString('In FailingCommand.php line', $shown, 'the place the exception came from');
+        self::assertStringNotContainsString('canary', $shown);
+        self::assertStringNotContainsString('Zebedee', $shown);
+        self::assertCount(1, $log->getRecords());
+        $record = $log->getRecords()[0];
+        self::assertSame('A command failed: RuntimeException: Failed for [name] <[email]>', $record->message);
+        self::assertStringNotContainsString('canary', (string) json_encode($record->context));
+    }
+
+    public function testAPhpErrorInACommandIsCaughtAndMaskedToo(): void
+    {
+        [$tester, $log] = $this->failing(debug: false);
+
+        $status = $tester->run(['command' => 'example:fail', '--email' => 'canary@example.org', '--error' => true], ['capture_stderr_separately' => true]);
+
+        self::assertSame(1, $status);
+        self::assertStringContainsString('Wrong type for  <[email]>', $tester->getErrorOutput());
+        self::assertStringStartsWith('A command failed: TypeError', $log->getRecords()[0]->message);
+    }
+
+    public function testAnExceptionWithoutPersonalDataIsShownAsItIs(): void
+    {
+        [$tester] = $this->failing(debug: false);
+
+        $tester->run(['command' => 'example:fail', '--plain' => true, '-v' => true], ['capture_stderr_separately' => true]);
+
+        self::assertStringContainsString('[RuntimeException]', $tester->getErrorOutput());
+    }
+
+    public function testInDebugModeTheTerminalShowsEverythingButTheLogStillMasks(): void
+    {
+        [$tester, $log] = $this->failing(debug: true);
+
+        $tester->run(['command' => 'example:fail', '--email' => 'canary@example.org', '--first-name' => 'Zebedee'], ['capture_stderr_separately' => true]);
+
+        self::assertStringContainsString('Could not reach Zebedee <canary@example.org>', $tester->getErrorOutput());
+        self::assertStringContainsString('Failed for Zebedee <canary@example.org>', $tester->getErrorOutput());
+        self::assertSame('A command failed: RuntimeException: Failed for [name] <[email]>', $log->getRecords()[0]->message);
+    }
+
+    public function testAMistakeInHowTheCommandWasTypedIsShownNotLogged(): void
+    {
+        [$tester, $log] = $this->failing(debug: false);
+
+        self::assertSame(1, $tester->run(['command' => 'example:fail', '--unknown' => 'canary@example.org'], ['capture_stderr_separately' => true]));
+
+        self::assertStringContainsString('The "--unknown" option does not exist.', $tester->getErrorOutput());
+        self::assertSame([], $log->getRecords());
+    }
+
+    public function testErrorsAreMaskedWithAScrubber(): void
+    {
+        $buffer = new BufferedOutput();
+        $output = new ConsoleCommandOutput($buffer, new \SightPress\Core\Infrastructure\Logging\PersonalDataScrubber());
+
+        $output->line('canary@example.org');
+        $output->error('canary@example.org');
+
+        self::assertSame("canary@example.org\n[email]\n", $buffer->fetch());
+    }
+
     public function testUndeclaredParametersAreMissing(): void
     {
         $input = new ConsoleCommandInput(new ArrayInput([]));
@@ -167,6 +244,23 @@ final class ConsoleTest extends TestCase
         self::assertSame('1.0.0', $application->getVersion());
 
         return new ApplicationTester($application);
+    }
+
+    /**
+     * @return array{ApplicationTester, \Monolog\Handler\TestHandler}
+     */
+    private function failing(bool $debug): array
+    {
+        $scrubber = new \SightPress\Core\Infrastructure\Logging\PersonalDataScrubber();
+        $log = new \Monolog\Handler\TestHandler();
+        $logger = new \Monolog\Logger('app', [$log]);
+        $logger->pushProcessor(new \Monolog\Processor\PsrLogMessageProcessor(removeUsedContextFields: true));
+        $logger->pushProcessor(new \SightPress\Core\Infrastructure\Logging\PersonalDataProcessor($scrubber));
+        $registry = $this->registry(static fn (ModuleRegistrar $r) => $r->commands()->add(\SightPress\Core\Tests\Support\Modules\FailingCommand::class));
+        $application = new ConsoleApplicationFactory(new Container(), $registry, $logger, $debug, $scrubber)->create();
+        $application->setAutoExit(false);
+
+        return [new ApplicationTester($application), $log];
     }
 
     /**

@@ -20,6 +20,9 @@ use SightPress\Core\Tests\Support\TemporaryDirectory;
 #[\PHPUnit\Framework\Attributes\UsesClass(\SightPress\Core\Tenant\TenantThemes::class)]
 #[\PHPUnit\Framework\Attributes\UsesClass(\SightPress\Core\Tenant\TenantRetention::class)]
 #[CoversClass(LoggerFactory::class)]
+#[UsesClass(\SightPress\Core\Infrastructure\Logging\PersonalData::class)]
+#[UsesClass(\SightPress\Core\Infrastructure\Logging\PersonalDataProcessor::class)]
+#[UsesClass(\SightPress\Core\Infrastructure\Logging\PersonalDataScrubber::class)]
 #[UsesClass(TenantConfig::class)]
 #[UsesClass(Environment::class)]
 #[UsesClass(LocaleCode::class)]
@@ -47,5 +50,35 @@ final class LoggerFactoryTest extends TestCase
         self::assertStringNotContainsString('Not written', $log);
         self::assertStringContainsString('sites.WARNING: Site demo disabled', $log);
         self::assertStringContainsString('+00:00', $log);
+    }
+
+    public function testEveryChannelMasksPersonalDataAtEveryLevel(): void
+    {
+        $directory = new TemporaryDirectory();
+        $file = $directory->path . '/app.log';
+        $config = TenantConfig::fromArray(['log' => ['path' => $file, 'level' => 'debug']], $directory->path);
+        $scrubber = new \SightPress\Core\Infrastructure\Logging\PersonalDataScrubber();
+        $scrubber->rememberFields(['first_name' => 'Zebedee']);
+        $factory = new LoggerFactory($config, $scrubber);
+
+        foreach (['app', 'security'] as $channel) {
+            $logger = $factory->create($channel);
+            foreach (\Monolog\Level::cases() as $level) {
+                $logger->log($level, 'Zebedee {email} from 203.0.113.77', ['email' => 'canary@example.org', 'exception' => new \RuntimeException('+447700900123')]);
+            }
+            $logger->close();
+        }
+        $unscrubbed = new LoggerFactory($config)->create();
+        $unscrubbed->debug('canary@example.org');
+        $unscrubbed->close();
+
+        $log = (string) file_get_contents($file);
+        $directory->remove();
+
+        self::assertSame(17, substr_count($log, '[email]'));
+        foreach (['Zebedee', 'canary', '203.0.113.77', '+447700900123'] as $canary) {
+            self::assertStringNotContainsString($canary, $log);
+        }
+        self::assertStringContainsString('security.EMERGENCY: [name] [email] from [ip] {"exception":{"class":"RuntimeException","message":"[phone]"', $log);
     }
 }

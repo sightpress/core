@@ -31,6 +31,9 @@ use Symfony\Component\Console\Input\InputDefinition;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\BufferedOutput;
 use Symfony\Component\Console\Tester\ApplicationTester;
+use SightPress\Core\Cli\Console;
+use SightPress\Core\Infrastructure\Logging\PersonalData;
+use SightPress\Core\Infrastructure\Logging\PersonalDataScrubber;
 
 #[CoversClass(Questions::class)]
 #[CoversClass(ParameterValues::class)]
@@ -40,6 +43,9 @@ use Symfony\Component\Console\Tester\ApplicationTester;
 #[UsesClass(ConsoleCommandOutput::class)]
 #[UsesClass(Services::class)]
 #[UsesNamespace('SightPress\Core\Module')]
+#[UsesClass(Console::class)]
+#[UsesClass(PersonalData::class)]
+#[UsesClass(PersonalDataScrubber::class)]
 final class QuestionsTest extends TestCase
 {
     public function testAsksEachQuestionWithItsChoicesAndDefaultAndReadsTheAnswersBack(): void

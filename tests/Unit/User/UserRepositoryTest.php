@@ -157,7 +157,7 @@ final class UserRepositoryTest extends TestCase
         $users->save(new User('ada@example.org', 'Ada', 'Lovelace', 'UTC', new DateTimeImmutable()));
 
         $this->expectException(UserException::class);
-        $this->expectExceptionMessage('Another account already uses ada@example.org.');
+        $this->expectExceptionMessage('Another account already uses [email].');
 
         $users->save(new User('ADA@example.org', 'Ada', 'King', 'UTC', new DateTimeImmutable()));
     }

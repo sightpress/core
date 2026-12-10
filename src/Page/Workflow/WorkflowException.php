@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Page\Workflow;
 
+use SightPress\Core\Infrastructure\Logging\PersonalData;
 use SightPress\Core\Template\Message;
 use DomainException;
 
@@ -18,7 +19,7 @@ final class WorkflowException extends DomainException
     public function __construct(string|Message $message, public readonly bool $forbidden = false)
     {
         $this->text = Message::of($message);
-        parent::__construct((string) $this->text);
+        parent::__construct(PersonalData::message($this->text));
     }
 
     /**

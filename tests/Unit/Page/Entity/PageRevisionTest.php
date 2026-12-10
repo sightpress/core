@@ -16,6 +16,7 @@ use SightPress\Core\Page\PageContent;
 use SightPress\Core\Page\PageException;
 use SightPress\Core\Page\Slug;
 use SightPress\Core\Tenant\LocaleCode;
+use SightPress\Core\Infrastructure\Logging\PersonalData;
 
 #[CoversClass(PageRevision::class)]
 #[UsesClass(Page::class)]
@@ -25,6 +26,7 @@ use SightPress\Core\Tenant\LocaleCode;
 #[UsesClass(LocaleCode::class)]
 #[UsesNamespace('SightPress\Core\Template')]
 #[UsesNamespace('SightPress\Core\Tenant')]
+#[UsesClass(PersonalData::class)]
 final class PageRevisionTest extends TestCase
 {
     public function testKeepsACopyOfThePageAsItWas(): void

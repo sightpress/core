@@ -12,12 +12,14 @@ use PHPUnit\Framework\TestCase;
 use SightPress\Core\Menu\Contract\MenuName;
 use SightPress\Core\Menu\Entity\MenuItem;
 use SightPress\Core\Menu\MenuException;
+use SightPress\Core\Infrastructure\Logging\PersonalData;
 
 #[CoversClass(MenuItem::class)]
 #[CoversClass(MenuName::class)]
 #[UsesClass(MenuException::class)]
 #[UsesNamespace('SightPress\Core\Template')]
 #[UsesNamespace('SightPress\Core\Tenant')]
+#[UsesClass(PersonalData::class)]
 final class MenuItemTest extends TestCase
 {
     public function testAnEntryIsAPageOrALinkWithALabel(): void

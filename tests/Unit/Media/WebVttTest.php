@@ -5,15 +5,18 @@ declare(strict_types=1);
 namespace SightPress\Core\Tests\Unit\Media;
 
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\UsesNamespace;
 use PHPUnit\Framework\TestCase;
 use SightPress\Core\Media\MediaException;
 use SightPress\Core\Media\WebVtt;
+use SightPress\Core\Infrastructure\Logging\PersonalData;
 
 #[CoversClass(WebVtt::class)]
 #[UsesNamespace('SightPress\Core\Template')]
 #[UsesNamespace('SightPress\Core\Media')]
+#[UsesClass(PersonalData::class)]
 final class WebVttTest extends TestCase
 {
     private string $file;

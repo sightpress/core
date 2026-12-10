@@ -5,17 +5,20 @@ declare(strict_types=1);
 namespace SightPress\Core\Tests\Unit\Block\Schema;
 
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\Attributes\UsesNamespace;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use SightPress\Core\Block\BlockException;
 use SightPress\Core\Block\Schema\SchemaConstraints;
 use Symfony\Component\Validator\Validation;
+use SightPress\Core\Infrastructure\Logging\PersonalData;
 
 #[CoversClass(SchemaConstraints::class)]
 #[CoversClass(BlockException::class)]
 #[UsesNamespace('SightPress\Core\Template')]
 #[UsesNamespace('SightPress\Core\Tenant')]
+#[UsesClass(PersonalData::class)]
 final class SchemaConstraintsTest extends TestCase
 {
     private const array SCHEMA = [

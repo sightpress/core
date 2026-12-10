@@ -14,6 +14,7 @@ use SightPress\Core\Media\Entity\Media;
 use SightPress\Core\Media\MediaException;
 use SightPress\Core\Media\MediaFormat;
 use SightPress\Core\Tenant\LocaleCode;
+use SightPress\Core\Infrastructure\Logging\PersonalData;
 
 #[CoversClass(Media::class)]
 #[UsesClass(MediaFormat::class)]
@@ -21,6 +22,7 @@ use SightPress\Core\Tenant\LocaleCode;
 #[UsesClass(MediaKind::class)]
 #[UsesNamespace('SightPress\Core\Template')]
 #[UsesNamespace('SightPress\Core\Tenant')]
+#[UsesClass(PersonalData::class)]
 final class MediaTest extends TestCase
 {
     private const string KEY = '0123456789abcdef0123456789abcdef';

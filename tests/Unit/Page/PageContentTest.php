@@ -12,11 +12,13 @@ use PHPUnit\Framework\TestCase;
 use SightPress\Core\Page\PageContent;
 use SightPress\Core\Page\PageException;
 use SightPress\Core\Page\Slug;
+use SightPress\Core\Infrastructure\Logging\PersonalData;
 
 #[CoversClass(PageContent::class)]
 #[UsesClass(Slug::class)]
 #[UsesNamespace('SightPress\Core\Template')]
 #[UsesNamespace('SightPress\Core\Tenant')]
+#[UsesClass(PersonalData::class)]
 final class PageContentTest extends TestCase
 {
     public function testTidiesTheContentAndMakesTheSlugFromTheTitle(): void

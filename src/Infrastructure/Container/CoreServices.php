@@ -28,6 +28,7 @@ use SightPress\Core\Infrastructure\Event\EventDispatcher;
 use SightPress\Core\Infrastructure\Event\ListenerProvider;
 use SightPress\Core\Http\Error\ErrorResponder;
 use SightPress\Core\Infrastructure\Logging\LoggerFactory;
+use SightPress\Core\Infrastructure\Logging\PersonalDataScrubber;
 use SightPress\Core\Infrastructure\Mail\MailSender;
 use SightPress\Core\Infrastructure\Mail\TransportMailSender;
 use Symfony\Component\Mailer\Transport;
@@ -149,7 +150,9 @@ final class CoreServices
             ServerRequestFactoryInterface::class => get(Psr17Factory::class),
             UriFactoryInterface::class => get(Psr17Factory::class),
             UploadedFileFactoryInterface::class => get(Psr17Factory::class),
-            LoggerFactory::class => autowire(),
+            // One scrubber for the tenant: what a request or command remembers is masked by every logger (H-1.8).
+            PersonalDataScrubber::class => autowire(),
+            LoggerFactory::class => autowire()->constructorParameter('scrubber', get(PersonalDataScrubber::class)),
             LoggerInterface::class => factory(
                 static fn (ContainerInterface $container): LoggerInterface
                     => Services::get($container, LoggerFactory::class)->create(),

@@ -35,6 +35,8 @@ use SightPress\Core\Http\Session\SessionMiddleware;
 use SightPress\Core\Http\Upload\RequestOverflowMiddleware;
 use SightPress\Core\Http\Upload\UploadProbeMiddleware;
 use SightPress\Core\Infrastructure\Container\Services;
+use SightPress\Core\Infrastructure\Logging\PersonalData;
+use SightPress\Core\Infrastructure\Logging\PersonalDataScrubber;
 use SightPress\Core\Module\ComposerModuleDiscovery;
 use SightPress\Core\Module\CoreModules;
 use SightPress\Core\Module\ModuleCandidate;
@@ -161,7 +163,7 @@ final readonly class Kernel
         try {
             $kernel = self::boot($projectDir);
         } catch (Throwable $exception) {
-            error_log(sprintf('SightPress could not start: %s: %s', $exception::class, $exception->getMessage()));
+            error_log(sprintf('SightPress could not start: %s: %s', $exception::class, PersonalData::scrub($exception->getMessage())));
             new ResponseEmitter()->emit(self::bootFailure());
 
             return;
@@ -232,8 +234,13 @@ final readonly class Kernel
      */
     public function console(): Application
     {
-        return new ConsoleApplicationFactory($this->container, $this->modules)
-            ->create(InstalledVersions::getPrettyVersion('sightpress/core') ?? 'UNKNOWN');
+        return new ConsoleApplicationFactory(
+            $this->container,
+            $this->modules,
+            Services::get($this->container, LoggerInterface::class),
+            $this->config->debug,
+            Services::get($this->container, PersonalDataScrubber::class),
+        )->create(InstalledVersions::getPrettyVersion('sightpress/core') ?? 'UNKNOWN');
     }
 
     /**

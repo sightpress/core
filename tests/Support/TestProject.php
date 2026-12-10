@@ -18,9 +18,9 @@ final readonly class TestProject
     public function __construct(array $tenant = [], array $sites = [])
     {
         $this->directory = new TemporaryDirectory();
-        $this->directory->write('config/tenant.php', '<?php return ' . var_export($tenant + [
-            'log' => ['path' => $this->directory->path . '/var/log/test.log'],
-        ], true) . ';');
+        // The log is always var/log/test.log; extra log settings (a level) keep that path.
+        $tenant['log'] = (is_array($tenant['log'] ?? null) ? $tenant['log'] : []) + ['path' => $this->directory->path . '/var/log/test.log'];
+        $this->directory->write('config/tenant.php', '<?php return ' . var_export($tenant, true) . ';');
         $this->directory->write('config/sites.php', '<?php return ' . var_export([
             'version' => \SightPress\Core\Tenant\SiteRegistryFormat::VERSION,
             'sites' => $sites,

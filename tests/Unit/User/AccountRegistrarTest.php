@@ -47,7 +47,8 @@ final class AccountRegistrarTest extends TestCase
                 $registrar->register($email, $first, $last, null, $timezone, 'hash');
                 self::fail('Registered ' . $email);
             } catch (AccountException $exception) {
-                self::assertSame($message, $exception->getMessage());
+                self::assertSame($message, (string) $exception->text());
+                self::assertStringNotContainsString('@', $exception->getMessage());
             }
         }
         self::assertSame(1, $auth->users->count());
