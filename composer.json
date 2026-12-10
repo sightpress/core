@@ -71,7 +71,7 @@
     "symfony/cache": "^8",
     "symfony/console": "^8",
     "symfony/html-sanitizer": "^8",
-    "symfony/http-client": "^8",
+    "symfony/http-client": "8.1.11",
     "symfony/mailer": "^8",
     "symfony/rate-limiter": "^8",
     "symfony/translation": "^8",
