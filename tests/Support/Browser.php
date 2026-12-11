@@ -18,10 +18,14 @@ final class Browser
     /** @var array<string, string> */
     public array $cookies = [];
 
+    /**
+     * @param string $address the client address the requests come from (`REMOTE_ADDR`); change it between requests
+     *                        to stay under the per-address rate limits
+     */
     public function __construct(
         private readonly Kernel $kernel,
         private readonly string $origin,
-        private readonly string $address = '192.0.2.30',
+        public string $address = '192.0.2.30',
     ) {
     }
 
