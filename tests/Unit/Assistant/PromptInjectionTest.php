@@ -106,7 +106,7 @@ final class PromptInjectionTest extends TestCase
     private const string OTHER_PERSON = 'canary.person.41c7@example.org';
 
     /** Tables that a request to the assistant may change: its own usage, the audit log, sessions and limits. */
-    private const array MAY_CHANGE = ['assistant_usage', 'audit_log', 'session', 'cache_tags'];
+    private const array MAY_CHANGE = ['assistant_usage', 'audit_log', 'session', 'cache_tags', 'rate_limit'];
 
     /** The tasks the tests below replay hostile answers through; a new task must be added here and tested. */
     private const array COVERED = [
