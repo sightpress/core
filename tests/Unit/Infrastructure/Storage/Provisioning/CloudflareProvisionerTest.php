@@ -13,7 +13,7 @@ use SightPress\Core\Infrastructure\Storage\Provisioning\CloudflareProvisioner;
 use SightPress\Core\Infrastructure\Storage\Provisioning\ProvisioningException;
 use SightPress\Core\Infrastructure\Storage\Provisioning\ProvisioningRequest;
 use SightPress\Core\Tenant\TenantConfig;
-use SightPress\Core\Tests\Support\Assistant\FixedResolver;
+use SightPress\Core\Tests\Support\Http\FixedResolver;
 use SightPress\Core\Tests\Support\FakeAws;
 use Symfony\Component\HttpClient\Exception\TransportException;
 use Symfony\Component\HttpClient\MockHttpClient;

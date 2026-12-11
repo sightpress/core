@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 use SightPress\Core\Assistant\Http\EndpointGuard;
 use SightPress\Core\Assistant\Http\EndpointRefused;
 use SightPress\Core\Tenant\TenantConfig;
-use SightPress\Core\Tests\Support\Assistant\FixedResolver;
+use SightPress\Core\Tests\Support\Http\FixedResolver;
 
 #[CoversClass(EndpointGuard::class)]
 #[CoversClass(EndpointRefused::class)]
@@ -43,6 +43,12 @@ final class EndpointGuardTest extends TestCase
         yield 'one private address among public ones' => ['https://mixed.example/v1', 'is on a private or local network'];
         yield 'IPv6 loopback' => ['https://[::1]/v1', 'is on a private or local network'];
         yield 'IPv4-mapped loopback' => ['https://mapped.example/v1', 'is on a private or local network'];
+        yield 'a backslash before the host' => ['https://ai.example.org\\@127.0.0.1/v1', 'must be a full web address'];
+        yield 'a fragment that looks like a user name' => ['https://127.0.0.1#@ai.example.org/v1', 'is on a private or local network'];
+        yield 'loopback as one decimal number' => ['https://2130706433/v1', 'is on a private or local network'];
+        yield 'the metadata address in hexadecimal' => ['https://0xa9fea9fe/v1', 'is on a private or local network'];
+        yield 'the metadata address through NAT64' => ['https://[64:ff9b::a9fe:a9fe]/v1', 'is on a private or local network'];
+        yield 'a name with a trailing dot' => ['https://local.example./v1', 'is on a private or local network'];
     }
 
     #[DataProvider('refused')]
@@ -69,15 +75,6 @@ final class EndpointGuardTest extends TestCase
         self::assertStringContainsString('must start with https://', (string) self::guard('production', private: true)->problem('http://anything.local/v1'));
         self::assertStringContainsString('is on a private', (string) self::guard('dev', hosts: ['local.example' => ['127.0.0.1']])->problem('http://local.example/v1'));
         self::assertSame([], self::guard('dev', private: true)->check('http://localhost:11434/v1'));
-    }
-
-    public function testKnowsPublicAddresses(): void
-    {
-        self::assertTrue(EndpointGuard::isPublic('93.184.215.14'));
-        self::assertTrue(EndpointGuard::isPublic('2606:2800:220:1::1'));
-        foreach (['10.0.0.1', '172.16.0.1', '192.168.0.1', '127.0.0.1', '169.254.1.1', '100.64.0.1', '0.0.0.0', '::1', 'fe80::1', 'fd00::1', '::ffff:10.0.0.1', 'not an address'] as $address) {
-            self::assertFalse(EndpointGuard::isPublic($address), $address);
-        }
     }
 
     /**

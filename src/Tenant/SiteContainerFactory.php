@@ -30,6 +30,7 @@ use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\EventDispatcher\ListenerProviderInterface;
 use ReflectionClass;
 use SightPress\Core\Infrastructure\Container\Services;
+use SightPress\Core\Infrastructure\Http\HostResolver;
 use SightPress\Core\Infrastructure\Http\OutboundHosts;
 use SightPress\Core\Infrastructure\Http\OutboundHttp;
 use SightPress\Core\Infrastructure\Privacy\ConsentRecords;
@@ -316,10 +317,15 @@ final class SiteContainerFactory
                 Services::get($container, ClockInterface::class),
             )),
             // Every outgoing request of the site goes only to the hosts of the third parties it uses right now and of
-            // the operator's own services (GD-1), read when the request is made.
+            // the operator's own services (GD-1), read when the request is made; only the operator's own may be on a
+            // private network (H-1.6).
             HttpClientInterface::class => factory(static fn (ContainerInterface $container): HttpClientInterface => new OutboundHttp(
                 OutboundHttp::inner($container),
-                new OutboundHosts(static fn (): array => [...OutboundHttp::TENANT_HOSTS, ...Services::get($container, PrivacyExtensions::class)->outboundHosts()]),
+                new OutboundHosts(
+                    static fn (): array => [...OutboundHttp::TENANT_HOSTS, ...Services::get($container, PrivacyExtensions::class)->outboundHosts()],
+                    static fn (): array => Services::get($container, PrivacyExtensions::class)->ownHosts(),
+                ),
+                Services::get($container, HostResolver::class),
             )),
             AssistantExtensions::class => factory(static fn (ContainerInterface $container): AssistantExtensions => new AssistantExtensions(
                 $container,

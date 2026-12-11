@@ -130,8 +130,7 @@ final class PrivacyExtensions
     }
 
     /**
-     * Every host the site may call: those of its third parties and of the operator's own services (core's processor
-     * sources may name those too, by also being an {@see OutboundHostSource}).
+     * Every host the site may call: those of its third parties and of the operator's own services.
      *
      * @return list<string>
      */
@@ -143,12 +142,26 @@ final class PrivacyExtensions
                 $hosts[] = $host;
             }
         }
+
+        return [...$hosts, ...$this->ownHosts()];
+    }
+
+    /**
+     * The hosts of the operator's own services, which may be on a private network (H-1.6): those core's services
+     * name, by being an {@see OutboundHostSource}. A processor source may be one too, but only core's: a module's
+     * hosts are always a third party's.
+     *
+     * @return list<string>
+     */
+    public function ownHosts(): array
+    {
         $sources = $this->hostSources;
         foreach ($this->sources() as [, $source]) {
-            if ($source instanceof OutboundHostSource) {
+            if ($source instanceof OutboundHostSource && str_starts_with($source::class, 'SightPress\\Core\\')) {
                 $sources[] = $source;
             }
         }
+        $hosts = [];
         foreach ($sources as $source) {
             foreach ($source->outboundHosts() as $host) {
                 $hosts[] = $host;

@@ -8,7 +8,7 @@ use Aws\CloudFront\CloudFrontClient;
 use Aws\S3\S3Client;
 use Closure;
 use SightPress\Core\Assistant\Http\EndpointGuard;
-use SightPress\Core\Assistant\Http\SystemHostResolver;
+use SightPress\Core\Infrastructure\Http\SystemHostResolver;
 use SightPress\Core\Tenant\Site;
 use SightPress\Core\Tenant\SiteS3Storage;
 use SightPress\Core\Tenant\TenantConfig;

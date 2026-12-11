@@ -18,7 +18,7 @@ use Psr\Http\Message\RequestInterface;
 use SightPress\Core\Infrastructure\Storage\Provisioning\AwsProvisioner;
 use SightPress\Core\Infrastructure\Storage\Provisioning\CloudflareProvisioner;
 use SightPress\Core\Assistant\Http\EndpointGuard;
-use SightPress\Core\Assistant\Http\SystemHostResolver;
+use SightPress\Core\Infrastructure\Http\SystemHostResolver;
 use SightPress\Core\Infrastructure\Storage\Provisioning\ProvisioningRequest;
 use SightPress\Core\Tenant\TenantConfig;
 use SightPress\Core\Tests\Support\FakeAws;

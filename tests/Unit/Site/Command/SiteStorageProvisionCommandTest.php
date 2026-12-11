@@ -178,7 +178,7 @@ final class SiteStorageProvisionCommandTest extends TestCase
     {
         $environment = ['SIGHTPRESS_CLOUDFLARE_ACCOUNT_ID' => 'acc', 'SIGHTPRESS_CLOUDFLARE_API_TOKEN' => 't'];
         $container = $this->kernel->container();
-        $guard = new \SightPress\Core\Assistant\Http\EndpointGuard($this->kernel->config(), new \SightPress\Core\Tests\Support\Assistant\FixedResolver(['api.cloudflare.com' => ['104.16.132.229']]));
+        $guard = new \SightPress\Core\Assistant\Http\EndpointGuard($this->kernel->config(), new \SightPress\Core\Tests\Support\Http\FixedResolver(['api.cloudflare.com' => ['104.16.132.229']]));
         $http = new MockHttpClient(static fn (): \Symfony\Component\HttpClient\Response\MockResponse => new \Symfony\Component\HttpClient\Response\MockResponse('{"result":{}}'));
         $provisioning = new StorageProvisioning($this->kernel->config(), $http, static fn (string $name): string|false => $environment[$name] ?? false, [], [], $guard, 0);
         $command = new SiteStorageProvisionCommand(Services::get($container, SiteRepository::class), $provisioning, Services::get($container, SiteContainerFactory::class), Services::get($container, LoggerFactory::class));

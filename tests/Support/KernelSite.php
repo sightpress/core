@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Tests\Support;
 
+use DI\Container;
 use Doctrine\DBAL\Connection;
 use Doctrine\Migrations\Configuration\Connection\ExistingConnection;
 use Doctrine\Migrations\Configuration\Migration\ExistingConfiguration;
@@ -11,6 +12,7 @@ use Doctrine\Migrations\DependencyFactory;
 use Doctrine\Migrations\MigratorConfiguration;
 use Psr\Container\ContainerInterface;
 use SightPress\Core\Infrastructure\Container\Services;
+use SightPress\Core\Infrastructure\Http\HostResolver;
 use SightPress\Core\Infrastructure\Migration\MigrationConfigurationFactory;
 use SightPress\Core\Kernel;
 use SightPress\Core\Module\CoreModules;
@@ -20,6 +22,7 @@ use SightPress\Core\Tenant\Site;
 use SightPress\Core\Tenant\SiteContainerFactory;
 use SightPress\Core\Tenant\SiteRepository;
 use SightPress\Core\Tenant\TenantConfigLoader;
+use SightPress\Core\Tests\Support\Http\FixedResolver;
 
 /**
  * A tenant project with one site (`demo` on `example.org`) booted through the whole kernel, its database on a SQLite
@@ -60,6 +63,11 @@ final class KernelSite
             new TenantConfigLoader()->load($this->project->path(), ['APP_ENV' => $environment, 'APP_SECRET' => SiteFixture::SECRET] + $variables),
             [...CoreModules::candidates(), ...$extraModules],
         );
+        // Tests never ask DNS: every name a third party's request goes to is on a public address.
+        $tenant = $this->kernel->container();
+        if ($tenant instanceof Container) {
+            $tenant->set(HostResolver::class, new FixedResolver(others: [FixedResolver::PUBLIC]));
+        }
 
         foreach (array_keys($sites) as $slug) {
             $this->prepare($slug);
