@@ -114,6 +114,8 @@ final readonly class CloudflareProvisioner implements CloudProvisioner
         $ours = [self::ABORT_RULE . '-' . $tag, self::INCOMING_RULE . '-' . $tag];
         [$status, $data] = $this->call($request, 'GET', $request->bucket . '/lifecycle', null, [404]);
         $rules = $status === 404 ? [] : self::rules($data);
+        // Rule ids are no secret.
+        /** @psalm-suppress TaintedInput */
         $rules = array_values(array_filter($rules, static fn (array $rule): bool => !in_array($rule['id'] ?? null, $ours, true)));
         $rules[] = ['id' => $ours[0], 'enabled' => true, 'conditions' => ['prefix' => $request->prefix . '/'], 'abortMultipartUploadsTransition' => ['condition' => ['type' => 'Age', 'maxAge' => 86400]]];
         $rules[] = ['id' => $ours[1], 'enabled' => true, 'conditions' => ['prefix' => $request->incomingPrefix()], 'deleteObjectsTransition' => ['condition' => ['type' => 'Age', 'maxAge' => 172800]]];

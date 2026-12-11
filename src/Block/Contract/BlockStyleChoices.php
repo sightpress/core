@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Block\Contract;
 
+use SightPress\Core\Block\Html;
 use SightPress\Core\Template\Message;
 use SightPress\Module\Block\BlockOption;
 use SightPress\Module\Block\BlockStyles;
@@ -57,9 +58,10 @@ final class BlockStyleChoices
         }
         $clean = [];
         foreach (self::choices($styles) as $key => $values) {
-            $value = $stored[$key] ?? null;
-            if (is_string($value) && $value !== $values[0] && in_array($value, $values, true)) {
-                $clean[$key] = $value;
+            // The allowed value, not the stored one: what reaches the HTML is never what was posted.
+            $index = array_search($stored[$key] ?? null, $values, true);
+            if (is_int($index) && $index > 0) {
+                $clean[$key] = $values[$index];
             }
         }
 
@@ -107,7 +109,8 @@ final class BlockStyleChoices
         }
         $classes = [self::WRAPPER];
         foreach ($choices as $key => $value) {
-            $classes[] = self::prefix($key) . $value;
+            // Escaped although clean() only keeps the type's own names: a class never ends the attribute.
+            $classes[] = Html::e(self::prefix($key) . $value);
         }
 
         return $classes;

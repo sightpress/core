@@ -48,6 +48,8 @@ final readonly class AnalyticsCsvHandler implements RequestHandlerInterface
         $zone = $report->timeZone();
         $header = array_map(static fn (string $column): string => $column === 'day' ? sprintf('day (%s)', $zone) : $column, $table->columns);
         $header[0] .= $name === 'daily' ? '' : sprintf(' (%s to %s, %s)', $range->from, $range->to, $zone);
+        // The first and last day are dates (DateRange::isDay()), the site's slug and the report's name SightPress's own.
+        /** @psalm-suppress TaintedInput */
         $response = $this->responses->createResponse()
             ->withHeader('Content-Type', 'text/csv; charset=utf-8')
             ->withHeader('Content-Disposition', sprintf('attachment; filename="analytics-%s-%s-%s-to-%s.csv"', $this->site->slug, $name, $range->from, $range->to))

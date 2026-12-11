@@ -1,4 +1,5 @@
-# Code style, static analysis, both test suites with the 100% unit coverage gate, and a dependency audit.
+# Code style, static analysis and both test suites with the 100% unit coverage gate. The dependency audit and the
+# taint analysis run in security.yml.
 # The integration suite runs on SQLite in memory, so no database service is needed. Redis and MinIO run beside
 # it for the tests of the Redis session store and of S3 storage.
 name: CI
@@ -42,24 +43,24 @@ jobs:
     steps:
       # Composer finds module-interface, theme-interface and theme-default through the path repositories
       # ../module-interface, ../theme-interface and ../theme-default, so the repos are checked out side by side.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: core
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sightpress/module-interface
           path: module-interface
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sightpress/theme-interface
           path: theme-interface
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sightpress/theme-default
           path: theme-default
 
-      - uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.5'
           coverage: pcov
@@ -71,7 +72,7 @@ jobs:
         id: composer-cache
         run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/cache@v6
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: composer-${{ runner.os }}-${{ hashFiles('core/composer.json') }}
@@ -93,12 +94,9 @@ jobs:
       - name: Check (code style, PHPStan, unit tests with the coverage gate, integration tests on SQLite)
         run: composer check
 
-      - name: Audit dependencies
-        run: composer audit
-
       - name: Upload the coverage report
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage
           path: core/build/coverage/

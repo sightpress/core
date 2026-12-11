@@ -118,6 +118,7 @@ An ADR records one decision: the context, the decision and its consequences. It 
 | [0098](0098-search-at-scale.md) | Search at scale | Proposed |
 | [0099](0099-responsive-images.md) | Responsive images | Proposed |
 | [0100](0100-asset-delivery.md) | Asset delivery | Proposed |
+| [0101](0101-dependency-and-taint-checks.md) | Dependency and taint checks | Proposed |
 | [0103](0103-no-personal-data-in-errors.md) | No personal data in errors and logs | Proposed |
 | [0108](0108-page-cache-security-review.md) | Page cache security review | Proposed |
 

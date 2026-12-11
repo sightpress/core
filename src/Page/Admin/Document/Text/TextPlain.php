@@ -143,6 +143,8 @@ final class TextPlain
             preg_match('/^(.*?(?:[.,;:!?()]\s*|^))([^.,;:!?()]*?)\s*$/su', $words, $split);
             $before = $split[1] ?? '';
             $link = trim($split[2] ?? '');
+            // Rich text for a block: RichTextSanitizer removes any link that isn't https, http, mailto, tel or a path before it is kept.
+            /** @psalm-suppress TaintedInput */
             $html .= htmlspecialchars($before, ENT_NOQUOTES | ENT_HTML5) . '<a href="' . htmlspecialchars($address, ENT_QUOTES | ENT_HTML5) . '">' . htmlspecialchars($link === '' ? $address : $link, ENT_NOQUOTES | ENT_HTML5) . '</a>';
         }
 

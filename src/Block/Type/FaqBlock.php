@@ -78,7 +78,7 @@ final class FaqBlock implements StyledBlockType
     {
         $items = '';
         foreach (Html::items($data, 'items') as $item) {
-            $items .= '<details class="block-accordion__item"><summary>' . Html::e(Html::text($item, 'question')) . '</summary><div class="block-accordion__content">' . Html::text($item, 'answer') . '</div></details>';
+            $items .= '<details class="block-accordion__item"><summary>' . Html::e(Html::text($item, 'question')) . '</summary><div class="block-accordion__content">' . Html::richText($item, 'answer') . '</div></details>';
         }
 
         return $items === '' ? '' : '<div class="block-accordion block-faq">' . $items . '</div>';

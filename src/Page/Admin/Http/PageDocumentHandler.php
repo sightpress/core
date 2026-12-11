@@ -155,7 +155,7 @@ final readonly class PageDocumentHandler implements RequestHandlerInterface
         }
         $token = DocumentConfirmation::token($opened->basis, $text);
         [$lost, $lang] = $codec instanceof LossyCodec ? $codec->losses($opened, $assembly) : [[], []];
-        if (($assembly->needsConfirmation() || $read->removed !== [] || $lost !== [] || $lang !== []) && ($body[DocumentView::CONFIRM] ?? null) !== $token) {
+        if (($assembly->needsConfirmation() || $read->removed !== [] || $lost !== [] || $lang !== []) && !hash_equals($token, is_string($body[DocumentView::CONFIRM] ?? null) ? $body[DocumentView::CONFIRM] : '')) {
             return $this->screen->render($request, $page, $locale, $form, $saved, focus: DocumentConfirmation::ID, document: $view([], [], new DocumentConfirmation($assembly->removed, $assembly->replaced, $token, $read->removed, $lost, $lang)));
         }
         $outcome = $this->saving->save($actor, $page, $locale, $body, $assembly->blocks);

@@ -15,6 +15,36 @@ final class Html
     }
 
     /**
+     * A URL for an `href` or a `src`, escaped; `''` when its scheme isn't `https`, `http`, `mailto` or `tel`, so that a
+     * `javascript:` or `data:` address never runs. The block schema refuses those already: this is a second check.
+     * Browsers ignore spaces and control characters in a scheme, so the check does too.
+     *
+     * @psalm-taint-escape url_scheme
+     */
+    public static function url(mixed $value): string
+    {
+        $url = is_scalar($value) ? (string) $value : '';
+        $scheme = preg_match('/^([a-z][a-z0-9+.-]*):/i', (string) preg_replace('/[\x00-\x20]+/', '', $url), $match) === 1
+            ? strtolower($match[1])
+            : null;
+
+        return $scheme === null || in_array($scheme, ['https', 'http', 'mailto', 'tel'], true) ? self::e($url) : '';
+    }
+
+    /**
+     * The value when it is one of the choices, otherwise the default: always one of the block type's own strings, never
+     * the stored one.
+     *
+     * @param list<string> $choices
+     */
+    public static function choice(mixed $value, array $choices, string $default): string
+    {
+        $index = array_search($value, $choices, true);
+
+        return $index === false ? $default : $choices[$index];
+    }
+
+    /**
      * A string from block data, or `''`.
      *
      * @param array<string, mixed> $data
@@ -24,6 +54,20 @@ final class Html
         $value = $data[$key] ?? '';
 
         return is_string($value) ? $value : '';
+    }
+
+    /**
+     * The rich text of a block, as HTML: RichTextSanitizer cleaned it when the block was saved, so it is output as it
+     * is (`''` when there is none).
+     *
+     * @param array<string, mixed> $data
+     *
+     * @psalm-taint-escape html
+     * @psalm-taint-escape has_quotes
+     */
+    public static function richText(array $data, string $key): string
+    {
+        return self::text($data, $key);
     }
 
     /**

@@ -80,7 +80,7 @@ test('with files in a bucket and a CDN, every public page is accessible and its 
   await serveCdnFromSite(page);
   const failed: string[] = [];
   page.on('response', (response) => {
-    if (response.url().startsWith(CDN) && response.status() >= 400) {
+    if (new URL(response.url()).origin === CDN && response.status() >= 400) {
       failed.push(`${response.status()} ${response.url()}`);
     }
   });

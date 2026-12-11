@@ -47,6 +47,8 @@ final readonly class SecurityHeadersMiddleware implements MiddlewareInterface
 
         foreach ($headers as $name => $value) {
             if (!$response->hasHeader($name)) {
+                // SightPress's own headers; the addresses in the policy are the site's storage settings, checked when saved.
+                /** @psalm-suppress TaintedInput */
                 $response = $response->withHeader($name, $value);
             }
         }

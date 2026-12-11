@@ -78,6 +78,9 @@ final readonly class AdminShell implements AdminScreens
             Flash::add(Session::fromRequest($request), $message);
         }
 
+        // Callers pass a path of this site that they built or checked (AssistantAsk::adminPath(),
+        // RequestTooLargeException::backFrom()); the PSR-7 library refuses a line break in a header.
+        /** @psalm-suppress TaintedInput */
         return $this->responses->createResponse(303)
             ->withHeader('Location', $path)
             ->withHeader('Cache-Control', 'no-store');

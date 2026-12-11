@@ -37,6 +37,8 @@ final readonly class ReapplyErasures
         $ours = [];
         foreach ($entries as $entry) {
             $account = $this->accounts->findAccount($entry->userId);
+            // The hashes are compared with hash_equals(); a key's id is no secret.
+            /** @psalm-suppress TaintedInput */
             $same = $account !== null && hash_equals($entry->emailHash, $this->key->hash($account->email())) && $entry->keyId === $this->key->id();
             if ($account === null || $account->isFormerUser()) {
                 $ours[] = $entry;

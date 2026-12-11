@@ -60,6 +60,8 @@ final readonly class AccountLanguageHandler implements RequestHandlerInterface
         }
         Flash::add(Session::fromRequest($request), new Message('The admin panel is now in {language}.', ['language' => LocaleCode::ownName($locale)]));
 
+        // A path of this site, checked by the pattern above; the PSR-7 library refuses a line break in a header.
+        /** @psalm-suppress TaintedInput */
         return $this->responses->createResponse(303)
             ->withHeader('Location', $return)
             ->withHeader('Cache-Control', 'no-store');

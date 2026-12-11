@@ -321,6 +321,8 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
         $url = $this->addresses->url($target);
         $uri = $request->getUri();
         $base = $uri->getScheme() . '://' . $uri->getAuthority();
+        // This request's address, whose host matched a site's domain, with a page's path; the page's locale is one of the site's.
+        /** @psalm-suppress TaintedInput */
         $response = $this->responses->createResponse(302)
             ->withHeader('Location', $uri->withPath($markdown ? MarkdownAddress::of($url, $home) : $url)->withQuery('')->__toString())
             ->withHeader('Content-Language', $target->locale())
@@ -337,6 +339,8 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
             $links['x-default'] = sprintf('<%s%s>; rel="alternate"; hreflang="x-default"', $base, $default === null ? '/' : $this->addresses->url($default));
         }
 
+        // This request's scheme and host, which matched a site's domain, and the paths of the page's translations.
+        /** @psalm-suppress TaintedInput */
         return $links === [] ? $response : $response->withHeader('Link', array_values($links));
     }
 
@@ -364,6 +368,8 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
                     return null;
                 }
 
+                // This request's address, whose host matched a site's domain, with the home page's path; the locale is one of the site's.
+                /** @psalm-suppress TaintedInput */
                 return $this->responses->createResponse(302)
                     ->withHeader('Location', $request->getUri()->withPath($this->addresses->homeUrl($locale))->__toString())
                     ->withHeader('Content-Language', $locale)
@@ -429,6 +435,8 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
 
     private function respond(ServerRequestInterface $request, string $body, string $type, string $locale, string $canonical, ?string $robots, bool $personal, bool $neverStore = false): ResponseInterface
     {
+        // A locale of the site, and the page's canonical address made from the site's host and the page's path.
+        /** @psalm-suppress TaintedInput */
         $response = $this->responses->createResponse()
             ->withHeader('Content-Language', $locale)
             ->withHeader('Vary', $request->getUri()->getPath() === '/' && $this->site->isMultilingual() ? 'Accept, Accept-Language' : 'Accept')
@@ -476,6 +484,8 @@ final readonly class PublicPageHandler implements RequestHandlerInterface
 
     private function moved(string $location): ResponseInterface
     {
+        // A page's new address on this site.
+        /** @psalm-suppress TaintedInput */
         return $this->responses->createResponse(301)
             ->withHeader('Location', $location)
             ->withHeader('Cache-Control', 'public');

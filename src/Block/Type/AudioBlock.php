@@ -65,11 +65,11 @@ final class AudioBlock implements StyledBlockType
             return '';
         }
         $title = Html::text($data, 'title');
-        $source = '<source src="' . Html::e($audio['url']) . '"' . ($audio['type'] === null ? '' : ' type="' . Html::e($audio['type']) . '"') . '>';
+        $source = '<source src="' . Html::url($audio['url']) . '"' . ($audio['type'] === null ? '' : ' type="' . Html::e($audio['type']) . '"') . '>';
 
         return '<figure class="block-audio"><figcaption>' . Html::e($title) . '</figcaption>'
             . '<audio controls preload="metadata">' . $source
-            . '<p>Your browser can\'t play this audio. <a href="' . Html::e($audio['url']) . '">Download the audio: ' . Html::e($title) . '</a>.</p></audio>'
+            . '<p>Your browser can\'t play this audio. <a href="' . Html::url($audio['url']) . '">Download the audio: ' . Html::e($title) . '</a>.</p></audio>'
             . MediaPlayer::transcript(Html::text($data, 'transcript'), $title)
             . '</figure>';
     }

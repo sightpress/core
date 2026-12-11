@@ -59,24 +59,24 @@ jobs:
           - engine: postgres
             url: postgresql://sightpress:sightpress@HOST:5432/sightpress?serverVersion=18&charset=utf8
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: core
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sightpress/module-interface
           path: module-interface
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sightpress/theme-interface
           path: theme-interface
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sightpress/theme-default
           path: theme-default
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sightpress/skeleton
           path: skeleton
@@ -94,7 +94,7 @@ jobs:
           host=$(docker inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$(docker compose ps --quiet ${{ matrix.engine }})")
           echo "SIGHTPRESS_TEST_DATABASE_URL=${URL/HOST/$host}" >> "$GITHUB_ENV"
 
-      - uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.5'
           coverage: none
@@ -107,7 +107,7 @@ jobs:
         working-directory: core
         run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/cache@v6
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: composer-${{ runner.os }}-${{ hashFiles('core/composer.json') }}
@@ -151,24 +151,24 @@ jobs:
           - engine: postgres
             url: postgresql://sightpress:sightpress@HOST:5432/sightpress?serverVersion=18&charset=utf8
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: core
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sightpress/module-interface
           path: module-interface
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sightpress/theme-interface
           path: theme-interface
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sightpress/theme-default
           path: theme-default
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: matrix.engine != 'sqlite'
         with:
           repository: sightpress/skeleton
@@ -188,7 +188,7 @@ jobs:
           host=$(docker inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$(docker compose ps --quiet ${{ matrix.engine }})")
           echo "SIGHTPRESS_TEST_DATABASE_URL=${URL/HOST/$host}" >> "$GITHUB_ENV"
 
-      - uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.5'
           coverage: none
@@ -201,7 +201,7 @@ jobs:
         working-directory: core
         run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/cache@v6
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: composer-${{ runner.os }}-${{ hashFiles('core/composer.json') }}
@@ -222,7 +222,7 @@ jobs:
           cat var/benchmark/search-*.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
           { echo; echo '```'; cat var/benchmark/search-plans-*.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: search-benchmark-${{ matrix.engine }}

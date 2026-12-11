@@ -32,6 +32,8 @@ final readonly class PreviewFolder
         self::remove($this->path);
         foreach ($files as $address => $contents) {
             $file = $this->path . '/' . StaticPage::fileName($address);
+            // A file in the folder the operator chose (--out), named by StaticPage::fileName().
+            /** @psalm-suppress TaintedInput */
             if (!is_dir(dirname($file)) && !@mkdir(dirname($file), 0o777, true) || @file_put_contents($file, $contents) === false) {
                 throw new ThemeException(sprintf('The preview could not be written to %s.', $file));
             }

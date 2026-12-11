@@ -78,7 +78,7 @@ final class QuoteBlock implements StyledBlockType
         }
         $source = self::source($data);
         if ($source !== '') {
-            $by[] = '<cite class="block-quote__source">' . ($url === '' ? Html::e($source) : '<a href="' . Html::e($url) . '">' . Html::e($source) . '</a>') . '</cite>';
+            $by[] = '<cite class="block-quote__source">' . ($url === '' ? Html::e($source) : '<a href="' . Html::url($url) . '">' . Html::e($source) . '</a>') . '</cite>';
         }
 
         return '<figure class="block-quote"><blockquote' . $cite . '>' . Html::paragraphs($text) . '</blockquote>'

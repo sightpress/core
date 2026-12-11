@@ -1,0 +1,294 @@
+<?php
+
+// Taint sinks the taint analysis (`composer taint`, psalm.xml) adds to the ones Psalm and its Doctrine and Symfony
+// plugins already know (PDO and DBAL queries, header(), file functions, the Symfony HTTP client, PSR-7 sources).
+// Only the docblocks matter: the signatures repeat the libraries' own so that nothing else changes.
+
+namespace Doctrine\DBAL
+{
+    class Connection
+    {
+        /**
+         * @param array<string, mixed> $data
+         * @param array<int<0, max>, mixed>|array<string, mixed> $types
+         *
+         * @psalm-taint-sink sql $table
+         */
+        public function insert(string $table, array $data, array $types = []): int|string {}
+
+        /**
+         * @param array<string, mixed> $data
+         * @param array<string, mixed> $criteria
+         * @param array<int<0, max>, mixed>|array<string, mixed> $types
+         *
+         * @psalm-taint-sink sql $table
+         */
+        public function update(string $table, array $data, array $criteria = [], array $types = []): int|string {}
+
+        /**
+         * @param array<string, mixed> $criteria
+         * @param array<int<0, max>, mixed>|array<string, mixed> $types
+         *
+         * @psalm-taint-sink sql $table
+         */
+        public function delete(string $table, array $criteria = [], array $types = []): int|string {}
+    }
+}
+
+namespace Doctrine\DBAL\Query
+{
+    use Doctrine\DBAL\Query\Expression\CompositeExpression;
+
+    // SQL built from strings: every part of a query is SQL, only the parameters (setParameter()) are values.
+    class QueryBuilder
+    {
+        /**
+         * @psalm-taint-sink sql $expressions
+         */
+        public function select(string ...$expressions): self {}
+
+        /**
+         * @psalm-taint-sink sql $expression
+         * @psalm-taint-sink sql $expressions
+         */
+        public function addSelect(string $expression, string ...$expressions): self {}
+
+        /**
+         * @psalm-taint-sink sql $table
+         */
+        public function delete(string $table): self {}
+
+        /**
+         * @psalm-taint-sink sql $table
+         */
+        public function update(string $table): self {}
+
+        /**
+         * @psalm-taint-sink sql $table
+         */
+        public function insert(string $table): self {}
+
+        /**
+         * @psalm-taint-sink sql $table
+         * @psalm-taint-sink sql $alias
+         */
+        public function from(string $table, ?string $alias = null): self {}
+
+        /**
+         * @psalm-taint-sink sql $join
+         * @psalm-taint-sink sql $alias
+         * @psalm-taint-sink sql $condition
+         */
+        public function join(string $fromAlias, string $join, string $alias, ?string $condition = null): self {}
+
+        /**
+         * @psalm-taint-sink sql $join
+         * @psalm-taint-sink sql $alias
+         * @psalm-taint-sink sql $condition
+         */
+        public function innerJoin(string $fromAlias, string $join, string $alias, ?string $condition = null): self {}
+
+        /**
+         * @psalm-taint-sink sql $join
+         * @psalm-taint-sink sql $alias
+         * @psalm-taint-sink sql $condition
+         */
+        public function leftJoin(string $fromAlias, string $join, string $alias, ?string $condition = null): self {}
+
+        /**
+         * @psalm-taint-sink sql $join
+         * @psalm-taint-sink sql $alias
+         * @psalm-taint-sink sql $condition
+         */
+        public function rightJoin(string $fromAlias, string $join, string $alias, ?string $condition = null): self {}
+
+        /**
+         * @psalm-taint-sink sql $key
+         * @psalm-taint-sink sql $value
+         */
+        public function set(string $key, string $value): self {}
+
+        /**
+         * @psalm-taint-sink sql $predicate
+         * @psalm-taint-sink sql $predicates
+         */
+        public function where(string|CompositeExpression $predicate, string|CompositeExpression ...$predicates): self {}
+
+        /**
+         * @psalm-taint-sink sql $predicate
+         * @psalm-taint-sink sql $predicates
+         */
+        public function andWhere(string|CompositeExpression $predicate, string|CompositeExpression ...$predicates): self {}
+
+        /**
+         * @psalm-taint-sink sql $predicate
+         * @psalm-taint-sink sql $predicates
+         */
+        public function orWhere(string|CompositeExpression $predicate, string|CompositeExpression ...$predicates): self {}
+
+        /**
+         * @psalm-taint-sink sql $expression
+         * @psalm-taint-sink sql $expressions
+         */
+        public function groupBy(string $expression, string ...$expressions): self {}
+
+        /**
+         * @psalm-taint-sink sql $expression
+         * @psalm-taint-sink sql $expressions
+         */
+        public function addGroupBy(string $expression, string ...$expressions): self {}
+
+        /**
+         * @psalm-taint-sink sql $column
+         * @psalm-taint-sink sql $value
+         */
+        public function setValue(string $column, string $value): self {}
+
+        /**
+         * @param array<string, mixed> $values
+         *
+         * @psalm-taint-sink sql $values
+         */
+        public function values(array $values): self {}
+
+        /**
+         * @psalm-taint-sink sql $predicate
+         * @psalm-taint-sink sql $predicates
+         */
+        public function having(string|CompositeExpression $predicate, string|CompositeExpression ...$predicates): self {}
+
+        /**
+         * @psalm-taint-sink sql $predicate
+         * @psalm-taint-sink sql $predicates
+         */
+        public function andHaving(string|CompositeExpression $predicate, string|CompositeExpression ...$predicates): self {}
+
+        /**
+         * @psalm-taint-sink sql $predicate
+         * @psalm-taint-sink sql $predicates
+         */
+        public function orHaving(string|CompositeExpression $predicate, string|CompositeExpression ...$predicates): self {}
+
+        /**
+         * @psalm-taint-sink sql $sort
+         * @psalm-taint-sink sql $order
+         */
+        public function orderBy(string $sort, ?string $order = null): self {}
+
+        /**
+         * @psalm-taint-sink sql $sort
+         * @psalm-taint-sink sql $order
+         */
+        public function addOrderBy(string $sort, ?string $order = null): self {}
+    }
+}
+
+namespace Doctrine\ORM
+{
+    interface EntityManagerInterface
+    {
+        /**
+         * @psalm-taint-sink sql $dql
+         */
+        public function createQuery(string $dql = ''): Query;
+    }
+
+    // DQL built from strings: the same rule as for the DBAL query builder.
+    class QueryBuilder
+    {
+        /**
+         * @psalm-taint-sink sql $select
+         */
+        public function select(mixed ...$select): static {}
+
+        /**
+         * @psalm-taint-sink sql $select
+         */
+        public function addSelect(mixed ...$select): static {}
+
+        /**
+         * @psalm-taint-sink sql $from
+         * @psalm-taint-sink sql $alias
+         * @psalm-taint-sink sql $indexBy
+         */
+        public function from(string $from, string $alias, string|null $indexBy = null): static {}
+
+        /**
+         * @psalm-taint-sink sql $predicates
+         */
+        public function where(mixed ...$predicates): static {}
+
+        /**
+         * @psalm-taint-sink sql $where
+         */
+        public function andWhere(mixed ...$where): static {}
+
+        /**
+         * @psalm-taint-sink sql $where
+         */
+        public function orWhere(mixed ...$where): static {}
+
+        /**
+         * @psalm-taint-sink sql $key
+         * @psalm-taint-sink sql $value
+         */
+        public function set(string $key, mixed $value): static {}
+
+        /**
+         * @psalm-taint-sink sql $groupBy
+         */
+        public function groupBy(string ...$groupBy): static {}
+
+        /**
+         * @psalm-taint-sink sql $having
+         */
+        public function having(mixed ...$having): static {}
+
+        /**
+         * @psalm-taint-sink sql $sort
+         * @psalm-taint-sink sql $order
+         */
+        public function orderBy(string|Query\Expr\OrderBy $sort, \SortDirection|string|null $order = null): static {}
+
+        /**
+         * @psalm-taint-sink sql $sort
+         * @psalm-taint-sink sql $order
+         */
+        public function addOrderBy(string|Query\Expr\OrderBy $sort, \SortDirection|string|null $order = null): static {}
+    }
+}
+
+namespace Psr\Http\Message
+{
+    // A header name or value from a request can split the response (CR/LF), send a visitor elsewhere (Location) or set
+    // a header the site didn't mean to. Only responses: a middleware copying a request header into the request it
+    // passes on sends nothing. getReasonPhrase() repeats the taint source of Psalm's own stub, so that loading either
+    // stub first keeps both.
+    interface ResponseInterface extends MessageInterface
+    {
+        /**
+         * @return string
+         *
+         * @psalm-taint-source input
+         */
+        public function getReasonPhrase();
+
+        /**
+         * @param string|string[] $value
+         * @return static
+         *
+         * @psalm-taint-sink header $name
+         * @psalm-taint-sink header $value
+         */
+        public function withHeader(string $name, $value);
+
+        /**
+         * @param string|string[] $value
+         * @return static
+         *
+         * @psalm-taint-sink header $name
+         * @psalm-taint-sink header $value
+         */
+        public function withAddedHeader(string $name, $value);
+    }
+}

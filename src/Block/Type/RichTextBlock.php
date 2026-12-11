@@ -65,7 +65,7 @@ final class RichTextBlock implements StyledBlockType
 
     public function render(array $data, BlockContext $context): string
     {
-        $html = Html::text($data, 'html');
+        $html = Html::richText($data, 'html');
 
         return $html === '' ? '' : '<div class="block-rich-text">' . $html . '</div>';
     }
