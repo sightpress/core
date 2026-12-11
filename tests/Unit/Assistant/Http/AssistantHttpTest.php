@@ -11,7 +11,7 @@ use SightPress\Core\Assistant\Http\AssistantHttp;
 use SightPress\Core\Assistant\Http\BackoffStrategy;
 use SightPress\Core\Assistant\Http\EndpointGuard;
 use SightPress\Core\Tenant\TenantConfig;
-use SightPress\Core\Tests\Support\Assistant\FixedResolver;
+use SightPress\Core\Tests\Support\Http\FixedResolver;
 use SightPress\Module\Assistant\AssistantFailure;
 use SightPress\Module\Exception\AssistantException;
 use Symfony\Component\HttpClient\Exception\TimeoutException;

@@ -18,7 +18,7 @@ use SightPress\Core\Tenant\Site;
 use SightPress\Core\Tenant\SiteS3Storage;
 use SightPress\Core\Tenant\SiteStorage;
 use SightPress\Core\Tenant\TenantConfig;
-use SightPress\Core\Tests\Support\Assistant\FixedResolver;
+use SightPress\Core\Tests\Support\Http\FixedResolver;
 use SightPress\Core\Tests\Support\FakeAws;
 use SightPress\Core\Tests\Support\SiteFixture;
 use Symfony\Component\HttpClient\MockHttpClient;

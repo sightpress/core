@@ -15,7 +15,7 @@ use SightPress\Core\Assistant\Command\AssistantUsageCommand;
 use SightPress\Core\Assistant\Command\DisableAssistantCommand;
 use SightPress\Core\Assistant\Command\SetAssistantCommand;
 use SightPress\Core\Assistant\Command\TestAssistantCommand;
-use SightPress\Core\Assistant\Http\HostResolver;
+use SightPress\Core\Infrastructure\Http\HostResolver;
 use SightPress\Core\Assistant\Migrations\Version20261120090000;
 use SightPress\Core\Assistant\Provider\AnthropicProvider;
 use SightPress\Core\Assistant\Provider\MistralProvider;
@@ -57,7 +57,7 @@ final class AssistantModuleTest extends TestCase
         self::assertNotContains('assistant', ModuleRegistry::register($everything->resolve(new ModuleSelection()))->modules(), 'off for new sites');
         $registry = ModuleRegistry::register($everything->resolve(new ModuleSelection(['assistant' => true])));
         self::assertTrue($registry->services()[Assistant::class]->item->public);
-        self::assertSame(\SightPress\Core\Assistant\Http\SystemHostResolver::class, $registry->services()[HostResolver::class]->item->class);
+        self::assertArrayNotHasKey(HostResolver::class, $registry->services(), 'the tenant\'s resolver, which every outgoing request uses');
         self::assertSame(
             [AnthropicProvider::class, OpenAiProvider::class, MistralProvider::class, OpenAiCompatibleProvider::class],
             array_map(static fn ($p) => $p->item, $registry->assistantProviders()),

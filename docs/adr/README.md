@@ -122,6 +122,7 @@ An ADR records one decision: the context, the decision and its consequences. It 
 | [0102](0102-shared-rate-limits-and-trusted-proxies.md) | Shared rate limits and trusted proxies | Proposed |
 | [0103](0103-no-personal-data-in-errors.md) | No personal data in errors and logs | Proposed |
 | [0104](0104-upload-fuzz-tests.md) | Upload fuzz tests | Proposed |
+| [0106](0106-outbound-requests-ssrf-guard.md) | Outbound requests: one guarded client, public addresses only, and egress proxies | Proposed |
 | [0108](0108-page-cache-security-review.md) | Page cache security review | Proposed |
 
 When an ADR's status changes, update it here too.

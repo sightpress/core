@@ -19,8 +19,6 @@ use SightPress\Core\Assistant\Command\SetAssistantCommand;
 use SightPress\Core\Assistant\Command\TestAssistantCommand;
 use SightPress\Core\Assistant\Http\AssistantHttp;
 use SightPress\Core\Assistant\Http\EndpointGuard;
-use SightPress\Core\Assistant\Http\HostResolver;
-use SightPress\Core\Assistant\Http\SystemHostResolver;
 use SightPress\Core\Assistant\Provider\AnthropicProvider;
 use SightPress\Core\Assistant\Provider\MistralProvider;
 use SightPress\Core\Assistant\Provider\OpenAiCompatibleProvider;
@@ -79,7 +77,6 @@ final class AssistantModule implements ModuleInterface
         $registrar->migrations()->add(new AssistantMigrations());
 
         $services = $registrar->services();
-        $services->autowire(SystemHostResolver::class, HostResolver::class);
         foreach ([
             EndpointGuard::class, AssistantHttp::class, ProviderModels::class,
             AssistantSettings::class, AssistantUsageStore::class, AssistantBudget::class,

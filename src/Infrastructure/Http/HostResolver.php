@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SightPress\Core\Assistant\Http;
+namespace SightPress\Core\Infrastructure\Http;
 
 /**
  * Looks up the addresses of a host name, so the assistant can refuse providers on private networks (SSRF) and then

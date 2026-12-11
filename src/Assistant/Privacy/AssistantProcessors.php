@@ -9,7 +9,9 @@ use SightPress\Core\Assistant\Provider\AnthropicProvider;
 use SightPress\Core\Assistant\Provider\MistralProvider;
 use SightPress\Core\Assistant\Provider\OpenAiCompatibleProvider;
 use SightPress\Core\Assistant\Provider\OpenAiProvider;
+use SightPress\Core\Infrastructure\Http\OutboundAddress;
 use SightPress\Core\Infrastructure\Http\OutboundHostSource;
+use SightPress\Core\Infrastructure\Http\OutboundRequestRefused;
 use SightPress\Module\Exception\InvalidValueException;
 use SightPress\Module\Privacy\ProcessorDeclaration;
 use SightPress\Module\Privacy\ProcessorSource;
@@ -84,6 +86,10 @@ final readonly class AssistantProcessors implements ProcessorSource, OutboundHos
 
     private static function host(string $url): string
     {
-        return strtolower(trim((string) parse_url($url, PHP_URL_HOST), '[]'));
+        try {
+            return OutboundAddress::of($url, null)->host;
+        } catch (OutboundRequestRefused) {
+            return '';
+        }
     }
 }

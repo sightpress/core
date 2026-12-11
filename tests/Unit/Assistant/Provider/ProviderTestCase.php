@@ -9,7 +9,7 @@ use SightPress\Core\Assistant\Http\AssistantHttp;
 use SightPress\Core\Assistant\Http\EndpointGuard;
 use SightPress\Core\Assistant\Provider\ProviderModels;
 use SightPress\Core\Tenant\TenantConfig;
-use SightPress\Core\Tests\Support\Assistant\FixedResolver;
+use SightPress\Core\Tests\Support\Http\FixedResolver;
 use SightPress\Module\Assistant\AssistantConnection;
 use SightPress\Module\Assistant\AssistantProvider;
 use SightPress\Module\Assistant\AssistantRequest;

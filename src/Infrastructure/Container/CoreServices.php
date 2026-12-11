@@ -16,8 +16,10 @@ use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\EventDispatcher\ListenerProviderInterface;
 use Psr\Log\LoggerInterface;
 use SightPress\Core\Http\Upload\UploadProbeClient;
+use SightPress\Core\Infrastructure\Http\HostResolver;
 use SightPress\Core\Infrastructure\Http\OutboundHosts;
 use SightPress\Core\Infrastructure\Http\OutboundHttp;
+use SightPress\Core\Infrastructure\Http\SystemHostResolver;
 use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use SightPress\Core\Http\Proxy\ProxyHints;
@@ -191,9 +193,12 @@ final class CoreServices
             // declares (GD-1); a site gets its own allow-list (SiteContainerFactory). The client without it is kept
             // for the server's own checks of itself.
             OutboundHttp::INNER => factory(static fn (): HttpClientInterface => HttpClient::create(['timeout' => 5, 'max_redirects' => 0])),
+            // Third parties' names are resolved by the system and checked before any request (H-1.6).
+            HostResolver::class => autowire(SystemHostResolver::class),
             HttpClientInterface::class => factory(static fn (ContainerInterface $container): HttpClientInterface => new OutboundHttp(
                 OutboundHttp::inner($container),
                 OutboundHosts::of(OutboundHttp::TENANT_HOSTS),
+                Services::get($container, HostResolver::class),
             )),
             UploadProbeClient::class => autowire()->constructorParameter('http', get(OutboundHttp::INNER)),
             ServerLimits::class => factory(static fn (): ServerLimits => ServerLimits::current($config)),

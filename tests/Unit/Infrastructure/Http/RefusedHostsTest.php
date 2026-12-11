@@ -16,7 +16,7 @@ use SightPress\Core\Infrastructure\Storage\Provisioning\ProvisioningException;
 use SightPress\Core\Infrastructure\Storage\Provisioning\ProvisioningRequest;
 use SightPress\Core\Sms\Http\SmsHttp;
 use SightPress\Core\Tenant\TenantConfig;
-use SightPress\Core\Tests\Support\Assistant\FixedResolver;
+use SightPress\Core\Tests\Support\Http\FixedResolver;
 use SightPress\Module\Assistant\AssistantFailure;
 use SightPress\Module\Exception\AssistantException;
 use SightPress\Module\Exception\SmsException;
@@ -70,6 +70,6 @@ final class RefusedHostsTest extends TestCase
 
     private static function nowhere(): OutboundHttp
     {
-        return new OutboundHttp(new MockHttpClient(static fn (): never => self::fail('Nothing may be sent.')), OutboundHosts::of([]));
+        return new OutboundHttp(new MockHttpClient(static fn (): never => self::fail('Nothing may be sent.')), OutboundHosts::of([]), new FixedResolver());
     }
 }

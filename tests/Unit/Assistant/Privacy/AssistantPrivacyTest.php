@@ -70,6 +70,9 @@ final class AssistantPrivacyTest extends TestCase
         self::assertSame(['ollama'], [...$private->outboundHosts()]);
 
         self::assertSame([], [...self::processors(['provider' => 'fake', 'model' => 'm'])->processors()], 'a module\'s service is declared by its module');
+
+        $unusable = self::processors(['provider' => 'openai_compatible', 'model' => 'm', 'base_url' => 'https://[zz]/v1']);
+        self::assertSame([], [...$unusable->outboundHosts()], 'an address the client can\'t read names no server');
     }
 
     /**
@@ -78,7 +81,7 @@ final class AssistantPrivacyTest extends TestCase
      */
     private static function processors(array $tenant, array $environment = []): AssistantProcessors
     {
-        $http = new AssistantHttp(new MockHttpClient(), new EndpointGuard(TenantConfig::fromArray([], '/tmp/project'), new \SightPress\Core\Assistant\Http\SystemHostResolver()));
+        $http = new AssistantHttp(new MockHttpClient(), new EndpointGuard(TenantConfig::fromArray([], '/tmp/project'), new \SightPress\Core\Infrastructure\Http\SystemHostResolver()));
         $models = new ProviderModels();
         $fixture = new AssistantFixture(
             [new AnthropicProvider($http, $models), new OpenAiProvider($http, $models), new MistralProvider($http, $models), new OpenAiCompatibleProvider($http, $models), new FakeProvider()],
