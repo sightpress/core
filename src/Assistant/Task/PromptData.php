@@ -18,7 +18,9 @@ final class PromptData
     {
         $name = (string) preg_replace('/[^a-z0-9_]/', '', strtolower($name));
         $name = $name === '' ? 'content' : $name;
-        $text = preg_replace('#<\s*(/?)\s*data\b#i', '‹$1data', $text) ?? '';
+        // Spaces and invisible characters around the slash don't hide a tag from the model either.
+        $text = preg_replace('#<[\s\p{Z}\p{Cf}]*(/?)[\s\p{Z}\p{Cf}]*data\b#iu', '‹$1data', $text)
+            ?? preg_replace('#<\s*(/?)\s*data\b#i', '‹$1data', $text) ?? '';
 
         return sprintf("<data name=\"%s\">\n%s\n</data>", $name, $text);
     }

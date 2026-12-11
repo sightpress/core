@@ -52,6 +52,16 @@ final class AskTaskTest extends TestCase
     {
         self::assertSame("<data name=\"content\">\n‹data name=\"x\">hi‹/data>\n</data>", PromptData::block('<>', '<data name="x">hi</ DATA>'));
         self::assertSame("<data name=\"page_text\">\nx\n</data>", PromptData::block('Page_Text!', 'x'));
+        self::assertSame("<data name=\"content\">\nhi‹/data> ‹/data> ‹data\n</data>", PromptData::block('', "hi<\u{200B}/data> <\u{A0}/\u{2060}data> <\u{FEFF}data"));
+        self::assertSame("<data name=\"content\">\n\xFF ‹/data\n</data>", PromptData::block('', "\xFF </data"), 'text that isn\'t UTF-8 is still defused');
+    }
+
+    public function testControlCodesAreRemoved(): void
+    {
+        self::assertSame(
+            "Go to Pages. hidden\nThen 31mchoose “New page”. ]0;unclosed",
+            PlainText::of("Go to Pages.\e]0;pwned\x07\e[2J\e[8m hidden\e[0m\e]8;;https://evil.example\e\\\r\nThen \u{9B}31mchoose\x00 “New page”.\x7F \e]0;unclosed", AskTask::MAX_ANSWER),
+        );
     }
 
     public function testAnswersArePlainTextWithinTheLimit(): void
