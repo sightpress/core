@@ -19,6 +19,10 @@ use SightPress\Module\Exception\AssistantException;
  * {@see ANSWERS} whose words are in the request wins; a key that ends in `0000` is refused like a wrong key, and a
  * question with `[[busy]]` in it finds the service busy, and one with `[[long]]` gets an answer cut short. A
  * translation puts "Tradução: " before each plain text and keeps HTML as it is.
+ *
+ * It can also play a model that obeys a prompt injection (H-1.7): {@see replay()} queues answers (or failures) that
+ * it gives, one per request, before anything else; `{prompt}` in a queued answer becomes everything it was sent, as
+ * a model that leaks its instructions would. {@see $sent} keeps every request, so tests can check what reached it.
  */
 final class TestAssistantProvider implements AssistantProvider
 {
@@ -36,6 +40,29 @@ final class TestAssistantProvider implements AssistantProvider
         'You explain one check' => 'Pictures need alt text so that people who can’t see them know what they show. Open the picture’s block and describe it.',
         'main menu' => 'Open Menus in the admin panel, choose the main menu, then add the page to it.',
     ];
+
+    /** @var list<string|\Throwable> answers (or failures) to give next, oldest first */
+    private static array $replays = [];
+
+    /** @var list<AssistantRequest> every request it was sent since {@see reset()} */
+    public static array $sent = [];
+
+    /**
+     * Queues answers to give to the next requests, whatever they ask.
+     */
+    public static function replay(string|\Throwable ...$answers): void
+    {
+        array_push(self::$replays, ...$answers);
+    }
+
+    /**
+     * Forgets queued answers and the requests it was sent.
+     */
+    public static function reset(): void
+    {
+        self::$replays = [];
+        self::$sent = [];
+    }
 
     public function id(): string
     {
@@ -72,7 +99,15 @@ final class TestAssistantProvider implements AssistantProvider
         if (str_ends_with($connection->apiKey, '0000')) {
             throw new AssistantException(AssistantFailure::InvalidKey, 'Test AI: 401');
         }
+        self::$sent[] = $request;
         $asked = implode("\n", array_map(static fn (AssistantMessage $message): string => $message->text, $request->messages));
+        $replay = array_shift(self::$replays);
+        if ($replay instanceof \Throwable) {
+            throw $replay;
+        }
+        if ($replay !== null) {
+            return new AssistantResponse(str_replace('{prompt}', $asked, $replay), $request->model, new TokenUsage(150, 50));
+        }
         if (str_contains($asked, '[[busy]]')) {
             throw new AssistantException(AssistantFailure::RateLimited, 'Test AI: 429');
         }
