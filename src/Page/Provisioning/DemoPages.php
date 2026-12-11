@@ -11,7 +11,9 @@ use SightPress\Core\Page\PageEditor;
 use SightPress\Core\Page\PageRedirects;
 use SightPress\Core\Page\PageRepository;
 use SightPress\Core\Rbac\Contract\PageState;
+use SightPress\Core\Site\Contract\SiteProfile;
 use SightPress\Core\Site\Contract\SiteProvisioning;
+use SightPress\Core\Site\Contract\SiteSettings;
 
 /**
  * Demo content, step 3 of 4: a published page with one block of every kind core has, using the demo media files,
@@ -19,12 +21,24 @@ use SightPress\Core\Site\Contract\SiteProvisioning;
  * trash, a redirect (`/visit` → `/every-block`) and a page in each optional layout. The page with every block and the
  * page for members use placeholders (BL-6): site and page details, and the reader's first name for members. On a site
  * in several languages, these pages are copied into every other language and published there, so the demo has
- * translations (as "Translate from" starts them: to translate).
+ * translations (as "Translate from" starts them: to translate). Unless the site already lists some, it gets example
+ * *Profiles on other sites*, so the page's links to social networks have something to show.
  * Shares `demo.page`, `demo.subpage` and `demo.members`.
  */
 final readonly class DemoPages
 {
     public const int PRIORITY = SiteProvisioning::DEMO - 20;
+
+    /**
+     * The demo site's profiles on other sites: example accounts, one per network, so each gets its icon.
+     */
+    public const array PROFILES = [
+        'https://www.facebook.com/example',
+        'https://www.instagram.com/example',
+        'https://www.linkedin.com/company/example',
+        'https://www.youtube.com/@example',
+        'https://bsky.app/profile/example.bsky.social',
+    ];
 
     public function __invoke(SiteProvisioning $event): void
     {
@@ -37,6 +51,11 @@ final readonly class DemoPages
         $media = static fn (string $name): int => $event->shared('demo.' . $name) ?? throw new \LogicException(sprintf('The demo %s is missing.', $name));
         $text = static fn (string $html): array => ['type' => 'rich_text', 'version' => 1, 'data' => ['html' => $html]];
         $heading = static fn (string $title): array => ['type' => 'heading', 'version' => 1, 'data' => ['text' => $title, 'level' => 2]];
+        $settings = Services::get($event->services, SiteSettings::class);
+        if (SiteProfile::read($settings)->sameAs === []) {
+            $settings->set(SiteProfile::SAME_AS, implode("\n", self::PROFILES));
+            $event->report('Added example profiles on other sites, for the links to social networks.');
+        }
 
         $page = $editor->create($locale, new PageContent(
             'Every kind of block',

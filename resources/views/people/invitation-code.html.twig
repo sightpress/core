@@ -4,6 +4,7 @@
     Context: `title`, `form`, `action`.
 #}
 {% extends 'layouts/default.html.twig' %}
+{% set locale = locale|default(interface_locale()) %}
 {% block head %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 {% set lead = t('Type the email address the invitation was sent to and the 6-digit invitation code from the email. Then you set up your account.') %}
 {% block content %}

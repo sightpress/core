@@ -22,7 +22,7 @@
     <ul>
         {%- for issue in group.issues %}
         <li><a href="#{{ issue.anchor }}"><span class="visually-hidden">{{ group.label }} </span>{{ t(issue.message) }}</a>
-            <span class="publish-report__where">({{ issue.languageName(current_locale()) }}{% if issue.wcag is not empty %}, WCAG {{ issue.wcag|join(', ') }}{% endif %})</span>
+            <span class="publish-report__where">({{ issue.languageName(interface_locale()) }}{% if issue.wcag is not empty %}, WCAG {{ issue.wcag|join(', ') }}{% endif %})</span>
             {%- if (assistant ?? null) and 'explain_check' in assistant.tasks %}
             <form action="/admin/assistant/ask" method="post" class="assistant-explain" data-assistant-ask>
                 {{ csrf_fields() }}

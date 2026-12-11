@@ -23,6 +23,7 @@ use SightPress\Core\Block\Type\ContactDetailsBlock;
 use SightPress\Core\Content\CodeLanguageCatalogue;
 use SightPress\Core\Block\Type\SocialLinksBlock;
 use SightPress\Core\Content\BlockIconCatalogue;
+use SightPress\Core\Site\Contract\SiteProfile;
 use SightPress\Core\Site\Contract\SiteSettings;
 use SightPress\Core\Template\AssetUrls;
 use SightPress\Core\Template\TemplatePaths;
@@ -65,6 +66,7 @@ use SightPress\Core\Page\PageListQuery;
 use SightPress\Core\Tests\Support\AuthFixture;
 use SightPress\Core\Tests\Support\MediaFixture;
 use SightPress\Core\Tests\Support\PageFixture;
+use SightPress\Core\Tests\Support\PlainBlockContext;
 use SightPress\Core\Tests\Support\RecordingEvents;
 use SightPress\Core\User\AccountRegistrar;
 use SightPress\Core\User\Contract\PendingAccounts;
@@ -174,12 +176,34 @@ final class DemoContentTest extends TestCase
         $main = $this->menus->tree(MenuName::Main);
         self::assertSame([$page->id(), $members?->id()], array_map(static fn (MenuNode $node) => $node->item->pageId(), $main));
         self::assertSame([$subpage->id()], array_map(static fn (MenuNode $node) => $node->item->pageId(), $main[0]->children));
+        $settings = $this->auth->database->settings();
+        self::assertSame(DemoPages::PROFILES, SiteProfile::read($settings)->sameAs);
+        $social = self::socialLinks($settings)->render(['colour' => 'brand', 'text' => 'visible'], new PlainBlockContext());
+        foreach (['Facebook', 'Instagram', 'LinkedIn', 'YouTube', 'Bluesky'] as $network) {
+            self::assertStringContainsString('>' . $network . '<', $social, 'the links to social networks show the example profiles');
+        }
+        self::assertStringNotContainsString('mastodon', strtolower($social));
         self::assertSame([
+            'Added example profiles on other sites, for the links to social networks.',
             'Added the demo page "Every kind of block" (/every-block) and a page under it.',
             'Added a page for members only (/for-members), a page in the trash (/old-news) and a redirect from /visit to /every-block.',
             'Added a page in each of the landing, sidebar and full-width layouts.',
             'Copied the demo pages into pt-PT and published them there, to translate.',
         ], array_slice($event->lines(), 4));
+    }
+
+    public function testTheProfilesTheSiteAlreadyListsAreKept(): void
+    {
+        $settings = $this->auth->database->settings();
+        $settings->set(SiteProfile::SAME_AS, 'https://www.example.org/ours');
+        $event = $this->event(true);
+        $event->setAdminId((int) $this->auth->user('ada@example.org', 'admin')->id());
+        foreach ([new DemoMedia(), new DemoAccounts(), new DemoPages()] as $step) {
+            $step($event);
+        }
+
+        self::assertSame(['https://www.example.org/ours'], SiteProfile::read($settings)->sameAs);
+        self::assertNotContains('Added example profiles on other sites, for the links to social networks.', $event->lines());
     }
 
     public function testPagesNeedTheirMediaAndAMissingFileIsSaid(): void
@@ -214,6 +238,7 @@ final class DemoContentTest extends TestCase
             PageRedirects::class => $this->pages->redirects(),
             ClockInterface::class => $this->pages->clock,
             MenuEditor::class => $this->menus,
+            SiteSettings::class => $this->auth->database->settings(),
         ]), new FirstAdmin('ada@example.org', 'Ada', 'Lovelace'), 'https://demo.example', $demo);
     }
 }

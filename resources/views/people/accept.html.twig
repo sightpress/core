@@ -4,6 +4,7 @@
     Context: `title`, `form`, `invitation`, `role`, `action`.
 #}
 {% extends 'layouts/default.html.twig' %}
+{% set locale = locale|default(interface_locale()) %}
 {% import 'form/macros.html.twig' as f %}
 {% block head %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 {% set lead = t('You have been invited to join as {role}. Your account will use {email}.', {role: role|lower, email: invitation.email}) %}

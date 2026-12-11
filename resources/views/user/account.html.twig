@@ -7,6 +7,7 @@
     null, and whether texts are on), `failed` (the form that was refused).
 #}
 {% extends 'layouts/default.html.twig' %}
+{% set locale = locale|default(interface_locale()) %}
 {% import 'form/macros.html.twig' as f %}
 {% block head %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 {% block title %}{{ t('My account') }}{% endblock %}

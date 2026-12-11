@@ -245,7 +245,8 @@ final class SelfRegistrationTest extends TestCase
         $email = $this->auth->sent[0];
         self::assertSame($subject, $email->getSubject());
         self::assertStringContainsString($neverALink, (string) $email->getTextBody());
-        self::assertStringContainsString('<html lang="' . $locale . '" dir="ltr">', (string) $email->getHtmlBody());
+        // The lang is the region whose wording the email is in: Spanish is written as in Spain.
+        self::assertStringContainsString('<html lang="' . (['es' => 'es-ES'][$locale] ?? $locale) . '" dir="ltr">', (string) $email->getHtmlBody());
         foreach ([(string) $email->getTextBody(), (string) $email->getHtmlBody(), $email->getSubject()] as $body) {
             self::assertDoesNotMatchRegularExpression(self::NO_LINK, $body);
         }

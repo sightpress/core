@@ -67,6 +67,10 @@ final class DemoSiteCreationTest extends TestCase
         foreach (['<h1>Every kind of block</h1>', '<img', '<figure', '<video', '<track', '<audio', 'Opening hours', '<form', 'href="/every-block/under"'] as $part) {
             self::assertStringContainsString($part, $html);
         }
+        // Both links to social networks show the demo site's example profiles.
+        self::assertSame(2, substr_count($html, '<ul class="block-social-links'), $html);
+        self::assertSame(2, substr_count($html, 'href="https://www.facebook.com/example"'), $html);
+        self::assertStringContainsString('Added example profiles on other sites, for the links to social networks.', $display);
         self::assertSame(200, $visitor->request('GET', '/every-block/under')->getStatusCode());
         $sitemap = (string) $visitor->request('GET', '/sitemap.xml')->getBody();
         self::assertStringContainsString('<loc>https://demo.example/every-block</loc>', $sitemap);

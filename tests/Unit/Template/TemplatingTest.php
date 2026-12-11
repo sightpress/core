@@ -127,6 +127,15 @@ final class TemplatingTest extends TestCase
         self::assertStringContainsString('modules: acme no other', $html);
     }
 
+    public function testTheInterfaceLocaleIsTheRegionWhoseWordingTheViewerGets(): void
+    {
+        $this->directory->write('core/locale.twig', '{{ current_locale() }} {{ interface_locale() }}');
+        $request = $this->request->withAttribute(Viewer::class, new Viewer('nl-NL', 'Europe/Amsterdam'));
+
+        self::assertSame('nl-NL en-GB', $this->renderer()->render($request, 'locale.twig'), 'Dutch isn\'t offered: the wording is British English');
+        self::assertSame('en-GB en-GB', $this->renderer()->render($this->request, 'locale.twig'));
+    }
+
     public function testModuleEnabledFollowsTheSiteOfTheRequest(): void
     {
         $site = new \SightPress\Core\Tests\Support\ArrayContainer([ModuleRegistry::class => ModuleRegistry::register([])]);

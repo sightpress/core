@@ -35,6 +35,8 @@ use Twig\TwigFunction;
  * - `csp_nonce()`: the nonce every inline `<script>` and `<style>` needs;
  * - `csrf_fields()`: the hidden CSRF fields every `POST` form needs;
  * - `current_locale()`: the viewer's language, for example `en-GB`;
+ * - `interface_locale()`: the region whose wording the viewer gets ({@see Translations::catalogueLocale()}): the
+ *   viewer's language when it is offered, else the admin language; the `lang` of screens and emails written in it;
  * - `current_path()`: the path and query of the page being shown;
  * - `text_direction(locale)`: `rtl` for right-to-left scripts, otherwise `ltr`;
  * - `privacy_policy_url()`: the address of the site's Privacy Policy, or null when the viewer can't open it (GD-7);
@@ -86,6 +88,7 @@ final class TemplateExtension extends AbstractExtension implements GlobalsInterf
             new TwigFunction('csp_nonce', $this->cspNonce(...)),
             new TwigFunction('csrf_fields', $this->csrfFields(...), ['is_safe' => ['html']]),
             new TwigFunction('current_locale', $this->currentLocale(...)),
+            new TwigFunction('interface_locale', $this->interfaceLocale(...)),
             new TwigFunction('text_direction', TextDirection::of(...)),
             new TwigFunction('current_path', $this->currentPath(...)),
             new TwigFunction('privacy_policy_url', $this->privacyPolicyUrl(...)),
@@ -194,6 +197,11 @@ final class TemplateExtension extends AbstractExtension implements GlobalsInterf
     public function currentLocale(): string
     {
         return $this->viewer()->locale;
+    }
+
+    public function interfaceLocale(): string
+    {
+        return $this->translations->catalogueLocale($this->viewer()->locale);
     }
 
     public function userDateTime(?DateTimeInterface $value, string $style = 'medium'): string

@@ -1,8 +1,11 @@
 {#
     Page shell of the sign-in pages: the theme's master template (skip link, landmarks, flash messages in a polite
-    live region) at a narrow width. Never indexed. Templates fill `title` and `main`.
+    live region) at a narrow width. Never indexed. Templates fill `title` and `main`. The page's `lang` is the
+    language its wording is shown in (`interface_locale()`), which for someone whose own language isn't offered is the
+    admin language.
 #}
 {% extends 'master.html.twig' %}
+{% set locale = locale|default(interface_locale()) %}
 {% block head %}<meta name="robots" content="noindex">{% endblock %}
 {% block main %}
 <div class="container container--narrow">

@@ -77,7 +77,8 @@ final class PasswordResetTest extends TestCase
         $html = (string) $email->getHtmlBody();
         self::assertStringContainsString($validFor, $text);
         self::assertStringContainsString($neverALink, $text);
-        self::assertStringContainsString('<html lang="' . $locale . '" dir="ltr">', $html);
+        // The lang is the region whose wording the email is in: Spanish is written as in Spain.
+        self::assertStringContainsString('<html lang="' . (['es' => 'es-ES'][$locale] ?? $locale) . '" dir="ltr">', $html);
         foreach ([$text, $html, $email->getSubject()] as $body) {
             self::assertDoesNotMatchRegularExpression('#https?://|<a\b|www\.|demo\.example|<img\b#i', $body);
         }

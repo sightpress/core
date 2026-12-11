@@ -1,4 +1,5 @@
 {% extends 'layouts/default.html.twig' %}
+{% set locale = locale|default(interface_locale()) %}
 {% block head %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 {% block content %}
 <p>{{ t(reason) }}</p>

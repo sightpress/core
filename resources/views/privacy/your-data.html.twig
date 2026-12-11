@@ -5,6 +5,7 @@
     null), `now`, `action`, `download_path`.
 #}
 {% extends 'layouts/default.html.twig' %}
+{% set locale = locale|default(interface_locale()) %}
 {% import 'form/macros.html.twig' as f %}
 {% block head %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 {% block title %}{{ t('Your data') }}{% endblock %}
