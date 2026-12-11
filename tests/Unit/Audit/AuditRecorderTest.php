@@ -224,7 +224,7 @@ final class AuditRecorderTest extends TestCase
             new \SightPress\Core\Sms\Contract\TextMessageTested(3, '+44•••••••456', 'twilio', false, 'no_credit'),
             new \SightPress\Core\Sms\Contract\TextMessageOptChanged(new \SightPress\Module\Sms\PhoneNumber('+447400123456'), '+44•••••••456', 'hash', true),
             new \SightPress\Core\Sms\Contract\TextMessageOptChanged(new \SightPress\Module\Sms\PhoneNumber('+447400123456'), '+44•••••••456', 'hash', false),
-            new SettingsChanged(['sms.provider', 'sms.account', 'sms.key', 'sms.sender', 'sms.region', 'sms.monthly_budget'], null),
+            new SettingsChanged(['sms.provider', 'sms.account', 'sms.key', 'sms.sender', 'sms.region', 'sms.monthly_budget', 'sms.daily_cap'], null),
         ] as $event) {
             $recorder($event);
         }
@@ -235,7 +235,7 @@ final class AuditRecorderTest extends TestCase
             'Tried to send a test text message to +44•••••••456 with twilio: no credit.',
             '+44•••••••456 replied STOP: it gets no more text notifications.',
             '+44•••••••456 replied START: it gets text notifications again.',
-            'Changed the site settings: Text message provider, Text message account, Text message provider key, Text message sender, Text message provider region, Text message budget.',
+            'Changed the site settings: Text message provider, Text message account, Text message provider key, Text message sender, Text message provider region, Text message budget, Daily text message limit.',
         ], array_map(static fn (AuditEntry $e): string => $e->summary, $entries));
         self::assertSame(['sms.tested', 'sms', null, null, ['to' => '+44•••••••456', 'provider' => 'twilio']], [$entries[0]->action, $entries[0]->entityType, $entries[0]->entityId, $entries[0]->actorId, $entries[0]->details]);
         self::assertSame(['sms.tested', 3, ['to' => '+44•••••••456', 'provider' => 'twilio', 'failure' => 'no_credit']], [$entries[1]->action, $entries[1]->actorId, $entries[1]->details]);

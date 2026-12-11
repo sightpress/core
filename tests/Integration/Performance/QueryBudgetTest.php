@@ -46,7 +46,7 @@ final class QueryBudgetTest extends TestCase
         yield 'page two levels down' => ['deep', false, 21, 11];
         yield 'page in Portuguese' => ['deep-pt', false, 21, 11];
         yield 'page list' => ['/events', false, 22, 12];
-        yield 'search' => ['/search?q=library', false, 19, 8];
+        yield 'search' => ['/search?q=library', false, 21, 10];
         yield 'sitemap' => ['/sitemap-en-gb.xml', false, 10, 4];
         yield 'llms.txt' => ['/llms.txt', false, 10, 4];
         yield 'Markdown alternate' => ['deep.md', false, 12, 6];

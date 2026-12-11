@@ -89,6 +89,7 @@ final readonly class TextMessagesHandler implements RequestHandlerInterface
             'provider' => $configuration->provider?->label(),
             'from_organisation' => $configuration->source === 'tenant',
             'budget' => $this->sender->budget(),
+            'today' => ['used' => $this->log->partsOn(new DateTimeImmutable('now', $utc)), 'cap' => $configuration->dailyCap],
             'log' => array_map(static fn (array $row): array => $row + ['at' => new DateTimeImmutable($row['created_at'], $utc)], $this->log->recent(self::LOG_SIZE)),
             'form' => $form,
         ], $form->errors() === [] ? 200 : 422);

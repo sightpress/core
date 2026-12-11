@@ -30,7 +30,7 @@ use SightPress\Core\Tests\Support\SiteFixture;
 use SightPress\Module\Assistant\AssistantProvider;
 use SightPress\Module\Assistant\AssistantTask;
 use SightPress\Module\ModuleRegistrar;
-use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
+use SightPress\Core\Tests\Support\MemoryRateLimitStore;
 
 /**
  * The assistant's services wired by hand around a fake provider and task, with the usage table on SQLite in memory.
@@ -96,7 +96,7 @@ final class AssistantFixture
             $this->extensions,
             new AssistantBudget($this->usage, $this->clock),
             $this->usage,
-            new RateLimiters(new InMemoryStorage(), ['assistant' => ['policy' => 'fixed_window', 'limit' => max(1, $rateLimit), 'interval' => '10 minutes']]),
+            new RateLimiters(new MemoryRateLimitStore(), 'secret', ['assistant' => ['policy' => 'fixed_window', 'limit' => max(1, $rateLimit), 'interval' => '10 minutes']]),
             new FakeRoleGrants($roles),
             $this->settings,
             $this->events,

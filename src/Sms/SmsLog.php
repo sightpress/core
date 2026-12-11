@@ -179,6 +179,27 @@ final readonly class SmsLog
     }
 
     /**
+     * Message parts sent on the day (UTC) of the moment, for the daily cap (H-1.4).
+     *
+     * @return int<0, max>
+     */
+    public function partsOn(DateTimeImmutable $moment): int
+    {
+        $day = $moment->setTimezone(new \DateTimeZone('UTC'))->setTime(0, 0);
+        $total = $this->connection->createQueryBuilder()
+            ->select('SUM(parts)')
+            ->from(self::TABLE)
+            ->where('created_at >= :from')
+            ->andWhere('created_at < :until')
+            ->andWhere('provider_message_id IS NOT NULL')
+            ->setParameter('from', $day, Types::DATETIME_IMMUTABLE)
+            ->setParameter('until', $day->modify('+1 day'), Types::DATETIME_IMMUTABLE)
+            ->fetchOne();
+
+        return max(0, is_numeric($total) ? (int) $total : 0);
+    }
+
+    /**
      * Message parts the provider accepted in a month (`YYYY-MM`, UTC), which is what it charges for.
      *
      * @return int<0, max>

@@ -21,7 +21,7 @@ use SightPress\Module\Exception\InvalidValueException;
 use SightPress\Module\Sms\SmsConnection;
 
 /**
- * `site:sms:set <slug> --provider= [--account=] [--sender=] [--region=] [--budget=] [--key-stdin]`: sets up the site's
+ * `site:sms:set <slug> --provider= [--account=] [--sender=] [--region=] [--budget=] [--daily-cap=] [--key-stdin]`: sets up the site's
  * own text message provider. With `--key-stdin` it reads the key from standard input (stored encrypted; without it the
  * current key is kept), so it never shows in the shell history or the process list.
  */
@@ -54,6 +54,7 @@ final readonly class SetSmsCommand extends SiteSmsCommand
             new CommandParameter('sender', 'Who messages come from: a number such as +447700900123, or a name of 3 to 11 letters and digits', CommandParameterType::Option),
             new CommandParameter('region', 'The provider\'s region, for providers that have regions', CommandParameterType::Option),
             new CommandParameter('budget', 'Message parts the site may send each month (0 = no limit); empty for your organisation\'s', CommandParameterType::Option),
+            new CommandParameter('daily-cap', 'Message parts the site may send each day, after which sending stops until midnight UTC and its admins are told (0 = no cap); empty for your organisation\'s', CommandParameterType::Option),
             new CommandParameter('key-stdin', 'Read the key from standard input (the first line), for example: printf %s "$KEY" | bin/sightpress site:sms:set …', CommandParameterType::Flag),
         ];
     }
@@ -72,6 +73,12 @@ final readonly class SetSmsCommand extends SiteSmsCommand
         $budget = $text('budget');
         if ($budget !== null && preg_match('/^\d{1,9}$/', $budget) !== 1) {
             $output->error('Give --budget as a whole number of message parts, such as 500 (0 = no limit).');
+
+            return self::INVALID;
+        }
+        $cap = $text('daily-cap');
+        if ($cap !== null && preg_match('/^\d{1,9}$/', $cap) !== 1) {
+            $output->error('Give --daily-cap as a whole number of message parts, such as 200 (0 = no cap).');
 
             return self::INVALID;
         }
@@ -95,7 +102,7 @@ final readonly class SetSmsCommand extends SiteSmsCommand
         $settings = Services::get($services, SmsSettings::class);
         $changed = [
             ...$settings->connect($provider->id(), $text('account'), $text('sender'), $text('region'), $key, null),
-            ...$settings->limit($budget === null ? null : max(0, (int) $budget), null),
+            ...$settings->limit($budget === null ? null : max(0, (int) $budget), null, $cap === null ? null : max(0, (int) $cap)),
         ];
         $output->line($changed === []
             ? sprintf('Nothing changed for "%s".', $site->slug)

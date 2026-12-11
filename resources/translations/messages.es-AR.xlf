@@ -2785,5 +2785,23 @@
         <target>«{type}» no es un tipo de bloque de este sitio. Escribí el tipo de bloque como lo llama la vista de bloques, como Texto o Imagen.</target>
       </segment>
     </unit>
+    <unit id="1cd156ad55bb9669">
+      <segment state="translated">
+        <source>Many codes to many numbers in one day can mean someone is using a form of the site to send texts at your cost. Check the latest messages under Text messages in the admin panel. Whoever runs your sites can change the daily limit.</source>
+        <target>Muchos códigos a muchos números en un día pueden indicar que alguien usa un formulario del sitio para enviar mensajes de texto a tu costa. Revisá los últimos mensajes en Mensajes de texto, en el panel de administración. Quien gestiona tus sitios puede cambiar el límite diario.</target>
+      </segment>
+    </unit>
+    <unit id="e37081f312e11958">
+      <segment state="translated">
+        <source>This can mean someone is using a form to send texts to many numbers. Check the latest messages below.</source>
+        <target>Esto puede indicar que alguien usa un formulario para enviar mensajes de texto a muchos números. Revisá los últimos mensajes abajo.</target>
+      </segment>
+    </unit>
+    <unit id="fd1790a5d8477aaa">
+      <segment state="translated">
+        <source>This site has sent as many text messages as it may today. Try again tomorrow, or use your email address.</source>
+        <target>Este sitio ya ha enviado hoy todos los mensajes de texto que puede. Intentalo mañana o usá tu dirección de correo electrónico.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

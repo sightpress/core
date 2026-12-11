@@ -19,6 +19,8 @@ final class TenantSmsTest extends TestCase
         self::assertFalse($sms->hasDefault());
         self::assertSame([null, null, false, false, 1000, 50, null, TenantSms::LIMITS], [$sms->provider, $sms->key, $sms->siteProviders, $sms->requireForExisting, $sms->monthlyBudget, $sms->reservedForCodes, $sms->countries, $sms->limits]);
         self::assertEquals($sms, new TenantSms());
+        self::assertSame(200, $sms->dailyCap);
+        self::assertSame(0, TenantSms::fromArray(['daily_cap' => 0])->dailyCap);
     }
 
     public function testReadsTheSectionAndTheKeyFromTheEnvironment(): void
@@ -58,6 +60,7 @@ final class TenantSmsTest extends TestCase
      */
     public static function invalid(): iterable
     {
+        yield 'daily cap' => [['daily_cap' => -5], '"sms.daily_cap" must be a whole number of message parts, 0 or more (0 = no daily cap)'];
         yield 'budget' => [['monthly_budget' => -1], '"sms.monthly_budget" must be a whole number of message parts'];
         yield 'reserve' => [['reserved_for_codes' => 'ten'], '"sms.reserved_for_codes" must be a whole number'];
         yield 'reserve too big' => [['monthly_budget' => 10, 'reserved_for_codes' => 10], 'must be smaller than "sms.monthly_budget"'];

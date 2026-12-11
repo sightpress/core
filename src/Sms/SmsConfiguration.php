@@ -22,6 +22,7 @@ final readonly class SmsConfiguration
      * @param int<0, max>       $budget
      * @param int<0, max>       $reservedForCodes
      * @param self::SITE|self::TENANT $source
+     * @param int<0, max>       $dailyCap message parts a day (UTC), 0 = no cap (H-1.4)
      */
     public function __construct(
         public ?SmsProvider $provider,
@@ -30,6 +31,7 @@ final readonly class SmsConfiguration
         public int $reservedForCodes,
         public string $source,
         public ?Message $problem,
+        public int $dailyCap = 0,
     ) {
     }
 

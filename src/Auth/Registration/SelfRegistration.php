@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Auth\Registration;
 
+use SightPress\Core\Http\Proxy\ClientAddress;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use SightPress\Core\Auth\Contract\AgeConfirmation;
@@ -167,8 +168,6 @@ final readonly class SelfRegistration
 
     private static function client(ServerRequestInterface $request): string
     {
-        $address = $request->getServerParams()['REMOTE_ADDR'] ?? null;
-
-        return is_string($address) ? $address : 'unknown';
+        return ClientAddress::forLimits($request);
     }
 }

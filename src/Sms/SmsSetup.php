@@ -60,7 +60,7 @@ final readonly class SmsSetup implements ModuleTurnOnCheck
             }
         }
 
-        return new SmsConfiguration($provider, $connection, $budget, $tenant->reservedForCodes, $site ? SmsConfiguration::SITE : SmsConfiguration::TENANT, $problem);
+        return new SmsConfiguration($provider, $connection, $budget, $tenant->reservedForCodes, $site ? SmsConfiguration::SITE : SmsConfiguration::TENANT, $problem, $this->settings->dailyCap() ?? $tenant->dailyCap);
     }
 
     public function problem(): ?Message

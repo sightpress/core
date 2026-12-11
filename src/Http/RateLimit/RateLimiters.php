@@ -4,19 +4,25 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Http\RateLimit;
 
+use DateTimeImmutable;
 use InvalidArgumentException;
+use Psr\Clock\ClockInterface;
+use SightPress\Core\Infrastructure\Clock\SystemClock;
 use Symfony\Component\RateLimiter\LimiterInterface;
-use Symfony\Component\RateLimiter\RateLimiterFactory;
-use Symfony\Component\RateLimiter\Storage\StorageInterface;
 
 /**
- * Named rate limits. `write` caps state-changing requests per client; `sign_in` caps sign-in attempts;
- * `contact_form` caps contact form messages per client; `registration` caps sign-up forms per client; `search`
- * caps site searches per client; `assistant` caps AI assistant requests per person. The
- * verification limits cap six-digit codes: `verification_target` how many codes one address gets,
- * `verification_client` how many codes one client asks for, and `verification_check` how many codes one client
- * tries. Modules ask for a limiter by policy and key, for example
- * the client's address or an email.
+ * Named rate limits. `write` caps state-changing requests per client; `sign_in` caps sign-in attempts per account and
+ * client, `sign_in_account` per account from any client (so a botnet can't multiply them) and `sign_in_client` per
+ * client for any account (so one client can't try many accounts, while an office behind one address still can sign
+ * in); `contact_form` caps contact form messages per client; `registration` caps sign-up forms per client; `search`
+ * caps site searches per client; `assistant` caps AI assistant requests per person. The verification limits cap
+ * six-digit codes: `verification_target` how many codes one address gets, `verification_client` how many codes one
+ * client asks for, `verification_check` how many codes one client tries and `verification_check_target` how many are
+ * tried for one address from any client. Modules ask for a limiter by policy and key, for example the client's
+ * address ({@see \SightPress\Core\Http\Proxy\ClientAddress::forLimits()}) or an email.
+ *
+ * Counts live in the {@see RateLimitStore} that follows `cache.store` (ADR-0102): each site's database or Redis, so
+ * every server shares them, or this server's files.
  */
 final class RateLimiters
 {
@@ -25,9 +31,12 @@ final class RateLimiters
         'write' => ['policy' => 'sliding_window', 'limit' => 60, 'interval' => '1 minute'],
         'upload_part' => ['policy' => 'sliding_window', 'limit' => 600, 'interval' => '1 minute'],
         'sign_in' => ['policy' => 'sliding_window', 'limit' => 5, 'interval' => '15 minutes'],
+        'sign_in_account' => ['policy' => 'sliding_window', 'limit' => 10, 'interval' => '15 minutes'],
+        'sign_in_client' => ['policy' => 'sliding_window', 'limit' => 30, 'interval' => '15 minutes'],
         'verification_target' => ['policy' => 'sliding_window', 'limit' => 5, 'interval' => '1 hour'],
         'verification_client' => ['policy' => 'sliding_window', 'limit' => 20, 'interval' => '1 hour'],
         'verification_check' => ['policy' => 'sliding_window', 'limit' => 10, 'interval' => '15 minutes'],
+        'verification_check_target' => ['policy' => 'sliding_window', 'limit' => 10, 'interval' => '1 hour'],
         'contact_form' => ['policy' => 'sliding_window', 'limit' => 5, 'interval' => '10 minutes'],
         'registration' => ['policy' => 'sliding_window', 'limit' => 10, 'interval' => '1 hour'],
         'search' => ['policy' => 'sliding_window', 'limit' => 30, 'interval' => '1 minute'],
@@ -53,24 +62,21 @@ final class RateLimiters
         ];
     }
 
-    /** @var array<string, RateLimiterFactory> */
-    private array $factories = [];
-
-    /**
-     */
     private readonly string $keySecret;
 
     /**
+     * @param string $secret `APP_SECRET`, or the key {@see RateLimitStores::secret()} keeps without one: keys (an email
+     *                       address and client address, an account id) are kept only as a keyed hash made with it, so
+     *                       the store holds no one's address (GD-1)
      * @param array<string, array{policy: string, limit: positive-int, interval: string}> $policies
-     * @param string|null $secret `APP_SECRET`: keys (an email address and client address, an account id) are kept
-     *                            only as a keyed hash made with it, so the cache holds no one's address (GD-1)
      */
     public function __construct(
-        private readonly StorageInterface $storage,
+        private readonly RateLimitStore $store,
+        #[\SensitiveParameter] string $secret,
         private readonly array $policies = self::POLICIES,
-        #[\SensitiveParameter] ?string $secret = null,
+        private readonly ClockInterface $clock = new SystemClock(),
     ) {
-        $this->keySecret = hash_hkdf('sha256', $secret ?? 'sightpress', 32, 'sightpress rate limits');
+        $this->keySecret = hash_hkdf('sha256', $secret, 32, 'sightpress rate limits');
     }
 
     public function limiter(string $policy, string $key): LimiterInterface
@@ -79,10 +85,31 @@ final class RateLimiters
             'There is no rate limit policy "%s".',
             $policy,
         ));
+        if (!in_array($config['policy'], ['sliding_window', 'fixed_window'], true)) {
+            throw new InvalidArgumentException(sprintf('The rate limit policy "%s" must be a sliding_window or fixed_window.', $policy));
+        }
+        $interval = new DateTimeImmutable('@0')->modify('+' . $config['interval'])->getTimestamp();
+        if ($interval < 1) {
+            throw new InvalidArgumentException(sprintf('The rate limit policy "%s" has no interval.', $policy));
+        }
 
-        $this->factories[$policy] ??= new RateLimiterFactory(['id' => $policy] + $config, $this->storage);
+        return new WindowLimiter($this->store, $policy . '.' . self::hashedKey($key, $this->keySecret), $config['limit'], $interval, $config['policy'] === 'sliding_window', $this->clock);
+    }
 
-        return $this->factories[$policy]->create(self::hashedKey($key, $this->keySecret));
+    /**
+     * Removes counts whose time is up (daily, {@see \SightPress\Core\Cache\PruneCacheJob}). Returns how many.
+     */
+    public function prune(): int
+    {
+        return $this->store->prune($this->clock->now()->getTimestamp());
+    }
+
+    /**
+     * Where the counts are kept, for `system:check`.
+     */
+    public function describe(): string
+    {
+        return $this->store->describe();
     }
 
     /**
@@ -94,12 +121,12 @@ final class RateLimiters
     }
 
     /**
-     * Seconds from now until a limiter's retry time, at least 1. The limiters keep time with the system clock.
+     * Seconds from now (by the limiters' clock) until a limiter's retry time, at least 1.
      *
      * @return positive-int
      */
-    public static function secondsUntil(\DateTimeImmutable $retryAfter): int
+    public function secondsUntil(\DateTimeImmutable $retryAfter): int
     {
-        return max(1, $retryAfter->getTimestamp() - time());
+        return max(1, $retryAfter->getTimestamp() - $this->clock->now()->getTimestamp());
     }
 }

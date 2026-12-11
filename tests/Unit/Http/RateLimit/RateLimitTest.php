@@ -13,19 +13,29 @@ use PHPUnit\Framework\TestCase;
 use SightPress\Core\Http\Error\HttpTooManyRequestsException;
 use SightPress\Core\Http\RateLimit\RateLimiters;
 use SightPress\Core\Http\RateLimit\RateLimitMiddleware;
+use SightPress\Core\Http\RateLimit\WindowLimiter;
+use SightPress\Core\Http\Proxy\ClientAddress;
 use SightPress\Core\Tests\Support\CallbackHandler;
 use SightPress\Core\Tests\Support\FixedClock;
-use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
+use SightPress\Core\Tests\Support\MemoryRateLimitStore;
 
 #[CoversClass(RateLimitMiddleware::class)]
 #[CoversClass(RateLimiters::class)]
+#[CoversClass(WindowLimiter::class)]
 #[UsesClass(HttpTooManyRequestsException::class)]
+#[UsesClass(ClientAddress::class)]
+#[UsesClass(\SightPress\Core\Http\Proxy\TrustedProxies::class)]
+#[UsesClass(\SightPress\Core\Infrastructure\Clock\SystemClock::class)]
+#[UsesClass(\SightPress\Core\Tenant\SiteContext::class)]
+#[UsesClass(\SightPress\Core\Infrastructure\Container\Services::class)]
+#[UsesClass(\SightPress\Core\Infrastructure\Crypto\SecretBox::class)]
+#[\PHPUnit\Framework\Attributes\UsesNamespace('SightPress\Core\Tenant')]
 final class RateLimitTest extends TestCase
 {
     public function testStateChangingRequestsAreLimitedPerAddress(): void
     {
         $middleware = new RateLimitMiddleware(
-            new RateLimiters(new InMemoryStorage(), ['write' => ['policy' => 'fixed_window', 'limit' => 2, 'interval' => '1 minute']]),
+            new RateLimiters(new MemoryRateLimitStore(), 'secret', ['write' => ['policy' => 'fixed_window', 'limit' => 2, 'interval' => '1 minute']]),
             new FixedClock(new \DateTimeImmutable()),
         );
         $handler = new CallbackHandler(static fn () => new Response());
@@ -50,7 +60,7 @@ final class RateLimitTest extends TestCase
     public function testRequestsWithoutAnAddressShareOneLimit(): void
     {
         $middleware = new RateLimitMiddleware(
-            new RateLimiters(new InMemoryStorage(), ['write' => ['policy' => 'fixed_window', 'limit' => 1, 'interval' => '1 minute']]),
+            new RateLimiters(new MemoryRateLimitStore(), 'secret', ['write' => ['policy' => 'fixed_window', 'limit' => 1, 'interval' => '1 minute']]),
             new FixedClock(new \DateTimeImmutable('+1 hour')),
         );
         $handler = new CallbackHandler(static fn () => new Response());
@@ -67,7 +77,7 @@ final class RateLimitTest extends TestCase
     public function testThePartsOfALargeFileHaveTheirOwnLimit(): void
     {
         $middleware = new RateLimitMiddleware(
-            new RateLimiters(new InMemoryStorage(), [
+            new RateLimiters(new MemoryRateLimitStore(), 'secret', [
                 'write' => ['policy' => 'fixed_window', 'limit' => 1, 'interval' => '1 minute'],
                 'upload_part' => ['policy' => 'fixed_window', 'limit' => 2, 'interval' => '1 minute'],
             ]),
@@ -92,7 +102,7 @@ final class RateLimitTest extends TestCase
 
     public function testTheBuiltInPolicies(): void
     {
-        $limiters = new RateLimiters(new InMemoryStorage());
+        $limiters = new RateLimiters(new MemoryRateLimitStore(), 'secret');
 
         self::assertSame(5, $limiters->limiter('sign_in', 'ada@example.org')->consume(0)->getLimit());
         self::assertSame(60, $limiters->limiter('write', '192.0.2.1')->consume(0)->getLimit());
@@ -100,14 +110,62 @@ final class RateLimitTest extends TestCase
         self::assertSame(5, $limiters->limiter('verification_target', 'ada@example.org')->consume(0)->getLimit());
         self::assertSame(20, $limiters->limiter('verification_client', '192.0.2.1')->consume(0)->getLimit());
         self::assertSame(10, $limiters->limiter('verification_check', '192.0.2.1')->consume(0)->getLimit());
-        $sms = new RateLimiters(new InMemoryStorage(), RateLimiters::smsPolicies(['per_number' => 3, 'per_client' => 10, 'per_account' => 5, 'per_site' => 100, 'lookups_per_day' => 7]));
+        self::assertSame(10, $limiters->limiter('verification_check_target', 'x')->consume(0)->getLimit());
+        self::assertSame(10, $limiters->limiter('sign_in_account', 'x')->consume(0)->getLimit());
+        self::assertSame(30, $limiters->limiter('sign_in_client', 'x')->consume(0)->getLimit());
+        self::assertSame('in memory', $limiters->describe());
+        self::assertSame(9, $limiters->prune(), 'the memory store forgets every count it kept');
+        $sms = new RateLimiters(new MemoryRateLimitStore(), 'secret', RateLimiters::smsPolicies(['per_number' => 3, 'per_client' => 10, 'per_account' => 5, 'per_site' => 100, 'lookups_per_day' => 7]));
         self::assertSame([3, 10, 5, 100, 7], array_map(static fn (string $policy): int => $sms->limiter($policy, 'x')->consume(0)->getLimit(), ['sms_number', 'sms_client', 'sms_account', 'sms_site', 'sms_lookup']));
-        self::assertSame(1, RateLimiters::secondsUntil(new \DateTimeImmutable('-1 hour')));
-        self::assertGreaterThanOrEqual(599, RateLimiters::secondsUntil(new \DateTimeImmutable('+10 minutes')));
+        self::assertSame(1, $limiters->secondsUntil(new \DateTimeImmutable('-1 hour')));
+        self::assertGreaterThanOrEqual(599, $limiters->secondsUntil(new \DateTimeImmutable('+10 minutes')));
 
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('There is no rate limit policy "upload".');
 
         $limiters->limiter('upload', 'x');
+    }
+
+    public function testASiteRequestIsCountedInTheSitesOwnStore(): void
+    {
+        $tenant = new MemoryRateLimitStore();
+        $site = new MemoryRateLimitStore();
+        $policy = ['write' => ['policy' => 'fixed_window', 'limit' => 1, 'interval' => '1 minute']];
+        $middleware = new RateLimitMiddleware(new RateLimiters($tenant, 'secret', $policy), new FixedClock(new \DateTimeImmutable()));
+        $container = new \SightPress\Core\Tests\Support\ArrayContainer([RateLimiters::class => new RateLimiters($site, 'secret', $policy)]);
+        $context = new \SightPress\Core\Tenant\SiteContext(\SightPress\Core\Tests\Support\SiteFixture::site(), $container);
+        $request = static fn (string $address) => new ServerRequest('POST', '/form', [], null, '1.1', ['REMOTE_ADDR' => $address])
+            ->withAttribute(\SightPress\Core\Tenant\SiteContext::class, $context);
+        $middleware->process($request('2001:db8:1:2::5'), new CallbackHandler(static fn () => new Response()));
+
+        self::assertSame([], $tenant->counts);
+        self::assertCount(1, $site->counts);
+        try {
+            $middleware->process($request('2001:db8:1:2::99'), new CallbackHandler(static fn () => new Response()));
+            self::fail('Another address in the same /64 got its own limit.');
+        } catch (HttpTooManyRequestsException) {
+            self::assertCount(1, $site->counts);
+        }
+    }
+
+    public function testOnlyWindowPoliciesWithAnIntervalAreKnown(): void
+    {
+        foreach ([['policy' => 'token_bucket', 'limit' => 1, 'interval' => '1 minute'], ['policy' => 'fixed_window', 'limit' => 1, 'interval' => '0 seconds']] as $config) {
+            try {
+                new RateLimiters(new MemoryRateLimitStore(), 'secret', ['x' => $config])->limiter('x', 'k');
+                self::fail('The policy was accepted.');
+            } catch (InvalidArgumentException $exception) {
+                self::assertStringContainsString('"x"', $exception->getMessage());
+            }
+        }
+    }
+
+    public function testTheStoreKeepsOnlyAKeyedHashOfTheKey(): void
+    {
+        $store = new MemoryRateLimitStore();
+        new RateLimiters($store, 'secret')->limiter('sign_in', 'ada@example.org|192.0.2.1')->consume();
+        $key = array_key_first($store->counts);
+        self::assertSame('sign_in.' . RateLimiters::hashedKey('ada@example.org|192.0.2.1', hash_hkdf('sha256', 'secret', 32, 'sightpress rate limits')), $key);
+        self::assertStringNotContainsString('ada', $key);
     }
 }

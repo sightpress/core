@@ -47,6 +47,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 #[CoversClass(SmsError::class)]
 #[CoversClass(SmsRefused::class)]
 #[CoversClass(SmsProviders::class)]
+#[CoversClass(\SightPress\Core\Sms\SmsCapNotice::class)]
 #[UsesNamespace('SightPress\Core')]
 final class SmsSenderTest extends TestCase
 {
@@ -307,6 +308,57 @@ final class SmsSenderTest extends TestCase
         } catch (\SightPress\Core\Tenant\SiteModuleException $exception) {
             self::assertStringStartsWith('Text messages can’t be turned on yet', $exception->getMessage());
         }
+    }
+
+    public function testTheDailyCapStopsEverySendAndTellsTheSitesAdminsOnce(): void
+    {
+        $this->boot(['daily_cap' => 2, 'limits' => ['per_client' => 50, 'per_number' => 50, 'per_account' => 50]]);
+        $tenant = $this->site->kernel->container();
+        self::assertInstanceOf(Container::class, $tenant);
+        $tenant->set(\SightPress\Core\Infrastructure\Mail\MailSender::class, $mail = new \SightPress\Core\Tests\Support\RecordingMail());
+        Services::get($tenant, SiteContainerFactory::class)->evict('demo');
+        $users = Services::get($this->site->container(), \SightPress\Core\User\UserRepository::class);
+        $roles = Services::get($this->site->container(), \SightPress\Core\Rbac\RoleRepository::class);
+        foreach (['ada@example.org' => 'admin', 'bea@example.org' => 'editor', 'cy@example.org' => 'admin'] as $email => $role) {
+            $user = new \SightPress\Core\User\Entity\User($email, 'Ada', 'Lovelace', 'UTC', new \DateTimeImmutable());
+            $user->setPasswordHash('not a real hash', new \DateTimeImmutable());
+            $user->activate(new \DateTimeImmutable());
+            if ($email === 'cy@example.org') {
+                $user->deactivate(new \DateTimeImmutable());
+            }
+            $users->save($user);
+            $roles->assign((int) $user->id(), $roles->findRole($role) ?? throw new \LogicException($role));
+        }
+        self::assertSame(2, Services::get($this->site->container(), SmsSetup::class)->configuration()->dailyCap);
+
+        // A pumping script: codes to many numbers from many clients.
+        $refused = [];
+        for ($i = 0; $i < 6; ++$i) {
+            try {
+                $this->sender()->send(new SmsMessage(new PhoneNumber(sprintf('+4474001234%02d', $i)), 'Code 123456', SmsPurpose::SecurityCode), null, '198.51.100.' . $i);
+            } catch (SmsRefused $exception) {
+                $refused[] = $exception;
+            }
+        }
+        self::assertCount(2, $this->sent, 'only the daily cap went out');
+        self::assertCount(4, $refused);
+        self::assertSame(SmsFailure::RateLimited, $refused[0]->failure);
+        self::assertSame('This site has sent as many text messages as it may today. Try again tomorrow, or use your email address.', $refused[0]->getMessage());
+        self::assertSame(['Text messages stopped for today on Demo'], $mail->subjectsTo('ada@example.org'), 'told once, not on every refusal');
+        self::assertSame([], $mail->subjectsTo('bea@example.org'), 'only people who manage text messages');
+        self::assertSame([], $mail->subjectsTo('cy@example.org'), 'and only active accounts');
+        $body = (string) $mail->sent[0]->getTextBody();
+        self::assertStringContainsString('Demo has sent 2 text message parts today, its daily limit', $body);
+        self::assertStringNotContainsString('7400', $body, 'no number');
+        self::assertSame(2, Services::get($this->site->container(), SmsLog::class)->partsOn(new \DateTimeImmutable()));
+
+        $settings = Services::get($this->site->container(), SmsSettings::class);
+        self::assertNull($settings->dailyCap());
+        self::assertSame([SmsSettings::BUDGET, SmsSettings::DAILY_CAP], $settings->limit(100, null, 0));
+        self::assertSame(0, $settings->dailyCap());
+        Services::get($tenant, SiteContainerFactory::class)->evict('demo');
+        $this->sender()->send(new SmsMessage(new PhoneNumber('+447400123499'), 'Hello'));
+        self::assertCount(3, $this->sent, '0 = no daily cap');
     }
 
     private function sender(): SmsSender

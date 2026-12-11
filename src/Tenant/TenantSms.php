@@ -17,6 +17,9 @@ final readonly class TenantSms
     /** Environment variable holding the tenant's provider key. */
     public const string KEY_VARIABLE = 'SMS_API_KEY';
 
+    /** Message parts a site may send each day by default: far more than sign-ins need, far less than a pumping attack. */
+    public const int DAILY_CAP = 200;
+
     /** Default limits: codes or messages per hour, and lookups per day. */
     public const array LIMITS = [
         'per_number' => 3,
@@ -38,6 +41,9 @@ final readonly class TenantSms
      * @param int<0, max>                $monthlyBudget    message parts a site may send each month; 0 = no limit
      * @param int<0, max>                $reservedForCodes parts of the budget only security codes may use, so a
      *                                                     used-up budget never locks people out
+     * @param int<0, max>                $dailyCap         message parts a site may send each day (UTC); then sending
+     *                                                     stops until the next day and the site's admins are told
+     *                                                     (H-1.4); 0 = no daily cap
      * @param list<non-empty-string>|null $countries       countries numbers may be in (ISO 3166-1 alpha-2); null =
      *                                                     the region of each site's main language
      * @param array{per_number: positive-int, per_client: positive-int, per_account: positive-int, per_site: positive-int, lookups_per_day: positive-int} $limits
@@ -54,6 +60,7 @@ final readonly class TenantSms
         public int $reservedForCodes = 50,
         public ?array $countries = null,
         public array $limits = self::LIMITS,
+        public int $dailyCap = self::DAILY_CAP,
     ) {
     }
 
@@ -82,6 +89,7 @@ final readonly class TenantSms
             reservedForCodes: $reserved,
             countries: self::countries($section),
             limits: self::limits($section),
+            dailyCap: self::count($section, 'daily_cap', self::DAILY_CAP, 'a whole number of message parts, 0 or more (0 = no daily cap)'),
         );
     }
 

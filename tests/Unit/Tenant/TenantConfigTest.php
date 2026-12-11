@@ -25,6 +25,7 @@ use SightPress\Core\Tenant\TenantConfigException;
 #[CoversClass(TenantConfig::class)]
 #[UsesClass(\SightPress\Core\Tenant\RedisServer::class)]
 #[UsesClass(Environment::class)]
+#[UsesClass(\SightPress\Core\Http\Proxy\TrustedProxies::class)]
 #[UsesClass(LocaleCode::class)]
 #[UsesClass(IniSize::class)]
 #[UsesClass(\SightPress\Core\Media\MediaLimits::class)]
@@ -273,6 +274,16 @@ final class TenantConfigTest extends TestCase
 
         self::assertSame([['acme.events' => false], ['analytics' => true]], [$config->moduleDefaults, $config->moduleLocks]);
         self::assertSame([[], []], [TenantConfig::fromArray([], '/srv')->moduleDefaults, TenantConfig::fromArray([], '/srv')->moduleLocks]);
+    }
+
+    public function testReadsTheTrustedProxies(): void
+    {
+        self::assertNull(TenantConfig::fromArray([], '/srv')->trustedProxies);
+        $proxies = TenantConfig::fromArray(['trusted_proxies' => ['10.0.0.0/8']], '/srv')->trustedProxies;
+        self::assertSame(['10.0.0.0/8'], $proxies?->listed);
+        $this->expectException(TenantConfigException::class);
+        $this->expectExceptionMessage('Tenant setting "trusted_proxies" lists "proxy"');
+        TenantConfig::fromArray(['trusted_proxies' => ['proxy']], '/srv');
     }
 
     public function testReadsTheWebServersBodyLimit(): void

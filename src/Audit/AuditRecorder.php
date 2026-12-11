@@ -232,6 +232,7 @@ final readonly class AuditRecorder
             'sms.sender' => 'Text message sender',
             'sms.region' => 'Text message provider region',
             'sms.monthly_budget' => 'Text message budget',
+            'sms.daily_cap' => 'Daily text message limit',
             'security.two_step' => 'Two-step confirmation',
             'privacy.retention.audit_months' => 'How long the audit log is kept',
             'privacy.retention.unverified_days' => 'How long accounts never confirmed are kept',

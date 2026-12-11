@@ -24,6 +24,7 @@ use SightPress\Core\Http\Error\ErrorHandlingMiddleware;
 use SightPress\Core\Http\Error\HtmlErrorRenderer;
 use SightPress\Core\Http\Error\NoSiteConfiguredMiddleware;
 use SightPress\Core\Infrastructure\Container\CoreServices;
+use SightPress\Core\Http\Proxy\TrustedProxyMiddleware;
 use SightPress\Core\Http\RateLimit\RateLimitMiddleware;
 use SightPress\Core\Http\RequestAnsweredMiddleware;
 use SightPress\Core\Http\RouteInstaller;
@@ -146,6 +147,8 @@ final readonly class Kernel
         $app->add(UploadProbeMiddleware::class);
         $app->add(ErrorHandlingMiddleware::class);
         $app->add(SecurityHeadersMiddleware::class);
+        // Who sent the request and how, from trusted proxies only (gap 5, ADR-0102), before anything reads it.
+        $app->add(TrustedProxyMiddleware::class);
         new RouteInstaller($container, $policy)->install($app, $registry);
         if ($catalogue->unavailable() !== []) {
             UnavailableModuleLog::inCacheFolder(Services::get($container, LoggerInterface::class), $cacheDir)->report($catalogue->unavailable());

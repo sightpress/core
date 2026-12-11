@@ -178,7 +178,7 @@ final readonly class Assistant
         }
         $limit = $this->limiters->limiter(self::RATE_LIMIT, $this->site->slug . ':' . $actor->userId)->consume();
         if (!$limit->isAccepted()) {
-            $seconds = RateLimiters::secondsUntil($limit->getRetryAfter());
+            $seconds = $this->limiters->secondsUntil($limit->getRetryAfter());
             throw new AssistantError(AssistantError::TOO_MANY, new Message(
                 'You’ve asked the assistant a lot in a short time. Try again in {minutes, plural, one {# minute} other {# minutes}}.',
                 ['minutes' => (int) ceil($seconds / 60)],

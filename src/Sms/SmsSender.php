@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SightPress\Core\Sms;
 
 use Psr\Clock\ClockInterface;
+use SightPress\Core\Http\Proxy\ClientAddress;
 use SightPress\Core\Http\RateLimit\RateLimiters;
 use SightPress\Core\Infrastructure\Sms\PhoneNumbers;
 use SightPress\Core\Sms\Contract\SmsRefused;
@@ -25,7 +26,8 @@ use SightPress\Module\Sms\SmsResult;
 /**
  * Sends the site's text messages and checks numbers (N-2, ADR-0069), with every guard against misuse in one place
  * (gap 6, SMS pumping): only mobile numbers in the allowed countries, no notifications to numbers that replied STOP,
- * limits per number, client address, account and site, a daily cap on paid lookups, and the monthly budget, of which
+ * limits per number, client address, account and site, a daily cap on paid lookups, a daily cap on messages that
+ * tells the site's admins (H-1.4), and the monthly budget, of which
  * a reserved part is kept for security codes (gap 10). Every message is logged in {@see SmsLog} with the number masked.
  */
 final readonly class SmsSender
@@ -40,6 +42,7 @@ final readonly class SmsSender
         private ClockInterface $clock,
         private TenantConfig $config,
         private Site $site,
+        private SmsCapNotice $capNotice,
     ) {
     }
 
@@ -113,11 +116,12 @@ final readonly class SmsSender
             throw new SmsRefused(SmsError::message(SmsFailure::OptedOut), SmsFailure::OptedOut);
         }
         if ($code) {
-            $this->limit('sms_client', $client);
+            $this->limit('sms_client', $client === null ? null : ClientAddress::limitKey($client));
             $this->limit('sms_account', $userId === null ? null : (string) $userId);
             $this->limit('sms_number', $hash);
         }
         $this->limit('sms_site', $this->site->id);
+        $this->dailyCap($message->parts());
         if (!$this->budget()->allows($message->parts(), $code)) {
             throw new SmsRefused(new Message('This site has used its text message budget for this month. Ask whoever runs your sites to raise it.'), SmsFailure::NoCredit);
         }
@@ -156,7 +160,7 @@ final readonly class SmsSender
         if (!$provider->capabilities()->lookup) {
             return new PhoneLookupResult(true, PhoneLineType::Unknown, $country);
         }
-        $this->limit('sms_client', $client);
+        $this->limit('sms_client', $client === null ? null : ClientAddress::limitKey($client));
         $this->limit('sms_lookup', $this->site->id);
         try {
             $result = $provider->lookup($number, $connection);
@@ -226,6 +230,23 @@ final readonly class SmsSender
     }
 
     /**
+     * Stops every message once the site sent its daily cap of parts today (H-1.4), and tells its admins once a day.
+     *
+     * @throws SmsRefused
+     */
+    private function dailyCap(int $parts): void
+    {
+        $cap = $this->setup->configuration()->dailyCap;
+        $now = $this->clock->now();
+        if ($cap === 0 || $this->log->partsOn($now) + $parts <= $cap) {
+            return;
+        }
+        $this->capNotice->capReached($now, $cap);
+
+        throw new SmsRefused(new Message('This site has sent as many text messages as it may today. Try again tomorrow, or use your email address.'), SmsFailure::RateLimited);
+    }
+
+    /**
      * @throws SmsRefused
      */
     private function limit(string $policy, ?string $key): void
@@ -236,7 +257,7 @@ final readonly class SmsSender
         $limit = $this->limiters->limiter($policy, $this->site->id . '|' . $key)->consume();
         if (!$limit->isAccepted()) {
             throw new SmsRefused(new Message('Too many text messages were asked for. Try again in {minutes, plural, one {# minute} other {# minutes}}.', [
-                'minutes' => max(1, (int) ceil(RateLimiters::secondsUntil($limit->getRetryAfter()) / 60)),
+                'minutes' => max(1, (int) ceil($this->limiters->secondsUntil($limit->getRetryAfter()) / 60)),
             ]), SmsFailure::RateLimited);
         }
     }

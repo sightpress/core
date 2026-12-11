@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Auth;
 
+use SightPress\Core\Http\Proxy\ClientAddress;
 use SightPress\Core\User\Contract\AccountPreferences;
 use SightPress\Core\Template\Viewer;
 use SightPress\Core\Template\Translations;
@@ -66,9 +67,7 @@ final readonly class PasswordReset
 
     public static function client(ServerRequestInterface $request): string
     {
-        $address = $request->getServerParams()['REMOTE_ADDR'] ?? null;
-
-        return is_string($address) ? $address : 'unknown';
+        return ClientAddress::forLimits($request);
     }
 
     /**

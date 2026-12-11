@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Contact\Http;
 
+use SightPress\Core\Http\Proxy\ClientAddress;
 use SightPress\Core\Template\Message;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -64,10 +65,9 @@ final readonly class ContactFormHandler implements RequestHandlerInterface
         $form = $this->validator->submit(ContactForm::form($id), $body);
         /** @var array<string, string> $values */
         $values = $form->values();
-        $address = $request->getServerParams()['REMOTE_ADDR'] ?? null;
-        $limit = $this->limiters->limiter('contact_form', is_string($address) ? $address : 'unknown')->consume();
+        $limit = $this->limiters->limiter('contact_form', ClientAddress::forLimits($request))->consume();
         if (!$limit->isAccepted()) {
-            $minutes = (int) ceil(RateLimiters::secondsUntil($limit->getRetryAfter()) / 60);
+            $minutes = (int) ceil($this->limiters->secondsUntil($limit->getRetryAfter()) / 60);
             ContactForm::remember($session, $id, $values, ['message' => new Message('You have sent a lot of messages. Try again in {minutes, plural, one {# minute} other {# minutes}}.', ['minutes' => $minutes])], false);
         } elseif (is_string($body[ContactForm::HONEYPOT] ?? null) && $body[ContactForm::HONEYPOT] !== '') {
             ContactForm::remember($session, $id, [], [], true);

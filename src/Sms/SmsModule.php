@@ -58,7 +58,7 @@ final class SmsModule implements ModuleInterface
         $registrar->migrations()->add(new SmsMigrations());
 
         $services = $registrar->services();
-        foreach ([SmsHttp::class, SmsSettings::class, SmsLog::class, SmsOptOuts::class, SmsReports::class, SmsNumberHash::class] as $class) {
+        foreach ([SmsHttp::class, SmsSettings::class, SmsLog::class, SmsOptOuts::class, SmsReports::class, SmsNumberHash::class, SmsCapNotice::class] as $class) {
             $services->autowire($class);
         }
         foreach ([SmsSetup::class, SmsSender::class] as $class) {

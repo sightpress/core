@@ -15055,5 +15055,47 @@
         <target>una página que no puedes abrir</target>
       </segment>
     </unit>
+    <unit id="45e97f3e5878c4bf">
+      <segment state="translated">
+        <source>Text messages stopped for today on {site}</source>
+        <target>No se envían más mensajes de texto hoy en {site}</target>
+      </segment>
+    </unit>
+    <unit id="1b5c7a6efea83f17">
+      <segment state="translated">
+        <source>{site} has sent {cap, plural, one {# text message part} other {# text message parts}} today, its daily limit, so no more are sent until midnight UTC. Codes to sign in by text wait until then too.</source>
+        <target>{site} ha enviado hoy {cap, plural, one {# parte de mensaje de texto} other {# partes de mensajes de texto}}, su límite diario, así que no se envían más hasta la medianoche UTC. Los códigos para iniciar sesión por mensaje de texto también esperan hasta entonces.</target>
+      </segment>
+    </unit>
+    <unit id="1cd156ad55bb9669">
+      <segment state="translated">
+        <source>Many codes to many numbers in one day can mean someone is using a form of the site to send texts at your cost. Check the latest messages under Text messages in the admin panel. Whoever runs your sites can change the daily limit.</source>
+        <target>Muchos códigos a muchos números en un día pueden indicar que alguien usa un formulario del sitio para enviar mensajes de texto a tu costa. Revisa los últimos mensajes en Mensajes de texto, en el panel de administración. Quien gestiona tus sitios puede cambiar el límite diario.</target>
+      </segment>
+    </unit>
+    <unit id="9b2eb7b950386f80">
+      <segment state="translated">
+        <source>Sent today: {used, number} of {cap, number} message parts (the daily limit, until midnight UTC).</source>
+        <target>Enviadas hoy: {used, number} de {cap, number} partes de mensaje (el límite diario, hasta la medianoche UTC).</target>
+      </segment>
+    </unit>
+    <unit id="d59a4bd2bf096576">
+      <segment state="translated">
+        <source>No more text messages are sent today.</source>
+        <target>Hoy no se envían más mensajes de texto.</target>
+      </segment>
+    </unit>
+    <unit id="e37081f312e11958">
+      <segment state="translated">
+        <source>This can mean someone is using a form to send texts to many numbers. Check the latest messages below.</source>
+        <target>Esto puede indicar que alguien usa un formulario para enviar mensajes de texto a muchos números. Revisa los últimos mensajes abajo.</target>
+      </segment>
+    </unit>
+    <unit id="fd1790a5d8477aaa">
+      <segment state="translated">
+        <source>This site has sent as many text messages as it may today. Try again tomorrow, or use your email address.</source>
+        <target>Este sitio ya ha enviado hoy todos los mensajes de texto que puede. Inténtalo mañana o usa tu dirección de correo electrónico.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

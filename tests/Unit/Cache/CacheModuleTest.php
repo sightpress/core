@@ -14,6 +14,7 @@ use SightPress\Core\Cache\CachePools;
 use SightPress\Core\Cache\Command\ClearPageCacheCommand;
 use SightPress\Core\Cache\PruneCacheJob;
 use SightPress\Core\Cache\PurgeOnChange;
+use SightPress\Core\Http\RateLimit\RateLimiters;
 use SightPress\Core\Module\CoreModules;
 use SightPress\Core\Module\ModuleLoader;
 use SightPress\Core\Module\ModuleRegistry;
@@ -21,6 +22,7 @@ use SightPress\Core\Module\ModuleSelection;
 use SightPress\Core\Site\Contract\ScheduleDue;
 use SightPress\Core\Tenant\TenantCache;
 use SightPress\Core\Tests\Support\ArrayContainer;
+use SightPress\Core\Tests\Support\MemoryRateLimitStore;
 use SightPress\Core\Tests\Support\SiteFixture;
 use SightPress\Core\Tests\Support\TemporaryDirectory;
 use SightPress\Module\Event\SettingsChanged;
@@ -56,21 +58,26 @@ final class CacheModuleTest extends TestCase
         $pool = $pools->pool($site, new ArrayContainer(), CachePools::PAGE);
         $pool->save($pool->getItem('old')->set('x')->expiresAt(new \DateTimeImmutable('-1 minute')));
         $job = new PruneCacheJob($pools);
+        $store = new MemoryRateLimitStore();
+        $store->hit('sign_in.old', 1, 1, 1);
+        $services = new ArrayContainer([RateLimiters::class => new RateLimiters($store, 'secret')]);
 
-        $other = new ScheduleDue($site, new ArrayContainer(), new \DateTimeImmutable('2026-12-07 03:16:00'));
+        $other = new ScheduleDue($site, $services, new \DateTimeImmutable('2026-12-07 03:16:00'));
         $job($other);
-        $due = new ScheduleDue($site, new ArrayContainer(), new \DateTimeImmutable('2026-12-07 03:17:00'));
+        self::assertNotSame([], $store->counts, 'not pruned at another minute');
+        $due = new ScheduleDue($site, $services, new \DateTimeImmutable('2026-12-07 03:17:00'));
         $job($due);
 
         self::assertSame([], $other->lines());
-        self::assertSame(['Removed the expired entries of the page cache of Demo.'], $due->lines());
+        self::assertSame(['Removed the expired entries of the page cache and rate limits of Demo.'], $due->lines());
+        self::assertSame([], $store->counts, 'expired rate limit counts are gone');
         $directory->remove();
     }
 
     public function testPruningAStoreThatCanTPruneDoesNothing(): void
     {
         $pools = new CachePools(new TenantCache(store: TenantCache::REDIS), '/nowhere', new Logger('test'), static fn (): \Redis => throw new \RuntimeException('down'));
-        $due = new ScheduleDue(SiteFixture::site(), new ArrayContainer(), new \DateTimeImmutable('2026-12-07 03:17:00'));
+        $due = new ScheduleDue(SiteFixture::site(), new ArrayContainer([RateLimiters::class => new RateLimiters(new MemoryRateLimitStore(), 'secret')]), new \DateTimeImmutable('2026-12-07 03:17:00'));
 
         new PruneCacheJob($pools)($due);
 

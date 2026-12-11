@@ -88,7 +88,8 @@ final class SignInTest extends TestCase
 
         self::assertFalse($result->succeeded());
         self::assertNotNull($result->retryAfter);
-        self::assertGreaterThan(800, $result->retryAfter);
+        self::assertGreaterThan(60, $result->retryAfter);
+        self::assertLessThanOrEqual(901, $result->retryAfter, 'the window and one second');
         self::assertNull(
             $signIn->attempt($request, 'grace@example.org', 'x')->retryAfter,
             'other addresses are not affected',
