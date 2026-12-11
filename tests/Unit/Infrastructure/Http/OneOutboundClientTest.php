@@ -18,7 +18,7 @@ use SplFileInfo;
 final class OneOutboundClientTest extends TestCase
 {
     /** Ways to reach another server without OutboundHttp. */
-    private const string CLIENT = '~HttpClient::create\(|new \\\\?(Curl|Native|Amp|Mock|Scoping)HttpClient\b|ScopingHttpClient::for|\b(Psr18Client|HttplugClient)\b|GuzzleHttp\\\\|\bcurl_(init|exec|multi_init|multi_exec)\(|\bp?fsockopen\(|\bstream_socket_client\(|\bsocket_connect\(|\bget_headers\(|new \\\\?SoapClient\b|\b(file_get_contents|fopen|file|readfile|copy|getimagesize|simplexml_load_file|exif_read_data)\(\s*[\'"][a-z][a-z0-9+.-]*://~i';
+    private const string CLIENT = '~HttpClient::create\(|new \\\\?(Curl|Native|Amp|Mock|Scoping)HttpClient\b|ScopingHttpClient::for|\b(Psr18Client|HttplugClient)\b|GuzzleHttp\\\\|\bcurl_(init|exec|multi_init|multi_exec)\(|\bp?fsockopen\(|\bstream_socket_client\(|\bsocket_connect\(|\bget_headers\(|new \\\\?SoapClient\b|\b(file_get_contents|fopen|file|readfile|copy|getimagesize|simplexml_load_file|exif_read_data)\(\s*[\'"](?!php://)[a-z][a-z0-9+.-]*://~i';
 
     /** The AWS SDK's clients, which build their own HTTP client. */
     private const string AWS = '~new \\\\?([A-Za-z0-9_]+\\\\)*(S3Client|CloudFrontClient|StsClient|Sdk)\(~';
@@ -69,7 +69,8 @@ final class OneOutboundClientTest extends TestCase
         foreach (['new S3Client($options)', 'new \Aws\S3\S3Client([])', 'new CloudFrontClient([])'] as $code) {
             self::assertSame(1, preg_match(self::AWS, $code), $code);
         }
-        foreach (['file_get_contents($file)', 'new RetryableHttpClient($this->client)', 'HttpClientInterface $http'] as $code) {
+        // PHP's own streams (the request body) are no request to another server.
+        foreach (['file_get_contents($file)', 'new RetryableHttpClient($this->client)', 'HttpClientInterface $http', "fopen('php://input', 'r')", "file_get_contents('php://memory')"] as $code) {
             self::assertSame(0, preg_match(self::CLIENT, $code), $code);
         }
     }
