@@ -19,7 +19,7 @@ files on one server. Two web servers no longer double a limit.
   proxy that ends HTTPS makes SightPress build `http://` addresses and cookies. `bin/sightpress system:check` warns
   when requests came through a proxy that isn't listed.
 - Text messages have a daily cap per site (`sms.daily_cap`, 200 message parts by default; 0 = none;
-  `site:sms:set <site> --daily-cap=`). When a site reaches it, nothing more is sent until midnight UTC and the people
+  a site's own with `site:sms:set`, given every option again, because it sets the whole provider each time). When a site reaches it, nothing more is sent until midnight UTC and the people
   who manage text messages get an email.
 
 ## To 0.6.0

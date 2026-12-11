@@ -57,7 +57,7 @@ by code still works, and the limit ends 15 minutes after the guessing stops. We 
 ### Text messages
 
 On top of the N-2 limits (per number, client, account and site each hour, and the monthly budget): a **daily cap**
-per site (`sms.daily_cap` in `config/tenant.php`, 200 message parts by default, `site:sms:set --daily-cap=` per site,
+per site (`sms.daily_cap` in `config/tenant.php`, 200 message parts by default, `site:sms:set --daily-cap=` per site, which like the rest of that command sets the whole provider at once,
 0 = none). Once reached, nothing more is sent until midnight UTC, codes included, and everyone with `sms.manage` gets
 one email that day (no number, no message text); *Text messages* in the admin shows today's count. Premium-rate,
 shared-cost and other numbers that aren't mobile are refused before anything is sent (N-2). Changes to the cap are

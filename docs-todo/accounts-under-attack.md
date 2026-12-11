@@ -28,7 +28,8 @@ load balancer or CDN, SightPress sees each visitor's own address once you list t
 
 'sms' => [
     // Message parts a site may send each day (UTC); then nothing more until midnight and the site's admins are told.
-    // 0 = no daily cap. A site can have its own: bin/sightpress site:sms:set <site> --daily-cap=500
+    // 0 = no daily cap. A site can have its own with `site:sms:set <site> --daily-cap=500`, given with every other
+    // option again (the provider, account, sender, region and budget), because the command sets the whole provider.
     'daily_cap' => 200,
 ],
 ```
