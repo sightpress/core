@@ -120,6 +120,7 @@ An ADR records one decision: the context, the decision and its consequences. It 
 | [0100](0100-asset-delivery.md) | Asset delivery | Proposed |
 | [0101](0101-dependency-and-taint-checks.md) | Dependency and taint checks | Proposed |
 | [0103](0103-no-personal-data-in-errors.md) | No personal data in errors and logs | Proposed |
+| [0104](0104-upload-fuzz-tests.md) | Upload fuzz tests | Proposed |
 | [0108](0108-page-cache-security-review.md) | Page cache security review | Proposed |
 
 When an ADR's status changes, update it here too.

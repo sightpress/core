@@ -33,11 +33,12 @@ final class Browser
      * @param array<string, mixed>                               $body
      * @param array<string, string>                              $headers
      * @param array<string, \Psr\Http\Message\UploadedFileInterface> $files
+     * @param ?string                                            $raw     a body that isn't a form, such as a part of a file
      */
-    public function request(string $method, string $path, array $body = [], array $headers = [], array $files = []): ResponseInterface
+    public function request(string $method, string $path, array $body = [], array $headers = [], array $files = [], ?string $raw = null): ResponseInterface
     {
         parse_str((string) parse_url($path, PHP_URL_QUERY), $query);
-        $request = new ServerRequest($method, $this->origin . $path, $headers, null, '1.1', ['REMOTE_ADDR' => $this->address])
+        $request = new ServerRequest($method, $this->origin . $path, $headers, $raw, '1.1', ['REMOTE_ADDR' => $this->address])
             ->withCookieParams($this->cookies)
             ->withQueryParams($query);
         if ($body !== []) {

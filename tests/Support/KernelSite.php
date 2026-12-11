@@ -38,8 +38,9 @@ final class KernelSite
      * @param array<string, mixed>  $tenant       extra tenant settings
      * @param array<string, string> $variables    extra environment variables
      * @param array<string, string> $otherSites   other sites of the same tenant (slug → domain), migrated and seeded too
+     * @param array<string, mixed>  $demo         registry settings of the demo site to change, such as `storage`
      */
-    public function __construct(string $name, array $domains = ['example.org'], string $environment = 'test', array $locales = ['en-GB'], array $extraModules = [], array $tenant = [], array $variables = [], array $otherSites = [])
+    public function __construct(string $name, array $domains = ['example.org'], string $environment = 'test', array $locales = ['en-GB'], array $extraModules = [], array $tenant = [], array $variables = [], array $otherSites = [], array $demo = [])
     {
         $this->project = new TestProject($tenant);
         $sites = [];
@@ -49,7 +50,7 @@ final class KernelSite
                 'default_locale' => $locales[0],
                 'locales' => $locales,
                 'db_dsn' => SiteFixture::secretBox()->encrypt(TestDatabases::dsn($slug === 'demo' ? $name : $name . '_' . $slug, $this->project->path())),
-            ]);
+            ] + ($slug === 'demo' ? $demo : []));
         }
         $this->project->directory->write('config/sites.php', '<?php return ' . var_export([
             'version' => \SightPress\Core\Tenant\SiteRegistryFormat::VERSION,
