@@ -54,7 +54,10 @@ final class MarkdownText
 
     public function __construct()
     {
-        $environment = new Environment(['max_nesting_level' => self::MAX_NESTING, 'max_delimiters_per_line' => 1000, 'html_input' => 'allow', 'allow_unsafe_links' => true]);
+        // Only the parser is used: the HTML is built from its nodes, and raw HTML goes through the editor's allow-list
+        // and sanitiser. The two renderer settings are the safe ones anyway, so a later render can't pass raw HTML or a
+        // `javascript:` link through by mistake (H-1.2).
+        $environment = new Environment(['max_nesting_level' => self::MAX_NESTING, 'max_delimiters_per_line' => 1000, 'html_input' => 'escape', 'allow_unsafe_links' => false]);
         $environment->addExtension(new CommonMarkCoreExtension());
         $environment->addExtension(new TableExtension());
         $this->parser = new MarkdownParser($environment);

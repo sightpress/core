@@ -120,7 +120,8 @@ Controls below are named by the class that implements them, so a reviewer can st
 - **Controls:** `RoutePermissionMiddleware` (route `permission`, ADR-0062), `AdminAccessMiddleware` (`admin.access`),
   `VoterAuthorizer` (refuses by default) with `PageVoter`, `GrantedPermissions`, `PermissionCatalogue`,
   `CorePermissions`, `RoleManager`, `RoleGrantPolicy`, `RoleAdministration`; `ModuleGate` (routes of a module that
-  is off answer 404); `TenantPolicies` (X-5); `MembersOnlyMiddleware`.
+  is off answer 404); `TenantPolicies` (X-5); `MembersOnlyMiddleware`; `RoutePermissionTableTest` (every route and
+  command with what guards it, checked against the running kernel; added by H-1.2).
 - **To check:** the route table test (every route has a permission or is public on purpose) lands first in H-1.2;
   handlers that act on an id from the request check the subject, not only the route permission; CLI commands are
   operator-only by design and say so.
@@ -137,7 +138,8 @@ Controls below are named by the class that implements them, so a reviewer can st
   block schemas, `DefaultBlockRenderer`, `Html`; Twig auto-escaping; `PublicPageHandler` (only pages the visitor may
   view, everything else 404); `PageWorkflow` and `PublishBlocked`; placeholders filled after cleaning, personal
   values only for members-only HTML (ADR-0089); embeds load nothing until asked; `SecurityHeadersMiddleware`
-  (nonce CSP).
+  (nonce CSP); the page editors save through `DocumentAssembler` and `PageSaving`, so what a codec reads goes
+  through the same block checks as the block view, and their preview validates first (added by H-1.2).
 - **To check:** each `|raw` in core's templates (editor preview, public page `content`/`hero`/`aside`, SEO head,
   dashboard widgets, charts, policy review) is fed only by sanitised or built HTML; redirects can't point off-site
   unless meant to; previews and revision diffs need the right permission. The page editors are reviewed here after
