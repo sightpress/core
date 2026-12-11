@@ -20,7 +20,9 @@
  * port 8054 for the M4 journeys, tests/A11y/journeys-m4.spec.ts; `sixcrawl` on port 8047 for the 0.6 crawl,
  * tests/A11y/crawl-0-6.spec.ts; `sixjourney` on port 8046 for the 0.6 journeys, tests/A11y/journeys-0-6.spec.ts;
  * `onelocale` on port 8045, a site made in en-GB and pt-PT whose pt-PT was then removed, for the 0.6 crawl; `images` on
- * port 8040, which Lighthouse measures for tests/A11y/images.spec.ts), so specs never reset each other's site.
+ * port 8040, which Lighthouse measures for tests/A11y/images.spec.ts; `sevencrawl` on port 8043 for the 0.7 crawl,
+ * tests/A11y/crawl-0-7.spec.ts; `sevenjourney` on port 8041 for the 0.7 journeys, tests/A11y/journeys-0-7.spec.ts;
+ * `sevenone` on port 8042, made like `onelocale`, for the 0.7 crawl), so specs never reset each other's site.
  *
  * The M4 copies (`extended`, `extjourney`) are a tenant of an organisation that lets people at example.org register on
  * its members-only sites, with text messages through the pretend "Test SMS" service of a test package (nothing leaves
@@ -39,6 +41,11 @@
  * `schedule:run` now (`?days=` as if that many days had passed, `&purge=1` with the retention purge too);
  * `/_test/backup` copies the site's database and `/_test/restore` puts the copy back, as restoring an older backup
  * would; `/_test/reapply-erasures` runs `site:privacy:reapply-erasures` and answers with what it printed.
+ *
+ * The 0.7 copies (`sevencrawl` in en-GB and de, `sevenjourney` in en-GB and es) are set up as the 0.6 ones, with
+ * `sevencrawl` as `sixcrawl`; `sevenone` as `onelocale`. Their pages come from the page cache, as on any site:
+ * `/_test/cache/clear` runs `site:cache:clear demo`, and `/_test/cache/kept?path=…` answers `{"kept": true}` when the
+ * page a browser gets at that address is in the cache.
  *
  * `/_test/schedule` runs `schedule:run` once and answers with what it printed.
  *
@@ -120,9 +127,11 @@ $project = sys_get_temp_dir() . '/sightpress-a11y-' . $copy;
 // The crawl's site is written in three languages, one of them right to left; the journeys' site in two.
 $locales = match ($copy) {
     'demo' => 'en-GB,pt-PT,he',
-    'journeys', 'mediajourney', 'onelocale' => 'en-GB,pt-PT',
+    'journeys', 'mediajourney', 'onelocale', 'sevenone' => 'en-GB,pt-PT',
     'sixcrawl' => 'en-GB,fr',
     'sixjourney' => 'en-GB,fr-CA',
+    'sevencrawl' => 'en-GB,de',
+    'sevenjourney' => 'en-GB,es',
     default => 'en-GB',
 };
 $port = is_numeric($_SERVER['SERVER_PORT'] ?? null) ? (int) $_SERVER['SERVER_PORT'] : 8087;
@@ -133,7 +142,7 @@ $path = (string) parse_url(is_string($uri) ? $uri : '/', PHP_URL_PATH);
 $environment = ['APP_ENV' => 'production', 'APP_SECRET' => SECRET];
 // The M4 copies send text messages with the pretend "Test SMS" service, and so do the 0.6 ones.
 $extended = in_array($copy, ['extended', 'extjourney'], true);
-$six = in_array($copy, ['sixcrawl', 'sixjourney'], true);
+$six = in_array($copy, ['sixcrawl', 'sixjourney', 'sevencrawl', 'sevenjourney'], true);
 // The journeys on `extjourney` each come from their own client address, so together they stay under the write limit.
 $client = $_SERVER['HTTP_X_TEST_CLIENT'] ?? null;
 if ($copy === 'extjourney' && is_string($client) && filter_var($client, FILTER_VALIDATE_IP) !== false) {
@@ -163,6 +172,10 @@ if (!is_file($project . '/config/sites.php')) {
     ] : []) + ($six ? [
         'sms' => ['provider' => 'test_sms', 'sender' => 'Riverside', 'limits' => ['per_client' => 100, 'per_site' => 200]],
         'admin' => ['default_locale' => 'en-GB', 'draft_languages' => true],
+    ] : []) + ($copy === 'sevenjourney' ? [
+        // As long as a page may be kept (ADR-0096), for the journey that posts the contact form from a page cached at
+        // the end of its life.
+        'cache' => ['ttl' => 45_000],
     ] : []) + ($copy === 'mediajourney' ? [
         'media' => ['limits' => ['document' => '2G', 'max' => ['document' => '2G']]],
         'uploads' => ['temp_path' => $project . '/var/uploads', 'max_chunked_bytes' => '2G'],
@@ -173,6 +186,15 @@ if (!is_file($project . '/config/sites.php')) {
     }
     if ($extended || $six) {
         installPackages($project, $copy === 'extended');
+    }
+    // `sevenjourney` has the second theme too, for the journey that changes the site's theme.
+    if ($copy === 'sevenjourney') {
+        $installed = json_decode((string) file_get_contents($project . '/vendor/composer/installed.json'), true);
+        $installed = is_array($installed) ? $installed : [];
+        $packages = is_array($installed['packages'] ?? null) ? $installed['packages'] : [];
+        $packages[] = ['name' => 'acme/theme-harbour', 'type' => 'sightpress-theme', 'extra' => ['sightpress' => ['theme' => HarbourTheme::class]]];
+        $installed['packages'] = $packages;
+        file_put_contents($project . '/vendor/composer/installed.json', (string) json_encode($installed));
     }
     // The `themed` copy has a second theme installed, as Composer would list it.
     if ($copy === 'themed') {
@@ -211,7 +233,7 @@ if (!is_file($project . '/config/sites.php')) {
     $services = Services::get($kernel->container(), SiteContainerFactory::class)->forSite($site);
     $settings = Services::get($services, SiteSettings::class);
     // People may sign up on the crawl's and the journeys' sites (M4 ones too); the `members` copy is members-only.
-    if (in_array($copy, ['demo', 'journeys', 'extended', 'extjourney', 'sixcrawl', 'sixjourney'], true)) {
+    if (in_array($copy, ['demo', 'journeys', 'extended', 'extjourney', 'sixcrawl', 'sixjourney', 'sevencrawl', 'sevenjourney'], true)) {
         $settings->set(SignUp::SETTING, '1');
     }
     if ($copy === 'members') {
@@ -233,6 +255,9 @@ if (!is_file($project . '/config/sites.php')) {
         $command(['command' => 'site:theme:apply', 'slug' => 'demo', 'theme' => 'acme-harbour']);
         $command(['command' => 'theme:publish-assets', '--no-screenshot' => true]);
     }
+    if ($copy === 'sevenjourney') {
+        $command(['command' => 'theme:publish-assets', '--no-screenshot' => true]);
+    }
     // The `cloud` copy keeps its files in MinIO (the skeleton's service) and delivers them through a CDN address,
     // which the crawl answers in the browser.
     if ($copy === 'cloud') {
@@ -248,11 +273,11 @@ if (!is_file($project . '/config/sites.php')) {
     if ($six) {
         $command(['command' => 'site:sms:enable', 'slug' => 'demo']);
     }
-    if ($copy === 'sixcrawl') {
+    if (in_array($copy, ['sixcrawl', 'sevencrawl'], true)) {
         setUpSixCrawl($kernel);
     }
     // A site made in two languages and then turned to one: the pt-PT translations stay, hidden (I-10).
-    if ($copy === 'onelocale') {
+    if (in_array($copy, ['onelocale', 'sevenone'], true)) {
         $command(['command' => 'site:locale:remove', 'slug' => 'demo', 'locale' => 'pt-PT', '--yes' => true]);
         if (function_exists('opcache_invalidate')) {
             opcache_invalidate($project . '/config/sites.php', true);
@@ -468,6 +493,30 @@ if ($six && $path === '/_test/reapply-erasures') {
     return;
 }
 
+// The page cache (Q-1, Q-2): clears it as `site:cache:clear` does, or says whether a browser's page is kept.
+if ($path === '/_test/cache/clear') {
+    $console = Kernel::boot($project, $environment)->console();
+    $console->setAutoExit(false);
+    $status = $console->run(new ArrayInput(['command' => 'site:cache:clear', 'slug' => 'demo']), $output = new BufferedOutput());
+    header('Content-Type: text/plain; charset=utf-8');
+    http_response_code($status === 0 ? 200 : 500);
+    echo $output->fetch();
+
+    return;
+}
+if ($path === '/_test/cache/kept') {
+    $kernel = Kernel::boot($project, $environment);
+    $site = Services::get($kernel->container(), SiteRepository::class)->find('demo') ?? throw new LogicException('No site.');
+    $cache = Services::get($kernel->container(), SightPress\Core\Cache\PageCache::class);
+    $wanted = is_string($_GET['path'] ?? null) ? $_GET['path'] : '/';
+    $request = new Nyholm\Psr7\ServerRequest('GET', 'http://127.0.0.1:' . $port . $wanted, ['Accept' => 'text/html,application/xhtml+xml']);
+    $key = $cache->keyFor($request, $site);
+    header('Content-Type: application/json');
+    echo json_encode(['kept' => $key !== null && $cache->fetch($site, Services::get($kernel->container(), SiteContainerFactory::class)->forSite($site), $key) !== null]);
+
+    return;
+}
+
 // Runs `schedule:run` once (P-3), as the scheduler would, and answers with what it printed.
 if ($path === '/_test/schedule') {
     $console = Kernel::boot($project, $environment)->console();
@@ -499,8 +548,35 @@ if ($path === '/_test/mail') {
     return;
 }
 
+// The 0.7 journeys move the site's clock on (`/_test/clock?seconds=…`, `0` to put it back), so a page kept in the page
+// cache is posted from as if hours had passed. The cache itself keeps its own time, as a real store does.
+if ($path === '/_test/clock') {
+    $seconds = is_numeric($_GET['seconds'] ?? null) ? (int) $_GET['seconds'] : 0;
+    file_put_contents($project . '/clock-offset', (string) $seconds);
+    http_response_code(204);
+
+    return;
+}
+
 $kernel = Kernel::boot($project, $environment);
 keepMail($kernel, $mailbox);
+$offset = is_file($project . '/clock-offset') ? (int) file_get_contents($project . '/clock-offset') : 0;
+if ($offset !== 0) {
+    $container = $kernel->container();
+    if (!$container instanceof DI\Container) {
+        throw new LogicException('The kernel container can\'t be changed.');
+    }
+    $container->set(Psr\Clock\ClockInterface::class, new readonly class ($offset) implements Psr\Clock\ClockInterface {
+        public function __construct(private int $offset)
+        {
+        }
+
+        public function now(): DateTimeImmutable
+        {
+            return new DateTimeImmutable(sprintf('%+d seconds', $this->offset), new DateTimeZone('UTC'));
+        }
+    });
+}
 $kernel->run();
 
 /**

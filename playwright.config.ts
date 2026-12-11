@@ -126,6 +126,17 @@ export default defineConfig({
       stdout: 'ignore' as const,
       stderr: 'ignore' as const,
     })),
+    // Three copies of the demo site for 0.7 (Q-1, Q-2), set up like the 0.6 ones: `sevencrawl` (in en-GB and de) for
+    // the crawl (crawl-0-7.spec.ts), `sevenjourney` (in en-GB and es) for the journeys (journeys-0-7.spec.ts), and
+    // `sevenone`, made in two languages and turned to one. No opcode cache, as for the 0.6 copies.
+    ...Object.entries({ sevencrawl: 8043, sevenjourney: 8041, sevenone: 8042 }).map(([copy, port]) => ({
+      command: `SIGHTPRESS_A11Y_SITE=${copy} php -d opcache.enable_cli=0 -d opcache.enable=0 -S 127.0.0.1:${port} tests/A11y/demo/index.php`,
+      url: `http://127.0.0.1:${port}/robots.txt`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 300_000,
+      stdout: 'ignore' as const,
+      stderr: 'ignore' as const,
+    })),
     // A copy of the demo site for the pictures (images.spec.ts): Lighthouse measures it, so no other spec may load it.
     {
       command: 'SIGHTPRESS_A11Y_SITE=images php -S 127.0.0.1:8040 tests/A11y/demo/index.php',

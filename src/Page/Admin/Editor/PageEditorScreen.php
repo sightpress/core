@@ -278,8 +278,8 @@ final readonly class PageEditorScreen
     }
 
     /**
-     * The page's blocks as they would be shown on the site, for the document editors' preview; null when the blocks
-     * can't be saved as they are (the errors say why).
+     * The page's blocks as they would be shown on the site, for the document editors' preview, with nothing in it that
+     * works as a form ({@see InertPreview}); null when the blocks can't be saved as they are (the errors say why).
      *
      * @param list<array<array-key, mixed>> $blocks
      */
@@ -292,7 +292,7 @@ final readonly class PageEditorScreen
             return null;
         }
 
-        return $this->renderer->html($clean->blocks, $this->contexts->create($locale, $uri->getScheme() . '://' . $uri->getAuthority(), $request));
+        return InertPreview::of($this->renderer->html($clean->blocks, $this->contexts->create($locale, $uri->getScheme() . '://' . $uri->getAuthority(), $request)));
     }
 
     /**
@@ -447,7 +447,7 @@ final readonly class PageEditorScreen
             if ($hasHtml) {
                 try {
                     $clean = $this->validator->validate([$block]);
-                    $previews[$at] = $this->renderer->html($clean->blocks, $context);
+                    $previews[$at] = InertPreview::of($this->renderer->html($clean->blocks, $context));
                 } catch (InvalidBlocks) {
                     // Nothing to show until it can be saved.
                 }
