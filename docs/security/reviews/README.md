@@ -17,5 +17,9 @@ the assistant and prompt injection (H-1.7), personal data in errors (H-1.8) and 
 | 1. Tenant resolution and isolation | [01-tenant-isolation.md](01-tenant-isolation.md) |
 | 2. Sign-in, sessions and accounts | [02-sign-in-sessions-accounts.md](02-sign-in-sessions-accounts.md) |
 | 3. Authorisation | [03-authorisation.md](03-authorisation.md) |
-
-Areas 4 to 9 follow in their own pull requests.
+| 4. Content | [04-content.md](04-content.md) |
+| 5. Media and uploads | [05-media-uploads.md](05-media-uploads.md) |
+| 6. Themes and modules | [06-themes-modules.md](06-themes-modules.md) |
+| 7. Assistant, SMS, search, analytics, contact form and mail | [07-assistant-sms-search-analytics-mail.md](07-assistant-sms-search-analytics-mail.md) |
+| 8. Privacy tooling | [08-privacy-tooling.md](08-privacy-tooling.md) |
+| 9. Operator surface | [09-operator-surface.md](09-operator-surface.md) |
