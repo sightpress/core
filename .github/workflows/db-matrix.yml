@@ -28,8 +28,9 @@ jobs:
   integration:
     name: integration on ${{ matrix.engine }}
     runs-on: ubuntu-latest
-    # The large-site fixtures (H-2.0, H-2.4) take several minutes to build on a server engine.
-    timeout-minutes: 35
+    # The large-site fixtures (H-2.0, H-2.4) take several minutes to build on a server engine, and the fuzz and
+    # hostile-input suites (H-1.2 … H-1.5) about 15 more on PostgreSQL.
+    timeout-minutes: 50
     services:
       redis:
         image: redis:8-alpine
