@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Auth\Http;
 
+use SightPress\Core\Http\Proxy\ClientAddress;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
@@ -115,7 +116,7 @@ final readonly class RegisterHandler implements RequestHandlerInterface
         $body = is_array($body) ? $body : [];
         $limit = $this->limiters->limiter('registration', self::client($request))->consume();
         if (!$limit->isAccepted()) {
-            $minutes = (int) ceil(RateLimiters::secondsUntil($limit->getRetryAfter()) / 60);
+            $minutes = (int) ceil($this->limiters->secondsUntil($limit->getRetryAfter()) / 60);
 
             return $this->show($request, $this->validator->submit($form, $body)->withErrors(['email' => new Message('Too many accounts have been made from here. Wait {minutes, plural, one {# minute} other {# minutes}} and try again.', ['minutes' => $minutes])]), $return, 429);
         }
@@ -192,8 +193,6 @@ final readonly class RegisterHandler implements RequestHandlerInterface
 
     private static function client(ServerRequestInterface $request): string
     {
-        $address = $request->getServerParams()['REMOTE_ADDR'] ?? null;
-
-        return is_string($address) ? $address : 'unknown';
+        return ClientAddress::forLimits($request);
     }
 }

@@ -49,7 +49,6 @@ use League\Flysystem\Filesystem;
 use League\Flysystem\Local\LocalFilesystemAdapter;
 use SightPress\Core\User\UserRepository;
 use Symfony\Component\Mime\Email;
-use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
 use Symfony\Component\Validator\Validation;
 
 /**
@@ -94,7 +93,7 @@ final class AuthFixture implements MailSender
         $this->database->seeder()->seed();
         $this->users = new UserRepository($this->database->entityManager);
         $this->clock = new FixedClock();
-        $this->limiters = new RateLimiters(new InMemoryStorage());
+        $this->limiters = new RateLimiters(new MemoryRateLimitStore(), 'secret', clock: $this->clock);
         $this->site = SiteFixture::site();
         $this->http = new Psr17Factory();
         // The cheapest argon2id settings, so tests stay fast.

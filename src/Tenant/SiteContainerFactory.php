@@ -75,6 +75,8 @@ use Psr\Log\LoggerInterface;
 use SightPress\Core\Module\SiteModuleStore;
 use SightPress\Core\Navigation\AdminNavigation;
 use SightPress\Core\Infrastructure\Settings\SettingCatalogue;
+use SightPress\Core\Http\RateLimit\RateLimiters;
+use SightPress\Core\Http\RateLimit\RateLimitStores;
 use SightPress\Core\Http\Session\SessionStore;
 use SightPress\Core\Http\Session\SessionStores;
 use SightPress\Core\Http\Upload\ServerLimits;
@@ -123,6 +125,7 @@ final class SiteContainerFactory
         EventDispatcherInterface::class,
         SiteModuleStore::class,
         SessionStore::class,
+        RateLimiters::class,
         HttpClientInterface::class,
         PrivacyExtensions::class,
         ConsentManager::class,
@@ -198,6 +201,17 @@ final class SiteContainerFactory
             // Where the site's sessions are kept (`session.store`, H-9): its database unless the tenant chose another.
             SessionStore::class => factory(static fn (ContainerInterface $container): SessionStore => $sessions->forSite($site, $container)),
             ...($customSessions === null ? [] : [$customSessions => autowire()]),
+            // Rate limits in the store that follows `cache.store` (ADR-0102), so every server counts the same hits.
+            RateLimiters::class => factory(static function (ContainerInterface $container) use ($site, $config): RateLimiters {
+                $stores = Services::get($container, RateLimitStores::class);
+
+                return new RateLimiters(
+                    $stores->forSite($site, $container),
+                    $stores->secret(),
+                    RateLimiters::POLICIES + RateLimiters::smsPolicies($config->sms->limits),
+                    Services::get($container, ClockInterface::class),
+                );
+            }),
             // The name, default language and time zone the site's admins chose win over the registry. A site whose
             // database isn't ready yet (while it is being created) keeps the registry's values.
             Site::class => factory(static function (ContainerInterface $container) use ($site): Site {

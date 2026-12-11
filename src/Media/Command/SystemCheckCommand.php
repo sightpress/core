@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace SightPress\Core\Media\Command;
 
 use RuntimeException;
+use SightPress\Core\Http\Proxy\TrustedProxyReport;
+use SightPress\Core\Http\RateLimit\RateLimitStores;
 use SightPress\Core\Http\Session\SessionStoreCheck;
 use SightPress\Core\Http\Upload\ServerLimits;
 use SightPress\Core\Http\Upload\ServerLimitsCheck;
@@ -34,7 +36,8 @@ use SightPress\Module\Console\CommandParameterType;
  * the settings to change ({@see ServerLimitsCheck}), and modules that are unavailable or named in `config/tenant.php`
  * without being installed ({@see SiteModules::problems()}), and sites and accounts outside the tenant's policies
  * ({@see PolicyReport}, as notes), and where sign-ins are kept and whether that store answers
- * ({@see SessionStoreCheck}), and a key of the erasure log that isn't known any more (a note). Exits with 1 when something must be fixed, for CI and
+ * ({@see SessionStoreCheck}), where rate limits are counted ({@see RateLimitStores}), which proxies are trusted and
+ * a warning about one that seems to be missing ({@see TrustedProxyReport}), and a key of the erasure log that isn't known any more (a note). Exits with 1 when something must be fixed, for CI and
  * monitoring.
  *
  * Run it the way the web server runs PHP (in the skeleton: `docker compose exec php bin/sightpress system:check`):
@@ -54,6 +57,8 @@ final readonly class SystemCheckCommand implements Command
         private PolicyReport $policies,
         private SessionStoreCheck $sessions,
         private ErasureKeyReport $erasures,
+        private RateLimitStores $rateLimits,
+        private TrustedProxyReport $proxies,
     ) {
     }
 
@@ -162,6 +167,11 @@ final readonly class SystemCheckCommand implements Command
         $sessionProblem = $this->sessions->problem();
         if ($sessionProblem !== null) {
             $problems[] = $sessionProblem;
+        }
+        $output->line('Rate limits: ' . $this->rateLimits->describe());
+        $output->line('Proxies: ' . $this->proxies->describe());
+        foreach ($this->proxies->warnings() as $warning) {
+            $output->line('Warning: ' . $warning);
         }
         foreach ($problems as $problem) {
             $output->error($problem);

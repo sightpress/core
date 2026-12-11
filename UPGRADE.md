@@ -3,6 +3,25 @@
 What to do when you move to a new version, newest first. Always back up each site's database and `config/` first,
 then run `bin/sightpress site:migrate` before the web servers take requests again.
 
+## To 0.7.0
+
+### Rate limits are shared by every web server, and proxies must be listed
+
+Rate limits (sign-in tries, codes, forms, text messages) were counted in files on each web server. They now follow
+`cache.store`, which follows `session.store`: each site's database by default (a new `rate_limit` table), Redis, or
+files on one server. Two web servers no longer double a limit.
+
+- Run `bin/sightpress site:migrate`: it adds the `rate_limit` table to every site. Counts start again once.
+- Set `APP_SECRET` (shared sign-ins need it already): without it each server keys its counts differently.
+- **Behind a load balancer, reverse proxy or CDN**, list it in `config/tenant.php`:
+  `'trusted_proxies' => ['10.0.0.0/8']` (addresses or ranges). Only from those are `Forwarded` and `X-Forwarded-For`,
+  `-Proto` and `-Host` believed. Without it every visitor seems to come from the proxy (they share one limit), and a
+  proxy that ends HTTPS makes SightPress build `http://` addresses and cookies. `bin/sightpress system:check` warns
+  when requests came through a proxy that isn't listed.
+- Text messages have a daily cap per site (`sms.daily_cap`, 200 message parts by default; 0 = none;
+  `site:sms:set <site> --daily-cap=`). When a site reaches it, nothing more is sent until midnight UTC and the people
+  who manage text messages get an email.
+
 ## To 0.6.0
 
 ### Sign-ins are kept in each site's database

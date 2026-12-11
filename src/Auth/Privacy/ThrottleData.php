@@ -15,8 +15,8 @@ use SightPress\Module\Privacy\UserRef;
 use SightPress\Module\Text\Message;
 
 /**
- * Limits on sign-ins, codes and forms (`Http\RateLimit\RateLimiters`, ADR-0075). The cache keeps only a keyed hash
- * of each key (an email address with the client address, an account id), so an entry can't be found or read back
+ * Limits on sign-ins, codes and forms (`Http\RateLimit\RateLimiters`, ADR-0075, ADR-0102). The store keeps only a keyed
+ * hash of each key (an email address with the client address, an account id), so an entry can't be found or read back
  * for one person; every entry ends by itself within a day (a window and the ones after it that it still
  * counts towards).
  */

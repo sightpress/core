@@ -171,6 +171,9 @@ Fixed on the way: the page editor looked media files up once per block for its p
 (16 times on the page with every block); the files of the whole page are now looked up once, and
 `MediaRepository::files()` doesn't ask again for files the request already loaded (38 → 20 queries warm).
 
+H-1.4 raised search's budget from 19 / 8 to 21 / 10: its rate limit is now counted in the site's database (a read
+and an update, ADR-0102) instead of a file on each server.
+
 H-2.9 raised the admin page list's budget from 15 / 9 to 19 / 13 (a long level 21 / 15, filtered 20 / 14): the list
 used to load every page in one statement, which took over 4 s on the large site. It now reads one level or one
 screenful at a time, which takes a few statements more but the same number on any size of site: the count, the

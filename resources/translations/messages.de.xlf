@@ -15055,5 +15055,47 @@
         <target>eine Seite, die Sie nicht öffnen können</target>
       </segment>
     </unit>
+    <unit id="45e97f3e5878c4bf">
+      <segment state="translated">
+        <source>Text messages stopped for today on {site}</source>
+        <target>Heute keine SMS mehr von {site}</target>
+      </segment>
+    </unit>
+    <unit id="1b5c7a6efea83f17">
+      <segment state="translated">
+        <source>{site} has sent {cap, plural, one {# text message part} other {# text message parts}} today, its daily limit, so no more are sent until midnight UTC. Codes to sign in by text wait until then too.</source>
+        <target>{site} hat heute {cap, plural, one {# SMS-Nachrichtenteil} other {# SMS-Nachrichtenteile}} gesendet, das Tageslimit. Bis Mitternacht UTC wird nichts mehr gesendet. Auch Codes zur Anmeldung per SMS warten bis dahin.</target>
+      </segment>
+    </unit>
+    <unit id="1cd156ad55bb9669">
+      <segment state="translated">
+        <source>Many codes to many numbers in one day can mean someone is using a form of the site to send texts at your cost. Check the latest messages under Text messages in the admin panel. Whoever runs your sites can change the daily limit.</source>
+        <target>Viele Codes an viele Nummern an einem Tag können bedeuten, dass jemand ein Formular der Website nutzt, um auf Ihre Kosten SMS zu senden. Prüfen Sie die letzten Nachrichten unter SMS in der Verwaltung. Die Person, die Ihre Websites betreibt, kann das Tageslimit ändern.</target>
+      </segment>
+    </unit>
+    <unit id="9b2eb7b950386f80">
+      <segment state="translated">
+        <source>Sent today: {used, number} of {cap, number} message parts (the daily limit, until midnight UTC).</source>
+        <target>Heute gesendet: {used, number} von {cap, number} Nachrichtenteilen (das Tageslimit, bis Mitternacht UTC).</target>
+      </segment>
+    </unit>
+    <unit id="d59a4bd2bf096576">
+      <segment state="translated">
+        <source>No more text messages are sent today.</source>
+        <target>Heute werden keine SMS mehr gesendet.</target>
+      </segment>
+    </unit>
+    <unit id="e37081f312e11958">
+      <segment state="translated">
+        <source>This can mean someone is using a form to send texts to many numbers. Check the latest messages below.</source>
+        <target>Das kann bedeuten, dass jemand ein Formular nutzt, um SMS an viele Nummern zu senden. Prüfen Sie die letzten Nachrichten unten.</target>
+      </segment>
+    </unit>
+    <unit id="fd1790a5d8477aaa">
+      <segment state="translated">
+        <source>This site has sent as many text messages as it may today. Try again tomorrow, or use your email address.</source>
+        <target>Diese Website hat heute so viele SMS gesendet, wie sie darf. Versuchen Sie es morgen wieder oder verwenden Sie Ihre E-Mail-Adresse.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

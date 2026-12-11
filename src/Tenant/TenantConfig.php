@@ -7,6 +7,7 @@ namespace SightPress\Core\Tenant;
 use DateTimeZone;
 use Monolog\Level;
 use SensitiveParameter;
+use SightPress\Core\Http\Proxy\TrustedProxies;
 use SightPress\Core\Http\Upload\IniSize;
 
 /**
@@ -71,6 +72,8 @@ final readonly class TenantConfig
      * @param TwoStepPolicy    $twoStep           `two_step`: whether sites may, must or must not ask for a code before
      *                                            important changes (N-6)
      * @param TenantCache      $cache             `cache`: the page cache and where caches live (H-2.1)
+     * @param TrustedProxies|null $trustedProxies `trusted_proxies`: the proxies whose forwarding headers are believed
+     *                                            (gap 5, ADR-0102); null when none is
      */
     public function __construct(
         public string $projectDir,
@@ -107,6 +110,7 @@ final readonly class TenantConfig
         public int $erasureGraceDays = self::DEFAULT_ERASURE_GRACE_DAYS,
         #[SensitiveParameter] public ?string $erasureKey = null,
         public TenantCache $cache = new TenantCache(),
+        public ?TrustedProxies $trustedProxies = null,
     ) {
     }
 
@@ -167,6 +171,7 @@ final readonly class TenantConfig
             retention: TenantRetention::fromArray(self::section(self::section($config, 'privacy'), 'retention')),
             draftLanguages: self::draftLanguages($admin),
             cache: TenantCache::fromArray(self::section($config, 'cache'), self::sessionStore($session, $environment, $redis), $environment, $redis),
+            trustedProxies: isset($config['trusted_proxies']) ? TrustedProxies::fromConfig($config['trusted_proxies']) : null,
         );
     }
 

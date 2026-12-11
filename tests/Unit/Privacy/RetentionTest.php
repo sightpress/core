@@ -27,7 +27,7 @@ use SightPress\Core\Tests\Support\Privacy\SiteTables;
 use SightPress\Core\Tests\Support\RecordingEvents;
 use SightPress\Core\Tests\Support\SiteFixture;
 use SightPress\Module\Event\SettingsChanged;
-use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
+use SightPress\Core\Tests\Support\MemoryRateLimitStore;
 
 #[CoversClass(RetentionPolicy::class)]
 #[CoversClass(BatchedDelete::class)]
@@ -80,7 +80,7 @@ final class RetentionTest extends TestCase
         $providers = [
             'audit_log' => new AuditLogData($connection),
             'invitations' => new InvitationData($connection),
-            'verification_code' => new CodeData(new VerificationCodeStore($connection, new FixedClock($now), new RateLimiters(new InMemoryStorage()), 'secret')),
+            'verification_code' => new CodeData(new VerificationCodeStore($connection, new FixedClock($now), new RateLimiters(new MemoryRateLimitStore(), 'secret'), 'secret')),
             'sms_message' => new SmsLogData($connection, $hashes),
             'assistant_usage' => new AssistantUsageData($connection),
         ];

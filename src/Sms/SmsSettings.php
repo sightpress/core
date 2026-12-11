@@ -25,6 +25,7 @@ final readonly class SmsSettings
     public const string SENDER = 'sms.sender';
     public const string REGION = 'sms.region';
     public const string BUDGET = 'sms.monthly_budget';
+    public const string DAILY_CAP = 'sms.daily_cap';
 
 
     public function __construct(
@@ -115,6 +116,18 @@ final readonly class SmsSettings
     }
 
     /**
+     * The site's own daily cap in message parts (0 = no cap), or null to use the tenant's (H-1.4).
+     *
+     * @return int<0, max>|null
+     */
+    public function dailyCap(): ?int
+    {
+        $stored = $this->text(self::DAILY_CAP);
+
+        return $stored !== null && preg_match('/^\d{1,9}$/', $stored) === 1 ? max(0, (int) $stored) : null;
+    }
+
+    /**
      * Stores the provider, account, sender and region, and the key when one is given (null keeps the current key).
      *
      * @return list<string> keys of the settings that changed
@@ -136,13 +149,17 @@ final readonly class SmsSettings
     }
 
     /**
-     * @param int<0, max>|null $budget null = the tenant's
+     * @param int<0, max>|null $budget   null = the tenant's
+     * @param int<0, max>|null $dailyCap null = the tenant's
      *
      * @return list<string> keys of the settings that changed
      */
-    public function limit(?int $budget, ?int $actorId): array
+    public function limit(?int $budget, ?int $actorId, ?int $dailyCap = null): array
     {
-        return $this->changed($this->change([self::BUDGET => $budget === null ? '' : (string) $budget]), $actorId);
+        return $this->changed($this->change([
+            self::BUDGET => $budget === null ? '' : (string) $budget,
+            self::DAILY_CAP => $dailyCap === null ? '' : (string) $dailyCap,
+        ]), $actorId);
     }
 
     /**

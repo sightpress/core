@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\People\Http;
 
+use SightPress\Core\Http\Proxy\ClientAddress;
 use SightPress\Core\Template\Message;
 use Psr\Clock\ClockInterface;
 use Psr\Http\Message\ResponseFactoryInterface;
@@ -59,9 +60,8 @@ final readonly class InvitationCodeHandler implements RequestHandlerInterface
         if (!$form->isValid()) {
             return $this->show($request, $form, 422);
         }
-        $address = $request->getServerParams()['REMOTE_ADDR'] ?? null;
         try {
-            $invitation = $this->invitations->verify($form->text('email'), $form->text(CodeEntry::FIELD), is_string($address) ? $address : 'unknown');
+            $invitation = $this->invitations->verify($form->text('email'), $form->text(CodeEntry::FIELD), ClientAddress::forLimits($request));
         } catch (TooManyCodes $exception) {
             $minutes = (int) ceil($exception->retryAfter / 60);
 

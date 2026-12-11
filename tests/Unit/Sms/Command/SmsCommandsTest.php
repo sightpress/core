@@ -88,13 +88,14 @@ final class SmsCommandsTest extends TestCase
     public function testSetsUpTheProviderReadingTheKeyFromStandardInput(): void
     {
         $set = $this->set($this->keyFile(self::KEY . "\nsecond line\n"));
-        self::assertSame(['site:sms:set', 7], [$set->name(), count($set->parameters())]);
+        self::assertSame(['site:sms:set', 8], [$set->name(), count($set->parameters())]);
         [$code, $output] = $this->execute($set, ['provider' => 'twilio', 'account' => self::ACCOUNT, 'sender' => 'SightPress', 'budget' => '200'], flags: ['key-stdin']);
 
         self::assertSame(0, $code);
         self::assertSame(['The site "demo" now sends text messages with Twilio.', 'Key: ••••7e4a', 'Turn text messages on with: site:sms:enable demo'], $output->lines);
         $settings = Services::get($this->site->container(), SmsSettings::class);
         self::assertSame([self::KEY, 'twilio', self::ACCOUNT, 'SightPress', 200], [$settings->key(), $settings->provider(), $settings->account(), $settings->sender(), $settings->budget()]);
+        self::assertNull($settings->dailyCap(), 'no --daily-cap: the organisation\'s');
         $audit = Services::get($this->site->container(), AuditLog::class)->find(new AuditFilter(), 10);
         self::assertStringNotContainsString(self::KEY, serialize($audit));
         self::assertStringContainsString('Text message provider key', implode("\n", array_map(static fn ($entry): string => $entry->summary, $audit)));
@@ -102,12 +103,16 @@ final class SmsCommandsTest extends TestCase
         self::assertSame('Nothing changed for "demo".', $this->execute($this->set(), ['provider' => 'twilio', 'account' => self::ACCOUNT, 'sender' => 'SightPress', 'budget' => '200'])[1]->lines[0]);
         [, $output] = $this->execute($this->set(), ['provider' => 'twilio', 'account' => 'AC' . str_repeat('f', 32)]);
         self::assertSame(['The site "demo" now sends text messages with Twilio.', 'Key: ••••7e4a', 'Turn text messages on with: site:sms:enable demo'], $output->lines);
+
+        $this->execute($this->set(), ['provider' => 'twilio', 'daily-cap' => '50']);
+        self::assertSame(50, Services::get($this->site->container(), SmsSettings::class)->dailyCap());
     }
 
     public function testRefusesWhatItCannotSet(): void
     {
         self::assertSame([2, ['There is no text message provider "acme". Choose one of: twilio.']], self::errors($this->execute($this->set(), ['provider' => 'acme'])));
         self::assertSame([2, ['Give --budget as a whole number of message parts, such as 500 (0 = no limit).']], self::errors($this->execute($this->set(), ['provider' => 'twilio', 'budget' => 'lots'])));
+        self::assertSame([2, ['Give --daily-cap as a whole number of message parts, such as 200 (0 = no cap).']], self::errors($this->execute($this->set(), ['provider' => 'twilio', 'daily-cap' => '-1'])));
         self::assertSame(2, $this->execute($this->set(), ['provider' => 'twilio', 'sender' => 'Not a valid sender'])[0]);
         self::assertSame([2, ['No key was read from standard input. Pipe it in, for example: printf %s "$KEY" | bin/sightpress site:sms:set …']], self::errors($this->execute($this->set(), ['provider' => 'twilio'], flags: ['key-stdin'])));
         [$code, $output] = $this->execute($this->set(), ['provider' => 'twilio']);

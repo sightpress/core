@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Analytics;
 
+use SightPress\Core\Http\Proxy\ClientAddress;
 use DateTimeZone;
 use Psr\Http\Message\ServerRequestInterface;
 use SightPress\Core\Analytics\Classification\BotClassifier;
@@ -114,11 +115,11 @@ final readonly class AnalyticsRecorder
      */
     private function visitor(ServerRequestInterface $request, string $day): string
     {
-        $address = $request->getServerParams()['REMOTE_ADDR'] ?? '';
+        $address = ClientAddress::of($request);
 
         return substr(hash_hmac('sha256', implode("\n", [
             $this->site->id,
-            is_string($address) ? $address : '',
+            $address,
             $request->getHeaderLine('User-Agent'),
         ]), $this->store->salt($day)), 0, 32);
     }

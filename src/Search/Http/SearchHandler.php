@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Search\Http;
 
+use SightPress\Core\Http\Proxy\ClientAddress;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -78,12 +79,11 @@ final readonly class SearchHandler implements RequestHandlerInterface
         $results = null;
         $retryAfter = null;
         if ($query !== null) {
-            $address = $request->getServerParams()['REMOTE_ADDR'] ?? null;
-            $limit = $this->limiters->limiter('search', is_string($address) ? $address : 'unknown')->consume();
+            $limit = $this->limiters->limiter('search', ClientAddress::forLimits($request))->consume();
             if ($limit->isAccepted()) {
                 $results = $this->search->search($query);
             } else {
-                $retryAfter = RateLimiters::secondsUntil($limit->getRetryAfter());
+                $retryAfter = $this->limiters->secondsUntil($limit->getRetryAfter());
             }
         }
 

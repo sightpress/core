@@ -20,7 +20,10 @@ use SightPress\Core\Infrastructure\Http\OutboundHosts;
 use SightPress\Core\Infrastructure\Http\OutboundHttp;
 use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
+use SightPress\Core\Http\Proxy\ProxyHints;
+use SightPress\Core\Http\Proxy\TrustedProxies;
 use SightPress\Core\Http\RateLimit\RateLimiters;
+use SightPress\Core\Http\RateLimit\RateLimitStores;
 use SightPress\Core\Http\Session\FileSessionStore;
 use SightPress\Core\Http\Session\SessionStore;
 use SightPress\Core\Infrastructure\Clock\SystemClock;
@@ -71,8 +74,6 @@ use SightPress\Core\Media\MediaLimits;
 use Symfony\Component\Validator\Validation;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Twig\Environment;
-use Symfony\Component\Cache\Adapter\FilesystemAdapter;
-use Symfony\Component\RateLimiter\Storage\CacheStorage;
 use SightPress\Core\Cache\CachePools;
 use SightPress\Core\Http\AcceptNegotiator;
 use SightPress\Core\Cache\PageCache;
@@ -137,11 +138,15 @@ final class CoreServices
                 $config->mailFromName,
             )),
             ValidatorInterface::class => factory(static fn (): ValidatorInterface => Validation::createValidator()),
-            RateLimiters::class => factory(static fn (): RateLimiters => new RateLimiters(
-                new CacheStorage(new FilesystemAdapter('rate_limits', 0, $config->cacheDir)),
-                RateLimiters::POLICIES + RateLimiters::smsPolicies($config->sms->limits),
-                $config->secret,
-            )),
+            // Only for requests that belong to no site: each site's own limits are in its container (ADR-0102).
+            RateLimitStores::class => autowire(),
+            RateLimiters::class => factory(static function (ContainerInterface $container) use ($config): RateLimiters {
+                $stores = Services::get($container, RateLimitStores::class);
+
+                return new RateLimiters($stores->tenant(), $stores->secret(), RateLimiters::POLICIES + RateLimiters::smsPolicies($config->sms->limits));
+            }),
+            TrustedProxies::class => $config->trustedProxies ?? TrustedProxies::none(),
+            ProxyHints::class => autowire()->constructorParameter('cacheDir', $config->cacheDir),
             ListenerProviderInterface::class => autowire(ListenerProvider::class),
             EventDispatcherInterface::class => autowire(EventDispatcher::class),
             Psr17Factory::class => autowire(),

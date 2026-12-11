@@ -18,6 +18,7 @@ use SightPress\Core\Auth\Contract\VerificationChannel;
 use SightPress\Core\Auth\Contract\VerificationCodes;
 use SightPress\Core\Auth\Contract\VerificationPurpose;
 use SightPress\Core\Auth\Contract\VerificationTarget;
+use SightPress\Core\Http\Proxy\ClientAddress;
 use SightPress\Core\Http\RateLimit\RateLimiters;
 use SightPress\Core\Infrastructure\Privacy\BatchedDelete;
 use SightPress\Core\Infrastructure\Privacy\ExportedDate;
@@ -106,10 +107,10 @@ final readonly class VerificationCodeStore implements VerificationCodes
                 throw new TooManyCodes($wait, tooSoon: true);
             }
         }
-        foreach (['verification_target' => $purpose->value . '|' . $this->targetHash($normalised), 'verification_client' => $client] as $policy => $key) {
+        foreach (['verification_target' => $purpose->value . '|' . $this->targetHash($normalised), 'verification_client' => ClientAddress::limitKey($client)] as $policy => $key) {
             $limit = $this->limiters->limiter($policy, $key)->consume();
             if (!$limit->isAccepted()) {
-                throw new TooManyCodes(RateLimiters::secondsUntil($limit->getRetryAfter()));
+                throw new TooManyCodes($this->limiters->secondsUntil($limit->getRetryAfter()));
             }
         }
 
@@ -118,12 +119,16 @@ final readonly class VerificationCodeStore implements VerificationCodes
 
     public function check(VerificationPurpose $purpose, VerificationChannel $channel, string $target, string $code, string $client): CodeCheck
     {
-        $limit = $this->limiters->limiter('verification_check', $client)->consume();
-        if (!$limit->isAccepted()) {
-            return new CodeCheck(CodeStatus::Limited, retryAfter: RateLimiters::secondsUntil($limit->getRetryAfter()));
+        $target = VerificationTarget::normalise($channel, $target);
+        // Tries per client for any address, and per address from any client, so a botnet gains nothing (ADR-0102). An
+        // IPv6 client counts by its /64.
+        foreach (['verification_check' => ClientAddress::limitKey($client), 'verification_check_target' => $purpose->value . '|' . $this->targetHash($target)] as $policy => $key) {
+            $limit = $this->limiters->limiter($policy, $key)->consume();
+            if (!$limit->isAccepted()) {
+                return new CodeCheck(CodeStatus::Limited, retryAfter: $this->limiters->secondsUntil($limit->getRetryAfter()));
+            }
         }
 
-        $target = VerificationTarget::normalise($channel, $target);
         $digits = self::digits($code) ?? '';
         $row = $this->row($purpose, $target);
         // Hash even when there is nothing to compare with, so both answers take the same time.

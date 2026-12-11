@@ -10,6 +10,7 @@ use SensitiveParameter;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use SightPress\Core\Auth\Contract\DeactivatedSignIn;
 use SightPress\Core\Template\Message;
+use SightPress\Core\Http\Proxy\ClientAddress;
 use SightPress\Core\Http\RateLimit\RateLimiters;
 use SightPress\Core\Http\Session\Session;
 use SightPress\Core\Tenant\Site;
@@ -20,7 +21,8 @@ use Symfony\Component\RateLimiter\LimiterInterface;
 /**
  * Checks an email address and password, and starts and ends signed-in sessions.
  *
- * Attempts are limited per email address and client address (`sign_in` rate limit: 5 in 15 minutes). A wrong
+ * Attempts are limited per account and client address (`sign_in` rate limit: 5 in 15 minutes), per account from any
+ * client (`sign_in_account`: 10) and per client for any account (`sign_in_client`: 30). A wrong
  * address, a wrong password and an account that can't sign in all give the same answer, after the same work. Only
  * with the right password does someone learn that an account they made themselves still waits for its email
  * address to be confirmed.
@@ -51,11 +53,8 @@ final readonly class SignIn
     {
         $account = $this->identifiers->account($identifier);
         $limiter = $this->limiter($request, $account === null ? 'id:' . $this->identifiers->normalise($identifier) : 'account:' . $account->id());
-        $limit = $limiter->consume();
-        if (!$limit->isAccepted()) {
-            return SignInResult::throttled(
-                RateLimiters::secondsUntil($limit->getRetryAfter()),
-            );
+        if ($limiter instanceof SignInResult) {
+            return $limiter;
         }
 
         $hash = $account?->passwordHash();
@@ -102,9 +101,8 @@ final readonly class SignIn
     public function confirmPassword(ServerRequestInterface $request, Account $account, #[SensitiveParameter] string $password): SignInResult
     {
         $limiter = $this->limiter($request, 'account:' . $account->id());
-        $limit = $limiter->consume();
-        if (!$limit->isAccepted()) {
-            return SignInResult::throttled(RateLimiters::secondsUntil($limit->getRetryAfter()));
+        if ($limiter instanceof SignInResult) {
+            return $limiter;
         }
         if (!$this->hasher->verify($password, $account->passwordHash())) {
             return SignInResult::wrongCredentials();
@@ -156,11 +154,24 @@ final readonly class SignIn
         return $session->get(self::SESSION_SITE) === $this->site->id && is_int($user) ? $user : null;
     }
 
-    private function limiter(ServerRequestInterface $request, string $key): LimiterInterface
+    /**
+     * Counts a try against every sign-in limit (ADR-0102): the client's for any account (`sign_in_client`), the
+     * account's from any client (`sign_in_account`) and the two together (`sign_in`), in that order, stopping at the
+     * first that refuses. Returns the limiter of the account and client together, which a right password resets, or
+     * the answer when a limit refused.
+     */
+    private function limiter(ServerRequestInterface $request, string $key): LimiterInterface|SignInResult
     {
-        $address = $request->getServerParams()['REMOTE_ADDR'] ?? null;
+        $client = ClientAddress::forLimits($request);
+        $pair = $this->limiters->limiter('sign_in', $key . '|' . $client);
+        foreach ([$this->limiters->limiter('sign_in_client', $client), $this->limiters->limiter('sign_in_account', $key), $pair] as $limiter) {
+            $limit = $limiter->consume();
+            if (!$limit->isAccepted()) {
+                return SignInResult::throttled($this->limiters->secondsUntil($limit->getRetryAfter()));
+            }
+        }
 
-        return $this->limiters->limiter('sign_in', $key . '|' . (is_string($address) ? $address : 'unknown'));
+        return $pair;
     }
 
     private static function stamp(Account $account): string

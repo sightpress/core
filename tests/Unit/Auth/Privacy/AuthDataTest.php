@@ -21,7 +21,7 @@ use SightPress\Core\Tests\Support\Privacy\SiteTables;
 use SightPress\Module\Privacy\ErasureRule;
 use SightPress\Module\Privacy\UserRef;
 use SightPress\Module\Sms\PhoneNumber;
-use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
+use SightPress\Core\Tests\Support\MemoryRateLimitStore;
 
 #[CoversClass(RememberTokenData::class)]
 #[CoversClass(CodeData::class)]
@@ -51,7 +51,7 @@ final class AuthDataTest extends TestCase
     {
         $connection = SiteTables::connection();
         $clock = new FixedClock(SiteTables::now());
-        $store = new VerificationCodeStore($connection, $clock, new RateLimiters(new InMemoryStorage()), 'secret');
+        $store = new VerificationCodeStore($connection, $clock, new RateLimiters(new MemoryRateLimitStore(), 'secret'), 'secret');
         $store->issue(VerificationPurpose::EmailVerify, VerificationChannel::Email, 'Ada@Example.org');
         $store->issue(VerificationPurpose::PasswordReset, VerificationChannel::Sms, '+44 7700 900123', 7);
         $store->issue(VerificationPurpose::EmailVerify, VerificationChannel::Email, 'grace@example.org');

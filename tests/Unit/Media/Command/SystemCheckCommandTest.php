@@ -66,6 +66,8 @@ use Symfony\Component\HttpClient\Response\MockResponse;
 #[UsesClass(ModulePolicy::class)]
 #[UsesClass(ModuleCatalogue::class)]
 #[UsesClass(ModuleRegistry::class)]
+#[\PHPUnit\Framework\Attributes\UsesNamespace('SightPress\Core\Http\RateLimit')]
+#[\PHPUnit\Framework\Attributes\UsesNamespace('SightPress\Core\Http\Proxy')]
 #[UsesNamespace('SightPress\Core')]
 final class SystemCheckCommandTest extends TestCase
 {
@@ -98,9 +100,26 @@ final class SystemCheckCommandTest extends TestCase
             'Note: The site accepts audio files up to 200 MB, but the server’s settings limit them to 64 MB. Larger ones will be possible once files can be sent in parts.',
             'Note: The site accepts videos up to 1 GB, but the server’s settings limit them to 64 MB. Larger ones will be possible once files can be sent in parts.',
             'Sessions: Sign-ins are kept in each site\'s database.',
+            'Rate limits: Rate limits are counted in each site\'s database, shared by every server. Without APP_SECRET each server keeps its own key, so the counts aren\'t shared: set APP_SECRET.',
+            'Proxies: No proxy is trusted: each visitor\'s address is the one the web server gives PHP.',
             'No problems found.',
         ], $output->lines);
         self::assertSame([], $output->errors);
+    }
+
+    public function testWarnsAboutARecentProxyThatIsntTrusted(): void
+    {
+        $cacheDir = TenantConfig::fromArray([], '/tmp/sightpress-test', [], true)->cacheDir;
+        $hints = new \SightPress\Core\Http\Proxy\ProxyHints($cacheDir, new FrozenClock(new DateTimeImmutable('2026-11-23T11:00:00Z')));
+        $hints->saw('203.0.113.9');
+        $output = new RecordingOutput();
+
+        try {
+            self::assertSame(Command::SUCCESS, $this->command(ServerLimitsFixture::standard())->run(new ArrayCommandInput(), $output));
+        } finally {
+            @unlink($cacheDir . '/' . \SightPress\Core\Http\Proxy\ProxyHints::FILE);
+        }
+        self::assertContains('Warning: Requests came through a proxy at 203.0.113.9 (last on 2026-11-23 11:00 UTC) that isn\'t in trusted_proxies, so every visitor seemed to come from that address and shared one rate limit. If it is your load balancer or CDN, add it to trusted_proxies in config/tenant.php.', $output->lines);
     }
 
     public function testProblemsFailTheCheck(): void
@@ -214,6 +233,6 @@ final class SystemCheckCommandTest extends TestCase
             return (int) $query['bytes'] <= $webServerMegabytes * ServerLimitsFixture::MB
                 ? new MockResponse('', ['http_code' => 204, 'response_headers' => [UploadProbe::ANSWER_HEADER . ': accepted']])
                 : new MockResponse('', ['http_code' => 413]);
-        }), new UploadProbe(str_repeat('s', 32), new FrozenClock(new DateTimeImmutable('2026-11-23T12:00:00Z')))), $modules, new \SightPress\Core\Tenant\PolicyReport($sites, $containers, $config), new \SightPress\Core\Http\Session\SessionStoreCheck($config), $this->erasures ?? new \SightPress\Core\Privacy\Contract\ErasureKeyReport($sites, $containers));
+        }), new UploadProbe(str_repeat('s', 32), new FrozenClock(new DateTimeImmutable('2026-11-23T12:00:00Z')))), $modules, new \SightPress\Core\Tenant\PolicyReport($sites, $containers, $config), new \SightPress\Core\Http\Session\SessionStoreCheck($config), $this->erasures ?? new \SightPress\Core\Privacy\Contract\ErasureKeyReport($sites, $containers), new \SightPress\Core\Http\RateLimit\RateLimitStores($config, new \Psr\Log\NullLogger()), new \SightPress\Core\Http\Proxy\TrustedProxyReport($config, new \SightPress\Core\Http\Proxy\ProxyHints($config->cacheDir, new FrozenClock(new DateTimeImmutable('2026-11-23T12:00:00Z'))), new FrozenClock(new DateTimeImmutable('2026-11-23T12:00:00Z'))));
     }
 }

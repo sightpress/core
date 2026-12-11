@@ -25,7 +25,7 @@ use SightPress\Core\Tests\Support\AuthFixture;
 use SightPress\Core\Tests\Support\SiteFixture;
 use SightPress\Core\Tests\Support\Text;
 use Slim\Exception\HttpNotFoundException;
-use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
+use SightPress\Core\Tests\Support\MemoryRateLimitStore;
 
 #[CoversClass(RegisterHandler::class)]
 #[CoversClass(\SightPress\Core\Auth\Registration\SelfRegistration::class)]
@@ -275,7 +275,7 @@ final class RegisterPagesTest extends TestCase
 
     public function testTooManySignUpsFromOnePlaceAreRefused(): void
     {
-        $limiters = new RateLimiters(new InMemoryStorage(), ['registration' => ['policy' => 'fixed_window', 'limit' => 1, 'interval' => '1 hour']]);
+        $limiters = new RateLimiters(new MemoryRateLimitStore(), 'secret', ['registration' => ['policy' => 'fixed_window', 'limit' => 1, 'interval' => '1 hour']]);
         self::assertSame(303, $this->post(limiters: $limiters)->getStatusCode());
 
         $limited = $this->post(['email' => 'zoe@example.org'], limiters: $limiters);

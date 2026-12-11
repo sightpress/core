@@ -1,6 +1,6 @@
 {#
     Text messages (/admin/sms, N-4), for people with sms.manage: whether the site can send (and with which provider),
-    the budget used this month, the latest messages in a table (numbers masked, never the text) and "Send a test
+    the budget used this month and today's daily limit, the latest messages in a table (numbers masked, never the text) and "Send a test
     message". After a refused test the error summary gets focus.
     Context: see TextMessagesHandler.
 #}
@@ -31,6 +31,12 @@
     {%- endif %}
     {%- else %}
     <p>{{ t('Sent this month: {used, number} message parts. There is no limit.', {used: budget.used}) }}</p>
+    {%- endif %}
+    {%- if today.cap > 0 %}
+    <p>{{ t('Sent today: {used, number} of {cap, number} message parts (the daily limit, until midnight UTC).', {used: today.used, cap: today.cap}) }}</p>
+    {%- if today.used >= today.cap %}
+    <p class="notice notice--warning"><strong>{{ t('No more text messages are sent today.') }}</strong> {{ t('This can mean someone is using a form to send texts to many numbers. Check the latest messages below.') }}</p>
+    {%- endif %}
     {%- endif %}
 </section>
 
