@@ -554,8 +554,9 @@ final class RoutePermissionTableTest extends TestCase
 
     private static function send(Browser $browser, string $name, string $method, string $path): ResponseInterface
     {
-        // A new client address for every request, so the per-address rate limits never answer instead of the guard.
-        $browser->address = sprintf('2001:db8::%x', ++self::$requests);
+        // A new client address for every request (a new IPv6 /64, which rate limits count as one client), so the
+        // per-address rate limits never answer instead of the guard.
+        $browser->address = self::address();
         if ($method === 'GET') {
             return $browser->request('GET', $path);
         }
@@ -576,13 +577,21 @@ final class RoutePermissionTableTest extends TestCase
         return $browser->request($method, $path, $fields, $headers);
     }
 
+    /** A client address in a /64 of its own. */
+    private static function address(): string
+    {
+        ++self::$requests;
+
+        return sprintf('2001:db8:%x:%x::1', intdiv(self::$requests, 0x10000), self::$requests % 0x10000);
+    }
+
     private static function browser(?string $email): Browser
     {
         $key = $email ?? '';
         if (isset(self::$browsers[$key])) {
             return self::$browsers[$key];
         }
-        $browser = new Browser(self::site()->kernel, 'https://example.org', sprintf('2001:db8::%x', ++self::$requests));
+        $browser = new Browser(self::site()->kernel, 'https://example.org', self::address());
         if ($email !== null) {
             $response = $browser->submit('/login', ['email' => $email, 'password' => self::PASSWORD]);
             self::assertSame(303, $response->getStatusCode(), sprintf('%s signs in', $email));
