@@ -66,6 +66,8 @@ final readonly class SearchHandler implements RequestHandlerInterface
         }
         $action = SearchPage::url($locale, $this->site->defaultLocale);
         if ($uri->getPath() !== $action) {
+            // This request's address, whose host matched a site's domain, with the search page's path.
+            /** @psalm-suppress TaintedInput */
             return $this->responses->createResponse(301)->withHeader('Location', $uri->withPath($action)->__toString());
         }
         $params = $request->getQueryParams();

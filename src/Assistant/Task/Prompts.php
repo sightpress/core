@@ -42,6 +42,8 @@ final readonly class Prompts
             $replace['{' . $name . '}'] = (string) $value;
         }
 
+        // A prompt file in the prompts folder, whose name passed the pattern above: no dots, so no `..` and no URL.
+        /** @psalm-suppress TaintedInput */
         return trim(strtr((string) file_get_contents($file), $replace)) . "\n\n" . PromptData::RULE;
     }
 }

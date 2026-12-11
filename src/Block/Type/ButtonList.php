@@ -26,7 +26,7 @@ final class ButtonList
             $links[] = sprintf(
                 '<a class="%s" href="%s">%s</a>',
                 ($button['style'] ?? 'secondary') === 'primary' ? 'button' : 'button button--secondary',
-                Html::e(Html::text($button, 'url')),
+                Html::url(Html::text($button, 'url')),
                 Html::e(Html::text($button, 'text')),
             );
         }

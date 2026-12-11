@@ -65,7 +65,7 @@ final class FileDownloadBlock implements StyledBlockType
         }
         $details = $link['details'] === null ? '' : ' <span class="block-file-download__details">(' . Html::e($link['details']) . ')</span>';
 
-        return '<p class="block-file-download"><a href="' . Html::e($link['url']) . '" download>'
+        return '<p class="block-file-download"><a href="' . Html::url($link['url']) . '" download>'
             . Html::e(Html::text($data, 'text')) . $details . '</a></p>';
     }
 

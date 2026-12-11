@@ -23,9 +23,12 @@ final class LocaleCode
     }
 
     /**
-     * Writes a locale the way SightPress does, whatever the case and with `-` or `_`: `PT_br` becomes `pt-BR`.
+     * Writes a locale the way SightPress does, whatever the case and with `-` or `_`: `PT_br` becomes `pt-BR`. What
+     * it returns is only letters and `-` that make a locale ICU knows (taint analysis: no input).
      *
      * @throws InvalidArgumentException when it is not a locale of a language (and region) that exists
+     *
+     * @psalm-taint-escape input
      */
     public static function normalise(string $locale): string
     {

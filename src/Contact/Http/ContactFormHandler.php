@@ -52,7 +52,7 @@ final readonly class ContactFormHandler implements RequestHandlerInterface
         $page = $this->pages->findByUrl($return);
         $data = null;
         foreach ($page === null ? [] : $this->blocks->find($page->blocks, 'contact_form') as $candidate) {
-            if (ContactForm::id($candidate) === $id) {
+            if (hash_equals(ContactForm::id($candidate), $id)) {
                 $data = $candidate;
             }
         }
@@ -78,6 +78,8 @@ final readonly class ContactFormHandler implements RequestHandlerInterface
             ContactForm::remember($session, $id, [], [], true);
         }
 
+        // The address of a page of this site, found by that address.
+        /** @psalm-suppress TaintedInput */
         return $this->responses->createResponse(303)
             ->withHeader('Location', $page->url)
             ->withHeader('Cache-Control', 'no-store');

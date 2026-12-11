@@ -49,6 +49,8 @@ final readonly class BrandingFileHandler implements RequestHandlerInterface
 
         $etag = '"' . $version . '-' . $file . '"';
         $query = $request->getQueryParams();
+        // The file name is one of the allowed names above, and the version one SightPress made.
+        /** @psalm-suppress TaintedInput */
         $response = $this->responses->createResponse()
             ->withHeader('ETag', $etag)
             ->withHeader('Cache-Control', ($query['v'] ?? null) === $version ? 'public, max-age=31536000, immutable' : 'public, max-age=3600')

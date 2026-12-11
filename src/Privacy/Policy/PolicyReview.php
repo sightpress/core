@@ -53,7 +53,7 @@ final readonly class PolicyReview
         foreach ($now as $key => [$name, $value]) {
             if (!isset($accepted[$key])) {
                 $changes[] = new Message('New: {what}', ['what' => new Message($name)]);
-            } elseif ($accepted[$key][1] !== self::hash($value)) {
+            } elseif (!hash_equals(self::hash($value), $accepted[$key][1])) {
                 $changes[] = new Message('Changed: {what}', ['what' => new Message($name)]);
             }
         }

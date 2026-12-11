@@ -49,6 +49,11 @@ final class RangeStream implements StreamInterface
         return true;
     }
 
+    /**
+     * The bytes of a stored file, sent as they are: no code reads them as text (taint analysis).
+     *
+     * @psalm-taint-source none
+     */
     public function __toString(): string
     {
         return $this->getContents();
@@ -128,6 +133,11 @@ final class RangeStream implements StreamInterface
         return $chunk;
     }
 
+    /**
+     * The bytes of a stored file, sent as they are: no code reads them as text (taint analysis).
+     *
+     * @psalm-taint-source none
+     */
     public function getContents(): string
     {
         $contents = '';

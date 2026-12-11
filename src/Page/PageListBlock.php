@@ -81,6 +81,8 @@ final readonly class PageListBlock implements StyledBlockType
             $summary = $summaries && $page['summary'] !== null && $page['summary'] !== ''
                 ? '<p class="block-page-list__summary">' . self::e($page['summary']) . '</p>'
                 : '';
+            // The address of a page of this site.
+            /** @psalm-suppress TaintedInput */
             $items .= '<li class="block-page-list__item"><a class="block-page-list__link" href="' . self::e($page['url']) . '">' . self::e($page['title']) . '</a>' . $summary . '</li>';
         }
 

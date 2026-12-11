@@ -64,7 +64,7 @@ final class CallToActionBlock implements StyledBlockType
         return sprintf(
             '<p class="block-call-to-action"><a class="%s" href="%s">%s</a></p>',
             $class,
-            Html::e(Html::text($data, 'url')),
+            Html::url(Html::text($data, 'url')),
             Html::e(Html::text($data, 'text')),
         );
     }

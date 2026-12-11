@@ -79,9 +79,9 @@ final class VideoBlock implements StyledBlockType
         if ($poster !== null) {
             $attributes .= ' poster="' . Html::e($poster) . '"';
         }
-        $inner = '<source src="' . Html::e($video['url']) . '"' . ($video['type'] === null ? '' : ' type="' . Html::e($video['type']) . '"') . '>';
+        $inner = '<source src="' . Html::url($video['url']) . '"' . ($video['type'] === null ? '' : ' type="' . Html::e($video['type']) . '"') . '>';
         $inner .= self::tracks($data, $context);
-        $inner .= '<p>Your browser can\'t play this video. <a href="' . Html::e($video['url']) . '">Download the video: ' . Html::e($title) . '</a>.</p>';
+        $inner .= '<p>Your browser can\'t play this video. <a href="' . Html::url($video['url']) . '">Download the video: ' . Html::e($title) . '</a>.</p>';
 
         return '<figure class="block-video"><video' . $attributes . '>' . $inner . '</video>'
             . '<figcaption>' . Html::e($title) . '</figcaption>'

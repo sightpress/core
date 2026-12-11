@@ -92,6 +92,8 @@ final readonly class MediaFileHandler implements RequestHandlerInterface
             // Stays on this host and keeps the query, so a signature still applies after the redirect.
             $query = $request->getUri()->getQuery();
 
+            // A path SightPress made for the file, and the query of this request, which can't hold a line break.
+            /** @psalm-suppress TaintedInput */
             return $this->responses->createResponse(301)
                 ->withHeader('Location', new OriginMediaUrlGenerator()->url($media, $width) . ($query === '' ? '' : '?' . $query))
                 ->withHeader('Cache-Control', $cache);
@@ -125,6 +127,8 @@ final readonly class MediaFileHandler implements RequestHandlerInterface
             return $response->withStatus(304);
         }
 
+        // The stored type and file name SightPress made; the original name is percent-encoded.
+        /** @psalm-suppress TaintedInput */
         $response = $response
             ->withHeader('Content-Type', $media->mimeType())
             ->withHeader('Content-Disposition', self::disposition($media));

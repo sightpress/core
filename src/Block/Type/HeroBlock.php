@@ -149,8 +149,6 @@ final class HeroBlock implements StyledBlockType
      */
     private static function layout(array $data): string
     {
-        $layout = $data['layout'] ?? null;
-
-        return in_array($layout, [self::IMAGE_START, self::IMAGE_END, self::IMAGE_BACKGROUND], true) ? $layout : self::TEXT_ONLY;
+        return Html::choice($data['layout'] ?? null, [self::IMAGE_START, self::IMAGE_END, self::IMAGE_BACKGROUND], self::TEXT_ONLY);
     }
 }

@@ -50,6 +50,8 @@ final readonly class HtmlErrorRenderer
             $paragraphs .= '<p><a href="/">' . $this->escape($t(new Message('Go to the home page'))) . "</a></p>\n";
         }
         foreach ($page->links as $href => $text) {
+            // An error page links only to SightPress's own paths.
+            /** @psalm-suppress TaintedInput */
             $paragraphs .= '<p><a href="' . $this->escape($href) . '">' . $this->escape($t($text)) . "</a></p>\n";
         }
         if ($details !== null && $details !== '') {

@@ -1,0 +1,195 @@
+# Dependency and taint checks (ADR-0101), on every pull request, on main and once a week:
+# - composer audit: known security advisories for the PHP packages (roave/security-advisories also stops Composer from
+#   installing a version with one);
+# - npm audit: the npm packages. Only the Playwright and Lighthouse test tools are npm packages here, so their high
+#   and critical advisories are reported as a warning and don't fail the check;
+# - taint analysis: Psalm follows request values and other input to where they could do harm (composer taint);
+# - CodeQL: the admin and preview JavaScript, and these workflows (script injection, untrusted checkouts).
+# When the weekly run fails, it opens an issue (or adds to the one already open).
+name: Security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  composer-audit:
+    name: composer audit
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: core
+    steps:
+      # Composer finds module-interface, theme-interface and theme-default through the path repositories
+      # ../module-interface, ../theme-interface and ../theme-default, so the repos are checked out side by side.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: core
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sightpress/module-interface
+          path: module-interface
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sightpress/theme-interface
+          path: theme-interface
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sightpress/theme-default
+          path: theme-default
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.5'
+          coverage: none
+          extensions: intl
+          tools: composer:v2
+
+      - name: Resolve the dependencies
+        run: composer update --no-install --no-scripts --no-interaction --no-progress
+
+      - name: Audit them
+        run: composer audit --locked
+
+  npm-audit:
+    name: npm audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+
+      - name: Audit the packages SightPress needs to run
+        run: npm audit --omit=dev
+
+      - name: Report the test tools' high and critical advisories
+        run: |
+          if ! npm audit --audit-level=high; then
+            echo "::warning title=npm audit::The test tools (Playwright, Lighthouse) have a high or critical advisory. They only run in CI and on developers' machines: update them soon."
+          fi
+
+  taint:
+    name: taint analysis
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: core
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: core
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sightpress/module-interface
+          path: module-interface
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sightpress/theme-interface
+          path: theme-interface
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sightpress/theme-default
+          path: theme-default
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.5'
+          coverage: none
+          extensions: pdo_sqlite, intl, gd, exif, redis
+          ini-values: memory_limit=4G
+          tools: composer:v2
+
+      - name: Find the Composer cache folder
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-${{ runner.os }}-${{ hashFiles('core/composer.json') }}
+          restore-keys: composer-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Taint analysis (Psalm)
+        run: composer taint
+
+  codeql:
+    name: CodeQL (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, actions]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+
+      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          category: /language:${{ matrix.language }}
+          output: codeql-results
+
+      # The alerts also show in the repository's security tab; this makes a finding fail the check as well.
+      - name: Fail on a finding
+        run: |
+          count=$(jq '[.runs[].results[] | select((.level // "warning") != "note")] | length' codeql-results/*.sarif)
+          jq -r '.runs[].results[] | select((.level // "warning") != "note") | "::error file=\(.locations[0].physicalLocation.artifactLocation.uri),line=\(.locations[0].physicalLocation.region.startLine)::\(.ruleId): \(.message.text)"' codeql-results/*.sarif
+          test "$count" -eq 0
+
+  weekly-issue:
+    name: open an issue when the weekly run fails
+    needs: [composer-audit, npm-audit, taint, codeql]
+    if: ${{ failure() && github.event_name == 'schedule' }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="The weekly security check failed"
+          body="The weekly dependency and taint checks found a problem: $RUN_URL. A new advisory for a dependency usually means updating it; see docs/adr/0101-dependency-and-taint-checks.md."
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi

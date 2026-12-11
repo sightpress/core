@@ -165,7 +165,11 @@ final class TableShape
      *
      * @param array<string, mixed> $data
      *
-     * @return list<list<string|null>> rows of cell HTML, null for an empty cell
+     * @return list<list<string|null>> rows of cell HTML, null for an empty cell: rich text that RichTextSanitizer cleaned
+     *                                  when the block was saved
+     *
+     * @psalm-taint-escape html
+     * @psalm-taint-escape has_quotes
      */
     public static function grid(array $data): array
     {

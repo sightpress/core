@@ -63,6 +63,8 @@ final readonly class SessionAuthenticator implements Authenticator
     {
         $cookie = $request->getAttribute(self::COOKIE_ATTRIBUTE);
 
+        // A cookie SightPress made: only its own sign-in code sets this request attribute.
+        /** @psalm-suppress TaintedInput */
         return is_string($cookie) ? $response->withAddedHeader('Set-Cookie', $cookie) : $response;
     }
 

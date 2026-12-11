@@ -74,7 +74,7 @@ final readonly class EmbedBlock implements StyledBlockType
         [$label, $kind, $privacy] = EmbedProviders::PROVIDERS[$embed['provider']];
         $request = $context instanceof HttpBlockContext ? $context->request() : null;
         if ($request === null) {
-            return '<p class="block-embed"><a href="' . Html::e($url) . '">' . Html::e($title) . '</a> (' . $label . ')</p>';
+            return '<p class="block-embed"><a href="' . Html::url($url) . '">' . Html::e($title) . '</a> (' . $label . ')</p>';
         }
 
         return $this->templates->render($request, '@block/embed.html.twig', [

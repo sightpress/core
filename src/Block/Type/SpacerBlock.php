@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Block\Type;
 
+use SightPress\Core\Block\Html;
 use SightPress\Module\Block\BlockContext;
 use SightPress\Module\Block\BlockType;
 
@@ -48,7 +49,7 @@ final class SpacerBlock implements BlockType
 
     public function render(array $data, BlockContext $context): string
     {
-        $size = in_array($data['size'] ?? null, self::SIZES, true) ? $data['size'] : 'medium';
+        $size = Html::choice($data['size'] ?? null, self::SIZES, 'medium');
 
         return '<div class="block-spacer block-spacer--' . $size . '" aria-hidden="true"></div>';
     }
