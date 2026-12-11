@@ -75,7 +75,11 @@ final class UploadFuzzSite
         $connection = $this->connection();
         $connection->executeStatement('DELETE FROM media_upload');
         $connection->executeStatement('DELETE FROM media');
-        // The rate limits too: one class sends far more than a person would in a minute.
+        // The rate limits too: one class sends far more than a person would in a minute. They are counted in the
+        // site's database once rate limits are shared (ADR-0102), in the cache folder before.
+        if ($connection->createSchemaManager()->tablesExist(['rate_limit'])) {
+            $connection->executeStatement('DELETE FROM rate_limit');
+        }
         foreach (['var/uploads/' . $this->site->site()->id, 'sites/' . $this->site->site()->id . '/media', 'var/cache/test/rate_limits'] as $folder) {
             self::empty($this->site->project->path() . '/' . $folder);
         }
