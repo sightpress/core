@@ -64,7 +64,7 @@ final readonly class AnalyticsRecorder
         }
         if ($event->status === 404) {
             if (preg_match(self::ASSET, $path) !== 1) {
-                $this->store->record(new Hit($day, $at, Hit::NOT_FOUND, path: mb_substr(rawurldecode($path), 0, Hit::PATH_LENGTH)));
+                $this->store->record(new Hit($day, $at, Hit::NOT_FOUND, path: self::path($path)));
             }
 
             return;
@@ -88,6 +88,17 @@ final readonly class AnalyticsRecorder
         foreach ($searches as $search) {
             $this->store->record(new Hit($day, $at, Hit::SEARCH, locale: $search['locale'], query: $search['query'], results: $search['results']));
         }
+    }
+
+    /**
+     * The path of a page not found as it is kept: decoded, valid UTF-8, with control and formatting characters (line
+     * breaks, NUL, bidi overrides) as spaces, at most {@see Hit::PATH_LENGTH} characters.
+     */
+    private static function path(string $path): string
+    {
+        $path = mb_scrub(rawurldecode($path), 'UTF-8');
+
+        return mb_substr((string) preg_replace('/[\p{Cc}\p{Cf}\x{2028}\x{2029}]+/u', ' ', $path), 0, Hit::PATH_LENGTH);
     }
 
     private function counts(RequestAnswered $event, string $path): bool

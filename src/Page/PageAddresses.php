@@ -59,15 +59,17 @@ final class PageAddresses
 
     /**
      * The page translation at a page path (without slashes at either end, `''` for the home page) in one locale,
-     * whatever its state.
+     * whatever its state. A path that isn't valid UTF-8 once decoded (`%FF`) has no page: PostgreSQL refuses to compare
+     * it, so it isn't asked.
      */
     public function findIn(string $locale, string $path): ?PageTranslation
     {
         if ($path === '') {
             return $this->home()?->translation($locale);
         }
+        $path = rawurldecode($path);
 
-        return $this->pages->findByPath($locale, rawurldecode($path));
+        return mb_check_encoding($path, 'UTF-8') ? $this->pages->findByPath($locale, $path) : null;
     }
 
     /**

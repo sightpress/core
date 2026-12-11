@@ -8,7 +8,6 @@ use Closure;
 use Composer\InstalledVersions;
 use DI\ContainerBuilder;
 use Nyholm\Psr7\Factory\Psr17Factory;
-use Nyholm\Psr7Server\ServerRequestCreator;
 use Psr\Container\ContainerInterface;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -28,6 +27,7 @@ use SightPress\Core\Http\Proxy\TrustedProxyMiddleware;
 use SightPress\Core\Http\RateLimit\RateLimitMiddleware;
 use SightPress\Core\Http\RequestAnsweredMiddleware;
 use SightPress\Core\Http\RouteInstaller;
+use SightPress\Core\Http\ServerRequestFromGlobals;
 use SightPress\Core\Http\SiteResolverMiddleware;
 use SightPress\Core\Http\Security\AuthenticationMiddleware;
 use SightPress\Core\Http\Security\MembersOnlyMiddleware;
@@ -186,8 +186,7 @@ final readonly class Kernel
     public function run(?ServerRequestInterface $request = null): void
     {
         if ($request === null) {
-            $factory = new Psr17Factory();
-            $request = new ServerRequestCreator($factory, $factory, $factory, $factory)->fromGlobals();
+            $request = ServerRequestFromGlobals::fromGlobals();
         }
 
         new ResponseEmitter()->emit($this->handle($request));

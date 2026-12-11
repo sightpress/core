@@ -132,13 +132,15 @@ final class AnalyticsRecorderTest extends TestCase
         $fixture->answer(AnalyticsFixture::request('/old-page?email=ada%40example.org'), 404);
         $fixture->answer(AnalyticsFixture::request('/caf%C3%A9'), 404);
         $fixture->answer(AnalyticsFixture::request('/' . str_repeat('a', 400)), 404);
+        $fixture->answer(AnalyticsFixture::request('/nul%00and%0D%0Abreaks%1B%7F%E2%80%AEend'), 404);
+        $fixture->answer(AnalyticsFixture::request('/bad%FFbytes'), 404);
         foreach (['/favicon.ico', '/wp-login.php', '/.env', '/apple-touch-icon.png'] as $path) {
             $fixture->answer(AnalyticsFixture::request($path), 404);
         }
 
         $hits = $fixture->rows(AnalyticsStore::HITS);
-        self::assertSame(['/old-page', '/café', '/' . str_repeat('a', 299)], array_column($hits, 'path'));
-        self::assertSame([null, null, null], array_column($hits, 'visitor_key'));
+        self::assertSame(['/old-page', '/café', '/' . str_repeat('a', 299), '/nul and breaks end', '/bad?bytes'], array_column($hits, 'path'));
+        self::assertSame([null, null, null, null, null], array_column($hits, 'visitor_key'));
     }
 
     public function testSearchesAreCountedWithTheRequestThatMadeThem(): void

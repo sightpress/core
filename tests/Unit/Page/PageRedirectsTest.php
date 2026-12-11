@@ -68,6 +68,15 @@ final class PageRedirectsTest extends TestCase
         self::assertSame($computed, $cache->computed);
     }
 
+    public function testAnAddressThatIsntUtf8HasNoRedirectAndIsNeverLookedUp(): void
+    {
+        $cache = new \SightPress\Core\Tests\Support\MemoryReadCache();
+        $redirects = new PageRedirects($this->fixture->database->entityManager, $this->fixture->repository(), $this->fixture->clock, $this->fixture, $cache);
+
+        self::assertNull($redirects->find('en-GB', "spcanary \xFF\xFE"));
+        self::assertSame(0, $cache->computed);
+    }
+
     public function testPeopleAddRedirectsThatNeverLoopNorHideAPage(): void
     {
         $this->fixture->published('News');

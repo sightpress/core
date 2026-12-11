@@ -49,4 +49,16 @@ final class AuditLogTest extends TestCase
         self::assertSame('SightPress\Core\Audit\Migrations', new AuditMigrations()->namespace());
         self::assertDirectoryExists(new AuditMigrations()->directory());
     }
+
+    public function testKeepsTextThatIsNotValidUtf8AsValidText(): void
+    {
+        $log = new AuditLog(new CoreSiteDatabase()->connection);
+
+        $log->append(new AuditEntry(new DateTimeImmutable('2026-11-16 09:00:00 UTC'), 1, 'page.saved', 'page', "4\xff", "Saved \xff\xfe“About”.", ['title' => "About \xc3\x28"]));
+
+        $entry = $log->find(new AuditFilter(), 1)[0];
+        self::assertSame(['4?', 'Saved ??“About”.', ['title' => "About \u{FFFD}("]], [$entry->entityId, $entry->summary, $entry->details]);
+        $log->append(new AuditEntry(new DateTimeImmutable('2026-11-17 09:00:00 UTC'), 1, 'acme.saved', 'thing', str_repeat('7', 80), 'Saved a thing.'));
+        self::assertSame(str_repeat('7', 60), $log->find(new AuditFilter(), 1)[0]->entityId, 'an id longer than the column is shortened');
+    }
 }

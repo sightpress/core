@@ -79,6 +79,7 @@ final class PageAddressesTest extends TestCase
         self::assertSame($home, $addresses->findIn('en-GB', '')?->page());
         self::assertSame('Sobre', $addresses->findIn('pt-PT', 'sobre')?->title());
         self::assertNull($addresses->findIn('pt-PT', 'about'));
+        self::assertNull($addresses->findIn('pt-PT', 'sobre%FF'), 'not UTF-8 once decoded');
         self::assertSame(['', '/pt-pt'], [$addresses->prefixOf('en-GB'), $addresses->prefixOf('pt-PT')]);
     }
 }
