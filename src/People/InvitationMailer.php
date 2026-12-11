@@ -53,7 +53,8 @@ final readonly class InvitationMailer
 
         $this->mail->send(new Email()
             ->to(new Address($invitation->email))
-            ->subject($this->translations->translate(new Message('{inviter} invited you to {site}', ['inviter' => $inviter, 'site' => $this->site->name]), [], $viewer->locale))
+            // The subject is one line, whatever line breaks the inviter's name holds.
+            ->subject($this->translations->translate(new Message('{inviter} invited you to {site}', ['inviter' => trim((string) preg_replace('/[\s\p{Cc}\p{Zl}\p{Zp}]+/u', ' ', $inviter)), 'site' => $this->site->name]), [], $viewer->locale))
             ->text($this->templates->render($request, '@people/email/invitation.txt.twig', $context))
             ->html($this->templates->render($request, '@people/email/invitation.html.twig', $context)));
     }

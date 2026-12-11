@@ -140,6 +140,17 @@ final class InviteHandlerTest extends TestCase
         self::assertStringContainsString('Select a role you are allowed to give.', (string) $response->getBody());
     }
 
+    public function testTheSubjectIsOneLineWhateverTheInvitersName(): void
+    {
+        $bea = $this->admin->auth->user('bea@example.org');
+        $bea->rename("Bea\r\nBcc: x@example.org\u{2028}", 'Lee', null, new \DateTimeImmutable());
+        $this->admin->auth->users->save($bea);
+
+        $this->handle($bea, ['email' => 'nia@example.org', 'role' => 'contributor', 'first_name' => 'Nia', 'last_name' => '']);
+
+        self::assertSame('Bea Bcc: x@example.org invited you to Demo', Text::of($this->admin->auth->sent[0]->getSubject()));
+    }
+
     public function testAnInviterWithoutAnAccountIsSomeone(): void
     {
         $this->handle(null, ['email' => 'nia@example.org', 'role' => 'contributor'], permissions: ['admin.access', 'user.invite']);

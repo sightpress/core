@@ -27,9 +27,10 @@ final readonly class AuditLog
             'actor_id' => $entry->actorId,
             'event_action' => $entry->action,
             'entity_type' => $entry->entityType,
-            'entity_id' => $entry->entityId,
-            'summary' => mb_substr($entry->summary, 0, 500),
-            'details' => $entry->details === [] ? null : json_encode($entry->details, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+            // Text that isn't valid UTF-8 is kept with its bad bytes replaced, never refused: the action happened.
+            'entity_id' => $entry->entityId === null ? null : mb_substr(mb_scrub($entry->entityId, 'UTF-8'), 0, 60),
+            'summary' => mb_substr(mb_scrub($entry->summary, 'UTF-8'), 0, 500),
+            'details' => $entry->details === [] ? null : json_encode($entry->details, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE),
         ], ['occurred_at' => Types::DATETIME_IMMUTABLE]);
     }
 

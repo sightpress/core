@@ -107,6 +107,19 @@ final class KernelSite
         return Services::get($this->kernel->container(), SiteContainerFactory::class)->forSite($this->site($slug));
     }
 
+    /**
+     * Forgets every rate-limit count of a site, so a test class that sends far more than a person would in a minute
+     * (one site per class, many cases) isn't answered 429 instead. Rate limits are counted in the site's database
+     * (ADR-0102), and the cache folder only before that.
+     */
+    public function forgetRateLimits(string $slug = 'demo'): void
+    {
+        $connection = Services::get($this->container($slug), Connection::class);
+        if ($connection->createSchemaManager()->tablesExist(['rate_limit'])) {
+            $connection->createQueryBuilder()->delete('rate_limit')->executeStatement();
+        }
+    }
+
     public function remove(): void
     {
         $this->project->remove();

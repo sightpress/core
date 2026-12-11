@@ -44,12 +44,16 @@ final readonly class PageRedirects
     /**
      * The redirect from an address, if there is one. Which one (or that there is none) is kept in the read cache
      * (H-2.3): addresses nobody has, asked for again and again, cost one lookup; any change to redirects drops what was
-     * kept.
+     * kept. An address that isn't valid UTF-8 (`%FF` in a link) can't be an old address, and PostgreSQL refuses to
+     * compare it, so it has none without asking.
      *
      * @phpstan-impure the answer changes when redirects do
      */
     public function find(string $locale, string $path): ?PageRedirect
     {
+        if (!mb_check_encoding($path, 'UTF-8')) {
+            return null;
+        }
         $lookup = fn (): ?int => $this->entityManager->getRepository(PageRedirect::class)->findOneBy(['locale' => $locale, 'source' => $path])?->id();
         $id = $this->cache === null ? $lookup() : $this->cache->get(self::CACHE, 'from.' . $locale . '.' . hash('xxh128', $path), $lookup);
 
