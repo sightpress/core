@@ -81,6 +81,11 @@ final class HostileContentTest extends TestCase
         Services::get($container, PageRepository::class)->flush();
     }
 
+    protected function setUp(): void
+    {
+        self::$site?->forgetRateLimits();
+    }
+
     public static function tearDownAfterClass(): void
     {
         self::$site?->remove();

@@ -80,6 +80,11 @@ final class HostileDocumentsTest extends TestCase
         self::$page = (int) $page->id();
     }
 
+    protected function setUp(): void
+    {
+        self::$site?->forgetRateLimits();
+    }
+
     public static function tearDownAfterClass(): void
     {
         self::$site?->remove();

@@ -65,6 +65,11 @@ final class HostileMailAndExportsTest extends TestCase
         self::user('admin@example.org', 'Ada', RoleName::ADMIN);
     }
 
+    protected function setUp(): void
+    {
+        self::$site?->forgetRateLimits();
+    }
+
     public static function tearDownAfterClass(): void
     {
         self::$site?->remove();

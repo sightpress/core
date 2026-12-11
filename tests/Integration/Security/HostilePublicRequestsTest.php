@@ -65,6 +65,11 @@ final class HostilePublicRequestsTest extends TestCase
         $roles->assign((int) $user->id(), $roles->findRole(RoleName::ADMIN) ?? throw new \LogicException('No admin role'));
     }
 
+    protected function setUp(): void
+    {
+        self::$site?->forgetRateLimits();
+    }
+
     public static function tearDownAfterClass(): void
     {
         self::$site?->remove();
