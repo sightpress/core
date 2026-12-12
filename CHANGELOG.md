@@ -1,5 +1,44 @@
 # Changelog
 
+## [0.7.0](https://github.com/sightpress/core/compare/0.6.0...0.7.0) (2026-12-12)
+
+
+### Features
+
+* edit a page as HTML (PE-2) ([#166](https://github.com/sightpress/core/issues/166)) ([62d5ebb](https://github.com/sightpress/core/commit/62d5ebbee0023b852eb7936b2c53035d81ebe0f5))
+* edit a page as Markdown (PE-1) ([#165](https://github.com/sightpress/core/issues/165)) ([f79a2d1](https://github.com/sightpress/core/commit/f79a2d1a44038a8c825470d1c99120d1d375e358))
+* edit a page as text only, with its two warnings (PE-3) ([#167](https://github.com/sightpress/core/issues/167)) ([1a45f27](https://github.com/sightpress/core/commit/1a45f272a49fa3956821fc5d4d6d1aabfc0e07b5))
+* page editors' foundations: block documents, refs, moved blocks and Edit as (PE-0) ([#163](https://github.com/sightpress/core/issues/163)) ([57749d8](https://github.com/sightpress/core/commit/57749d84dc1a0b6b319150b02ac0e345b933d8de))
+* public pages from a page cache that is purged the moment content changes, and module-interface 0.7 (MI-0.7, H-2.1) ([#171](https://github.com/sightpress/core/issues/171)) ([13f3368](https://github.com/sightpress/core/commit/13f336886ddf7ac6fb1d2ed2713abea0cbed9a10))
+
+
+### Bug fixes
+
+* admin pages speak the language they are shown in, and the demo site has social profiles ([#199](https://github.com/sightpress/core/issues/199)) ([90d6470](https://github.com/sightpress/core/commit/90d64703537f54632f975d557f16848b91949811))
+* changing or removing a mobile number always asks for the two-step code first ([#202](https://github.com/sightpress/core/issues/202)) ([3b71ab8](https://github.com/sightpress/core/commit/3b71ab84dc31c6659d2fb21451cc3969d7967dfe))
+* no personal data in any error message, page or log line (H-1.8) ([#180](https://github.com/sightpress/core/issues/180)) ([0882dbb](https://github.com/sightpress/core/commit/0882dbb0d69ea082c82489af2d1324b14ca78d95))
+* page cache security review (H-1.9) ([#182](https://github.com/sightpress/core/issues/182)) ([b041900](https://github.com/sightpress/core/commit/b041900c71c008a26cad26b222672ac43963e1ca))
+* shared rate limits, trusted proxies and accounts under attack (H-1.4) ([#195](https://github.com/sightpress/core/issues/195)) ([b8301f5](https://github.com/sightpress/core/commit/b8301f533a712b5b2d1ad32a898d88b280cba863))
+* SSRF guard for every outbound request (H-1.6) ([#181](https://github.com/sightpress/core/issues/181)) ([e446144](https://github.com/sightpress/core/commit/e44614496eb9cd1236113a09b95af63d10fbcf41))
+* update the assistant's help index from the documentation ([#161](https://github.com/sightpress/core/issues/161)) ([e5c92e7](https://github.com/sightpress/core/commit/e5c92e7dbe13abdff11511ea0a10eeffcb29330e))
+
+
+### Performance
+
+* admin screens read a screenful at a time on a large site (H-2.9) ([#178](https://github.com/sightpress/core/issues/178)) ([74534f7](https://github.com/sightpress/core/commit/74534f7439eb84352f6bf106065b06e24beb5d57))
+* responsive images, main picture first, image_attributes() for themes (H-2.6) ([#173](https://github.com/sightpress/core/issues/173)) ([920c1e2](https://github.com/sightpress/core/commit/920c1e2a1a629a979e05576e381169b2ccf54e6c))
+* search under 200 ms on a 10,000-page site, checked on every engine (H-2.5) ([#174](https://github.com/sightpress/core/issues/174)) ([dcd8665](https://github.com/sightpress/core/commit/dcd866551eeb8f0cdd1d93da908161b94e234560))
+* settings, menus, features, redirects and permissions from the read cache (H-2.3) ([#176](https://github.com/sightpress/core/issues/176)) ([4e3bb73](https://github.com/sightpress/core/commit/4e3bb7311b69064af8958c609489539c08daf2ae))
+* versioned immutable assets, no render-blocking scripts (H-2.8) ([#172](https://github.com/sightpress/core/issues/172)) ([25c665c](https://github.com/sightpress/core/commit/25c665cf8b36fd08506c4404c1e2f4ad4c4c7e84))
+
+
+### Documentation
+
+* a site's own daily text message cap is set with the whole provider in site:sms:set ([#198](https://github.com/sightpress/core/issues/198)) ([749f3c9](https://github.com/sightpress/core/commit/749f3c991ea157861ba6b9f24d50b895674c5253))
+* H-1.0 threat model and security review map (ADR 0094) ([#162](https://github.com/sightpress/core/issues/162)) ([682382e](https://github.com/sightpress/core/commit/682382ef8d19f6254373d2ebff89dfcb22daf092))
+* security review notes for areas 4 to 9 (H-1.2) ([#189](https://github.com/sightpress/core/issues/189)) ([2e6b706](https://github.com/sightpress/core/commit/2e6b706229b33dce3e2a9b68d07b008e50a43d95))
+* upgrade notes for 0.7.0: page cache, module opt-in, page editors, refused vulnerable packages (Q-5) ([#203](https://github.com/sightpress/core/issues/203)) ([b701fdf](https://github.com/sightpress/core/commit/b701fdf832ea784e35dd4ae41fd43ec7e7f1c2de))
+
 ## [0.6.0](https://github.com/sightpress/core/compare/0.5.0...0.6.0) (2026-12-05)
 
 
