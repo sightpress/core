@@ -5,6 +5,34 @@ then run `bin/sightpress site:migrate` before the web servers take requests agai
 
 ## To 0.7.0
 
+Run `bin/sightpress site:migrate --all` after `composer update`: it adds the page cache and rate-limit tables and
+rebuilds the search indexes. Upgrade from 0.6.2 or later, or at least know that 0.6.1 and 0.6.2 were security fixes
+([GHSA-5728-ghf2-mrqx](https://github.com/sightpress/core/security/advisories/GHSA-5728-ghf2-mrqx),
+[GHSA-qh5q-h46x-4pvf](https://github.com/sightpress/core/security/advisories/GHSA-qh5q-h46x-4pvf)); 0.7.0 has both.
+
+### Public pages come from a page cache
+
+Anonymous visitors get public pages from a cache that is purged the moment anything they show changes, so nothing has
+to be cleared by hand (`site:cache:clear` and *Site settings → Performance* can still do it). A new optional section
+`cache` in `config/tenant.php` sets it: `enabled` (default `true`), `store` (follows `session.store`; with more than
+one web server use `database` or `redis`), `ttl` (default 3600 seconds) and `shared_max_age` (what a CDN may keep,
+default 0). Leave it out to keep the defaults.
+
+- **Modules:** a module's routes are not cached until the route opts in with `cacheable: true` (module-interface
+  0.7). Modules written for 0.6 keep working and are rendered on every request, as before.
+- Signed-in people never get a cached page.
+
+### Page editors are on
+
+Besides the block view, a page can be written as one document in Markdown, HTML or text only. The three editors are
+on after the update; an admin turns them off under *Site settings → Page editors*. Every page keeps its blocks.
+
+### Composer may refuse a vulnerable package
+
+The skeleton requires `roave/security-advisories` (`dev-latest`) as a development dependency, so `composer update`
+refuses to install a package version with a known advisory. Wait for a fixed release or update the package that needs
+it; `composer audit` lists the advisories.
+
 ### Rate limits are shared by every web server, and proxies must be listed
 
 Rate limits (sign-in tries, codes, forms, text messages) were counted in files on each web server. They now follow
