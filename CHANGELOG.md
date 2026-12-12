@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.2](https://github.com/sightpress/core/compare/0.6.1...0.6.2) (2026-12-12)
+
+
+### Bug fixes
+
+* the AI assistant's address check refuses every IPv6 form of a private address ([GHSA-qh5q-h46x-4pvf](https://github.com/sightpress/core/security/advisories/GHSA-qh5q-h46x-4pvf))
+
 ## [0.6.1](https://github.com/sightpress/core/compare/0.6.0...0.6.1) (2026-12-12)
 
 
