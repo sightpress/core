@@ -1190,37 +1190,37 @@
       </segment>
     </unit>
     <unit id="45e97f3e5878c4bf">
-      <segment state="translated">
+      <segment state="final">
         <source>Text messages stopped for today on {site}</source>
         <target>Plus de textos aujourd’hui sur {site}</target>
       </segment>
     </unit>
     <unit id="1b5c7a6efea83f17">
-      <segment state="translated">
+      <segment state="final">
         <source>{site} has sent {cap, plural, one {# text message part} other {# text message parts}} today, its daily limit, so no more are sent until midnight UTC. Codes to sign in by text wait until then too.</source>
         <target>{site} a envoyé {cap, plural, one {# partie de texto} other {# parties de texto}} aujourd’hui, sa limite quotidienne : plus rien n’est envoyé avant minuit UTC. Les codes de connexion par texto attendent aussi jusque-là.</target>
       </segment>
     </unit>
     <unit id="1cd156ad55bb9669">
-      <segment state="translated">
+      <segment state="final">
         <source>Many codes to many numbers in one day can mean someone is using a form of the site to send texts at your cost. Check the latest messages under Text messages in the admin panel. Whoever runs your sites can change the daily limit.</source>
         <target>Beaucoup de codes vers beaucoup de numéros en un jour peuvent vouloir dire que quelqu’un utilise un formulaire du site pour envoyer des textos à vos frais. Vérifiez les derniers messages sous Textos dans l’administration. La personne qui gère vos sites peut changer la limite quotidienne.</target>
       </segment>
     </unit>
     <unit id="d59a4bd2bf096576">
-      <segment state="translated">
+      <segment state="final">
         <source>No more text messages are sent today.</source>
         <target>Plus aucun texto n’est envoyé aujourd’hui.</target>
       </segment>
     </unit>
     <unit id="e37081f312e11958">
-      <segment state="translated">
+      <segment state="final">
         <source>This can mean someone is using a form to send texts to many numbers. Check the latest messages below.</source>
         <target>Cela peut vouloir dire que quelqu’un utilise un formulaire pour envoyer des textos à beaucoup de numéros. Vérifiez les derniers messages ci-dessous.</target>
       </segment>
     </unit>
     <unit id="fd1790a5d8477aaa">
-      <segment state="translated">
+      <segment state="final">
         <source>This site has sent as many text messages as it may today. Try again tomorrow, or use your email address.</source>
         <target>Ce site a envoyé aujourd’hui autant de textos qu’il le peut. Réessayez demain, ou utilisez votre adresse courriel.</target>
       </segment>

@@ -1250,175 +1250,175 @@
       </segment>
     </unit>
     <unit id="ba52c80e75b2560f">
-      <segment state="translated">
+      <segment state="final">
         <source>A {label} block can only be added in the block view.</source>
         <target>Ein Block «{label}» kann nur in der Blockansicht hinzugefügt werden.</target>
       </segment>
     </unit>
     <unit id="abc300ead75ec386">
-      <segment state="translated">
+      <segment state="final">
         <source>Block {ref} is a {label} block: its type can’t be changed here. Remove it and add a new block instead.</source>
         <target>Block {ref} ist ein Block «{label}»: Sein Typ kann hier nicht geändert werden. Entfernen Sie ihn und fügen Sie stattdessen einen neuen Block hinzu.</target>
       </segment>
     </unit>
     <unit id="99fe725cfe2c71ee">
-      <segment state="translated">
+      <segment state="final">
         <source>The field “{field}” is written twice.</source>
         <target>Das Feld «{field}» steht zweimal da.</target>
       </segment>
     </unit>
     <unit id="088a29e9fb7615fd">
-      <segment state="translated">
+      <segment state="final">
         <source>There is no type of block called “{type}” on this site.</source>
         <target>Auf dieser Website gibt es keinen Blocktyp «{type}».</target>
       </segment>
     </unit>
     <unit id="b44b665fb5d6a7d6">
-      <segment state="translated">
+      <segment state="final">
         <source>This block has no field called “{field}”.</source>
         <target>Dieser Block hat kein Feld «{field}».</target>
       </segment>
     </unit>
     <unit id="66242f13eb937a18">
-      <segment state="translated">
+      <segment state="final">
         <source>This block has no place for blocks called “{place}”.</source>
         <target>Dieser Block hat keine Stelle für Blöcke namens «{place}».</target>
       </segment>
     </unit>
     <unit id="cfa4d17b1cb9c0bb">
-      <segment state="translated">
+      <segment state="final">
         <source>Write yes or no here, not “{value}”.</source>
         <target>Schreiben Sie hier yes oder no, nicht «{value}».</target>
       </segment>
     </unit>
     <unit id="e59998aa15f0bf6d">
-      <segment state="translated">
+      <segment state="final">
         <source>the new {label} block</source>
         <target>der neue Block «{label}»</target>
       </segment>
     </unit>
     <unit id="7f170eae196e763f">
-      <segment state="translated">
+      <segment state="final">
         <source>{block}: “{words}”</source>
         <target>{block}: «{words}»</target>
       </segment>
     </unit>
     <unit id="13c35b72c3ee4b8a">
-      <segment state="translated">
+      <segment state="final">
         <source>“{field}” only marks an empty item and can’t have a value. Write its fields as “{field}.name: value”.</source>
         <target>«{field}» markiert nur einen leeren Eintrag und kann keinen Wert haben. Schreiben Sie seine Felder als «{field}.name: value».</target>
       </segment>
     </unit>
     <unit id="bd0ab7e96db87a7f">
-      <segment state="translated">
+      <segment state="final">
         <source>“{key}={value}” isn’t a look this block can have.</source>
         <target>«{key}={value}» ist kein Aussehen, das dieser Block haben kann.</target>
       </segment>
     </unit>
     <unit id="53d2dfaffdb7544e">
-      <segment state="translated">
+      <segment state="final">
         <source>A {type} block has no place called “{place}”.</source>
         <target>Ein Block «{type}» hat keine Stelle namens «{place}».</target>
       </segment>
     </unit>
     <unit id="6b777cdda206ac48">
-      <segment state="translated">
+      <segment state="final">
         <source>Each block is between a start marker such as “::: block image b4” and an end marker “:::”. Keep a block’s number to keep the block, and leave it out for a new one. Text is Markdown, a heading block is one line such as “## Opening hours”, a table block is its caption and a pipe table, and other blocks are “name: value” lines. Text outside the markers becomes new blocks. Tab leaves the text box.</source>
         <target>Jeder Block steht zwischen einer Startmarkierung wie «::: block image b4» und einer Endmarkierung «:::». Behalten Sie die Nummer eines Blocks, um den Block zu behalten, und lassen Sie sie bei einem neuen weg. Text ist Markdown, ein Überschriftenblock ist eine Zeile wie «## Öffnungszeiten», ein Tabellenblock ist seine Beschriftung und eine Pipe-Tabelle, und andere Blöcke sind Zeilen «name: value». Text ausserhalb der Markierungen wird zu neuen Blöcken. Mit der Tabulatortaste verlassen Sie das Textfeld.</target>
       </segment>
     </unit>
     <unit id="407d1f7c8b1778d5">
-      <segment state="translated">
+      <segment state="final">
         <source>Say where this block goes in the block around it, with a line such as “@ columns.1” before it.</source>
         <target>Geben Sie an, wohin dieser Block im umgebenden Block gehört, mit einer Zeile wie «@ columns.1» davor.</target>
       </segment>
     </unit>
     <unit id="5c8bd8a8bb9be594">
-      <segment state="translated">
+      <segment state="final">
         <source>This line isn’t a field of the block. Write fields as “name: value”, one on each line.</source>
         <target>Diese Zeile ist kein Feld des Blocks. Schreiben Sie Felder als «name: value», eines pro Zeile.</target>
       </segment>
     </unit>
     <unit id="120ab1527b0a00f4">
-      <segment state="translated">
+      <segment state="final">
         <source>This line looks like a block marker but can’t be read. Write “::: block type” to start a block (with its number to keep it, such as “::: block image b4”) and “:::” to end it. To write three colons as text, start the line with \:::.</source>
         <target>Diese Zeile sieht wie eine Blockmarkierung aus, kann aber nicht gelesen werden. Schreiben Sie «::: block type», um einen Block zu beginnen (mit seiner Nummer, um ihn zu behalten, etwa «::: block image b4»), und «:::», um ihn zu beenden. Um drei Doppelpunkte als Text zu schreiben, beginnen Sie die Zeile mit \:::.</target>
       </segment>
     </unit>
     <unit id="c7621a34780c00b6">
-      <segment state="translated">
+      <segment state="final">
         <source>a horizontal line (---) was taken out: use a Divider block</source>
         <target>eine waagerechte Linie (---) wurde entfernt: Verwenden Sie einen Block «Trennlinie»</target>
       </segment>
     </unit>
     <unit id="a7bf3f312a9ee291">
-      <segment state="translated">
+      <segment state="final">
         <source>“{word}” can’t be read in a block marker. After the type come the block’s number (such as b4) and its looks (such as spacing=large).</source>
         <target>«{word}» kann in einer Blockmarkierung nicht gelesen werden. Nach dem Typ kommen die Nummer des Blocks (etwa b4) und sein Aussehen (etwa spacing=large).</target>
       </segment>
     </unit>
     <unit id="d8b18012c3caa491">
-      <segment state="translated">
+      <segment state="final">
         <source>a picture was taken out: pictures go in an Image block</source>
         <target>ein Bild wurde entfernt: Bilder gehören in einen Block «Bild»</target>
       </segment>
     </unit>
     <unit id="74f872b94f6cf03c">
-      <segment state="translated">
+      <segment state="final">
         <source>Each block is an &lt;sp-block&gt; element. Keep a block’s ref to keep the block, and leave it out for a new one. Text blocks are HTML, a heading block is one &lt;h2&gt; to &lt;h6&gt;, a table block is a &lt;table&gt; with its &lt;caption&gt;, other blocks have one &lt;sp-field&gt; for each field, and blocks inside a block are in &lt;sp-place&gt; elements. HTML outside the blocks becomes new blocks. What isn’t allowed in text is taken out when you save, and listed first. Tab leaves the text box.</source>
         <target>Jeder Block ist ein &lt;sp-block&gt;-Element. Behalten Sie die ref eines Blocks, um den Block zu behalten, und lassen Sie sie bei einem neuen weg. Textblöcke sind HTML, ein Überschriftenblock ist ein &lt;h2&gt; bis &lt;h6&gt;, ein Tabellenblock ist eine &lt;table&gt; mit ihrer &lt;caption&gt;, andere Blöcke haben ein &lt;sp-field&gt; pro Feld, und Blöcke in einem Block stehen in &lt;sp-place&gt;-Elementen. HTML ausserhalb der Blöcke wird zu neuen Blöcken. Was in Text nicht erlaubt ist, wird beim Speichern entfernt und vorher aufgelistet. Mit der Tabulatortaste verlassen Sie das Textfeld.</target>
       </segment>
     </unit>
     <unit id="4b7978c857eb8f19">
-      <segment state="translated">
+      <segment state="final">
         <source>{block}: a picture (&lt;{element}&gt;) is taken out when you save: pictures go in an Image block.</source>
         <target>{block}: Ein Bild (&lt;{element}&gt;) wird beim Speichern entfernt: Bilder gehören in einen Block «Bild».</target>
       </segment>
     </unit>
     <unit id="890e50ab5cbd5fd7">
-      <segment state="translated">
+      <segment state="final">
         <source>“{ref}” isn’t a block number. Block numbers are written like b4; leave ref out for a new block.</source>
         <target>«{ref}» ist keine Blocknummer. Blocknummern werden wie b4 geschrieben; lassen Sie ref bei einem neuen Block weg.</target>
       </segment>
     </unit>
     <unit id="165f6c91faad8a87">
-      <segment state="translated">
+      <segment state="final">
         <source>Each block starts with a line such as “[Block 4: Picture]” and ends with “[End of block 4]”. Keep a block’s number to keep the block; a new block starts with “[New block: Text]” and ends with “[End of new block]”. Fields are “Label: value” lines, a table is its Columns: and Row: lines with the cells split by |, and text is paragraphs, “- ” lists and links written as their words followed by the address in angle brackets, such as “Contact us &lt;https://example.org/contact&gt;”. Text outside the markers becomes text blocks. Tab leaves the text box.</source>
         <target>Jeder Block beginnt mit einer Zeile wie «[Block 4: Bild]» und endet mit «[Ende von Block 4]». Behalten Sie die Nummer eines Blocks, um den Block zu behalten; ein neuer Block beginnt mit «[Neuer Block: Text]» und endet mit «[Ende des neuen Blocks]». Felder sind Zeilen «Bezeichnung: Wert», eine Tabelle besteht aus ihren Zeilen Spalten: und Zeile: mit durch | getrennten Zellen, und Text besteht aus Absätzen, Listen mit «- » und Links als ihre Wörter, gefolgt von der Adresse in spitzen Klammern, etwa «Kontakt &lt;https://example.org/contact&gt;». Text ausserhalb der Markierungen wird zu Textblöcken. Mit der Tabulatortaste verlassen Sie das Textfeld.</target>
       </segment>
     </unit>
     <unit id="c6e59e9ab02ed25f">
-      <segment state="translated">
+      <segment state="final">
         <source>Say where this block goes in the block around it, with a line such as “[{place}]” before it.</source>
         <target>Geben Sie an, wohin dieser Block im umgebenden Block gehört, mit einer Zeile wie «[{place}]» davor.</target>
       </segment>
     </unit>
     <unit id="918a0ca8d0e3536f">
-      <segment state="translated">
+      <segment state="final">
         <source>This block has no end marker. Add a line such as “[{end}]” where it ends.</source>
         <target>Dieser Block hat keine Endmarkierung. Fügen Sie dort, wo er endet, eine Zeile wie «[{end}]» hinzu.</target>
       </segment>
     </unit>
     <unit id="afecd5e08b4a0f75">
-      <segment state="translated">
+      <segment state="final">
         <source>This line isn’t a field of the block. Write fields as “Label: value”, one on each line.</source>
         <target>Diese Zeile ist kein Feld des Blocks. Schreiben Sie Felder als «Bezeichnung: Wert», eines pro Zeile.</target>
       </segment>
     </unit>
     <unit id="4e7d54c32f53cc5e">
-      <segment state="translated">
+      <segment state="final">
         <source>This line looks like a block marker but can’t be read. A block starts with a line such as “[Block 4: Picture]” or “[New block: Text]” and ends with “[End of block 4]” or “[End of new block]”. To write a line in square brackets as text, start it with \[.</source>
         <target>Diese Zeile sieht wie eine Blockmarkierung aus, kann aber nicht gelesen werden. Ein Block beginnt mit einer Zeile wie «[Block 4: Bild]» oder «[Neuer Block: Text]» und endet mit «[Ende von Block 4]» oder «[Ende des neuen Blocks]». Um eine Zeile in eckigen Klammern als Text zu schreiben, beginnen Sie sie mit \[.</target>
       </segment>
     </unit>
     <unit id="d9fb81f1494965f6">
-      <segment state="translated">
+      <segment state="final">
         <source>This look can’t be read. Write it as “{example}”, with a look the block view offers for this block.</source>
         <target>Dieses Aussehen kann nicht gelesen werden. Schreiben Sie es als «{example}», mit einem Aussehen, das die Blockansicht für diesen Block anbietet.</target>
       </segment>
     </unit>
     <unit id="d583057e5e9c8095">
-      <segment state="translated">
+      <segment state="final">
         <source>“{type}” isn’t a kind of block on this site. Write the block’s kind as the block view names it, such as Text or Picture.</source>
         <target>«{type}» ist auf dieser Website keine Art von Block. Schreiben Sie die Art des Blocks so, wie die Blockansicht sie nennt, etwa Text oder Bild.</target>
       </segment>

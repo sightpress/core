@@ -5684,391 +5684,391 @@
       </segment>
     </unit>
     <unit id="c295a3092850ecbe">
-      <segment state="translated">
+      <segment state="final">
         <source>Edit as {editor} without saving: your changes are lost</source>
         <target>Editar como {editor} sem salvar: suas alterações serão perdidas</target>
       </segment>
     </unit>
     <unit id="87c89e7a9e74add7">
-      <segment state="translated">
+      <segment state="final">
         <source>Keep editing: nothing is saved yet</source>
         <target>Continuar editando: nada foi salvo ainda</target>
       </segment>
     </unit>
     <unit id="79aff135354cef06">
-      <segment state="translated">
+      <segment state="final">
         <source>Nothing was saved: the page’s blocks were changed after you opened this document, here or in another window. Your text is still in the box below: copy what you need, then open the page again to see the latest version.</source>
         <target>Nada foi salvo: os blocos da página foram alterados depois que você abriu este documento, aqui ou em outra janela. Seu texto continua na caixa abaixo: copie o que precisar e abra a página de novo para ver a versão mais recente.</target>
       </segment>
     </unit>
     <unit id="b3a8cdb16f55d742">
-      <segment state="translated">
+      <segment state="final">
         <source>Nothing was saved: the server received only part of the page, because it takes at most {vars} fields from a form (the server setting max_input_vars). Ask whoever runs the server to raise max_input_vars to at least {needed}.</source>
         <target>Nada foi salvo: o servidor recebeu só uma parte da página, porque aceita no máximo {vars} campos de um formulário (a configuração max_input_vars do servidor). Peça a quem administra o servidor para aumentar max_input_vars para pelo menos {needed}.</target>
       </segment>
     </unit>
     <unit id="82632116af9df4fa">
-      <segment state="translated">
+      <segment state="final">
         <source>Nothing was saved: this editor was turned off while you were writing. Copy your text from the box below, then open the page in another editor.</source>
         <target>Nada foi salvo: este editor foi desativado enquanto você escrevia. Copie seu texto da caixa abaixo e abra a página em outro editor.</target>
       </segment>
     </unit>
     <unit id="324b134f57c70c72">
-      <segment state="translated">
+      <segment state="final">
         <source>Preview</source>
         <target>Visualização</target>
       </segment>
     </unit>
     <unit id="216b5cfb3877dcb3">
-      <segment state="translated">
+      <segment state="final">
         <source>Remove them and save</source>
         <target>Removê-los e salvar</target>
       </segment>
     </unit>
     <unit id="e3d89952cce3f692">
-      <segment state="translated">
+      <segment state="final">
         <source>Replace the blocks and save</source>
         <target>Substituir os blocos e salvar</target>
       </segment>
     </unit>
     <unit id="72ed30e29a74a4d3">
-      <segment state="translated">
+      <segment state="final">
         <source>Save them before you edit the page as {editor}, or leave them out.</source>
         <target>Salve-as antes de editar a página como {editor}, ou descarte-as.</target>
       </segment>
     </unit>
     <unit id="f7d244d0c85c4e8a">
-      <segment state="translated">
+      <segment state="final">
         <source>Save, then edit as {editor}</source>
         <target>Salvar e editar como {editor}</target>
       </segment>
     </unit>
     <unit id="e773c3271f26bfb1">
-      <segment state="translated">
+      <segment state="final">
         <source>That editor is turned off on this site, so the page is shown as blocks.</source>
         <target>Esse editor está desativado neste site, por isso a página é mostrada em blocos.</target>
       </segment>
     </unit>
     <unit id="09af9c8fdd1e25c9">
-      <segment state="translated">
+      <segment state="final">
         <source>That editor is turned off on this site. Nothing was changed.</source>
         <target>Esse editor está desativado neste site. Nada foi alterado.</target>
       </segment>
     </unit>
     <unit id="5140831efab5aed5">
-      <segment state="translated">
+      <segment state="final">
         <source>The document has no block notation, so saving it replaces every block of the page in this language with new blocks made from the document. Nothing is matched with the blocks there now.</source>
         <target>O documento não tem notação de blocos, por isso salvá-lo substitui todos os blocos da página neste idioma por blocos novos feitos a partir do documento. Nada é comparado com os blocos que estão lá agora.</target>
       </segment>
     </unit>
     <unit id="568b283ae102fb27">
-      <segment state="translated">
+      <segment state="final">
         <source>The document is empty, so saving it removes every block of the page in this language.</source>
         <target>O documento está vazio, por isso salvá-lo remove todos os blocos da página neste idioma.</target>
       </segment>
     </unit>
     <unit id="b3e57ff83982b4bb">
-      <segment state="translated">
+      <segment state="final">
         <source>The page as it is now stays in its older versions, so it can be restored.</source>
         <target>A página como está agora fica nas versões anteriores, por isso pode ser restaurada.</target>
       </segment>
     </unit>
     <unit id="43bdeea8503b03d1">
-      <segment state="translated">
+      <segment state="final">
         <source>The preview shows your changes. Save the page to keep them.</source>
         <target>A visualização mostra suas alterações. Salve a página para mantê-las.</target>
       </segment>
     </unit>
     <unit id="3841a79e76b49c59">
-      <segment state="translated">
+      <segment state="final">
         <source>There is no preview while the page’s blocks have problems. The publish checks and the errors above say what to fix.</source>
         <target>Não há visualização enquanto os blocos da página tiverem problemas. As verificações de publicação e os erros acima dizem o que corrigir.</target>
       </segment>
     </unit>
     <unit id="23e807ab1210e7ea">
-      <segment state="translated">
+      <segment state="final">
         <source>These blocks aren’t in the document any more, so saving it removes them from the page.</source>
         <target>Estes blocos não estão mais no documento, por isso salvá-lo os remove da página.</target>
       </segment>
     </unit>
     <unit id="b9ecabe5b480d008">
-      <segment state="translated">
+      <segment state="final">
         <source>This block can only be changed in the block view. Here it can be moved or removed, so leave its marker empty.</source>
         <target>Este bloco só pode ser alterado na visualização de blocos. Aqui ele pode ser movido ou removido, por isso deixe a marca vazia.</target>
       </segment>
     </unit>
     <unit id="ba52c80e75b2560f">
-      <segment state="translated">
+      <segment state="final">
         <source>A {label} block can only be added in the block view.</source>
         <target>Um bloco “{label}” só pode ser adicionado na visualização de blocos.</target>
       </segment>
     </unit>
     <unit id="b3409cca5e90848d">
-      <segment state="translated">
+      <segment state="final">
         <source>Update the preview</source>
         <target>Atualizar a visualização</target>
       </segment>
     </unit>
     <unit id="b09980aaf6cfb083">
-      <segment state="translated">
+      <segment state="final">
         <source>You have changes that aren’t saved yet.</source>
         <target>Você tem alterações que ainda não foram salvas.</target>
       </segment>
     </unit>
     <unit id="66807564eb4ae264">
-      <segment state="translated">
+      <segment state="final">
         <source>Reading the document took these out. Check that you don’t need them:</source>
         <target>Ao ler o documento, isto foi retirado. Confira se você não precisa disso:</target>
       </segment>
     </unit>
     <unit id="bd0ab7e96db87a7f">
-      <segment state="translated">
+      <segment state="final">
         <source>“{key}={value}” isn’t a look this block can have.</source>
         <target>“{key}={value}” não é um aspecto que este bloco possa ter.</target>
       </segment>
     </unit>
     <unit id="6b777cdda206ac48">
-      <segment state="translated">
+      <segment state="final">
         <source>Each block is between a start marker such as “::: block image b4” and an end marker “:::”. Keep a block’s number to keep the block, and leave it out for a new one. Text is Markdown, a heading block is one line such as “## Opening hours”, a table block is its caption and a pipe table, and other blocks are “name: value” lines. Text outside the markers becomes new blocks. Tab leaves the text box.</source>
         <target>Cada bloco fica entre uma marca de início como “::: block image b4” e uma marca de fim “:::”. Mantenha o número de um bloco para manter o bloco e tire-o num bloco novo. O texto é Markdown, um bloco de título é uma linha como “## Horário”, um bloco de tabela é a legenda e uma tabela com barras, e os outros blocos são linhas “name: value”. O texto fora das marcas vira blocos novos. Tab sai da caixa de texto.</target>
       </segment>
     </unit>
     <unit id="5ace38c4a8d065c6">
-      <segment state="translated">
+      <segment state="final">
         <source>People who may edit a page can also write it as Markdown, with a short notation for blocks that aren’t text. Pages are always kept as blocks, so turning this off changes no page.</source>
         <target>Quem pode editar uma página também pode escrevê-la como Markdown, com uma notação curta para os blocos que não são texto. As páginas são sempre salvas como blocos, por isso desativar isto não altera nenhuma página.</target>
       </segment>
     </unit>
     <unit id="4db73505a3531986">
-      <segment state="translated">
+      <segment state="final">
         <source>the title of a link was taken out: say where it goes in its words</source>
         <target>o título de um link foi retirado: diga para onde ele leva nas palavras do link</target>
       </segment>
     </unit>
     <unit id="491d927237275bab">
-      <segment state="translated">
+      <segment state="final">
         <source>only text, emphasis, links and code can go in a table cell; the rest was taken out with its text kept</source>
         <target>numa célula de tabela só podem ir texto, ênfase, links e código; o resto foi retirado e o texto mantido</target>
       </segment>
     </unit>
     <unit id="a7bf3f312a9ee291">
-      <segment state="translated">
+      <segment state="final">
         <source>“{word}” can’t be read in a block marker. After the type come the block’s number (such as b4) and its looks (such as spacing=large).</source>
         <target>“{word}” não pode ser lido numa marca de bloco. Depois do tipo vêm o número do bloco (como b4) e o aspecto (como spacing=large).</target>
       </segment>
     </unit>
     <unit id="74f872b94f6cf03c">
-      <segment state="translated">
+      <segment state="final">
         <source>Each block is an &lt;sp-block&gt; element. Keep a block’s ref to keep the block, and leave it out for a new one. Text blocks are HTML, a heading block is one &lt;h2&gt; to &lt;h6&gt;, a table block is a &lt;table&gt; with its &lt;caption&gt;, other blocks have one &lt;sp-field&gt; for each field, and blocks inside a block are in &lt;sp-place&gt; elements. HTML outside the blocks becomes new blocks. What isn’t allowed in text is taken out when you save, and listed first. Tab leaves the text box.</source>
         <target>Cada bloco é um elemento &lt;sp-block&gt;. Mantenha a ref de um bloco para manter o bloco e tire-a num bloco novo. Os blocos de texto são HTML, um bloco de título é um &lt;h2&gt; a &lt;h6&gt;, um bloco de tabela é uma &lt;table&gt; com a &lt;caption&gt;, os outros blocos têm um &lt;sp-field&gt; por campo e os blocos dentro de um bloco ficam em elementos &lt;sp-place&gt;. O HTML fora dos blocos vira blocos novos. O que não é permitido no texto é retirado ao salvar, e indicado antes. Tab sai da caixa de texto.</target>
       </segment>
     </unit>
     <unit id="47e3dc809b82d391">
-      <segment state="translated">
+      <segment state="final">
         <source>People who may edit a page can also write it as HTML, with &lt;sp-block&gt; elements for its blocks. What isn’t allowed in text is taken out when the page is saved, and listed first. Pages are always kept as blocks, so turning this off changes no page.</source>
         <target>Quem pode editar uma página também pode escrevê-la como HTML, com elementos &lt;sp-block&gt; para os blocos. O que não é permitido no texto é retirado ao salvar a página, e indicado antes. As páginas são sempre salvas como blocos, por isso desativar isto não altera nenhuma página.</target>
       </segment>
     </unit>
     <unit id="9607640caf1e66e2">
-      <segment state="translated">
+      <segment state="final">
         <source>{block}: &lt;{element}&gt; is made into lines in a table cell, which holds text only; its words are kept.</source>
         <target>{block}: &lt;{element}&gt; vira linhas numa célula de tabela, que só tem texto; as palavras são mantidas.</target>
       </segment>
     </unit>
     <unit id="2c3278afb86e0015">
-      <segment state="translated">
+      <segment state="final">
         <source>{block}: &lt;{element}&gt; isn’t allowed here and is taken out when you save.</source>
         <target>{block}: &lt;{element}&gt; não é permitido aqui e é retirado ao salvar.</target>
       </segment>
     </unit>
     <unit id="0d10b4b3e0a7e72a">
-      <segment state="translated">
+      <segment state="final">
         <source>{block}: a link to a javascript: address is taken out when you save.</source>
         <target>{block}: um link para um endereço javascript: é retirado ao salvar.</target>
       </segment>
     </unit>
     <unit id="4b7978c857eb8f19">
-      <segment state="translated">
+      <segment state="final">
         <source>{block}: a picture (&lt;{element}&gt;) is taken out when you save: pictures go in an Image block.</source>
         <target>{block}: uma imagem (&lt;{element}&gt;) é retirada ao salvar: as imagens vão num bloco “Imagem”.</target>
       </segment>
     </unit>
     <unit id="1705cdb9ace5fca1">
-      <segment state="translated">
+      <segment state="final">
         <source>{block}: event handlers (such as onclick) are taken out when you save.</source>
         <target>{block}: os manipuladores de eventos (como onclick) são retirados ao salvar.</target>
       </segment>
     </unit>
     <unit id="eff76ef75a7a0f60">
-      <segment state="translated">
+      <segment state="final">
         <source>Save without what can’t be kept?</source>
         <target>Salvar sem o que não pode ficar?</target>
       </segment>
     </unit>
     <unit id="b4ec5a6315c15dc2">
-      <segment state="translated">
+      <segment state="final">
         <source>Saving takes these out of what you wrote. Check that you don’t need them:</source>
         <target>Ao salvar, isto é retirado do que você escreveu. Confira se você não precisa disso:</target>
       </segment>
     </unit>
     <unit id="dcbce998c23859aa">
-      <segment state="translated">
+      <segment state="final">
         <source>Take them out and save</source>
         <target>Retirar e salvar</target>
       </segment>
     </unit>
     <unit id="ae5bb6a939eae04b">
-      <segment state="translated">
+      <segment state="final">
         <source>A convenience editor for quick plain writing. It doesn’t support text formats such as bold, colours or the language of a phrase: a text block or table changed in it loses its formatting, and people are warned before they write and again before they save. Pages are always kept as blocks, so turning this off changes no page.</source>
         <target>Um editor prático para escrever rápido e sem formatação. Não suporta formatos de texto como o negrito, as cores ou o idioma de uma frase: um bloco de texto ou uma tabela alterados nele perdem a formatação, e você é avisado antes de escrever e de novo antes de salvar. As páginas são sempre salvas como blocos, por isso desativar isto não altera nenhuma página.</target>
       </segment>
     </unit>
     <unit id="165f6c91faad8a87">
-      <segment state="translated">
+      <segment state="final">
         <source>Each block starts with a line such as “[Block 4: Picture]” and ends with “[End of block 4]”. Keep a block’s number to keep the block; a new block starts with “[New block: Text]” and ends with “[End of new block]”. Fields are “Label: value” lines, a table is its Columns: and Row: lines with the cells split by |, and text is paragraphs, “- ” lists and links written as their words followed by the address in angle brackets, such as “Contact us &lt;https://example.org/contact&gt;”. Text outside the markers becomes text blocks. Tab leaves the text box.</source>
         <target>Cada bloco começa com uma linha como “[Bloco 4: Imagem]” e termina com “[Fim do bloco 4]”. Mantenha o número de um bloco para manter o bloco; um bloco novo começa com “[Bloco novo: Texto]” e termina com “[Fim do bloco novo]”. Os campos são linhas “Rótulo: valor”, uma tabela são as linhas Colunas: e Linha: com as células separadas por |, e o texto são parágrafos, listas com “- ” e links escritos com as palavras seguidas do endereço entre colchetes angulares, como “Fale conosco &lt;https://example.org/contact&gt;”. O texto fora das marcas vira blocos de texto. Tab sai da caixa de texto.</target>
       </segment>
     </unit>
     <unit id="f35618ba2f3fdf59">
-      <segment state="translated">
+      <segment state="final">
         <source>The text-only editor doesn’t support text formats such as bold, colours or the language of a phrase. Any text block or table you change here loses its formatting. To keep it, use Blocks, HTML or Markdown.</source>
         <target>O editor só de texto não suporta formatos de texto como o negrito, as cores ou o idioma de uma frase. Qualquer bloco de texto ou tabela que você alterar aqui perde a formatação. Para mantê-la, use Blocos, HTML ou Markdown.</target>
       </segment>
     </unit>
     <unit id="8ff5f3742491a8c9">
-      <segment state="translated">
+      <segment state="final">
         <source>Save without the formatting</source>
         <target>Salvar sem a formatação</target>
       </segment>
     </unit>
     <unit id="5b66654324fbb1a7">
-      <segment state="translated">
+      <segment state="final">
         <source>Save without the formatting?</source>
         <target>Salvar sem a formatação?</target>
       </segment>
     </unit>
     <unit id="43095535ccc383fd">
-      <segment state="translated">
+      <segment state="final">
         <source>These blocks also lose the language of a phrase (lang), so screen readers may read those words in the wrong voice:</source>
         <target>Estes blocos também perdem o idioma de uma frase (lang), por isso os leitores de tela podem ler essas palavras com a voz errada:</target>
       </segment>
     </unit>
     <unit id="afecd5e08b4a0f75">
-      <segment state="translated">
+      <segment state="final">
         <source>This line isn’t a field of the block. Write fields as “Label: value”, one on each line.</source>
         <target>Esta linha não é um campo do bloco. Escreva os campos como “Rótulo: valor”, um por linha.</target>
       </segment>
     </unit>
     <unit id="d9fb81f1494965f6">
-      <segment state="translated">
+      <segment state="final">
         <source>This look can’t be read. Write it as “{example}”, with a look the block view offers for this block.</source>
         <target>Este aspecto não pode ser lido. Escreva-o como “{example}”, com um aspecto que a visualização de blocos ofereça para este bloco.</target>
       </segment>
     </unit>
     <unit id="4857524bc1f07dfe">
-      <segment state="translated">
+      <segment state="final">
         <source>Look, {option}</source>
         <target>Aspecto, {option}</target>
       </segment>
     </unit>
     <unit id="85363eb49b6f80d6">
-      <segment state="translated">
+      <segment state="final">
         <source>This end marker has no block to end. To write a line in square brackets as text, start it with \[.</source>
         <target>Esta marca de fim não tem nenhum bloco para terminar. Para escrever uma linha entre colchetes como texto, comece-a com \[.</target>
       </segment>
     </unit>
     <unit id="4e7d54c32f53cc5e">
-      <segment state="translated">
+      <segment state="final">
         <source>This line looks like a block marker but can’t be read. A block starts with a line such as “[Block 4: Picture]” or “[New block: Text]” and ends with “[End of block 4]” or “[End of new block]”. To write a line in square brackets as text, start it with \[.</source>
         <target>Esta linha parece uma marca de bloco, mas não pode ser lida. Um bloco começa com uma linha como “[Bloco 4: Imagem]” ou “[Bloco novo: Texto]” e termina com “[Fim do bloco 4]” ou “[Fim do bloco novo]”. Para escrever uma linha entre colchetes como texto, comece-a com \[.</target>
       </segment>
     </unit>
     <unit id="d583057e5e9c8095">
-      <segment state="translated">
+      <segment state="final">
         <source>“{type}” isn’t a kind of block on this site. Write the block’s kind as the block view names it, such as Text or Picture.</source>
         <target>“{type}” não é um tipo de bloco deste site. Escreva o tipo do bloco como a visualização de blocos o chama, por exemplo Texto ou Imagem.</target>
       </segment>
     </unit>
     <unit id="9a828f88cdb69f57">
-      <segment state="translated">
+      <segment state="final">
         <source>highlighting</source>
         <target>realce</target>
       </segment>
     </unit>
     <unit id="a37928fcdc3416bf">
-      <segment state="translated">
+      <segment state="final">
         <source>A page updates by itself the moment anything it shows changes: publishing a page, a menu, the site settings, the theme or a feature. Someone who is signed in always gets the page made fresh.</source>
         <target>Uma página se atualiza sozinha assim que muda algo do que ela mostra: publicar uma página, um menu, as configurações do site, o tema ou um recurso. Quem está conectado sempre recebe a página feita na hora.</target>
       </segment>
     </unit>
     <unit id="6c266036d29fc446">
-      <segment state="translated">
+      <segment state="final">
         <source>Clear the page cache</source>
         <target>Limpar o cache de páginas</target>
       </segment>
     </unit>
     <unit id="bd984d7809ee311c">
-      <segment state="translated">
+      <segment state="final">
         <source>Every page is made again for each visit. Whoever runs your sites can turn it on.</source>
         <target>Cada página é feita de novo a cada visita. Quem administra os seus sites pode ativá-la.</target>
       </segment>
     </unit>
     <unit id="b6bda8609f27cc4b">
-      <segment state="translated">
+      <segment state="final">
         <source>Every server of the site shares what is kept.</source>
         <target>Todos os servidores do site compartilham o que é guardado.</target>
       </segment>
     </unit>
     <unit id="e40b73d4151ddff0">
-      <segment state="translated">
+      <segment state="final">
         <source>Manage performance</source>
         <target>Gerenciar o desempenho</target>
       </segment>
     </unit>
     <unit id="a05f488755000cbb">
-      <segment state="translated">
+      <segment state="final">
         <source>See how pages are kept ready and clear the page cache.</source>
         <target>Ver como as páginas ficam prontas e limpar o cache de páginas.</target>
       </segment>
     </unit>
     <unit id="ba3677664bb1c24d">
-      <segment state="translated">
+      <segment state="final">
         <source>The page cache is cleared. Each page is made again the next time someone visits it.</source>
         <target>O cache de páginas foi limpo. Cada página é feita de novo na próxima vez que alguém a visitar.</target>
       </segment>
     </unit>
     <unit id="d11be7e304743466">
-      <segment state="translated">
+      <segment state="final">
         <source>You only need this after a change made outside the site, for example a file changed on the server. Every page is made again the next time someone visits it, so the site may be slower for a few minutes.</source>
         <target>Você só precisa disto depois de uma mudança feita fora do site, por exemplo um arquivo alterado no servidor. Cada página é feita de novo na próxima vez que alguém a visitar, então o site pode ficar mais lento por alguns minutos.</target>
       </segment>
     </unit>
     <unit id="1b5c7a6efea83f17">
-      <segment state="translated">
+      <segment state="final">
         <source>{site} has sent {cap, plural, one {# text message part} other {# text message parts}} today, its daily limit, so no more are sent until midnight UTC. Codes to sign in by text wait until then too.</source>
         <target>{site} enviou hoje {cap, plural, one {# parte de mensagem de texto} other {# partes de mensagens de texto}}, o seu limite diário, por isso não envia mais até a meia-noite UTC. Os códigos para entrar por mensagem de texto também esperam até lá.</target>
       </segment>
     </unit>
     <unit id="1cd156ad55bb9669">
-      <segment state="translated">
+      <segment state="final">
         <source>Many codes to many numbers in one day can mean someone is using a form of the site to send texts at your cost. Check the latest messages under Text messages in the admin panel. Whoever runs your sites can change the daily limit.</source>
         <target>Muitos códigos para muitos números em um dia podem significar que alguém está usando um formulário do site para enviar mensagens de texto à sua custa. Verifique as últimas mensagens em Mensagens de texto, no painel de administração. Quem administra os seus sites pode alterar o limite diário.</target>
       </segment>
     </unit>
     <unit id="9b2eb7b950386f80">
-      <segment state="translated">
+      <segment state="final">
         <source>Sent today: {used, number} of {cap, number} message parts (the daily limit, until midnight UTC).</source>
         <target>Enviadas hoje: {used, number} de {cap, number} partes de mensagem (o limite diário, até a meia-noite UTC).</target>
       </segment>
     </unit>
     <unit id="e37081f312e11958">
-      <segment state="translated">
+      <segment state="final">
         <source>This can mean someone is using a form to send texts to many numbers. Check the latest messages below.</source>
         <target>Isto pode significar que alguém está usando um formulário para enviar mensagens de texto para muitos números. Verifique as últimas mensagens abaixo.</target>
       </segment>
     </unit>
     <unit id="fd1790a5d8477aaa">
-      <segment state="translated">
+      <segment state="final">
         <source>This site has sent as many text messages as it may today. Try again tomorrow, or use your email address.</source>
         <target>Este site já enviou hoje todas as mensagens de texto que pode. Tente amanhã ou use o seu endereço de e-mail.</target>
       </segment>

@@ -13862,1237 +13862,1237 @@
       </segment>
     </unit>
     <unit id="ba52c80e75b2560f">
-      <segment state="translated">
+      <segment state="final">
         <source>A {label} block can only be added in the block view.</source>
         <target>Un bloque «{label}» solo se puede añadir en la vista de bloques.</target>
       </segment>
     </unit>
     <unit id="abc300ead75ec386">
-      <segment state="translated">
+      <segment state="final">
         <source>Block {ref} is a {label} block: its type can’t be changed here. Remove it and add a new block instead.</source>
         <target>El bloque {ref} es un bloque «{label}»: aquí no se puede cambiar su tipo. Quítalo y añade un bloque nuevo.</target>
       </segment>
     </unit>
     <unit id="d55e53b5b580197b">
-      <segment state="translated">
+      <segment state="final">
         <source>Block {ref} is in the document twice. To copy a block, leave the number out of the copy.</source>
         <target>El bloque {ref} está dos veces en el documento. Para copiar un bloque, quita el número de la copia.</target>
       </segment>
     </unit>
     <unit id="5120fd7004f0bfc1">
-      <segment state="translated">
+      <segment state="final">
         <source>Blocks can be at most {max} deep inside other blocks.</source>
         <target>Los bloques pueden estar como mucho {max} niveles dentro de otros bloques.</target>
       </segment>
     </unit>
     <unit id="0ea26364820b87a8">
-      <segment state="translated">
+      <segment state="final">
         <source>Edit as</source>
         <target>Editar como</target>
       </segment>
     </unit>
     <unit id="c295a3092850ecbe">
-      <segment state="translated">
+      <segment state="final">
         <source>Edit as {editor} without saving: your changes are lost</source>
         <target>Editar como {editor} sin guardar: se pierden tus cambios</target>
       </segment>
     </unit>
     <unit id="87c89e7a9e74add7">
-      <segment state="translated">
+      <segment state="final">
         <source>Keep editing: nothing is saved yet</source>
         <target>Seguir editando: todavía no se ha guardado nada</target>
       </segment>
     </unit>
     <unit id="04083f6c9ce0afa2">
-      <segment state="translated">
+      <segment state="final">
         <source>Line {line}, {block}: {problem}</source>
         <target>Línea {line}, {block}: {problem}</target>
       </segment>
     </unit>
     <unit id="f9b901d333410d51">
-      <segment state="translated">
+      <segment state="final">
         <source>Line {line}: {problem}</source>
         <target>Línea {line}: {problem}</target>
       </segment>
     </unit>
     <unit id="b11c9047f3512271">
-      <segment state="translated">
+      <segment state="final">
         <source>Moved</source>
         <target>Movido</target>
       </segment>
     </unit>
     <unit id="57c599dc597666b0">
-      <segment state="translated">
+      <segment state="final">
         <source>Moved here from block {from}.</source>
         <target>Venía del bloque {from}.</target>
       </segment>
     </unit>
     <unit id="79aff135354cef06">
-      <segment state="translated">
+      <segment state="final">
         <source>Nothing was saved: the page’s blocks were changed after you opened this document, here or in another window. Your text is still in the box below: copy what you need, then open the page again to see the latest version.</source>
         <target>No se ha guardado nada: los bloques de la página cambiaron después de que abrieras este documento, aquí o en otra ventana. Tu texto sigue en el cuadro de abajo: copia lo que necesites y vuelve a abrir la página para ver la última versión.</target>
       </segment>
     </unit>
     <unit id="b3a8cdb16f55d742">
-      <segment state="translated">
+      <segment state="final">
         <source>Nothing was saved: the server received only part of the page, because it takes at most {vars} fields from a form (the server setting max_input_vars). Ask whoever runs the server to raise max_input_vars to at least {needed}.</source>
         <target>No se ha guardado nada: el servidor recibió solo una parte de la página, porque acepta como mucho {vars} campos de un formulario (el ajuste max_input_vars del servidor). Pide a quien gestiona el servidor que suba max_input_vars a {needed} como mínimo.</target>
       </segment>
     </unit>
     <unit id="82632116af9df4fa">
-      <segment state="translated">
+      <segment state="final">
         <source>Nothing was saved: this editor was turned off while you were writing. Copy your text from the box below, then open the page in another editor.</source>
         <target>No se ha guardado nada: este editor se desactivó mientras escribías. Copia tu texto del cuadro de abajo y abre la página en otro editor.</target>
       </segment>
     </unit>
     <unit id="e9204e5ac37c968a">
-      <segment state="translated">
+      <segment state="final">
         <source>Place on the page</source>
         <target>Lugar en la página</target>
       </segment>
     </unit>
     <unit id="324b134f57c70c72">
-      <segment state="translated">
+      <segment state="final">
         <source>Preview</source>
         <target>Vista previa</target>
       </segment>
     </unit>
     <unit id="66807564eb4ae264">
-      <segment state="translated">
+      <segment state="final">
         <source>Reading the document took these out. Check that you don’t need them:</source>
         <target>Al leer el documento se quitó lo siguiente. Comprueba que no lo necesitas:</target>
       </segment>
     </unit>
     <unit id="583f4702320db648">
-      <segment state="translated">
+      <segment state="final">
         <source>Remove blocks from the page?</source>
         <target>¿Quitar bloques de la página?</target>
       </segment>
     </unit>
     <unit id="216b5cfb3877dcb3">
-      <segment state="translated">
+      <segment state="final">
         <source>Remove them and save</source>
         <target>Quitarlos y guardar</target>
       </segment>
     </unit>
     <unit id="1f16d1c24ecbe7fa">
-      <segment state="translated">
+      <segment state="final">
         <source>Replace every block of the page?</source>
         <target>¿Reemplazar todos los bloques de la página?</target>
       </segment>
     </unit>
     <unit id="e3d89952cce3f692">
-      <segment state="translated">
+      <segment state="final">
         <source>Replace the blocks and save</source>
         <target>Reemplazar los bloques y guardar</target>
       </segment>
     </unit>
     <unit id="72ed30e29a74a4d3">
-      <segment state="translated">
+      <segment state="final">
         <source>Save them before you edit the page as {editor}, or leave them out.</source>
         <target>Guárdalos antes de editar la página como {editor}, o descártalos.</target>
       </segment>
     </unit>
     <unit id="f7d244d0c85c4e8a">
-      <segment state="translated">
+      <segment state="final">
         <source>Save, then edit as {editor}</source>
         <target>Guardar y editar como {editor}</target>
       </segment>
     </unit>
     <unit id="e773c3271f26bfb1">
-      <segment state="translated">
+      <segment state="final">
         <source>That editor is turned off on this site, so the page is shown as blocks.</source>
         <target>Ese editor está desactivado en este sitio, así que la página se muestra en bloques.</target>
       </segment>
     </unit>
     <unit id="09af9c8fdd1e25c9">
-      <segment state="translated">
+      <segment state="final">
         <source>That editor is turned off on this site. Nothing was changed.</source>
         <target>Ese editor está desactivado en este sitio. No se ha cambiado nada.</target>
       </segment>
     </unit>
     <unit id="5140831efab5aed5">
-      <segment state="translated">
+      <segment state="final">
         <source>The document has no block notation, so saving it replaces every block of the page in this language with new blocks made from the document. Nothing is matched with the blocks there now.</source>
         <target>El documento no tiene notación de bloques, así que al guardarlo se reemplazan todos los bloques de la página en este idioma por bloques nuevos hechos a partir del documento. No se compara nada con los bloques que hay ahora.</target>
       </segment>
     </unit>
     <unit id="630df203d2e7fd4e">
-      <segment state="translated">
+      <segment state="final">
         <source>The document has {count, plural, one {# problem} other {# problems}}:</source>
         <target>El documento tiene {count, plural, one {# problema} other {# problemas}}:</target>
       </segment>
     </unit>
     <unit id="9f41255c8dacda7f">
-      <segment state="translated">
+      <segment state="final">
         <source>The document has {count} blocks, more than the {max} a page can have. Split it into more pages.</source>
         <target>El documento tiene {count} bloques, más de los {max} que puede tener una página. Divídelo en más páginas.</target>
       </segment>
     </unit>
     <unit id="568b283ae102fb27">
-      <segment state="translated">
+      <segment state="final">
         <source>The document is empty, so saving it removes every block of the page in this language.</source>
         <target>El documento está vacío, así que al guardarlo se quitan todos los bloques de la página en este idioma.</target>
       </segment>
     </unit>
     <unit id="cf9e77018bdd8410">
-      <segment state="translated">
+      <segment state="final">
         <source>The document is longer than the {max} characters a page can have. Split it into more pages.</source>
         <target>El documento es más largo que los {max} caracteres que puede tener una página. Divídelo en más páginas.</target>
       </segment>
     </unit>
     <unit id="99fe725cfe2c71ee">
-      <segment state="translated">
+      <segment state="final">
         <source>The field “{field}” is written twice.</source>
         <target>El campo «{field}» está escrito dos veces.</target>
       </segment>
     </unit>
     <unit id="b3e57ff83982b4bb">
-      <segment state="translated">
+      <segment state="final">
         <source>The page as it is now stays in its older versions, so it can be restored.</source>
         <target>La página tal como está ahora queda en sus versiones anteriores, así que se puede restaurar.</target>
       </segment>
     </unit>
     <unit id="ed4b9d233f9fa823">
-      <segment state="translated">
+      <segment state="final">
         <source>The page as {editor}</source>
         <target>La página como {editor}</target>
       </segment>
     </unit>
     <unit id="9714e29454e1522a">
-      <segment state="translated">
+      <segment state="final">
         <source>The page’s blocks as they will look</source>
         <target>Los bloques de la página tal como se verán</target>
       </segment>
     </unit>
     <unit id="43bdeea8503b03d1">
-      <segment state="translated">
+      <segment state="final">
         <source>The preview shows your changes. Save the page to keep them.</source>
         <target>La vista previa muestra tus cambios. Guarda la página para conservarlos.</target>
       </segment>
     </unit>
     <unit id="d0be458a13f45302">
-      <segment state="translated">
+      <segment state="final">
         <source>There is no block {ref} on this page. To add a new block, leave its number out.</source>
         <target>No hay ningún bloque {ref} en esta página. Para añadir un bloque nuevo, quita su número.</target>
       </segment>
     </unit>
     <unit id="3841a79e76b49c59">
-      <segment state="translated">
+      <segment state="final">
         <source>There is no preview while the page’s blocks have problems. The publish checks and the errors above say what to fix.</source>
         <target>No hay vista previa mientras los bloques de la página tengan problemas. Las comprobaciones de publicación y los errores de arriba dicen qué corregir.</target>
       </segment>
     </unit>
     <unit id="088a29e9fb7615fd">
-      <segment state="translated">
+      <segment state="final">
         <source>There is no type of block called “{type}” on this site.</source>
         <target>En este sitio no hay ningún tipo de bloque llamado «{type}».</target>
       </segment>
     </unit>
     <unit id="23e807ab1210e7ea">
-      <segment state="translated">
+      <segment state="final">
         <source>These blocks aren’t in the document any more, so saving it removes them from the page.</source>
         <target>Estos bloques ya no están en el documento, así que al guardarlo se quitan de la página.</target>
       </segment>
     </unit>
     <unit id="74b3ee35f3118d2b">
-      <segment state="translated">
+      <segment state="final">
         <source>These blocks go:</source>
         <target>Se van estos bloques:</target>
       </segment>
     </unit>
     <unit id="b9ecabe5b480d008">
-      <segment state="translated">
+      <segment state="final">
         <source>This block can only be changed in the block view. Here it can be moved or removed, so leave its marker empty.</source>
         <target>Este bloque solo se puede cambiar en la vista de bloques. Aquí se puede mover o quitar, así que deja su marca vacía.</target>
       </segment>
     </unit>
     <unit id="b44b665fb5d6a7d6">
-      <segment state="translated">
+      <segment state="final">
         <source>This block has no field called “{field}”.</source>
         <target>Este bloque no tiene ningún campo llamado «{field}».</target>
       </segment>
     </unit>
     <unit id="66242f13eb937a18">
-      <segment state="translated">
+      <segment state="final">
         <source>This block has no place for blocks called “{place}”.</source>
         <target>Este bloque no tiene ningún lugar para bloques llamado «{place}».</target>
       </segment>
     </unit>
     <unit id="b3409cca5e90848d">
-      <segment state="translated">
+      <segment state="final">
         <source>Update the preview</source>
         <target>Actualizar la vista previa</target>
       </segment>
     </unit>
     <unit id="cfa4d17b1cb9c0bb">
-      <segment state="translated">
+      <segment state="final">
         <source>Write yes or no here, not “{value}”.</source>
         <target>Escribe aquí yes o no, no «{value}».</target>
       </segment>
     </unit>
     <unit id="b09980aaf6cfb083">
-      <segment state="translated">
+      <segment state="final">
         <source>You have changes that aren’t saved yet.</source>
         <target>Tienes cambios que todavía no se han guardado.</target>
       </segment>
     </unit>
     <unit id="cf5ae74c8466b484">
-      <segment state="translated">
+      <segment state="final">
         <source>block {number} ({label})</source>
         <target>bloque {number} ({label})</target>
       </segment>
     </unit>
     <unit id="e59998aa15f0bf6d">
-      <segment state="translated">
+      <segment state="final">
         <source>the new {label} block</source>
         <target>el nuevo bloque «{label}»</target>
       </segment>
     </unit>
     <unit id="7f170eae196e763f">
-      <segment state="translated">
+      <segment state="final">
         <source>{block}: “{words}”</source>
         <target>{block}: «{words}»</target>
       </segment>
     </unit>
     <unit id="abeec695b899d344">
-      <segment state="translated">
+      <segment state="final">
         <source>{saved} {moved, plural, one {# block was moved.} other {# blocks were moved.}}</source>
         <target>{saved} {moved, plural, one {Se movió # bloque.} other {Se movieron # bloques.}}</target>
       </segment>
     </unit>
     <unit id="13c35b72c3ee4b8a">
-      <segment state="translated">
+      <segment state="final">
         <source>“{field}” only marks an empty item and can’t have a value. Write its fields as “{field}.name: value”.</source>
         <target>«{field}» solo marca un elemento vacío y no puede tener valor. Escribe sus campos como «{field}.name: value».</target>
       </segment>
     </unit>
     <unit id="bd0ab7e96db87a7f">
-      <segment state="translated">
+      <segment state="final">
         <source>“{key}={value}” isn’t a look this block can have.</source>
         <target>«{key}={value}» no es un aspecto que este bloque pueda tener.</target>
       </segment>
     </unit>
     <unit id="92d7119139148f42">
-      <segment state="translated">
+      <segment state="final">
         <source>A block can’t start inside this one: only blocks that hold blocks, such as columns, can. End this block with its end marker first.</source>
         <target>Aquí dentro no puede empezar un bloque: solo pueden los bloques que contienen bloques, como las columnas. Cierra antes este bloque con su marca de fin.</target>
       </segment>
     </unit>
     <unit id="45bbdd7c0a743655">
-      <segment state="translated">
+      <segment state="final">
         <source>A block inside another needs a shorter marker: this one has {inner} colons, the block it is in {outer}.</source>
         <target>Un bloque dentro de otro necesita una marca más corta: esta tiene {inner} dos puntos y el bloque que la contiene, {outer}.</target>
       </segment>
     </unit>
     <unit id="8a5170518b506b1c">
-      <segment state="translated">
+      <segment state="final">
         <source>A table block holds one table and nothing after it. Move this after the block’s end marker (:::).</source>
         <target>Un bloque de tabla contiene una tabla y nada después. Mueve esto después de la marca de fin del bloque (:::).</target>
       </segment>
     </unit>
     <unit id="f7742acb54f24769">
-      <segment state="translated">
+      <segment state="final">
         <source>A table can’t be inside a text block. Move it after the text block’s end marker (:::), where it becomes a table block.</source>
         <target>Una tabla no puede estar dentro de un bloque de texto. Muévela después de la marca de fin del bloque de texto (:::), donde se convierte en un bloque de tabla.</target>
       </segment>
     </unit>
     <unit id="53d2dfaffdb7544e">
-      <segment state="translated">
+      <segment state="final">
         <source>A {type} block has no place called “{place}”.</source>
         <target>Un bloque «{type}» no tiene ningún lugar llamado «{place}».</target>
       </segment>
     </unit>
     <unit id="6b777cdda206ac48">
-      <segment state="translated">
+      <segment state="final">
         <source>Each block is between a start marker such as “::: block image b4” and an end marker “:::”. Keep a block’s number to keep the block, and leave it out for a new one. Text is Markdown, a heading block is one line such as “## Opening hours”, a table block is its caption and a pipe table, and other blocks are “name: value” lines. Text outside the markers becomes new blocks. Tab leaves the text box.</source>
         <target>Cada bloque está entre una marca de inicio como «::: block image b4» y una marca de fin «:::». Conserva el número de un bloque para conservar el bloque y quítalo en uno nuevo. El texto es Markdown, un bloque de título es una línea como «## Horario», un bloque de tabla es su leyenda y una tabla con barras, y los demás bloques son líneas «name: value». El texto fuera de las marcas se convierte en bloques nuevos. Tab sale del cuadro de texto.</target>
       </segment>
     </unit>
     <unit id="8a4d8fe5a927f812">
-      <segment state="translated">
+      <segment state="final">
         <source>Let people edit pages as Markdown</source>
         <target>Permitir editar páginas como Markdown</target>
       </segment>
     </unit>
     <unit id="6cec5d3cdf72170d">
-      <segment state="translated">
+      <segment state="final">
         <source>Line {line}, {block}: {what}.</source>
         <target>Línea {line}, {block}: {what}.</target>
       </segment>
     </unit>
     <unit id="3e86d74552f71324">
-      <segment state="translated">
+      <segment state="final">
         <source>Line {line}: {what}.</source>
         <target>Línea {line}: {what}.</target>
       </segment>
     </unit>
     <unit id="0e52f6b9d02515c5">
-      <segment state="translated">
+      <segment state="final">
         <source>Markdown</source>
         <target>Markdown</target>
       </segment>
     </unit>
     <unit id="5ace38c4a8d065c6">
-      <segment state="translated">
+      <segment state="final">
         <source>People who may edit a page can also write it as Markdown, with a short notation for blocks that aren’t text. Pages are always kept as blocks, so turning this off changes no page.</source>
         <target>Quien puede editar una página también puede escribirla como Markdown, con una notación breve para los bloques que no son texto. Las páginas siempre se guardan como bloques, así que desactivarlo no cambia ninguna página.</target>
       </segment>
     </unit>
     <unit id="407d1f7c8b1778d5">
-      <segment state="translated">
+      <segment state="final">
         <source>Say where this block goes in the block around it, with a line such as “@ columns.1” before it.</source>
         <target>Indica dónde va este bloque dentro del bloque que lo rodea, con una línea como «@ columns.1» antes.</target>
       </segment>
     </unit>
     <unit id="94fee4d007c99825">
-      <segment state="translated">
+      <segment state="final">
         <source>The page title is the only level-1 heading. Start a heading with ## to ###### instead of #.</source>
         <target>El título de la página es el único título de nivel 1. Empieza los títulos con ## a ###### en lugar de #.</target>
       </segment>
     </unit>
     <unit id="fb30041fcbf50ae5">
-      <segment state="translated">
+      <segment state="final">
         <source>The separator row has {aligns, plural, one {# column} other {# columns}}, but the heading row above it has {count}. Give each column one --- (or :---: or ---:).</source>
         <target>La fila separadora tiene {aligns, plural, one {# columna} other {# columnas}}, pero la fila de títulos de encima tiene {count}. Pon un --- (o :---: o ---:) por columna.</target>
       </segment>
     </unit>
     <unit id="973a1da4235b3542">
-      <segment state="translated">
+      <segment state="final">
         <source>This block has no end marker. Add a line with {fence} where it ends.</source>
         <target>Este bloque no tiene marca de fin. Añade una línea con {fence} donde termina.</target>
       </segment>
     </unit>
     <unit id="78416c093d7d3539">
-      <segment state="translated">
+      <segment state="final">
         <source>This end marker has no block to end. To write three colons as text, start the line with \:::.</source>
         <target>Esta marca de fin no tiene ningún bloque que cerrar. Para escribir tres dos puntos como texto, empieza la línea con \:::.</target>
       </segment>
     </unit>
     <unit id="8fccac038f0b5c82">
-      <segment state="translated">
+      <segment state="final">
         <source>This end marker has {colons} colons, but the block it would end (line {line}) started with {fence}.</source>
         <target>Esta marca de fin tiene {colons} dos puntos, pero el bloque que cerraría (línea {line}) empezó con {fence}.</target>
       </segment>
     </unit>
     <unit id="7b0c36a6d9d70f33">
-      <segment state="translated">
+      <segment state="final">
         <source>This line comes right after a table but has no vertical bars. Leave an empty line after the table, or write the row with its bars.</source>
         <target>Esta línea va justo después de una tabla pero no tiene barras verticales. Deja una línea vacía después de la tabla, o escribe la fila con sus barras.</target>
       </segment>
     </unit>
     <unit id="5c8bd8a8bb9be594">
-      <segment state="translated">
+      <segment state="final">
         <source>This line isn’t a field of the block. Write fields as “name: value”, one on each line.</source>
         <target>Esta línea no es un campo del bloque. Escribe los campos como «name: value», uno por línea.</target>
       </segment>
     </unit>
     <unit id="120ab1527b0a00f4">
-      <segment state="translated">
+      <segment state="final">
         <source>This line looks like a block marker but can’t be read. Write “::: block type” to start a block (with its number to keep it, such as “::: block image b4”) and “:::” to end it. To write three colons as text, start the line with \:::.</source>
         <target>Esta línea parece una marca de bloque, pero no se puede leer. Escribe «::: block type» para empezar un bloque (con su número para conservarlo, como «::: block image b4») y «:::» para cerrarlo. Para escribir tres dos puntos como texto, empieza la línea con \:::.</target>
       </segment>
     </unit>
     <unit id="14e4d268f7357257">
-      <segment state="translated">
+      <segment state="final">
         <source>This row has {cells, plural, one {# cell} other {# cells}}, but the table has {count, plural, one {# column} other {# columns}}. Write one cell for each column, an empty one as | |.</source>
         <target>Esta fila tiene {cells, plural, one {# celda} other {# celdas}}, pero la tabla tiene {count, plural, one {# columna} other {# columnas}}. Escribe una celda por columna, una vacía como | |.</target>
       </segment>
     </unit>
     <unit id="bac5484298cffd4d">
-      <segment state="translated">
+      <segment state="final">
         <source>a heading is plain text, so its formatting was taken out</source>
         <target>un título es texto sin formato, así que se quitó su formato</target>
       </segment>
     </unit>
     <unit id="c7621a34780c00b6">
-      <segment state="translated">
+      <segment state="final">
         <source>a horizontal line (---) was taken out: use a Divider block</source>
         <target>se quitó una línea horizontal (---): usa un bloque «Línea divisoria»</target>
       </segment>
     </unit>
     <unit id="491d927237275bab">
-      <segment state="translated">
+      <segment state="final">
         <source>only text, emphasis, links and code can go in a table cell; the rest was taken out with its text kept</source>
         <target>en una celda de tabla solo pueden ir texto, énfasis, enlaces y código; lo demás se quitó y se conservó su texto</target>
       </segment>
     </unit>
     <unit id="4db73505a3531986">
-      <segment state="translated">
+      <segment state="final">
         <source>the title of a link was taken out: say where it goes in its words</source>
         <target>se quitó el título de un enlace: di adónde lleva con sus palabras</target>
       </segment>
     </unit>
     <unit id="a7bf3f312a9ee291">
-      <segment state="translated">
+      <segment state="final">
         <source>“{word}” can’t be read in a block marker. After the type come the block’s number (such as b4) and its looks (such as spacing=large).</source>
         <target>«{word}» no se puede leer en una marca de bloque. Después del tipo van el número del bloque (como b4) y su aspecto (como spacing=large).</target>
       </segment>
     </unit>
     <unit id="d8b18012c3caa491">
-      <segment state="translated">
+      <segment state="final">
         <source>a picture was taken out: pictures go in an Image block</source>
         <target>se quitó una imagen: las imágenes van en un bloque «Imagen»</target>
       </segment>
     </unit>
     <unit id="ee5ace756def2927">
-      <segment state="translated">
+      <segment state="final">
         <source>A block inside another block must be inside an &lt;sp-place&gt;, such as &lt;sp-place name="columns.1"&gt;.</source>
         <target>Un bloque dentro de otro bloque tiene que estar dentro de un &lt;sp-place&gt;, como &lt;sp-place name="columns.1"&gt;.</target>
       </segment>
     </unit>
     <unit id="e280f0299f45d777">
-      <segment state="translated">
+      <segment state="final">
         <source>A heading block holds one heading, such as &lt;h2&gt;Opening hours&lt;/h2&gt;.</source>
         <target>Un bloque de título contiene un título, como &lt;h2&gt;Horario&lt;/h2&gt;.</target>
       </segment>
     </unit>
     <unit id="7d6fecb7264014cf">
-      <segment state="translated">
+      <segment state="final">
         <source>A table block holds one &lt;table&gt; and nothing else.</source>
         <target>Un bloque de tabla contiene una &lt;table&gt; y nada más.</target>
       </segment>
     </unit>
     <unit id="615e928f3d43040a">
-      <segment state="translated">
+      <segment state="final">
         <source>A table can have only one heading row, but this one has {count} in its &lt;thead&gt;. Make the others ordinary rows.</source>
         <target>Una tabla solo puede tener una fila de títulos, pero esta tiene {count} en su &lt;thead&gt;. Convierte las demás en filas normales.</target>
       </segment>
     </unit>
     <unit id="7d0bb6931da8ff7e">
-      <segment state="translated">
+      <segment state="final">
         <source>A table can’t be inside a text block. Move it after the text block’s &lt;/sp-block&gt;, where it becomes a table block.</source>
         <target>Una tabla no puede estar dentro de un bloque de texto. Muévela después del &lt;/sp-block&gt; del bloque de texto, donde se convierte en un bloque de tabla.</target>
       </segment>
     </unit>
     <unit id="92d5eabcc6def086">
-      <segment state="translated">
+      <segment state="final">
         <source>An &lt;sp-field&gt; can only be inside an &lt;sp-block&gt;.</source>
         <target>Un &lt;sp-field&gt; solo puede estar dentro de un &lt;sp-block&gt;.</target>
       </segment>
     </unit>
     <unit id="6143b44f53833a21">
-      <segment state="translated">
+      <segment state="final">
         <source>An &lt;sp-place&gt; can only be inside a block that holds blocks, such as columns.</source>
         <target>Un &lt;sp-place&gt; solo puede estar dentro de un bloque que contiene bloques, como las columnas.</target>
       </segment>
     </unit>
     <unit id="bc0dcf5fa6436642">
-      <segment state="translated">
+      <segment state="final">
         <source>Column {column} of the heading row is merged with other cells ({span}). Split it into one cell for each column.</source>
         <target>La columna {column} de la fila de títulos está combinada con otras celdas ({span}). Divídela en una celda por columna.</target>
       </segment>
     </unit>
     <unit id="74f872b94f6cf03c">
-      <segment state="translated">
+      <segment state="final">
         <source>Each block is an &lt;sp-block&gt; element. Keep a block’s ref to keep the block, and leave it out for a new one. Text blocks are HTML, a heading block is one &lt;h2&gt; to &lt;h6&gt;, a table block is a &lt;table&gt; with its &lt;caption&gt;, other blocks have one &lt;sp-field&gt; for each field, and blocks inside a block are in &lt;sp-place&gt; elements. HTML outside the blocks becomes new blocks. What isn’t allowed in text is taken out when you save, and listed first. Tab leaves the text box.</source>
         <target>Cada bloque es un elemento &lt;sp-block&gt;. Conserva la ref de un bloque para conservar el bloque y quítala en uno nuevo. Los bloques de texto son HTML, un bloque de título es un &lt;h2&gt; a &lt;h6&gt;, un bloque de tabla es una &lt;table&gt; con su &lt;caption&gt;, los demás bloques tienen un &lt;sp-field&gt; por campo y los bloques dentro de un bloque están en elementos &lt;sp-place&gt;. El HTML fuera de los bloques se convierte en bloques nuevos. Lo que no se permite en el texto se quita al guardar, y antes se indica. Tab sale del cuadro de texto.</target>
       </segment>
     </unit>
     <unit id="07239dbd2a1a1dd7">
-      <segment state="translated">
+      <segment state="final">
         <source>HTML</source>
         <target>HTML</target>
       </segment>
     </unit>
     <unit id="1c3a171af20d825a">
-      <segment state="translated">
+      <segment state="final">
         <source>Let people edit pages as HTML</source>
         <target>Permitir editar páginas como HTML</target>
       </segment>
     </unit>
     <unit id="47e3dc809b82d391">
-      <segment state="translated">
+      <segment state="final">
         <source>People who may edit a page can also write it as HTML, with &lt;sp-block&gt; elements for its blocks. What isn’t allowed in text is taken out when the page is saved, and listed first. Pages are always kept as blocks, so turning this off changes no page.</source>
         <target>Quien puede editar una página también puede escribirla como HTML, con elementos &lt;sp-block&gt; para sus bloques. Lo que no se permite en el texto se quita al guardar la página, y antes se indica. Las páginas siempre se guardan como bloques, así que desactivarlo no cambia ninguna página.</target>
       </segment>
     </unit>
     <unit id="888d9625b155068b">
-      <segment state="translated">
+      <segment state="final">
         <source>Row {row} has {cells, plural, one {# cell} other {# cells}}, but the table has {count, plural, one {# column} other {# columns}}. Give every row one cell for each column; an empty one is &lt;td&gt;&lt;/td&gt;.</source>
         <target>La fila {row} tiene {cells, plural, one {# celda} other {# celdas}}, pero la tabla tiene {count, plural, one {# columna} other {# columnas}}. Pon en cada fila una celda por columna; una vacía es &lt;td&gt;&lt;/td&gt;.</target>
       </segment>
     </unit>
     <unit id="ad96c2beda66cd0c">
-      <segment state="translated">
+      <segment state="final">
         <source>Row {row}, column {column} has a table inside it. Tables can’t be put inside tables: make it a table of its own.</source>
         <target>La fila {row}, columna {column} tiene una tabla dentro. No se pueden poner tablas dentro de tablas: hazla una tabla aparte.</target>
       </segment>
     </unit>
     <unit id="b5bb994030a497c4">
-      <segment state="translated">
+      <segment state="final">
         <source>Row {row}, column {column} is merged with other cells ({span}). Split it into one cell for each column and row.</source>
         <target>La fila {row}, columna {column} está combinada con otras celdas ({span}). Divídela en una celda por columna y fila.</target>
       </segment>
     </unit>
     <unit id="f4e31be7df35e9d1">
-      <segment state="translated">
+      <segment state="final">
         <source>Some rows start with a heading cell (&lt;th&gt;) and some don’t. Start every row with one, so its first cell names the row, or none.</source>
         <target>Algunas filas empiezan con una celda de título (&lt;th&gt;) y otras no. Empieza todas las filas con una, para que su primera celda nombre la fila, o ninguna.</target>
       </segment>
     </unit>
     <unit id="cbf2b10b94f70b85">
-      <segment state="translated">
+      <segment state="final">
         <source>The page title is the only level-1 heading. Use &lt;h2&gt; to &lt;h6&gt; instead of &lt;h1&gt;.</source>
         <target>El título de la página es el único título de nivel 1. Usa &lt;h2&gt; a &lt;h6&gt; en lugar de &lt;h1&gt;.</target>
       </segment>
     </unit>
     <unit id="1b084fdbae52d584">
-      <segment state="translated">
+      <segment state="final">
         <source>This &lt;/sp-block&gt; has no &lt;sp-block&gt; before it.</source>
         <target>Este &lt;/sp-block&gt; no tiene ningún &lt;sp-block&gt; antes.</target>
       </segment>
     </unit>
     <unit id="3b21e332e45849bb">
-      <segment state="translated">
+      <segment state="final">
         <source>This &lt;/sp-field&gt; has no &lt;sp-field&gt; before it.</source>
         <target>Este &lt;/sp-field&gt; no tiene ningún &lt;sp-field&gt; antes.</target>
       </segment>
     </unit>
     <unit id="505149ec88e41232">
-      <segment state="translated">
+      <segment state="final">
         <source>This &lt;/sp-place&gt; has no &lt;sp-place&gt; before it.</source>
         <target>Este &lt;/sp-place&gt; no tiene ningún &lt;sp-place&gt; antes.</target>
       </segment>
     </unit>
     <unit id="36c4fce9363496df">
-      <segment state="translated">
+      <segment state="final">
         <source>This &lt;sp-block&gt; has no &lt;/sp-block&gt; to end it.</source>
         <target>Este &lt;sp-block&gt; no tiene ningún &lt;/sp-block&gt; que lo cierre.</target>
       </segment>
     </unit>
     <unit id="0ef9f88f56012f40">
-      <segment state="translated">
+      <segment state="final">
         <source>This &lt;sp-block&gt; needs a type, such as type="image".</source>
         <target>Este &lt;sp-block&gt; necesita un tipo, como type="image".</target>
       </segment>
     </unit>
     <unit id="a6c1eeedd6fe9465">
-      <segment state="translated">
+      <segment state="final">
         <source>This &lt;sp-field&gt; has no &lt;/sp-field&gt; after it.</source>
         <target>Este &lt;sp-field&gt; no tiene ningún &lt;/sp-field&gt; después.</target>
       </segment>
     </unit>
     <unit id="302ce83e519ba0c8">
-      <segment state="translated">
+      <segment state="final">
         <source>This block’s values go in &lt;sp-field name="…"&gt;…&lt;/sp-field&gt; elements; there can’t be other text or HTML in it.</source>
         <target>Los valores de este bloque van en elementos &lt;sp-field name="…"&gt;…&lt;/sp-field&gt;; no puede haber otro texto ni HTML dentro.</target>
       </segment>
     </unit>
     <unit id="a0607a83ca0fabea">
-      <segment state="translated">
+      <segment state="final">
         <source>{block}, row {row}, column {column}</source>
         <target>{block}, fila {row}, columna {column}</target>
       </segment>
     </unit>
     <unit id="9607640caf1e66e2">
-      <segment state="translated">
+      <segment state="final">
         <source>{block}: &lt;{element}&gt; is made into lines in a table cell, which holds text only; its words are kept.</source>
         <target>{block}: &lt;{element}&gt; se convierte en líneas en una celda de tabla, que solo contiene texto; sus palabras se conservan.</target>
       </segment>
     </unit>
     <unit id="2c3278afb86e0015">
-      <segment state="translated">
+      <segment state="final">
         <source>{block}: &lt;{element}&gt; isn’t allowed here and is taken out when you save.</source>
         <target>{block}: &lt;{element}&gt; no se permite aquí y se quita al guardar.</target>
       </segment>
     </unit>
     <unit id="f46a1f0281321f23">
-      <segment state="translated">
+      <segment state="final">
         <source>{block}: a caption is plain text, so its formatting was taken out.</source>
         <target>{block}: una leyenda es texto sin formato, así que se quitó su formato.</target>
       </segment>
     </unit>
     <unit id="32c58ca5bae88e21">
-      <segment state="translated">
+      <segment state="final">
         <source>{block}: a column heading is plain text, so its formatting was taken out.</source>
         <target>{block}: un título de columna es texto sin formato, así que se quitó su formato.</target>
       </segment>
     </unit>
     <unit id="ac3e0252f55639fb">
-      <segment state="translated">
+      <segment state="final">
         <source>{block}: a heading is plain text, so its formatting was taken out.</source>
         <target>{block}: un título es texto sin formato, así que se quitó su formato.</target>
       </segment>
     </unit>
     <unit id="0d10b4b3e0a7e72a">
-      <segment state="translated">
+      <segment state="final">
         <source>{block}: a link to a javascript: address is taken out when you save.</source>
         <target>{block}: un enlace a una dirección javascript: se quita al guardar.</target>
       </segment>
     </unit>
     <unit id="4b7978c857eb8f19">
-      <segment state="translated">
+      <segment state="final">
         <source>{block}: a picture (&lt;{element}&gt;) is taken out when you save: pictures go in an Image block.</source>
         <target>{block}: una imagen (&lt;{element}&gt;) se quita al guardar: las imágenes van en un bloque «Imagen».</target>
       </segment>
     </unit>
     <unit id="1705cdb9ace5fca1">
-      <segment state="translated">
+      <segment state="final">
         <source>{block}: event handlers (such as onclick) are taken out when you save.</source>
         <target>{block}: los manejadores de eventos (como onclick) se quitan al guardar.</target>
       </segment>
     </unit>
     <unit id="33fa62476385370c">
-      <segment state="translated">
+      <segment state="final">
         <source>{block}: the rows of the table’s &lt;tfoot&gt; became its last rows.</source>
         <target>{block}: las filas del &lt;tfoot&gt; de la tabla pasaron a ser sus últimas filas.</target>
       </segment>
     </unit>
     <unit id="890e50ab5cbd5fd7">
-      <segment state="translated">
+      <segment state="final">
         <source>“{ref}” isn’t a block number. Block numbers are written like b4; leave ref out for a new block.</source>
         <target>«{ref}» no es un número de bloque. Los números de bloque se escriben como b4; quita ref en un bloque nuevo.</target>
       </segment>
     </unit>
     <unit id="eff76ef75a7a0f60">
-      <segment state="translated">
+      <segment state="final">
         <source>Save without what can’t be kept?</source>
         <target>¿Guardar sin lo que no se puede conservar?</target>
       </segment>
     </unit>
     <unit id="b4ec5a6315c15dc2">
-      <segment state="translated">
+      <segment state="final">
         <source>Saving takes these out of what you wrote. Check that you don’t need them:</source>
         <target>Al guardar se quita lo siguiente de lo que escribiste. Comprueba que no lo necesitas:</target>
       </segment>
     </unit>
     <unit id="dcbce998c23859aa">
-      <segment state="translated">
+      <segment state="final">
         <source>Take them out and save</source>
         <target>Quitarlos y guardar</target>
       </segment>
     </unit>
     <unit id="ae5bb6a939eae04b">
-      <segment state="translated">
+      <segment state="final">
         <source>A convenience editor for quick plain writing. It doesn’t support text formats such as bold, colours or the language of a phrase: a text block or table changed in it loses its formatting, and people are warned before they write and again before they save. Pages are always kept as blocks, so turning this off changes no page.</source>
         <target>Un editor práctico para escribir rápido y sin formato. No admite formatos de texto como la negrita, los colores o el idioma de una frase: un bloque de texto o una tabla que se cambie en él pierde su formato, y se avisa antes de escribir y otra vez antes de guardar. Las páginas siempre se guardan como bloques, así que desactivarlo no cambia ninguna página.</target>
       </segment>
     </unit>
     <unit id="9d597870c4b3f76d">
-      <segment state="translated">
+      <segment state="final">
         <source>Alignment</source>
         <target>Alineación</target>
       </segment>
     </unit>
     <unit id="a9a586350be0759e">
-      <segment state="translated">
+      <segment state="final">
         <source>Block {number}, {place}, block {index}: {type}</source>
         <target>Bloque {number}, {place}, bloque {index}: {type}</target>
       </segment>
     </unit>
     <unit id="54790cf514c8b1b7">
-      <segment state="translated">
+      <segment state="final">
         <source>Block {number}: {type}</source>
         <target>Bloque {number}: {type}</target>
       </segment>
     </unit>
     <unit id="165f6c91faad8a87">
-      <segment state="translated">
+      <segment state="final">
         <source>Each block starts with a line such as “[Block 4: Picture]” and ends with “[End of block 4]”. Keep a block’s number to keep the block; a new block starts with “[New block: Text]” and ends with “[End of new block]”. Fields are “Label: value” lines, a table is its Columns: and Row: lines with the cells split by |, and text is paragraphs, “- ” lists and links written as their words followed by the address in angle brackets, such as “Contact us &lt;https://example.org/contact&gt;”. Text outside the markers becomes text blocks. Tab leaves the text box.</source>
         <target>Cada bloque empieza con una línea como «[Bloque 4: Imagen]» y termina con «[Fin del bloque 4]». Conserva el número de un bloque para conservar el bloque; un bloque nuevo empieza con «[Bloque nuevo: Texto]» y termina con «[Fin del bloque nuevo]». Los campos son líneas «Etiqueta: valor», una tabla son sus líneas Columnas: y Fila: con las celdas separadas por |, y el texto son párrafos, listas con «- » y enlaces escritos como sus palabras seguidas de la dirección entre ángulos, como «Contacto &lt;https://example.org/contact&gt;». El texto fuera de las marcas se convierte en bloques de texto. Tab sale del cuadro de texto.</target>
       </segment>
     </unit>
     <unit id="ba693ccd9197a96a">
-      <segment state="translated">
+      <segment state="final">
         <source>End of block {number}</source>
         <target>Fin del bloque {number}</target>
       </segment>
     </unit>
     <unit id="ac45ee15ae815d61">
-      <segment state="translated">
+      <segment state="final">
         <source>End of new block</source>
         <target>Fin del bloque nuevo</target>
       </segment>
     </unit>
     <unit id="cfc0f22c9dfe3fd3">
-      <segment state="translated">
+      <segment state="final">
         <source>First column is headings</source>
         <target>La primera columna son títulos</target>
       </segment>
     </unit>
     <unit id="24050a5bc744e326">
-      <segment state="translated">
+      <segment state="final">
         <source>Let people edit pages as text only</source>
         <target>Permitir editar páginas solo como texto</target>
       </segment>
     </unit>
     <unit id="98fa630e4ed7099e">
-      <segment state="translated">
+      <segment state="final">
         <source>Level: {level}</source>
         <target>Nivel: {level}</target>
       </segment>
     </unit>
     <unit id="4857524bc1f07dfe">
-      <segment state="translated">
+      <segment state="final">
         <source>Look, {option}</source>
         <target>Aspecto, {option}</target>
       </segment>
     </unit>
     <unit id="d81db932a0170dc4">
-      <segment state="translated">
+      <segment state="final">
         <source>New block: {type}</source>
         <target>Bloque nuevo: {type}</target>
       </segment>
     </unit>
     <unit id="8ff5f3742491a8c9">
-      <segment state="translated">
+      <segment state="final">
         <source>Save without the formatting</source>
         <target>Guardar sin el formato</target>
       </segment>
     </unit>
     <unit id="5b66654324fbb1a7">
-      <segment state="translated">
+      <segment state="final">
         <source>Save without the formatting?</source>
         <target>¿Guardar sin el formato?</target>
       </segment>
     </unit>
     <unit id="c6e59e9ab02ed25f">
-      <segment state="translated">
+      <segment state="final">
         <source>Say where this block goes in the block around it, with a line such as “[{place}]” before it.</source>
         <target>Indica dónde va este bloque dentro del bloque que lo rodea, con una línea como «[{place}]» antes.</target>
       </segment>
     </unit>
     <unit id="4f0064b6769a7986">
-      <segment state="translated">
+      <segment state="final">
         <source>Text only (no formatting)</source>
         <target>Solo texto (sin formato)</target>
       </segment>
     </unit>
     <unit id="1101660c4dab56c7">
-      <segment state="translated">
+      <segment state="final">
         <source>The Alignment: line has {aligns, plural, one {# column} other {# columns}}, but the table has {count}. Write start, center or end for each column.</source>
         <target>La línea Alineación: tiene {aligns, plural, one {# columna} other {# columnas}}, pero la tabla tiene {count}. Escribe start, center o end para cada columna.</target>
       </segment>
     </unit>
     <unit id="31513bc1b82a011e">
-      <segment state="translated">
+      <segment state="final">
         <source>The level of a heading is a number from 2 to 6.</source>
         <target>El nivel de un título es un número del 2 al 6.</target>
       </segment>
     </unit>
     <unit id="88686fed14d1fef6">
-      <segment state="translated">
+      <segment state="final">
         <source>The text-only editor doesn’t keep text formats, so these blocks lose theirs:</source>
         <target>El editor de solo texto no conserva los formatos de texto, así que estos bloques pierden los suyos:</target>
       </segment>
     </unit>
     <unit id="f35618ba2f3fdf59">
-      <segment state="translated">
+      <segment state="final">
         <source>The text-only editor doesn’t support text formats such as bold, colours or the language of a phrase. Any text block or table you change here loses its formatting. To keep it, use Blocks, HTML or Markdown.</source>
         <target>El editor de solo texto no admite formatos de texto como la negrita, los colores o el idioma de una frase. Cualquier bloque de texto o tabla que cambies aquí pierde su formato. Para conservarlo, usa Bloques, HTML o Markdown.</target>
       </segment>
     </unit>
     <unit id="43095535ccc383fd">
-      <segment state="translated">
+      <segment state="final">
         <source>These blocks also lose the language of a phrase (lang), so screen readers may read those words in the wrong voice:</source>
         <target>Estos bloques también pierden el idioma de una frase (lang), así que los lectores de pantalla pueden leer esas palabras con la voz equivocada:</target>
       </segment>
     </unit>
     <unit id="918a0ca8d0e3536f">
-      <segment state="translated">
+      <segment state="final">
         <source>This block has no end marker. Add a line such as “[{end}]” where it ends.</source>
         <target>Este bloque no tiene marca de fin. Añade una línea como «[{end}]» donde termina.</target>
       </segment>
     </unit>
     <unit id="45c1a62a5025db48">
-      <segment state="translated">
+      <segment state="final">
         <source>This end marker doesn’t match the block that is open here, which starts on line {line}.</source>
         <target>Esta marca de fin no corresponde al bloque abierto aquí, que empieza en la línea {line}.</target>
       </segment>
     </unit>
     <unit id="85363eb49b6f80d6">
-      <segment state="translated">
+      <segment state="final">
         <source>This end marker has no block to end. To write a line in square brackets as text, start it with \[.</source>
         <target>Esta marca de fin no tiene ningún bloque que cerrar. Para escribir una línea entre corchetes como texto, empiézala con \[.</target>
       </segment>
     </unit>
     <unit id="afecd5e08b4a0f75">
-      <segment state="translated">
+      <segment state="final">
         <source>This line isn’t a field of the block. Write fields as “Label: value”, one on each line.</source>
         <target>Esta línea no es un campo del bloque. Escribe los campos como «Etiqueta: valor», uno por línea.</target>
       </segment>
     </unit>
     <unit id="a4efb61a8a2a7ac0">
-      <segment state="translated">
+      <segment state="final">
         <source>This line isn’t part of a table. A table is written with Caption:, First column is headings:, Alignment:, Columns: and Row: lines.</source>
         <target>Esta línea no es parte de una tabla. Una tabla se escribe con las líneas Leyenda:, La primera columna son títulos:, Alineación:, Columnas: y Fila:.</target>
       </segment>
     </unit>
     <unit id="4e7d54c32f53cc5e">
-      <segment state="translated">
+      <segment state="final">
         <source>This line looks like a block marker but can’t be read. A block starts with a line such as “[Block 4: Picture]” or “[New block: Text]” and ends with “[End of block 4]” or “[End of new block]”. To write a line in square brackets as text, start it with \[.</source>
         <target>Esta línea parece una marca de bloque, pero no se puede leer. Un bloque empieza con una línea como «[Bloque 4: Imagen]» o «[Bloque nuevo: Texto]» y termina con «[Fin del bloque 4]» o «[Fin del bloque nuevo]». Para escribir una línea entre corchetes como texto, empiézala con \[.</target>
       </segment>
     </unit>
     <unit id="d9fb81f1494965f6">
-      <segment state="translated">
+      <segment state="final">
         <source>This look can’t be read. Write it as “{example}”, with a look the block view offers for this block.</source>
         <target>Este aspecto no se puede leer. Escríbelo como «{example}», con un aspecto que la vista de bloques ofrezca para este bloque.</target>
       </segment>
     </unit>
     <unit id="cd900d275670c6c6">
-      <segment state="translated">
+      <segment state="final">
         <source>This row has {cells, plural, one {# cell} other {# cells}}, but the table has {count, plural, one {# column} other {# columns}}. Split the cells with |, an empty one between two bars.</source>
         <target>Esta fila tiene {cells, plural, one {# celda} other {# celdas}}, pero la tabla tiene {count, plural, one {# columna} other {# columnas}}. Separa las celdas con |, una vacía entre dos barras.</target>
       </segment>
     </unit>
     <unit id="323beb81f41e5b48">
-      <segment state="translated">
+      <segment state="final">
         <source>Write the table’s column headings on a Columns: line before its rows.</source>
         <target>Escribe los títulos de las columnas de la tabla en una línea Columnas: antes de sus filas.</target>
       </segment>
     </unit>
     <unit id="2805f92820dee1b3">
-      <segment state="translated">
+      <segment state="final">
         <source>abbreviations</source>
         <target>abreviaturas</target>
       </segment>
     </unit>
     <unit id="e0007a5bca8d9158">
-      <segment state="translated">
+      <segment state="final">
         <source>bold</source>
         <target>negrita</target>
       </segment>
     </unit>
     <unit id="5694d08a2e53ffca">
-      <segment state="translated">
+      <segment state="final">
         <source>code</source>
         <target>código</target>
       </segment>
     </unit>
     <unit id="9a1ee26aaed43b39">
-      <segment state="translated">
+      <segment state="final">
         <source>colours</source>
         <target>colores</target>
       </segment>
     </unit>
     <unit id="e79693b8f070b472">
-      <segment state="translated">
+      <segment state="final">
         <source>crossing out</source>
         <target>tachado</target>
       </segment>
     </unit>
     <unit id="b7441952ebe95ade">
-      <segment state="translated">
+      <segment state="final">
         <source>headings in the text</source>
         <target>títulos dentro del texto</target>
       </segment>
     </unit>
     <unit id="9a828f88cdb69f57">
-      <segment state="translated">
+      <segment state="final">
         <source>highlighting</source>
         <target>resaltado</target>
       </segment>
     </unit>
     <unit id="d5b4f5ebbccbf44a">
-      <segment state="translated">
+      <segment state="final">
         <source>italics</source>
         <target>cursiva</target>
       </segment>
     </unit>
     <unit id="37a6482867683ee3">
-      <segment state="translated">
+      <segment state="final">
         <source>quotes</source>
         <target>citas</target>
       </segment>
     </unit>
     <unit id="c727d843effd6af2">
-      <segment state="translated">
+      <segment state="final">
         <source>small print</source>
         <target>letra pequeña</target>
       </segment>
     </unit>
     <unit id="364aabc2d0becca6">
-      <segment state="translated">
+      <segment state="final">
         <source>subscript and superscript</source>
         <target>subíndice y superíndice</target>
       </segment>
     </unit>
     <unit id="dd98923c53ac335b">
-      <segment state="translated">
+      <segment state="final">
         <source>text kept as typed (pre)</source>
         <target>texto tal como se escribió (pre)</target>
       </segment>
     </unit>
     <unit id="8d6e486cc4ca42d8">
-      <segment state="translated">
+      <segment state="final">
         <source>the direction of a phrase (dir)</source>
         <target>la dirección de una frase (dir)</target>
       </segment>
     </unit>
     <unit id="4d6e4112e12892e3">
-      <segment state="translated">
+      <segment state="final">
         <source>the language of a phrase (lang)</source>
         <target>el idioma de una frase (lang)</target>
       </segment>
     </unit>
     <unit id="88907049b2f4676a">
-      <segment state="translated">
+      <segment state="final">
         <source>underlining</source>
         <target>subrayado</target>
       </segment>
     </unit>
     <unit id="ab6b750fa03d9434">
-      <segment state="translated">
+      <segment state="final">
         <source>{block} loses: {formats}</source>
         <target>{block} pierde: {formats}</target>
       </segment>
     </unit>
     <unit id="d583057e5e9c8095">
-      <segment state="translated">
+      <segment state="final">
         <source>“{type}” isn’t a kind of block on this site. Write the block’s kind as the block view names it, such as Text or Picture.</source>
         <target>«{type}» no es un tipo de bloque de este sitio. Escribe el tipo de bloque como lo llama la vista de bloques, como Texto o Imagen.</target>
       </segment>
     </unit>
     <unit id="097d823e67b46433">
-      <segment state="translated">
+      <segment state="final">
         <source>A network that delivers the site’s pages may show a page up to {seconds} seconds old.</source>
         <target>Una red que entrega las páginas del sitio puede mostrar una página de hasta {seconds} segundos de antigüedad.</target>
       </segment>
     </unit>
     <unit id="a37928fcdc3416bf">
-      <segment state="translated">
+      <segment state="final">
         <source>A page updates by itself the moment anything it shows changes: publishing a page, a menu, the site settings, the theme or a feature. Someone who is signed in always gets the page made fresh.</source>
         <target>Una página se actualiza sola en cuanto cambia algo de lo que muestra: publicar una página, un menú, la configuración del sitio, el tema o una función. Quien ha iniciado sesión siempre recibe la página recién hecha.</target>
       </segment>
     </unit>
     <unit id="6c266036d29fc446">
-      <segment state="translated">
+      <segment state="final">
         <source>Clear the page cache</source>
         <target>Vaciar la caché de páginas</target>
       </segment>
     </unit>
     <unit id="0c3e317c8b048cf8">
-      <segment state="translated">
+      <segment state="final">
         <source>Each page is also made again at least every {minutes} minutes.</source>
         <target>Además, cada página se vuelve a hacer al menos cada {minutes} minutos.</target>
       </segment>
     </unit>
     <unit id="bd984d7809ee311c">
-      <segment state="translated">
+      <segment state="final">
         <source>Every page is made again for each visit. Whoever runs your sites can turn it on.</source>
         <target>Cada página se vuelve a hacer en cada visita. Quien gestiona sus sitios puede activarla.</target>
       </segment>
     </unit>
     <unit id="b6bda8609f27cc4b">
-      <segment state="translated">
+      <segment state="final">
         <source>Every server of the site shares what is kept.</source>
         <target>Todos los servidores del sitio comparten lo que se guarda.</target>
       </segment>
     </unit>
     <unit id="e40b73d4151ddff0">
-      <segment state="translated">
+      <segment state="final">
         <source>Manage performance</source>
         <target>Gestionar el rendimiento</target>
       </segment>
     </unit>
     <unit id="23b71e1753a10a4e">
-      <segment state="translated">
+      <segment state="final">
         <source>Page cache</source>
         <target>Caché de páginas</target>
       </segment>
     </unit>
     <unit id="5c362a6ed557fed8">
-      <segment state="translated">
+      <segment state="final">
         <source>Pages are kept ready after their first visit, so visitors get them at once without the site making them again.</source>
         <target>Las páginas se tienen listas tras su primera visita, así que los visitantes las reciben al instante sin que el sitio las vuelva a hacer.</target>
       </segment>
     </unit>
     <unit id="442aded87a55aa8c">
-      <segment state="translated">
+      <segment state="final">
         <source>Performance</source>
         <target>Rendimiento</target>
       </segment>
     </unit>
     <unit id="a05f488755000cbb">
-      <segment state="translated">
+      <segment state="final">
         <source>See how pages are kept ready and clear the page cache.</source>
         <target>Ver cómo se tienen listas las páginas y vaciar la caché de páginas.</target>
       </segment>
     </unit>
     <unit id="ba3677664bb1c24d">
-      <segment state="translated">
+      <segment state="final">
         <source>The page cache is cleared. Each page is made again the next time someone visits it.</source>
         <target>La caché de páginas está vacía. Cada página se vuelve a hacer la próxima vez que alguien la visite.</target>
       </segment>
     </unit>
     <unit id="d11be7e304743466">
-      <segment state="translated">
+      <segment state="final">
         <source>You only need this after a change made outside the site, for example a file changed on the server. Every page is made again the next time someone visits it, so the site may be slower for a few minutes.</source>
         <target>Solo lo necesita tras un cambio hecho fuera del sitio, por ejemplo un archivo cambiado en el servidor. Cada página se vuelve a hacer la próxima vez que alguien la visite, así que el sitio puede ir más lento unos minutos.</target>
       </segment>
     </unit>
     <unit id="e570371173b456fb">
-      <segment state="translated">
+      <segment state="final">
         <source>Find the page it goes under</source>
         <target>Buscar la página debajo de la que va</target>
       </segment>
     </unit>
     <unit id="46c1c2fee6e320d3">
-      <segment state="translated">
+      <segment state="final">
         <source>Find where to move it</source>
         <target>Buscar adónde moverla</target>
       </segment>
     </unit>
     <unit id="7183911a9fb18f20">
-      <segment state="translated">
+      <segment state="final">
         <source>Last changed, newest first</source>
         <target>Último cambio, lo más reciente primero</target>
       </segment>
     </unit>
     <unit id="4fc7ef9e1a69779a">
-      <segment state="translated">
+      <segment state="final">
         <source>No page has “{text}” in its title. Search again, or choose one of these.</source>
         <target>Ninguna página tiene «{text}» en su título. Busca de nuevo o elige una de estas.</target>
       </segment>
     </unit>
     <unit id="e070101e042f1fea">
-      <segment state="translated">
+      <segment state="final">
         <source>Pages at the top level ({count})</source>
         <target>Páginas del nivel superior ({count})</target>
       </segment>
     </unit>
     <unit id="7f2c7d882f396c6f">
-      <segment state="translated">
+      <segment state="final">
         <source>Pages of the list</source>
         <target>Páginas de la lista</target>
       </segment>
     </unit>
     <unit id="4823711800a13b6a">
-      <segment state="translated">
+      <segment state="final">
         <source>Pages of the list of people</source>
         <target>Páginas de la lista de personas</target>
       </segment>
     </unit>
     <unit id="04a5701b159f9c5a">
-      <segment state="translated">
+      <segment state="final">
         <source>Pages under a page you can’t open ({count})</source>
         <target>Páginas debajo de una página que no puedes abrir ({count})</target>
       </segment>
     </unit>
     <unit id="f71bab986038a2d6">
-      <segment state="translated">
+      <segment state="final">
         <source>Pages under “{title}” ({count})</source>
         <target>Páginas debajo de «{title}» ({count})</target>
       </segment>
     </unit>
     <unit id="dec0c3ed2bd195af">
-      <segment state="translated">
+      <segment state="final">
         <source>Showing {from} to {to} of {total}.</source>
         <target>Del {from} al {to} de {total}.</target>
       </segment>
     </unit>
     <unit id="7a959179fa7100a6">
-      <segment state="translated">
+      <segment state="final">
         <source>Sort the pages found by</source>
         <target>Ordenar las páginas encontradas por</target>
       </segment>
     </unit>
     <unit id="2ef62a820a80f8bd">
-      <segment state="translated">
+      <segment state="final">
         <source>Start a new page under “{title}”</source>
         <target>Empezar una página nueva debajo de «{title}»</target>
       </segment>
     </unit>
     <unit id="ca2e1f45361ca0f0">
-      <segment state="translated">
+      <segment state="final">
         <source>The new page</source>
         <target>La página nueva</target>
       </segment>
     </unit>
     <unit id="cc1672fcb2233525">
-      <segment state="translated">
+      <segment state="final">
         <source>The page goes to the end of the pages there. Only the pages at the top level are listed here: to move it under another page, find that page first.</source>
         <target>La página va al final de las páginas de allí. Aquí solo aparecen las páginas del nivel superior: para moverla debajo de otra página, busca primero esa página.</target>
       </segment>
     </unit>
     <unit id="e716b4b7e6db9394">
-      <segment state="translated">
+      <segment state="final">
         <source>The page this one belongs to. Its address starts with that page’s address. Only the pages at the top level are listed here: to put it under another page, find that page first.</source>
         <target>La página a la que pertenece esta. Su dirección empieza por la dirección de esa página. Aquí solo aparecen las páginas del nivel superior: para ponerla debajo de otra página, busca primero esa página.</target>
       </segment>
     </unit>
     <unit id="0d6f124fa439ed66">
-      <segment state="translated">
+      <segment state="final">
         <source>The pages with “{text}” in their title, up to {max}. The page goes to the end of the pages there.</source>
         <target>Las páginas con «{text}» en su título, hasta {max}. La página va al final de las páginas de allí.</target>
       </segment>
     </unit>
     <unit id="804de3a105fde927">
-      <segment state="translated">
+      <segment state="final">
         <source>The pages with “{text}” in their title, up to {max}. The page this one belongs to: its address starts with that page’s address.</source>
         <target>Las páginas con «{text}» en su título, hasta {max}. La página a la que pertenece esta: su dirección empieza por la dirección de esa página.</target>
       </segment>
     </unit>
     <unit id="8c09b10a794345b1">
-      <segment state="translated">
+      <segment state="final">
         <source>There are no pages under this page yet.</source>
         <target>Todavía no hay páginas debajo de esta página.</target>
       </segment>
     </unit>
     <unit id="f5fa578163a68e6d">
-      <segment state="translated">
+      <segment state="final">
         <source>Title, A to Z</source>
         <target>Título, de la A a la Z</target>
       </segment>
     </unit>
     <unit id="f61dd2542ac99ed5">
-      <segment state="translated">
+      <segment state="final">
         <source>Top level</source>
         <target>Nivel superior</target>
       </segment>
     </unit>
     <unit id="4dd24cc390d53c86">
-      <segment state="translated">
+      <segment state="final">
         <source>Where you are in the site</source>
         <target>Dónde estás en el sitio</target>
       </segment>
     </unit>
     <unit id="e94c1862bee3b4fd">
-      <segment state="translated">
+      <segment state="final">
         <source>a page you can’t open</source>
         <target>una página que no puedes abrir</target>
       </segment>
     </unit>
     <unit id="45e97f3e5878c4bf">
-      <segment state="translated">
+      <segment state="final">
         <source>Text messages stopped for today on {site}</source>
         <target>No se envían más mensajes de texto hoy en {site}</target>
       </segment>
     </unit>
     <unit id="1b5c7a6efea83f17">
-      <segment state="translated">
+      <segment state="final">
         <source>{site} has sent {cap, plural, one {# text message part} other {# text message parts}} today, its daily limit, so no more are sent until midnight UTC. Codes to sign in by text wait until then too.</source>
         <target>{site} ha enviado hoy {cap, plural, one {# parte de mensaje de texto} other {# partes de mensajes de texto}}, su límite diario, así que no se envían más hasta la medianoche UTC. Los códigos para iniciar sesión por mensaje de texto también esperan hasta entonces.</target>
       </segment>
     </unit>
     <unit id="1cd156ad55bb9669">
-      <segment state="translated">
+      <segment state="final">
         <source>Many codes to many numbers in one day can mean someone is using a form of the site to send texts at your cost. Check the latest messages under Text messages in the admin panel. Whoever runs your sites can change the daily limit.</source>
         <target>Muchos códigos a muchos números en un día pueden indicar que alguien usa un formulario del sitio para enviar mensajes de texto a tu costa. Revisa los últimos mensajes en Mensajes de texto, en el panel de administración. Quien gestiona tus sitios puede cambiar el límite diario.</target>
       </segment>
     </unit>
     <unit id="9b2eb7b950386f80">
-      <segment state="translated">
+      <segment state="final">
         <source>Sent today: {used, number} of {cap, number} message parts (the daily limit, until midnight UTC).</source>
         <target>Enviadas hoy: {used, number} de {cap, number} partes de mensaje (el límite diario, hasta la medianoche UTC).</target>
       </segment>
     </unit>
     <unit id="d59a4bd2bf096576">
-      <segment state="translated">
+      <segment state="final">
         <source>No more text messages are sent today.</source>
         <target>Hoy no se envían más mensajes de texto.</target>
       </segment>
     </unit>
     <unit id="e37081f312e11958">
-      <segment state="translated">
+      <segment state="final">
         <source>This can mean someone is using a form to send texts to many numbers. Check the latest messages below.</source>
         <target>Esto puede indicar que alguien usa un formulario para enviar mensajes de texto a muchos números. Revisa los últimos mensajes abajo.</target>
       </segment>
     </unit>
     <unit id="fd1790a5d8477aaa">
-      <segment state="translated">
+      <segment state="final">
         <source>This site has sent as many text messages as it may today. Try again tomorrow, or use your email address.</source>
         <target>Este sitio ya ha enviado hoy todos los mensajes de texto que puede. Inténtalo mañana o usa tu dirección de correo electrónico.</target>
       </segment>
