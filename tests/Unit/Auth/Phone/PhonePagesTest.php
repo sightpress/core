@@ -164,6 +164,17 @@ final class PhonePagesTest extends TestCase
         self::assertCount(1, $this->texts, 'no prompt once there is a number');
     }
 
+    public function testOnlyTheNumberFormSendsACode(): void
+    {
+        $this->boot();
+        $browser = $this->signedIn('ada@example.org', '/');
+        foreach ([[], ['op' => 'made_up'], ['op' => ['number']]] as $op) {
+            $sent = $browser->submit('/account/phone', [...$op, 'country' => 'GB', 'phone' => '07400 123456']);
+            self::assertSame([303, '/account/phone'], [$sent->getStatusCode(), $sent->getHeaderLine('Location')]);
+        }
+        self::assertCount(0, $this->texts);
+    }
+
     public function testRefusesWhatCannotGetTexts(): void
     {
         $this->boot();
