@@ -52,7 +52,10 @@ final class PhoneLimitsTest extends TestCase
         $this->site = new KernelSite('phone_limits', tenant: ['sms' => ['provider' => 'twilio', 'account' => 'AC' . '0123456789abcdef0123456789abcdef', 'sender' => 'SightPress', 'limits' => ['per_number' => 2, 'per_client' => 50]]], variables: ['SMS_API_KEY' => 'canary5f2b9c1d7e4a']);
         $tenant = $this->site->kernel->container();
         self::assertInstanceOf(Container::class, $tenant);
-        $this->clock = new FixedClock(new DateTimeImmutable());
+        // The per-number limit is a one-hour sliding window: start just after the top of the next hour, so the test's
+        // ten simulated minutes never cross into another window (where the previous hour's hits count rounded down).
+        $hour = (intdiv(time(), 3600) + 1) * 3600;
+        $this->clock = new FixedClock(new DateTimeImmutable('@' . ($hour + 1)));
         $tenant->set(ClockInterface::class, $this->clock);
         $tenant->set(OutboundHttp::INNER, new MockHttpClient(function (string $method, string $url, array $options): MockResponse {
             if (str_contains($url, 'lookups.twilio.com')) {
