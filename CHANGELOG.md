@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.1](https://github.com/sightpress/core/compare/0.6.0...0.6.1) (2026-12-12)
+
+
+### Bug fixes
+
+* changing or removing a mobile number always asks for the two-step code first ([GHSA-5728-ghf2-mrqx](https://github.com/sightpress/core/security/advisories/GHSA-5728-ghf2-mrqx))
+
 ## [0.6.0](https://github.com/sightpress/core/compare/0.5.0...0.6.0) (2026-12-05)
 
 
