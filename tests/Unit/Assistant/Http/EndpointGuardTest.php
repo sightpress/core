@@ -80,6 +80,24 @@ final class EndpointGuardTest extends TestCase
         }
     }
 
+    public function testChecksAnIpv6AddressThatCarriesAnIpv4AsThatIpv4(): void
+    {
+        $carriers = ['64:ff9b::a9fe:a9fe', '64:ff9b::a00:1', '64:ff9b:1::a00:1', '::a9fe:a9fe', '::ffff:0:a9fe:a9fe',
+            '::ffff:a9fe:a9fe', '0:0:0:0:0:ffff:7f00:1', '::', 'fec0::1', 'ff02::1', '224.0.0.1', '239.1.2.3', '3fff::1',
+            '5f00::1', '2002:a9fe:a9fe::1', '2001:db8::1', '100::1'];
+        foreach ($carriers as $address) {
+            self::assertFalse(EndpointGuard::isPublic($address), $address);
+            self::assertStringContainsString(
+                'is on a private or local network',
+                (string) self::guard(hosts: ['h.example' => [$address]])->problem('https://h.example/v1'),
+                $address
+            );
+        }
+        foreach (['64:ff9b::808:808', '::ffff:8.8.8.8', '::ffff:808:808', '3fff:1000::1', '2a00:1450:4001:80b::200e'] as $address) {
+            self::assertTrue(EndpointGuard::isPublic($address), $address);
+        }
+    }
+
     /**
      * @param array<string, list<string>>|null $hosts
      */

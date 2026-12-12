@@ -27,8 +27,13 @@ third party to go through one place.
   service and the status only.
 - **SSRF guard** (`EndpointGuard`): HTTPS only (plain HTTP only in `dev`), no user name or password in the URL, and
   unless the tenant sets `assistant.allow_private_hosts`, every address of the host must be public (no private,
-  loopback, link-local, shared or reserved ranges, IPv4-mapped IPv6 included). The checked address is the one
-  connected to (`resolve`), so DNS rebinding can't swap it.
+  loopback, link-local, shared or reserved ranges, IPv4-mapped IPv6 included). The checked address is the one connected
+  to (`resolve`), so DNS rebinding can't swap it. *Amended in 0.6.2:* the check works on the address's bytes, so every
+  spelling is the same address; an IPv6 address that carries an IPv4 one (mapped `::ffff:0:0/96`, compatible `::/96`,
+  translated `::ffff:0:0:0/96`, NAT64 `64:ff9b::/96`) is checked as that IPv4 address, and multicast, site-local
+  `fec0::/10`, local-use NAT64 `64:ff9b:1::/48`, SRv6 `5f00::/16` and documentation `3fff::/20` are never public
+  (outside the IPv4 forms, only global unicast `2000::/3` can be). Through an egress proxy (`HTTPS_PROXY`) the proxy
+  resolves the name itself, so pinning doesn't hold there: such a proxy must refuse private addresses on its own.
 - **Settings**: the site's `assistant.provider|model|base_url|key|monthly_budget|roles` in its settings table; the key
   encrypted with the tenant's `APP_SECRET` (`SecretBox`), never shown again (only `••••1234`), never in logs, audit
   diffs (`SettingsChanged` lists keys only) or CLI output. The tenant's `assistant` section gives a default
