@@ -80,8 +80,11 @@ final readonly class ChangePhoneHandler implements RequestHandlerInterface
 
         $body = AuthPages::body($request);
         $op = $body['op'] ?? null;
-        if ($op === 'skip' && $this->prompt->mayBeSkipped()) {
-            return $this->pages->redirect(PhonePrompt::done($session) ?? '/account');
+        if ($op === 'skip') {
+            // A number this site requires can't be skipped: the form asks for it again, and nothing is sent.
+            return $this->prompt->mayBeSkipped()
+                ? $this->pages->redirect(PhonePrompt::done($session) ?? '/account')
+                : $this->sendCode($request, $account, []);
         }
         if ($op === 'remove') {
             if ($this->phones->removePhone($id)) {
@@ -93,6 +96,10 @@ final readonly class ChangePhoneHandler implements RequestHandlerInterface
         }
         if ($op === 'texts') {
             return $this->saveTexts($request, $account, $body);
+        }
+        if ($op !== 'number') {
+            // Only the number form sends a code: two-step confirms that one (CriticalActions), so nothing else may.
+            return $this->pages->redirect(self::PATH);
         }
 
         return $this->sendCode($request, $account, $body);

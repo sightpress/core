@@ -47,8 +47,9 @@ final readonly class CriticalActions
         $field = static fn (string $name): string => is_array($body) && is_string($body[$name] ?? null) ? $body[$name] : '';
 
         return match ($route) {
-            // Adding a first number can't wait for a code to a number; changing or removing one can.
-            'auth.account.phone' => in_array($field('op'), ['number', 'remove'], true) && $this->hasNumber($request),
+            // Adding a first number can't wait for a code to a number; changing or removing one can. Only the choices
+            // that change no number are let through, so a request that names nothing (or something else) is held too.
+            'auth.account.phone' => !in_array($field('op'), ['texts', 'skip'], true) && $this->hasNumber($request),
             'people.invite' => in_array($field('role'), ['admin', 'editor'], true),
             'admin.settings' => $field('visibility') !== '' && $field('visibility') !== (SiteVisibility::isMembersOnly($this->settings) ? SiteVisibility::MEMBERS : SiteVisibility::PUBLIC),
             'assistant.settings' => in_array($field('op'), ['service', 'remove_key'], true),

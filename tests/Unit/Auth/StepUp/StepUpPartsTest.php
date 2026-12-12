@@ -70,6 +70,11 @@ final class StepUpPartsTest extends TestCase
         self::assertFalse($actions->isCritical('assistant.settings', false, $post(['op' => 'limits'])));
         self::assertTrue($actions->isCritical('auth.account.phone', false, $post(['op' => 'remove'])));
         self::assertFalse($actions->isCritical('auth.account.phone', false, $post(['op' => 'remove'], null)), 'nobody signed in');
+        // Changing a number needs the code to the old one, however the request names (or doesn't name) what it does.
+        self::assertTrue($actions->isCritical('auth.account.phone', false, $post(['phone' => '07700 900123'])));
+        self::assertTrue($actions->isCritical('auth.account.phone', false, $post(['op' => 'other', 'phone' => '07700 900123'])));
+        self::assertFalse($actions->isCritical('auth.account.phone', false, $post(['op' => 'texts'])));
+        self::assertFalse($actions->isCritical('auth.account.phone', false, $post(['op' => 'skip'])));
         self::assertFalse($actions->isCritical('admin.settings', false, $post(['visibility' => 'public'])));
         self::assertTrue($actions->isCritical('admin.settings', false, $post(['visibility' => 'members'])));
         $settings->set(SiteVisibility::SETTING, SiteVisibility::MEMBERS);
