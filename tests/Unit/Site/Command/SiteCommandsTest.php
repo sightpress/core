@@ -410,7 +410,11 @@ final class SiteCommandsTest extends TestCase
         touch($this->database('fresh'));
         $this->registerDeleted('broken', new SecretBox('another-secret-0123456789abcdef0123456789')->encrypt('sqlite:///x'), SiteStatus::Enabled);
         self::assertSame(Command::FAILURE, $this->console(['command' => 'site:migrate', '--all' => true]));
-        self::assertMatchesRegularExpression('/^demo: already up to date\.\nfresh: ran \d+ migrations\.\n$/', $this->stdout);
+        self::assertMatchesRegularExpression(
+            '/^demo: already up to date\.\nfresh: ran \d+ migrations\.\nfresh: added the permissions [a-z_.]+(, [a-z_.]+)* and gave them to the admin role and the roles they are for\.\nfresh: set up the missing roles admin, editor, contributor, member\.\n$/',
+            $this->stdout,
+            'an empty database also gets the roles and permissions',
+        );
         self::assertStringStartsWith('broken: the migrations failed: ', $this->stderr);
         self::assertStringNotContainsString('gone', $this->stdout . $this->stderr, 'deleted sites are left alone');
     }

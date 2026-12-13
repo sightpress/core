@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace SightPress\Core\Site\Command;
 
+use Psr\EventDispatcher\EventDispatcherInterface;
+use SightPress\Core\Site\Contract\SiteMigrated;
 use SightPress\Core\Tenant\Site;
+use SightPress\Core\Tenant\SiteContainerFactory;
 use SightPress\Core\Tenant\SiteMigrator;
 use SightPress\Core\Tenant\SiteRepository;
 use SightPress\Core\Tenant\SiteStatus;
@@ -18,13 +21,16 @@ use Throwable;
 /**
  * `site:migrate <slug>` or `site:migrate --all`: brings site databases up to date with the modules that are
  * installed (for example after an update). With `--all` every site that isn't deleted is migrated, and one that
- * fails doesn't stop the others.
+ * fails doesn't stop the others. After the migrations, even when none were missing, {@see SiteMigrated} lets each
+ * module add what a new release seeds on new sites, such as a new permission for the admin role.
  */
 final readonly class MigrateSitesCommand implements Command
 {
     public function __construct(
         private SiteRepository $sites,
         private SiteMigrator $migrator,
+        private SiteContainerFactory $containers,
+        private EventDispatcherInterface $events,
     ) {
     }
 
@@ -75,16 +81,25 @@ final readonly class MigrateSitesCommand implements Command
 
         $failed = 0;
         foreach ($sites as $site) {
+            $step = 'the migrations';
             try {
-                $count = count($this->migrator->migrate($site));
-                $output->line(match ($count) {
+                $versions = $this->migrator->migrate($site);
+                $output->line(match (count($versions)) {
                     0 => sprintf('%s: already up to date.', $site->slug),
                     1 => sprintf('%s: ran 1 migration.', $site->slug),
-                    default => sprintf('%s: ran %d migrations.', $site->slug, $count),
+                    default => sprintf('%s: ran %d migrations.', $site->slug, count($versions)),
                 });
+                $step = 'bringing its roles and other set-up up to date';
+                $migrated = new SiteMigrated($site, $this->containers->forSite($site), $versions);
+                $this->events->dispatch($migrated);
+                foreach ($migrated->lines() as $line) {
+                    $output->line(sprintf('%s: %s', $site->slug, $line));
+                }
             } catch (Throwable $exception) {
                 ++$failed;
-                $output->error(sprintf('%s: the migrations failed: %s', $site->slug, $exception->getMessage()));
+                $output->error(sprintf('%s: %s failed: %s', $site->slug, $step, $exception->getMessage()));
+            } finally {
+                $this->containers->evict($site->slug);
             }
         }
 

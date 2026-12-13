@@ -10,8 +10,9 @@ use SightPress\Core\Rbac\Entity\Role;
 use SightPress\Core\Site\Contract\SiteSettings;
 
 /**
- * Brings a site's roles and permissions in line with the catalogue. Safe to run again: on site creation, after
- * migrations and when a module is turned on.
+ * Brings a site's roles and permissions in line with the catalogue. Safe to run again: on site creation
+ * ({@see Provisioning\SeedRoles}), after `site:migrate` ({@see SeedAfterMigrations}), so an existing site gets the
+ * permissions a new release adds, and when a module is turned on ({@see SeedOnModuleEnabled}).
  *
  * - Every permission in the catalogue is stored, and kept up to date; permissions of modules that are off stay.
  * - The seeded roles (`admin`, `editor`, `contributor`, `member`) are created when missing.

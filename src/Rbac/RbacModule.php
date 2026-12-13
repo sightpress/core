@@ -12,6 +12,7 @@ use SightPress\Core\Rbac\Contract\RoleGrants;
 use SightPress\Core\Rbac\Contract\Roles;
 use SightPress\Core\Rbac\Contract\SignUpRoles;
 use SightPress\Core\Rbac\Provisioning\SeedRoles;
+use SightPress\Core\Site\Contract\SiteMigrated;
 use SightPress\Core\Site\Contract\SiteProvisioning;
 use SightPress\Module\Event\SiteModuleChanged;
 use SightPress\Module\ModuleInterface;
@@ -57,6 +58,8 @@ final class RbacModule implements ModuleInterface
         $registrar->subscribers()->listen(SiteProvisioning::class, SeedRoles::class, SiteProvisioning::ROLES);
         $registrar->services()->autowire(SeedOnModuleEnabled::class);
         $registrar->subscribers()->listen(SiteModuleChanged::class, SeedOnModuleEnabled::class);
+        // An existing site gets the permissions a new release adds when it is migrated (H-1.2 upgrade check).
+        $registrar->subscribers()->listen(SiteMigrated::class, SeedAfterMigrations::class);
         // Permissions are read from the read cache (H-2.3): any change to roles forgets them.
         $registrar->services()->autowire(ForgetPermissions::class);
         $registrar->subscribers()->listen(\SightPress\Module\Event\RoleChanged::class, ForgetPermissions::class);

@@ -3,6 +3,12 @@
 What to do when you move to a new version, newest first. Always back up each site's database and `config/` first,
 then run `bin/sightpress site:migrate` before the web servers take requests again.
 
+## To 0.7.1
+
+Run `bin/sightpress site:migrate --all` again, even if 0.7.0 already did: it now also gives each site the permissions
+a release adds. On a site upgraded to 0.7.0, admins couldn't open *Site settings → Performance* because the admin role
+never got `cache.manage`. Permissions an admin took away from a role stay away.
+
 ## To 0.7.0
 
 Run `bin/sightpress site:migrate --all` after `composer update`: it adds the page cache and rate-limit tables and
