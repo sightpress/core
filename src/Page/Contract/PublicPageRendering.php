@@ -109,7 +109,15 @@ final class PublicPageRendering
     }
 
     /**
+     * Taint analysis can't tell these variables apart (they are set by name), so it would think the title and address
+     * in `breadcrumbs`, or the site name in the logo, reach `{{ content|raw }}`. Each value here is either printed
+     * escaped by the theme, or HTML made by a template (`aside`, from `@page/aside.html.twig`) whose own input is
+     * analysed there.
+     *
      * @return array<string, mixed>
+     *
+     * @psalm-taint-escape html
+     * @psalm-taint-escape has_quotes
      */
     public function variables(): array
     {
