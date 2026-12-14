@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/sightpress/core/compare/0.7.0...0.7.1) (2026-12-14)
+
+
+### Bug fixes
+
+* site:migrate gives upgraded sites the permissions a release adds ([#210](https://github.com/sightpress/core/issues/210)) ([e3ac643](https://github.com/sightpress/core/commit/e3ac643273805d8ab78487e6ab3a10d784627116))
+
 ## [0.7.0](https://github.com/sightpress/core/compare/0.6.0...0.7.0) (2026-12-12)
 
 
