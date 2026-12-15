@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.7.2](https://github.com/sightpress/core/compare/0.7.1...0.7.2) (2026-12-15)
+
+
+### Bug fixes
+
+* publish only the theme file types core serves (H-1.2) ([#209](https://github.com/sightpress/core/issues/209)) ([3f1cb0b](https://github.com/sightpress/core/commit/3f1cb0bf6cd5b5b156fa13a40e92d26fbf86cba2)), closes [#187](https://github.com/sightpress/core/issues/187)
+* rate limits and phone number hashes refuse to work without a key (H-1.2) ([#207](https://github.com/sightpress/core/issues/207)) ([5273750](https://github.com/sightpress/core/commit/5273750256345c84656f3452c852235a64a7aa62)), closes [#186](https://github.com/sightpress/core/issues/186)
+* system:check warns about debug mode in production and a weak APP_SECRET (H-1.2) ([#208](https://github.com/sightpress/core/issues/208)) ([868d641](https://github.com/sightpress/core/commit/868d64152dcf319962d34b673208ef3d7990ddc6)), closes [#185](https://github.com/sightpress/core/issues/185)
+* update the assistant's help index from the documentation ([#212](https://github.com/sightpress/core/issues/212)) ([d5b0a83](https://github.com/sightpress/core/commit/d5b0a831aef1a157d85c2dd10a41d8a2d268c511))
+
+
+### Documentation
+
+* accept the stage-6 ADRs (0094–0108) ([#216](https://github.com/sightpress/core/issues/216)) ([29c1acf](https://github.com/sightpress/core/commit/29c1acf7191f26577d8e1faba051548956169373))
+
 ## [0.7.1](https://github.com/sightpress/core/compare/0.7.0...0.7.1) (2026-12-14)
 
 
