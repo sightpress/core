@@ -65,6 +65,22 @@ final class PublishedAssetsTest extends TestCase
         self::assertSame('body{}', file_get_contents(rawurldecode($local)));
     }
 
+    public function testOnlyTheFileTypesCoreServesArePublished(): void
+    {
+        $source = $this->source();
+        foreach (['page.html', 'js/run.php', '.htaccess', 'css/.hidden.css', 'notes.md', 'img/logo.SVG', 'fonts/body.woff2'] as $path) {
+            $this->project->directory->write('src-assets/' . $path, 'x');
+        }
+        $this->assets->publish($this->theme, $source);
+        $urls = $this->assets->urls($this->theme, 'https://cdn.example');
+
+        self::assertSame(['css/site.css', 'fonts/body.woff2', 'img/logo.SVG', 'js/site.js'], array_keys($urls));
+        $folder = dirname(rawurldecode($this->project->path() . '/public' . substr($urls['css/site.css'], strlen('https://cdn.example'))), 2);
+        foreach (['page.html', 'js/run.php', '.htaccess', 'css/.hidden.css', 'notes.md'] as $path) {
+            self::assertFileDoesNotExist($folder . '/' . $path);
+        }
+    }
+
     public function testChangedFilesGetANewAddress(): void
     {
         $this->assets->publish($this->theme, $this->source());

@@ -14,7 +14,8 @@ use SplFileInfo;
 /**
  * A theme version's static files, copied to `public/themes/<id>/<version>/assets-<checksum>/`. The checksum of the
  * whole set is in the folder name, not in each file's, so links between a theme's files keep working. A CDN can keep
- * them for good: changed files get a new folder. `assets.json` lists them.
+ * them for good: changed files get a new folder. `assets.json` lists them. Only the types core serves itself are copied
+ * ({@see ThemeAssets::type()}); the skeleton's web server sends them with the same `nosniff` and SVG policy as core.
  */
 final readonly class PublishedAssets
 {
@@ -35,8 +36,10 @@ final readonly class PublishedAssets
         $files = [];
         foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($assets, FilesystemIterator::SKIP_DOTS)) as $file) {
             /** @var SplFileInfo $file */
-            if ($file->isFile()) {
-                $files[substr($file->getPathname(), strlen($assets) + 1)] = (string) hash_file('sha256', $file->getPathname());
+            $path = substr($file->getPathname(), strlen($assets) + 1);
+            // Only what core would serve itself: the web server sends these files as they are.
+            if ($file->isFile() && ThemeAssets::type($path) !== null) {
+                $files[$path] = (string) hash_file('sha256', $file->getPathname());
             }
         }
         ksort($files);
