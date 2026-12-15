@@ -122,6 +122,36 @@ final class SystemCheckCommandTest extends TestCase
         self::assertContains('Warning: Requests came through a proxy at 203.0.113.9 (last on 2026-11-23 11:00 UTC) that isn\'t in trusted_proxies, so every visitor seemed to come from that address and shared one rate limit. If it is your load balancer or CDN, add it to trusted_proxies in config/tenant.php.', $output->lines);
     }
 
+    public function testWarnsAboutDebugModeInProduction(): void
+    {
+        $output = new RecordingOutput();
+
+        self::assertSame(Command::SUCCESS, $this->command(ServerLimitsFixture::standard(), environment: ['APP_ENV' => 'production', 'APP_DEBUG' => '1'])->run(new ArrayCommandInput(), $output));
+        self::assertContains('Warning: ' . SystemCheckCommand::DEBUG_IN_PRODUCTION, $output->lines);
+
+        foreach ([['APP_ENV' => 'production', 'APP_DEBUG' => '0'], ['APP_ENV' => 'staging', 'APP_DEBUG' => '1'], ['APP_ENV' => 'dev']] as $environment) {
+            $output = new RecordingOutput();
+            $this->command(ServerLimitsFixture::standard(), environment: $environment)->run(new ArrayCommandInput(), $output);
+            self::assertNotContains('Warning: ' . SystemCheckCommand::DEBUG_IN_PRODUCTION, $output->lines, (string) json_encode($environment));
+        }
+    }
+
+    public function testWarnsAboutAWeakAppSecretWithoutPrintingIt(): void
+    {
+        foreach ([str_repeat('a', 64), str_repeat('ab', 20), str_repeat('abc12', 7)] as $weak) {
+            $output = new RecordingOutput();
+            self::assertSame(Command::SUCCESS, $this->command(ServerLimitsFixture::standard(), environment: ['APP_SECRET' => $weak])->run(new ArrayCommandInput(), $output));
+            self::assertContains('Warning: ' . SystemCheckCommand::WEAK_SECRET, $output->lines, $weak);
+            self::assertStringNotContainsString($weak, implode("\n", [...$output->lines, ...$output->errors]));
+        }
+
+        foreach ([\SightPress\Core\Tests\Support\SiteFixture::SECRET, '3f9a1c7e5b2d8046af13c9e7b5d20864', 'e41b7c09d2a3f58e6b0c917d4a2e3f5081c6d7b9a0e2f4c3', 'correct-Horse-battery-staple-2026-blue'] as $strong) {
+            $output = new RecordingOutput();
+            $this->command(ServerLimitsFixture::standard(), environment: ['APP_SECRET' => $strong])->run(new ArrayCommandInput(), $output);
+            self::assertNotContains('Warning: ' . SystemCheckCommand::WEAK_SECRET, $output->lines, $strong);
+        }
+    }
+
     public function testProblemsFailTheCheck(): void
     {
         $output = new RecordingOutput();
