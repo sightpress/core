@@ -168,4 +168,12 @@ final class RateLimitTest extends TestCase
         self::assertSame('sign_in.' . RateLimiters::hashedKey('ada@example.org|192.0.2.1', hash_hkdf('sha256', 'secret', 32, 'sightpress rate limits')), $key);
         self::assertStringNotContainsString('ada', $key);
     }
+
+    public function testWithoutAKeyNoCountIsKept(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Rate limits need a key');
+
+        new RateLimiters(new MemoryRateLimitStore(), '');
+    }
 }

@@ -67,7 +67,7 @@ final class RateLimiters
     /**
      * @param string $secret `APP_SECRET`, or the key {@see RateLimitStores::secret()} keeps without one: keys (an email
      *                       address and client address, an account id) are kept only as a keyed hash made with it, so
-     *                       the store holds no one's address (GD-1)
+     *                       the store holds no one's address (GD-1); never empty
      * @param array<string, array{policy: string, limit: positive-int, interval: string}> $policies
      */
     public function __construct(
@@ -76,6 +76,10 @@ final class RateLimiters
         private readonly array $policies = self::POLICIES,
         private readonly ClockInterface $clock = new SystemClock(),
     ) {
+        if ($secret === '') {
+            // No fixed fallback: a key anyone could know would let them reverse the hashes (H-1.2).
+            throw new InvalidArgumentException('Rate limits need a key: set APP_SECRET.');
+        }
         $this->keySecret = hash_hkdf('sha256', $secret, 32, 'sightpress rate limits');
     }
 
