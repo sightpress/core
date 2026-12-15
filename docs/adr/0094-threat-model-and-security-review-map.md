@@ -1,6 +1,6 @@
 # 0094 — Threat model and the security review map
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-06
 
 ## Context

@@ -1,6 +1,6 @@
 # 0095 — Page editors: block documents, refs and the three notations
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-06
 
 ## Context

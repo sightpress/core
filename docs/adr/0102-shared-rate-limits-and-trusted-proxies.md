@@ -1,6 +1,6 @@
 # 0102 — Shared rate limits and trusted proxies
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-08
 
 ## Context

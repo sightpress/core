@@ -1,6 +1,6 @@
 # 0106 — Outbound requests: one guarded client, public addresses only, and egress proxies
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-09
 
 ## Context

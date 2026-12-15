@@ -111,18 +111,18 @@ An ADR records one decision: the context, the decision and its consequences. It 
 | [0091](0091-format-locale-and-money.md) | The format locale and money formats | Accepted |
 | [0092](0092-single-language-sites.md) | Sites with one language show nothing about languages | Accepted |
 | [0093](0093-table-shape-and-inline-rich-text.md) | The table's shape, inline rich text and cut-off forms | Accepted |
-| [0094](0094-threat-model-and-security-review-map.md) | Threat model and the security review map | Proposed |
-| [0095](0095-page-editors-block-documents.md) | Page editors: block documents, refs and the three notations | Proposed |
-| [0096](0096-performance-baselines-and-cache-design.md) | Performance baselines and the cache design | Proposed |
-| [0097](0097-module-interface-0-7-cache-contract.md) | `module-interface` 0.7: the cache contract | Proposed |
-| [0098](0098-search-at-scale.md) | Search at scale | Proposed |
-| [0099](0099-responsive-images.md) | Responsive images | Proposed |
-| [0100](0100-asset-delivery.md) | Asset delivery | Proposed |
-| [0101](0101-dependency-and-taint-checks.md) | Dependency and taint checks | Proposed |
-| [0102](0102-shared-rate-limits-and-trusted-proxies.md) | Shared rate limits and trusted proxies | Proposed |
-| [0103](0103-no-personal-data-in-errors.md) | No personal data in errors and logs | Proposed |
-| [0104](0104-upload-fuzz-tests.md) | Upload fuzz tests | Proposed |
-| [0106](0106-outbound-requests-ssrf-guard.md) | Outbound requests: one guarded client, public addresses only, and egress proxies | Proposed |
-| [0108](0108-page-cache-security-review.md) | Page cache security review | Proposed |
+| [0094](0094-threat-model-and-security-review-map.md) | Threat model and the security review map | Accepted |
+| [0095](0095-page-editors-block-documents.md) | Page editors: block documents, refs and the three notations | Accepted |
+| [0096](0096-performance-baselines-and-cache-design.md) | Performance baselines and the cache design | Accepted |
+| [0097](0097-module-interface-0-7-cache-contract.md) | `module-interface` 0.7: the cache contract | Accepted |
+| [0098](0098-search-at-scale.md) | Search at scale | Accepted |
+| [0099](0099-responsive-images.md) | Responsive images | Accepted |
+| [0100](0100-asset-delivery.md) | Asset delivery | Accepted |
+| [0101](0101-dependency-and-taint-checks.md) | Dependency and taint checks | Accepted |
+| [0102](0102-shared-rate-limits-and-trusted-proxies.md) | Shared rate limits and trusted proxies | Accepted |
+| [0103](0103-no-personal-data-in-errors.md) | No personal data in errors and logs | Accepted |
+| [0104](0104-upload-fuzz-tests.md) | Upload fuzz tests | Accepted |
+| [0106](0106-outbound-requests-ssrf-guard.md) | Outbound requests: one guarded client, public addresses only, and egress proxies | Accepted |
+| [0108](0108-page-cache-security-review.md) | Page cache security review | Accepted |
 
 When an ADR's status changes, update it here too.

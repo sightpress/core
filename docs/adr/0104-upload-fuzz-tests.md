@@ -1,6 +1,6 @@
 # 0104 — Upload fuzz tests
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-09
 
 ## Context

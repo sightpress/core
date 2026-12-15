@@ -1,6 +1,6 @@
 # 0099 — Responsive images
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-07
 
 ## Context

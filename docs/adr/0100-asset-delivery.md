@@ -1,6 +1,6 @@
 # 0100 — Asset delivery
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-07
 
 ## Context

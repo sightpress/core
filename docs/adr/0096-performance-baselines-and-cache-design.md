@@ -1,6 +1,6 @@
 # 0096 — Performance baselines and the cache design
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-07
 
 ## Context
@@ -68,7 +68,40 @@ What they show, and the task that answers each:
 - With the container kept between requests most reads are memoised already; with PHP-FPM nothing is, so the budgets
   of H-2.4 are set on the fresh-container numbers.
 
-The before → after numbers of every page type are added here at the stage close.
+### Before → after (stage close, 2026-12-15)
+
+The same benchmark on `main` after H-2.1 … H-2.9 (core 0.7.1): 10,000 pages, SQLite,
+PHP 8.5, the same developer machine, `APP_ENV=production`, median of seven requests with a new site container each,
+measured without the page cache (every request renders the page).
+
+| Page type | Wall ms, before → after | CPU ms, before → after | Queries, before → after | Queries with the container kept, before → after |
+|---|---|---|---|---|
+| home | 35.1 → 22.5 | 20.0 → 9.0 | 26 → 4 | 5 → 2 |
+| page with every block | 126.4 → 86.3 | 108.8 → 73.5 | 33 → 11 | 11 → 6 |
+| page two levels down | 40.0 → 24.4 | 25.1 → 11.2 | 26 → 7 | 7 → 4 |
+| page in Portuguese | 41.6 → 24.8 | 25.6 → 11.5 | 26 → 7 | 7 → 4 |
+| page list of 500 | 109.2 → 77.9 | 91.7 → 64.8 | 27 → 8 | 8 → 5 |
+| search | 257.5 → 105.9 | 245.3 → 93.1 | 18 → 7 | 7 → 7 |
+| sitemap | 26.7 → 28.5 | 11.6 → 15.3 | 9 → 1 | 1 → 1 |
+| llms.txt | 26.6 → 26.0 | 10.8 → 13.1 | 9 → 1 | 1 → 1 |
+| Markdown alternate | 23.3 → 19.8 | 8.0 → 6.6 | 12 → 3 | 2 → 2 |
+| not found (404) | 6.5 → 5.0 | 6.4 → 5.0 | 10 → 2 | 2 → 2 |
+| admin dashboard | 33.9 → 29.3 | 19.2 → 15.5 | 55 → 15 | 15 → 14 |
+| admin page list | 4241.9 → 26.3 | 4122.4 → 13.6 | 14 → 10 | 5 → 8 |
+| admin page editor | 4243.9 → 371.0 | 4046.6 → 358.3 | 49 → 20 | 21 → 10 |
+| admin media library | 36.0 → 28.4 | 21.3 → 14.6 | 15 → 7 | 6 → 6 |
+| admin users table | 209.6 → 28.0 | 188.5 → 14.8 | 14 → 9 | 6 → 8 |
+
+- Every public page now runs 4–11 queries instead of 26–33; the settings, menu and profile reads come from the read
+  cache (H-2.3). The dashboard went from 55 queries to 15.
+- The admin page list and page editor no longer load every page (H-2.9): the list takes about 26 ms instead of 4.2 s
+  and the editor about 0.37 s instead of 4.2 s.
+- Search is within its 200 ms budget: 106 ms on the search page, and a p95 of 21–156 ms across the benchmark's
+  queries in English and Portuguese (H-2.5).
+- Served from the page cache, a page is ready to send in about 1.1–1.3 ms with one query before sending. The
+  sitemap and `llms.txt` of a 10,000-page site take 8–10 ms from the cache, because their bodies are large, so the
+  5 ms budget for a hit (checked by this benchmark, which the DB matrix doesn't run) isn't met for them at this size.
+  The first hit of the Portuguese home page also took 5.6 ms in one of two runs (1.4 ms in the other).
 
 ### Cache hits (H-2.2)
 

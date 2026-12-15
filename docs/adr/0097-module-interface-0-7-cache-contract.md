@@ -1,6 +1,6 @@
 # 0097 — `module-interface` 0.7: the cache contract
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-07
 
 ## Context

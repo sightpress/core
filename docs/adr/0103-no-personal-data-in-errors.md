@@ -1,6 +1,6 @@
 # 0103 — No personal data in errors and logs
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-08
 
 ## Context
