@@ -54,8 +54,8 @@ final readonly class ThemeAssets
             return new ThemeAsset($this->stylesheet->compile($tokens), self::TYPES['css']);
         }
 
-        $type = self::TYPES[strtolower(pathinfo($path, PATHINFO_EXTENSION))] ?? null;
-        if ($type === null || preg_match('#^(?:[A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*$#', $path) !== 1) {
+        $type = self::type($path);
+        if ($type === null) {
             return null;
         }
 
@@ -74,6 +74,19 @@ final readonly class ThemeAssets
         }
 
         return null;
+    }
+
+    /**
+     * The content type of a file core serves, or null for any other: a known type, and every part of the path starts
+     * with a letter, digit, `_` or `-` (so no `..` and no hidden files). {@see PublishedAssets} copies only these.
+     *
+     * @param string $path relative path inside `assets/`
+     */
+    public static function type(string $path): ?string
+    {
+        $type = self::TYPES[strtolower(pathinfo($path, PATHINFO_EXTENSION))] ?? null;
+
+        return $type !== null && preg_match('#^(?:[A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*$#', $path) === 1 ? $type : null;
     }
 
     /**
