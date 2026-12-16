@@ -124,5 +124,6 @@ An ADR records one decision: the context, the decision and its consequences. It 
 | [0104](0104-upload-fuzz-tests.md) | Upload fuzz tests | Accepted |
 | [0106](0106-outbound-requests-ssrf-guard.md) | Outbound requests: one guarded client, public addresses only, and egress proxies | Accepted |
 | [0108](0108-page-cache-security-review.md) | Page cache security review | Accepted |
+| [0110](0110-deployment-setups-and-layout.md) | Deployment: the supported setups and the files people copy | Proposed |
 
 When an ADR's status changes, update it here too.
