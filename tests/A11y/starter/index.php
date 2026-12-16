@@ -10,6 +10,9 @@
  * With SIGHTPRESS_A11Y_SITE=translated (a second copy, for translations.spec.ts) the site is also written in European
  * Portuguese and Hebrew (right to left): the home page and "About us" in Portuguese, "About us" in Hebrew, every
  * translation published.
+ *
+ * With SIGHTPRESS_A11Y_SITE=maintenance (port 8035, for maintenance.spec.ts) the site is put in maintenance mode with
+ * a message, so every address answers its maintenance page; `/_test/ready` answers `204` once it is set up.
  */
 
 declare(strict_types=1);
@@ -29,9 +32,17 @@ require dirname(__DIR__, 3) . '/vendor/autoload.php';
 
 const SECRET = 'a11y-secret-0123456789abcdef0123456789abcdef';
 
-$copy = getenv('SIGHTPRESS_A11Y_SITE') === 'translated' ? 'translated' : 'starter';
+$copy = match (getenv('SIGHTPRESS_A11Y_SITE')) {
+    'translated' => 'translated',
+    'maintenance' => 'maintenance',
+    default => 'starter',
+};
 $project = sys_get_temp_dir() . '/sightpress-a11y-' . $copy;
-$port = $copy === 'translated' ? 8084 : 8091;
+$port = match ($copy) {
+    'translated' => 8084,
+    'maintenance' => 8035,
+    default => 8091,
+};
 $uri = $_SERVER['REQUEST_URI'] ?? '/';
 $path = (string) parse_url(is_string($uri) ? $uri : '/', PHP_URL_PATH);
 // Production, as a real site: pages may be indexed, so Lighthouse can check them for search engines.
@@ -76,6 +87,19 @@ if (!is_file($project . '/config/sites.php')) {
     if ($copy === 'translated') {
         translate($project, $environment);
     }
+    if ($copy === 'maintenance') {
+        $console = Kernel::boot($project, $environment)->console();
+        $console->setAutoExit(false);
+        if ($console->run(new ArrayInput(['command' => 'maintenance:on', '--message' => 'We expect to be back by 14:00.']), $output = new BufferedOutput()) !== 0) {
+            throw new RuntimeException('maintenance:on failed: ' . $output->fetch());
+        }
+    }
+}
+
+if ($path === '/_test/ready') {
+    http_response_code(204);
+
+    return;
 }
 
 Kernel::boot($project, $environment)->run();

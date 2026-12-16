@@ -15097,5 +15097,17 @@
         <target>This site has sent as many text messages as it may today. Try again tomorrow, or use your email address.</target>
       </segment>
     </unit>
+    <unit id="aa402adcc065bd73">
+      <segment>
+        <source>{site} is being updated</source>
+        <target>{site} is being updated</target>
+      </segment>
+    </unit>
+    <unit id="91335f86f68b7f4a">
+      <segment>
+        <source>This website is being updated and will be back shortly.</source>
+        <target>This website is being updated and will be back shortly.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

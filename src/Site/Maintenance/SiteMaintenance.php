@@ -6,6 +6,7 @@ namespace SightPress\Core\Site\Maintenance;
 
 use Doctrine\DBAL\Connection;
 use Psr\Clock\ClockInterface;
+use Psr\Container\ContainerInterface;
 use RuntimeException;
 use SightPress\Core\Infrastructure\Container\Services;
 use SightPress\Core\Site\DbalSiteSettings;
@@ -19,10 +20,16 @@ use SightPress\Core\Tenant\TenantConfig;
  * With `session.store` set to `files` (a single server) the flag is a file in `var/maintenance/`, so a request reads
  * no database to find out; otherwise it is a row in the site's own `site_settings` table, so every app server sees
  * it at once. The site's database is never left without that table: it is made by the first migration of every site.
+ *
+ * Draining is about this server, not a site: `maintenance:on --drain` writes {@see DRAIN_FILE}, which the web server's
+ * health check answers `503` for, so a load balancer stops sending this server visitors (stage-7 gap 7).
  */
 final readonly class SiteMaintenance
 {
     public const string SETTING = 'maintenance';
+
+    /** Under the project folder: while it exists, this server's health check fails. */
+    public const string DRAIN_FILE = 'var/maintenance/drain';
 
     public function __construct(
         private TenantConfig $config,
@@ -67,8 +74,10 @@ final readonly class SiteMaintenance
 
     /**
      * The site's maintenance, or null when it is open.
+     *
+     * @param ContainerInterface|null $container the site's container, when the caller has it (a request)
      */
-    public function state(Site $site): ?MaintenanceState
+    public function state(Site $site, ?ContainerInterface $container = null): ?MaintenanceState
     {
         if ($this->inFiles()) {
             $file = $this->file($site);
@@ -76,9 +85,31 @@ final readonly class SiteMaintenance
 
             return $json === false ? null : MaintenanceState::fromJson($json, $this->clock->now());
         }
-        $json = new DbalSiteSettings($this->connection($site))->get(self::SETTING);
+        $json = new DbalSiteSettings($container === null ? $this->connection($site) : Services::get($container, Connection::class))->get(self::SETTING);
 
         return $json === null ? null : MaintenanceState::fromJson($json, $this->clock->now());
+    }
+
+    public function drain(): void
+    {
+        $file = $this->config->projectDir . '/' . self::DRAIN_FILE;
+        $folder = dirname($file);
+        if (!is_dir($folder) && !@mkdir($folder, 0o775, true) && !is_dir($folder) || @file_put_contents($file, $this->clock->now()->format(DATE_ATOM)) === false) {
+            throw new RuntimeException(sprintf('The drain flag %s can\'t be written.', $file));
+        }
+    }
+
+    public function undrain(): void
+    {
+        $file = $this->config->projectDir . '/' . self::DRAIN_FILE;
+        if (is_file($file) && !@unlink($file)) {
+            throw new RuntimeException(sprintf('The drain flag %s can\'t be removed.', $file));
+        }
+    }
+
+    public function drained(): bool
+    {
+        return is_file($this->config->projectDir . '/' . self::DRAIN_FILE);
     }
 
     private function inFiles(): bool

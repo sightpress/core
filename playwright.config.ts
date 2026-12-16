@@ -169,6 +169,14 @@ export default defineConfig({
       stdout: 'ignore',
       stderr: 'ignore',
     },
+    // A copy of the starter site in maintenance mode (H-4.2, maintenance.spec.ts): every address answers 503.
+    {
+      command: 'SIGHTPRESS_A11Y_SITE=maintenance php -S 127.0.0.1:8035 tests/A11y/starter/index.php',
+      url: 'http://127.0.0.1:8035/_test/ready',
+      reuseExistingServer: !process.env.CI,
+      stdout: 'ignore',
+      stderr: 'ignore',
+    },
     // How fast the public site answers interactions (H-2.7, interaction-timing.spec.ts): a copy of the demo site.
     {
       command: 'SIGHTPRESS_A11Y_SITE=publictiming php -S 127.0.0.1:8036 tests/A11y/demo/index.php',

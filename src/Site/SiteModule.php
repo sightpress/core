@@ -16,6 +16,8 @@ use SightPress\Core\Site\Command\DeleteSiteCommand;
 use SightPress\Core\Site\Command\DisableSiteCommand;
 use SightPress\Core\Site\Command\EnableSiteCommand;
 use SightPress\Core\Site\Command\ListSitesCommand;
+use SightPress\Core\Site\Command\MaintenanceOffCommand;
+use SightPress\Core\Site\Command\MaintenanceOnCommand;
 use SightPress\Core\Site\Command\MigrateSitesCommand;
 use SightPress\Core\Site\Command\PurgeSiteCommand;
 use SightPress\Core\Site\Command\RunScheduleCommand;
@@ -40,7 +42,7 @@ use SightPress\Module\ModuleRegistrar;
  * Sites of the tenant: the `site:*` console commands that create sites, change their status and look after the
  * site registry (ADR-0002); the {@see Contract\SiteProvisioning} event other modules use to set up a new site; and
  * each site's stored settings ({@see SiteSettings}, public); and the `session` table with the `schedule:run` job that
- * removes ended sessions (H-9); and `upgrade`, which takes every site to the installed version (H-4.1). Always on.
+ * removes ended sessions (H-9); and `upgrade`, which takes every site to the installed version (H-4.1), with `maintenance:on|off` (H-4.2). Always on.
  */
 final class SiteModule implements ModuleInterface
 {
@@ -65,6 +67,8 @@ final class SiteModule implements ModuleInterface
             PurgeSiteCommand::class,
             MigrateSitesCommand::class,
             UpgradeCommand::class,
+            MaintenanceOnCommand::class,
+            MaintenanceOffCommand::class,
             ChangeSiteDatabaseCommand::class,
             SiteStorageS3Command::class,
             SiteStorageMigrateCommand::class,

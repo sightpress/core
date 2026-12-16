@@ -25,6 +25,7 @@ use SightPress\Core\Http\Error\NoSiteConfiguredMiddleware;
 use SightPress\Core\Infrastructure\Container\CoreServices;
 use SightPress\Core\Http\Proxy\TrustedProxyMiddleware;
 use SightPress\Core\Http\RateLimit\RateLimitMiddleware;
+use SightPress\Core\Http\MaintenanceMiddleware;
 use SightPress\Core\Http\RequestAnsweredMiddleware;
 use SightPress\Core\Http\RouteInstaller;
 use SightPress\Core\Http\ServerRequestFromGlobals;
@@ -141,6 +142,8 @@ final readonly class Kernel
         // Public pages from the page cache, before the session and anything that reads the database (H-2.1).
         $app->add(PageCacheMiddleware::class);
         $app->add(RateLimitMiddleware::class);
+        // A site in maintenance answers its maintenance page before anything reads its cache or session (H-4.2).
+        $app->add(MaintenanceMiddleware::class);
         $app->add(SiteResolverMiddleware::class);
         $app->add(NoSiteConfiguredMiddleware::class);
         // A signed upload probe measures the web server alone, so nothing else may refuse it first.
