@@ -61,7 +61,25 @@ final readonly class SiteMigrator
      */
     public function pending(Site $site): int
     {
-        return count($this->dependencies($site, $this->siteModules($site))->getMigrationStatusCalculator()->getNewMigrations());
+        return count($this->pendingVersions($site));
+    }
+
+    /**
+     * The migrations of the modules that are on for the site its database doesn't have yet, oldest first; for
+     * `upgrade --dry-run`. Like {@see pending()}, it leaves the database as it is.
+     *
+     * @param ModuleRegistry|null $modules the modules to look at; null for those that are on for the site
+     *
+     * @return list<string>
+     */
+    public function pendingVersions(Site $site, ?ModuleRegistry $modules = null): array
+    {
+        $versions = [];
+        foreach ($this->dependencies($site, $modules ?? $this->siteModules($site))->getMigrationStatusCalculator()->getNewMigrations()->getItems() as $migration) {
+            $versions[] = (string) $migration->getVersion();
+        }
+
+        return $versions;
     }
 
     /**

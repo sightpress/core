@@ -29,28 +29,28 @@ final readonly class SiteRegistryUpgrader
     }
 
     /**
+     * The version the file uses and the one {@see upgrade()} would move it to, without writing or locking anything
+     * (`upgrade --dry-run`).
+     *
+     * @return array{positive-int, positive-int}
+     *
+     * @throws SiteRegistryException when the file isn't a registry, or was made by a newer SightPress
+     */
+    public function versions(): array
+    {
+        return [$this->current($this->file->read()), $this->target];
+    }
+
+    /**
      * @return array{positive-int, positive-int} the version before and after
      */
     public function upgrade(): array
     {
         $versions = [$this->target, $this->target];
         $this->file->update(function (mixed $registry) use (&$versions): ?array {
-            if (!is_array($registry)) {
-                throw new SiteRegistryException(sprintf('%s must return an array.', $this->file->path));
-            }
-
-            $version = SiteRegistryFormat::version($registry, $this->file->path);
+            $version = $this->current($registry);
             $versions = [$version, $this->target];
-            if ($version > $this->target) {
-                throw new SiteRegistryException(sprintf(
-                    '%s uses format version %d, made by a newer SightPress; this version reads up to %d. '
-                    . 'Upgrade SightPress.',
-                    $this->file->path,
-                    $version,
-                    $this->target,
-                ));
-            }
-            if ($version === $this->target) {
+            if (!is_array($registry) || $version === $this->target) {
                 return null;
             }
 
@@ -69,5 +69,29 @@ final readonly class SiteRegistryUpgrader
         });
 
         return $versions;
+    }
+
+    /**
+     * @return positive-int
+     *
+     * @throws SiteRegistryException
+     */
+    private function current(mixed $registry): int
+    {
+        if (!is_array($registry)) {
+            throw new SiteRegistryException(sprintf('%s must return an array.', $this->file->path));
+        }
+        $version = SiteRegistryFormat::version($registry, $this->file->path);
+        if ($version > $this->target) {
+            throw new SiteRegistryException(sprintf(
+                '%s uses format version %d, made by a newer SightPress; this version reads up to %d. '
+                . 'Upgrade SightPress.',
+                $this->file->path,
+                $version,
+                $this->target,
+            ));
+        }
+
+        return $version;
     }
 }

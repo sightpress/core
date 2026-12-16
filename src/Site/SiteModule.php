@@ -24,6 +24,7 @@ use SightPress\Core\Site\Command\SiteStorageProvisionCommand;
 use SightPress\Core\Site\Command\SiteStorageS3Command;
 use SightPress\Core\Site\Command\UpgradeRegistryCommand;
 use SightPress\Core\Template\Command\CheckTranslationsCommand;
+use SightPress\Core\Tenant\Upgrade\UpgradeCommand;
 use SightPress\Module\Event\SettingsChanged;
 use SightPress\Core\Site\Contract\ScheduleDue;
 use SightPress\Core\Site\Contract\SiteLanguages;
@@ -39,7 +40,7 @@ use SightPress\Module\ModuleRegistrar;
  * Sites of the tenant: the `site:*` console commands that create sites, change their status and look after the
  * site registry (ADR-0002); the {@see Contract\SiteProvisioning} event other modules use to set up a new site; and
  * each site's stored settings ({@see SiteSettings}, public); and the `session` table with the `schedule:run` job that
- * removes ended sessions (H-9). Always on.
+ * removes ended sessions (H-9); and `upgrade`, which takes every site to the installed version (H-4.1). Always on.
  */
 final class SiteModule implements ModuleInterface
 {
@@ -63,6 +64,7 @@ final class SiteModule implements ModuleInterface
             DeleteSiteCommand::class,
             PurgeSiteCommand::class,
             MigrateSitesCommand::class,
+            UpgradeCommand::class,
             ChangeSiteDatabaseCommand::class,
             SiteStorageS3Command::class,
             SiteStorageMigrateCommand::class,

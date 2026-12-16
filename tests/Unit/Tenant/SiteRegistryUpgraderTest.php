@@ -43,6 +43,18 @@ final class SiteRegistryUpgraderTest extends TestCase
         self::assertFileDoesNotExist($file->path . '.bak');
     }
 
+    public function testSaysWhichVersionsWithoutWritingOrLocking(): void
+    {
+        $file = $this->file('<?php return ["version" => 1, "sites" => []];');
+
+        self::assertSame([1, 2], new SiteRegistryUpgrader($file)->versions());
+        self::assertFileDoesNotExist($file->path . '.lock');
+        self::assertFileDoesNotExist($file->path . '.bak');
+
+        $this->expectException(SiteRegistryException::class);
+        new SiteRegistryUpgrader($this->file('<?php return "nothing";'))->versions();
+    }
+
     public function testRunsEveryStepInOrder(): void
     {
         $file = $this->file('<?php return ["version" => 1, "sites" => ["demo" => ["title" => "Demo"]]];');
