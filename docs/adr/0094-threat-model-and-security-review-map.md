@@ -24,9 +24,10 @@ Controls below are named by the class that implements them, so a reviewer can st
 - **Out of scope:** the operator's own server, TLS set-up, DNS and cloud accounts (the security docs of H-1.10 say
   what the operator must do), and third-party modules and themes beyond the contract boundary: we check what core
   lets a module or theme do, not what one does with it.
-- **External penetration test:** suggested, one small external test of a fresh skeleton install against a `0.9.x`
-  release candidate, scoped by the H-1.10 document; if there is no budget, an open invitation in `SECURITY.md` and a
-  public scope page instead. *Pending Pedro's decision; recorded here when taken.*
+- **External penetration test:** decided 2026-12-15: one small external test of a skeleton deployed with the
+  `0.8.0` production Docker Compose profile, against the `0.9.0` release candidate, scoped by the published test
+  scope page (H-1.10). It is booked before `0.9.0` is tagged; its findings are fixed, or listed with a reason, before
+  `1.0.0`.
 - **Taint analysis (H-1.1):** Psalm's taint analysis only (no type checking, PHPStan stays the type checker) if it
   parses the codebase on PHP 8.5; otherwise PHPStan rules for the same sinks in `tests/PHPStan`. CodeQL covers the
   admin and theme JavaScript and the workflows only (it has no PHP support).
