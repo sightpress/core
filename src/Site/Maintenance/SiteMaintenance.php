@@ -40,8 +40,8 @@ final readonly class SiteMaintenance
 
     public function on(Site $site, ?string $message = null): MaintenanceState
     {
-        $message = $message === null || trim($message) === '' ? null : trim($message);
-        $state = new MaintenanceState($this->clock->now(), $message);
+        $message = trim((string) $message);
+        $state = new MaintenanceState($this->clock->now(), $message === '' ? null : $message);
         if ($this->inFiles()) {
             $file = $this->file($site);
             $folder = dirname($file);

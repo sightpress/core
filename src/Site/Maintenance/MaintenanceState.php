@@ -13,6 +13,9 @@ use JsonException;
  */
 final readonly class MaintenanceState
 {
+    /**
+     * @param non-empty-string|null $message
+     */
     public function __construct(
         public DateTimeImmutable $since,
         public ?string $message = null,
