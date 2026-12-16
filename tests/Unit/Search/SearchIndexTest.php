@@ -25,10 +25,12 @@ final class SearchIndexTest extends TestCase
         $search->provider->add('9', 'Fête', 'fr');
         $index = $search->index();
         self::assertFalse($index->isReady());
+        self::assertFalse($index->isCurrent());
 
         self::assertSame(['en-GB' => 2, 'pt-PT' => 1], $index->reindex());
         self::assertSame(['en-GB' => 2, 'pt-PT' => 1], $index->reindex(), 'idempotent');
         self::assertTrue($index->isReady());
+        self::assertTrue($index->isCurrent(), 'a whole reindex records the format');
         self::assertSame(2, $search->backend->status()[0]->documents);
         self::assertSame('/events/1', $index->backend()->query(new SearchQuery('book', 'en-GB'))->hits[0]->document->path);
 
@@ -37,6 +39,7 @@ final class SearchIndexTest extends TestCase
         self::assertFalse($index->isReady());
         self::assertSame(['pt-PT' => 2], $index->reindex('pt-PT'));
         self::assertFalse($index->isReady(), 'only a whole reindex makes it ready');
+        self::assertFalse($index->isCurrent());
         self::assertSame(2, $search->backend->status()[0]->documents, 'other locales are kept');
     }
 

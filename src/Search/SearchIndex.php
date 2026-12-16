@@ -25,6 +25,15 @@ final readonly class SearchIndex
 
     public const string OUT_OF_DATE = 'out_of_date';
 
+    /**
+     * Site setting: the {@see FORMAT} the index was last built with in full. `upgrade` builds again the index of a
+     * site whose format is another (or unknown, as for sites made before 0.8).
+     */
+    public const string FORMAT_SETTING = 'search.index_format';
+
+    /** How the index is laid out: raise it in a release that changes what is stored, so `upgrade` rebuilds it. */
+    public const int FORMAT = 1;
+
     public function __construct(
         private SearchExtensions $extensions,
         private DatabaseSearchBackend $database,
@@ -102,6 +111,7 @@ final readonly class SearchIndex
         }
         if ($locale === null) {
             $this->settings->set(self::STATE_SETTING, self::READY);
+            $this->settings->set(self::FORMAT_SETTING, (string) self::FORMAT);
         }
 
         return $counts;
@@ -120,6 +130,23 @@ final readonly class SearchIndex
     public function markOutOfDate(): void
     {
         $this->settings->set(self::STATE_SETTING, self::OUT_OF_DATE);
+    }
+
+    /**
+     * Whether the whole index was built, with this version's {@see FORMAT}.
+     */
+    public function isCurrent(): bool
+    {
+        return self::isCurrentIn($this->settings);
+    }
+
+    /**
+     * {@see isCurrent()} from the given settings, for `upgrade`, which reads a site's database before its migrations
+     * ran (so before its read cache can work).
+     */
+    public static function isCurrentIn(SiteSettings $settings): bool
+    {
+        return $settings->get(self::STATE_SETTING) === self::READY && $settings->get(self::FORMAT_SETTING) === (string) self::FORMAT;
     }
 
     public function isReady(): bool

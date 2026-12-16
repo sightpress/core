@@ -43,6 +43,7 @@ final class SiteModuleTest extends TestCase
                 \SightPress\Core\Site\Command\DeleteSiteCommand::class,
                 \SightPress\Core\Site\Command\PurgeSiteCommand::class,
                 \SightPress\Core\Site\Command\MigrateSitesCommand::class,
+                \SightPress\Core\Tenant\Upgrade\UpgradeCommand::class,
                 \SightPress\Core\Site\Command\ChangeSiteDatabaseCommand::class,
             \SightPress\Core\Site\Command\SiteStorageS3Command::class,
             \SightPress\Core\Site\Command\SiteStorageMigrateCommand::class,
