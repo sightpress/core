@@ -52,9 +52,38 @@ final class SiteMaintenanceTest extends TestCase
         $blank = $maintenance->on($site, ' ');
         self::assertNull($blank->message, 'a blank message is the standard one');
         self::assertEquals($blank, $maintenance->state($site));
+        self::assertEquals($blank, $maintenance->state($site, $this->siteContainer($site)), 'read through the container a request has');
         $maintenance->off($site);
         self::assertNull($maintenance->state($site));
         $maintenance->off($site);
+    }
+
+    public function testDrainingIsAFileOnThisServer(): void
+    {
+        [$maintenance] = $this->maintenance('database');
+        $file = $this->project->path() . '/' . SiteMaintenance::DRAIN_FILE;
+
+        self::assertFalse($maintenance->drained());
+        $maintenance->drain();
+        self::assertFileExists($file);
+        self::assertTrue($maintenance->drained());
+        $maintenance->drain();
+        chmod(dirname($file), 0o555);
+        try {
+            $maintenance->undrain();
+            self::fail('The drain flag was removed from a read-only folder.');
+        } catch (RuntimeException $exception) {
+            self::assertStringContainsString('can\'t be removed', $exception->getMessage());
+        }
+        chmod(dirname($file), 0o775);
+        $maintenance->undrain();
+        self::assertFalse($maintenance->drained());
+        $maintenance->undrain();
+
+        rmdir(dirname($file));
+        touch(dirname($file));
+        $this->expectExceptionMessage('can\'t be written');
+        $maintenance->drain();
     }
 
     public function testTheFlagIsAFileOnASingleServer(): void
@@ -109,6 +138,11 @@ final class SiteMaintenanceTest extends TestCase
         self::assertEquals(new MaintenanceState($now), MaintenanceState::fromJson('{"since":"yesterday","message":"  "}', $now));
         $state = new MaintenanceState(new DateTimeImmutable('2026-12-15T08:30:00+01:00'), 'Back soon – até já.');
         self::assertEquals($state, MaintenanceState::fromJson($state->toJson(), $now));
+    }
+
+    private function siteContainer(Site $site): \Psr\Container\ContainerInterface
+    {
+        return Services::get(Kernel::boot($this->project->path(), ['APP_ENV' => 'test', 'APP_SECRET' => SiteFixture::SECRET])->container(), SiteContainerFactory::class)->forSite($site);
     }
 
     /**

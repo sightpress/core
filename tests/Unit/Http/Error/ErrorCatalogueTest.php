@@ -29,6 +29,7 @@ use Throwable;
 #[CoversClass(ErrorCatalogue::class)]
 #[CoversClass(ErrorPage::class)]
 #[CoversClass(HttpServiceUnavailableException::class)]
+#[CoversClass(\SightPress\Core\Http\Error\SiteInMaintenanceException::class)]
 #[CoversClass(HttpTooManyRequestsException::class)]
 #[CoversClass(\SightPress\Core\Http\Csrf\CsrfTokenMismatchException::class)]
 #[CoversClass(\SightPress\Core\Http\Error\NoAdminAccessException::class)]
@@ -150,6 +151,21 @@ final class ErrorCatalogueTest extends TestCase
             self::assertSame(['Retry-After' => (string) $seconds], Text::of($page->headers));
             self::assertContains($text, (array) Text::of($page->paragraphs));
         }
+    }
+
+    public function testASiteInMaintenanceSaysItIsBeingUpdatedAndAsksToComeBackLater(): void
+    {
+        $request = new ServerRequest('GET', '/about');
+        $page = new ErrorCatalogue()->pageFor(new \SightPress\Core\Http\Error\SiteInMaintenanceException($request, 'Museu da Música'));
+
+        self::assertSame(503, $page->status);
+        self::assertSame('Museu da Música is being updated', Text::of($page->title));
+        self::assertSame(['This website is being updated and will be back shortly.', 'Try again in 5 minutes.'], Text::of($page->paragraphs));
+        self::assertSame(['Retry-After' => '300', 'X-Robots-Tag' => 'noindex'], Text::of($page->headers));
+        self::assertFalse($page->homeLink, 'the home page is in maintenance too');
+
+        $page = new ErrorCatalogue()->pageFor(new \SightPress\Core\Http\Error\SiteInMaintenanceException($request, 'Museu', 'Back by 14:00.'));
+        self::assertSame(['This website is being updated and will be back shortly.', 'Back by 14:00.', 'Try again in 5 minutes.'], Text::of($page->paragraphs));
     }
 
     public function testServiceUnavailableHasADefaultMessage(): void

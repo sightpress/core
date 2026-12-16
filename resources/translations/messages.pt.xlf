@@ -15097,5 +15097,17 @@
         <target>Este site já enviou hoje todas as mensagens de texto que pode. Tente amanhã ou use o seu endereço de email.</target>
       </segment>
     </unit>
+    <unit id="aa402adcc065bd73">
+      <segment state="translated">
+        <source>{site} is being updated</source>
+        <target>{site} está em atualização</target>
+      </segment>
+    </unit>
+    <unit id="91335f86f68b7f4a">
+      <segment state="translated">
+        <source>This website is being updated and will be back shortly.</source>
+        <target>Este site está em atualização e voltará a estar disponível em breve.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

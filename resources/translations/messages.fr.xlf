@@ -15097,5 +15097,17 @@
         <target>Ce site a envoyé aujourd’hui autant de SMS qu’il le peut. Réessayez demain, ou utilisez votre adresse e-mail.</target>
       </segment>
     </unit>
+    <unit id="aa402adcc065bd73">
+      <segment state="translated">
+        <source>{site} is being updated</source>
+        <target>{site} est en cours de mise à jour</target>
+      </segment>
+    </unit>
+    <unit id="91335f86f68b7f4a">
+      <segment state="translated">
+        <source>This website is being updated and will be back shortly.</source>
+        <target>Ce site est en cours de mise à jour et sera de nouveau disponible sous peu.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

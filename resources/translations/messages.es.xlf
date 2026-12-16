@@ -15097,5 +15097,17 @@
         <target>Este sitio ya ha enviado hoy todos los mensajes de texto que puede. Inténtalo mañana o usa tu dirección de correo electrónico.</target>
       </segment>
     </unit>
+    <unit id="aa402adcc065bd73">
+      <segment state="translated">
+        <source>{site} is being updated</source>
+        <target>{site} se está actualizando</target>
+      </segment>
+    </unit>
+    <unit id="91335f86f68b7f4a">
+      <segment state="translated">
+        <source>This website is being updated and will be back shortly.</source>
+        <target>Este sitio web se está actualizando y volverá a estar disponible en breve.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

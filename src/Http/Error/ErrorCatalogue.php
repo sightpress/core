@@ -36,6 +36,14 @@ final readonly class ErrorCatalogue
             ], links: ['/account' => 'Go to My account']);
         }
 
+        if ($exception instanceof SiteInMaintenanceException) {
+            return new ErrorPage(503, new Message('{site} is being updated', ['site' => $exception->siteName]), [
+                'This website is being updated and will be back shortly.',
+                ...($exception->notice === null ? [] : [$exception->notice]),
+                $this->tryAgain($exception->retryAfter()),
+            ], ['Retry-After' => (string) $exception->retryAfter(), 'X-Robots-Tag' => 'noindex'], homeLink: false);
+        }
+
         if ($exception instanceof CsrfTokenMismatchException) {
             return new ErrorPage(403, 'This form has expired', [
                 'For your security, a form only works for a while after you open it, and only on this website.',
