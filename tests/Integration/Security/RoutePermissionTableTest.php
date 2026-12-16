@@ -216,6 +216,7 @@ final class RoutePermissionTableTest extends TestCase
         'site:delete' => 'operator: site status',
         'site:purge' => 'operator: removes a deleted site',
         'site:migrate' => 'operator: database migrations',
+        'upgrade' => 'operator: database migrations and the update steps',
         'site:db:change' => 'operator: the site\'s database',
         'site:storage:s3' => 'operator: the site\'s storage',
         'site:storage:migrate' => 'operator: the site\'s storage',
