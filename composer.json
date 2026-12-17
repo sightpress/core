@@ -114,7 +114,8 @@
   "autoload-dev": {
     "psr-4": {
       "Acme\\Events\\": "tests/Fixtures/modules/acme-events/src/",
-      "SightPress\\Core\\Tests\\": "tests/"
+      "SightPress\\Core\\Tests\\": "tests/",
+      "SightPress\\Core\\Tools\\DocsReference\\": "tools/docs-reference/"
     }
   },
   "extra": {
