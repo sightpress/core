@@ -118,6 +118,11 @@ has the full set-up. In short:
 - Translations live in `resources/translations/`: one `messages.<lang>.xlf` file per language with every text, and one
   `messages.<lang>-<REGION>.xlf` file per region with only what differs there. `messages.en.xlf` is the source.
   `composer translations` checks them.
+- The reference pages of the [docs](https://github.com/sightpress/docs) (commands, `config/tenant.php` keys,
+  environment variables, permissions, block types, theme tokens, events and audit actions) are generated from this
+  code by `php tools/docs-reference.php <docs>/includes/reference --skeleton=<skeleton>`, and the docs CI fails when
+  they drift. When you add or change one of these, run it and open a docs pull request with the new tables. A new
+  environment variable or tenant setting also needs a line in `tools/docs-reference/`, or the integration tests fail.
 
 ## Licence
 
