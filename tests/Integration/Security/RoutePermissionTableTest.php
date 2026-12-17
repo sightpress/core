@@ -219,6 +219,7 @@ final class RoutePermissionTableTest extends TestCase
         'upgrade' => 'operator: database migrations and the update steps',
         'maintenance:on' => 'operator: closes the sites while they are updated',
         'maintenance:off' => 'operator: opens the sites again',
+        'serve' => 'operator: starts PHP\'s built-in server on this computer, for trying SightPress',
         'site:db:change' => 'operator: the site\'s database',
         'site:storage:s3' => 'operator: the site\'s storage',
         'site:storage:migrate' => 'operator: the site\'s storage',
