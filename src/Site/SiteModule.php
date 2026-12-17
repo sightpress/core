@@ -26,6 +26,7 @@ use SightPress\Core\Site\Command\SiteStorageProvisionCommand;
 use SightPress\Core\Site\Command\SiteStorageS3Command;
 use SightPress\Core\Site\Command\UpgradeRegistryCommand;
 use SightPress\Core\Template\Command\CheckTranslationsCommand;
+use SightPress\Core\Tenant\Serve\ServeCommand;
 use SightPress\Core\Tenant\Upgrade\UpgradeCommand;
 use SightPress\Module\Event\SettingsChanged;
 use SightPress\Core\Site\Contract\ScheduleDue;
@@ -42,7 +43,7 @@ use SightPress\Module\ModuleRegistrar;
  * Sites of the tenant: the `site:*` console commands that create sites, change their status and look after the
  * site registry (ADR-0002); the {@see Contract\SiteProvisioning} event other modules use to set up a new site; and
  * each site's stored settings ({@see SiteSettings}, public); and the `session` table with the `schedule:run` job that
- * removes ended sessions (H-9); and `upgrade`, which takes every site to the installed version (H-4.1), with `maintenance:on|off` (H-4.2). Always on.
+ * removes ended sessions (H-9); and `upgrade`, which takes every site to the installed version (H-4.1), with `maintenance:on|off` (H-4.2); and `serve`, PHP's built-in server for trying SightPress on a laptop (H-3.3). Always on.
  */
 final class SiteModule implements ModuleInterface
 {
@@ -79,6 +80,7 @@ final class SiteModule implements ModuleInterface
             RunScheduleCommand::class,
             ClearCacheCommand::class,
             CheckTranslationsCommand::class,
+            ServeCommand::class,
         ] as $command) {
             $registrar->commands()->add($command);
         }

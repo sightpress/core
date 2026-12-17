@@ -56,6 +56,7 @@ final class SiteModuleTest extends TestCase
                 \SightPress\Core\Site\Command\RunScheduleCommand::class,
                 \SightPress\Core\Site\Command\ClearCacheCommand::class,
                 \SightPress\Core\Template\Command\CheckTranslationsCommand::class,
+                \SightPress\Core\Tenant\Serve\ServeCommand::class,
             ],
             array_map(static fn ($registered) => $registered->item, $registry->commands()),
         );
